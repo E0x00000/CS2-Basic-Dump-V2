@@ -1,9 +1,9 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 namespace CS2Dumper.Schemas {
     // Module: worldrenderer.dll
-    // Class count: 32
+    // Class count: 33
     // Enum count: 3
     public static class WorldrendererDll {
         // Alignment: 1
@@ -13,7 +13,7 @@ namespace CS2Dumper.Schemas {
             RTPROXY_INSTANCE_UNIQUE_MESH = 0x1
         }
         // Alignment: 4
-        // Member count: 15
+        // Member count: 17
         public enum ObjectTypeFlags_t : uint {
             OBJECT_TYPE_NONE = 0x0,
             OBJECT_TYPE_MODEL = 0x8,
@@ -21,7 +21,6 @@ namespace CS2Dumper.Schemas {
             OBJECT_TYPE_NO_SHADOWS = 0x20,
             OBJECT_TYPE_WORLDSPACE_TEXURE_BLEND = 0x40,
             OBJECT_TYPE_DISABLED_IN_LOW_QUALITY = 0x80,
-            OBJECT_TYPE_NO_SUN_SHADOWS = 0x100,
             OBJECT_TYPE_RENDER_WITH_DYNAMIC = 0x200,
             OBJECT_TYPE_RENDER_TO_CUBEMAPS = 0x400,
             OBJECT_TYPE_MODEL_HAS_LODS = 0x800,
@@ -29,7 +28,10 @@ namespace CS2Dumper.Schemas {
             OBJECT_TYPE_PRECOMPUTED_VISMEMBERS = 0x4000,
             OBJECT_TYPE_STATIC_CUBE_MAP = 0x8000,
             OBJECT_TYPE_DISABLE_VIS_CULLING = 0x10000,
-            OBJECT_TYPE_BAKED_GEOMETRY = 0x20000
+            OBJECT_TYPE_BAKED_GEOMETRY = 0x20000,
+            OBJECT_TYPE_NEEDS_DYNAMIC_SHADOWS = 0x40000,
+            OBJECT_TYPE_HAS_AGGREGATE_RTPROXY = 0x80000,
+            OBJECT_TYPE_HAS_EMISSIVE_GI = 0x100000
         }
         // Alignment: 1
         // Member count: 4
@@ -41,21 +43,20 @@ namespace CS2Dumper.Schemas {
         }
         // Parent: None
         // Field count: 3
-        //
-        // Metadata:
-        // NetworkVarNames: m_pEntity (CEntityIdentity*)
-        // NetworkVarNames: m_CScriptComponent (CScriptComponent::Storage_t)
         public static class CEntityInstance {
             public const nint m_iszPrivateVScripts = 0x8; // CUtlSymbolLarge
             public const nint m_pEntity = 0x10; // CEntityIdentity*
-            public const nint m_CScriptComponent = 0x30; // CScriptComponent*
+            public const nint m_CScriptComponent = 0x28; // CScriptComponent*
         }
         // Parent: None
         // Field count: 0
         public static class CEntityComponent {
         }
-        // Parent: CEntityComponent
+        // Parent: None
         // Field count: 1
+        //
+        // Metadata:
+        // MGetKV3ClassDefaults
         public static class CScriptComponent {
             public const nint m_scriptClassName = 0x30; // CUtlSymbolLarge
         }
@@ -63,9 +64,9 @@ namespace CS2Dumper.Schemas {
         // Field count: 12
         //
         // Metadata:
-        // NetworkVarNames: m_nameStringableIndex (int32)
+        // MGetKV3ClassDefaults
         public static class CEntityIdentity {
-            public const nint m_nameStringableIndex = 0x14; // int32
+            public const nint m_nameStringTableIndex = 0x14; // int32
             public const nint m_name = 0x18; // CUtlSymbolLarge
             public const nint m_designerName = 0x20; // CUtlSymbolLarge
             public const nint m_flags = 0x30; // uint32
@@ -79,17 +80,21 @@ namespace CS2Dumper.Schemas {
             public const nint m_pNextByClass = 0x68; // CEntityIdentity*
         }
         // Parent: None
-        // Field count: 6
+        // Field count: 10
         //
         // Metadata:
         // MGetKV3ClassDefaults
         public static class RTProxyInstanceInfo_t {
             public const nint m_nFlags = 0x0; // RTProxyInstanceFlags_t
             public const nint m_albedoFormat = 0x1; // VertexAlbedoFormat_t
-            public const nint m_nBLASCount = 0x2; // uint16
-            public const nint m_nBLASIndex = 0x4; // uint32
-            public const nint m_nVertexAlbedoByteOffset = 0x8; // uint32
-            public const nint m_mWorldFromLocal = 0xC; // matrix3x4_t
+            public const nint m_emissiveFormat = 0x2; // VertexAlbedoFormat_t
+            public const nint m_nBLASCount = 0x4; // uint16
+            public const nint m_nBLASIndex = 0x8; // uint32
+            public const nint m_nVertexAlbedoByteOffset = 0xC; // uint32
+            public const nint m_nVertexEmissiveByteOffset = 0x10; // uint32
+            public const nint m_fEmissiveFactor = 0x14; // float32
+            public const nint m_mWorldFromLocal = 0x18; // matrix3x4_t
+            public const nint m_vTintColorSRGB = 0x48; // Color
         }
         // Parent: None
         // Field count: 1
@@ -100,7 +105,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_BufferData = 0x0; // CUtlBinaryBlock
         }
         // Parent: None
-        // Field count: 14
+        // Field count: 15
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -117,8 +122,9 @@ namespace CS2Dumper.Schemas {
             public const nint m_nLODOverride = 0x6A; // int16
             public const nint m_nCubeMapPrecomputedHandshake = 0x6C; // int32
             public const nint m_nLightProbeVolumePrecomputedHandshake = 0x70; // int32
-            public const nint m_renderableModel = 0x78; // CStrongHandle<InfoForResourceTypeCModel>
-            public const nint m_renderable = 0x80; // CStrongHandle<InfoForResourceTypeCRenderMesh>
+            public const nint m_flEmissiveLightingBoost = 0x74; // float32
+            public const nint m_renderableModel = 0x80; // CStrongHandle<InfoForResourceTypeCModel>
+            public const nint m_renderable = 0x88; // CStrongHandle<InfoForResourceTypeCRenderMesh>
         }
         // Parent: None
         // Field count: 3
@@ -152,7 +158,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_BoundsWs = 0x8; // AABB_t
         }
         // Parent: None
-        // Field count: 10
+        // Field count: 11
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -162,6 +168,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_nLayer = 0x8; // int16
             public const nint m_instanceStream = 0xA; // int16
             public const nint m_vertexAlbedoStream = 0xC; // int16
+            public const nint m_vertexEmissiveStream = 0xE; // int16
             public const nint m_aggregateMeshes = 0x10; // CUtlVector<AggregateMeshInfo_t>
             public const nint m_lodSetups = 0x28; // CUtlVector<AggregateLODSetup_t>
             public const nint m_visClusterMembership = 0x40; // CUtlVector<uint16>
@@ -169,18 +176,15 @@ namespace CS2Dumper.Schemas {
             public const nint m_renderableModel = 0x70; // CStrongHandle<InfoForResourceTypeCModel>
         }
         // Parent: None
-        // Field count: 7
+        // Field count: 4
         //
         // Metadata:
         // MGetKV3ClassDefaults
         public static class NodeData_t {
-            public const nint m_nParent = 0x0; // int32
-            public const nint m_vOrigin = 0x4; // Vector
-            public const nint m_vMinBounds = 0x10; // Vector
-            public const nint m_vMaxBounds = 0x1C; // Vector
-            public const nint m_flMinimumDistance = 0x28; // float32
-            public const nint m_ChildNodeIndices = 0x30; // CUtlVector<int32>
-            public const nint m_worldNodePrefix = 0x48; // CUtlString
+            public const nint m_vOrigin = 0x0; // Vector
+            public const nint m_vMinBounds = 0xC; // Vector
+            public const nint m_vMaxBounds = 0x18; // Vector
+            public const nint m_worldNodePrefix = 0x28; // CUtlString
         }
         // Parent: None
         // Field count: 0
@@ -210,6 +214,14 @@ namespace CS2Dumper.Schemas {
             public const nint m_boundLs = 0x14; // AABB_t
             public const nint m_vVertexOriginLs = 0x2C; // Vector
             public const nint m_vVertexExtentLs = 0x38; // Vector
+        }
+        // Parent: None
+        // Field count: 1
+        //
+        // Metadata:
+        // MGetKV3ClassDefaults
+        public static class AggregateVertexEmissiveStreamOnDiskData_t {
+            public const nint m_BufferData = 0x0; // CUtlBinaryBlock
         }
         // Parent: None
         // Field count: 11
@@ -253,7 +265,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_entityKeyValues = 0x28; // CUtlLeanVector<EntityKeyValueData_t>
         }
         // Parent: None
-        // Field count: 15
+        // Field count: 16
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -268,11 +280,12 @@ namespace CS2Dumper.Schemas {
             public const nint m_extraVertexStreams = 0xA8; // CUtlVector<WorldNodeOnDiskBufferData_t>
             public const nint m_aggregateInstanceStreams = 0xC0; // CUtlVector<AggregateInstanceStreamOnDiskData_t>
             public const nint m_vertexAlbedoStreams = 0xD8; // CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t>
-            public const nint m_layerNames = 0xF0; // CUtlVector<CUtlString>
-            public const nint m_sceneObjectLayerIndices = 0x108; // CUtlVector<uint8>
-            public const nint m_grassFileName = 0x120; // CUtlString
-            public const nint m_nodeLightingInfo = 0x128; // BakedLightingInfo_t
-            public const nint m_bHasBakedGeometryFlag = 0x170; // bool
+            public const nint m_vertexEmissiveStreams = 0xF0; // CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t>
+            public const nint m_layerNames = 0x108; // CUtlVector<CUtlString>
+            public const nint m_sceneObjectLayerIndices = 0x120; // CUtlVector<uint8>
+            public const nint m_grassFileName = 0x138; // CUtlString
+            public const nint m_nodeLightingInfo = 0x140; // BakedLightingInfo_t
+            public const nint m_bHasBakedGeometryFlag = 0x188; // bool
         }
         // Parent: None
         // Field count: 1
@@ -298,7 +311,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_paramMap = 0x30; // KeyValues3
         }
         // Parent: None
-        // Field count: 11
+        // Field count: 12
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -309,9 +322,10 @@ namespace CS2Dumper.Schemas {
             public const nint m_bHasLightmaps = 0x10; // bool
             public const nint m_bBakedShadowsGamma20 = 0x11; // bool
             public const nint m_bCompressionEnabled = 0x12; // bool
-            public const nint m_bSHLightmaps = 0x13; // bool
-            public const nint m_nChartPackIterations = 0x14; // uint8
-            public const nint m_nVradQuality = 0x15; // uint8
+            public const nint m_nLPVEncoding = 0x13; // int8
+            public const nint m_nLightmapEncoding = 0x14; // int8
+            public const nint m_nChartPackIterations = 0x15; // uint8
+            public const nint m_nVradQuality = 0x16; // uint8
             public const nint m_lightMaps = 0x18; // CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>
             public const nint m_bakedShadows = 0x30; // CUtlVector<BakedLightingInfo_t::BakedShadowAssignment_t>
         }
@@ -343,7 +357,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_pData = 0x20; // CUtlVector<uint8>
         }
         // Parent: None
-        // Field count: 12
+        // Field count: 14
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -359,7 +373,9 @@ namespace CS2Dumper.Schemas {
             public const nint m_nLightProbeVolumePrecomputedHandshake = 0x14; // int32
             public const nint m_nInstanceStreamOffset = 0x18; // uint32
             public const nint m_nVertexAlbedoStreamOffset = 0x1C; // uint32
-            public const nint m_instanceStreams = 0x20; // AggregateInstanceStream_t
+            public const nint m_nVertexEmissiveStreamOffset = 0x20; // uint32
+            public const nint m_instanceStreams = 0x24; // AggregateInstanceStream_t
+            public const nint m_fEmissiveFactor = 0x28; // float32
         }
         // Parent: None
         // Field count: 4
@@ -394,7 +410,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_vLinearTintColor = 0x18; // Vector
         }
         // Parent: None
-        // Field count: 6
+        // Field count: 7
         //
         // Metadata:
         // MGetKV3ClassDefaults
@@ -405,6 +421,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_VBData = 0x38; // CUtlBinaryBlock
             public const nint m_IBData = 0x48; // CUtlBinaryBlock
             public const nint m_InstanceAlbedoData = 0x58; // CUtlBinaryBlock
+            public const nint m_InstanceEmissiveData = 0x68; // CUtlBinaryBlock
         }
         // Parent: None
         // Field count: 2

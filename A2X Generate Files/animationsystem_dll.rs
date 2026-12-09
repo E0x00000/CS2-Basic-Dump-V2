@@ -1,13 +1,13 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 #![allow(non_upper_case_globals, non_camel_case_types, non_snake_case, unused)]
 
 pub mod cs2_dumper {
     pub mod schemas {
         // Module: animationsystem.dll
-        // Class count: 662
-        // Enum count: 139
+        // Class count: 710
+        // Enum count: 152
         pub mod animationsystem_dll {
             // Alignment: 4
             // Member count: 2
@@ -31,6 +31,24 @@ pub mod cs2_dumper {
             pub enum PulseMethodCallMode_t {
                 SYNC_WAIT_FOR_COMPLETION = 0x0,
                 ASYNC_FIRE_AND_FORGET = 0x1
+            }
+            // Alignment: 4
+            // Member count: 2
+            #[repr(u32)]
+            pub enum PulseCursorWakePriority_t {
+                WakeElegantly = 0x0,
+                WakeImmediate = 0x1
+            }
+            // Alignment: 4
+            // Member count: 6
+            #[repr(u32)]
+            pub enum ParticleSetMethod_t {
+                PARTICLE_SET_REPLACE_VALUE = 0x0,
+                PARTICLE_SET_SCALE_INITIAL_VALUE = 0x1,
+                PARTICLE_SET_ADD_TO_INITIAL_VALUE = 0x2,
+                PARTICLE_SET_RAMP_CURRENT_VALUE = 0x3,
+                PARTICLE_SET_SCALE_CURRENT_VALUE = 0x4,
+                PARTICLE_SET_ADD_TO_CURRENT_VALUE = 0x5
             }
             // Alignment: 4
             // Member count: 17
@@ -135,6 +153,15 @@ pub mod cs2_dumper {
                 PF_BIAS_TYPE_COUNT = 0x3
             }
             // Alignment: 1
+            // Member count: 4
+            #[repr(u8)]
+            pub enum CNmTargetWarpNode__TargetUpdateRule_t {
+                None = 0x0,
+                Recalculate = 0x1,
+                Offset = 0x2,
+                RecalculateOrOffset = 0x3
+            }
+            // Alignment: 1
             // Member count: 6
             #[repr(u8)]
             pub enum SharedMovementGait_t {
@@ -154,7 +181,7 @@ pub mod cs2_dumper {
                 eProceduralOnly = 0x2
             }
             // Alignment: 4
-            // Member count: 6
+            // Member count: 7
             #[repr(u32)]
             pub enum PulseVariableKeysSource_t {
                 PRIVATE = 0x0,
@@ -162,7 +189,8 @@ pub mod cs2_dumper {
                 VMAP = 0x2,
                 VMDL = 0x3,
                 XML = 0x4,
-                COUNT = 0x5
+                VDATA = 0x5,
+                COUNT = 0x6
             }
             // Alignment: 4
             // Member count: 3
@@ -173,7 +201,7 @@ pub mod cs2_dumper {
                 IKTARGETCOORDINATESYSTEM_COUNT = 0x2
             }
             // Alignment: 4
-            // Member count: 31
+            // Member count: 34
             #[repr(u32)]
             pub enum ParticleFloatType_t {
                 PF_TYPE_INVALID = u32::MAX,
@@ -186,27 +214,30 @@ pub mod cs2_dumper {
                 PF_TYPE_CONTROL_POINT_COMPONENT = 0x6,
                 PF_TYPE_CONTROL_POINT_CHANGE_AGE = 0x7,
                 PF_TYPE_CONTROL_POINT_SPEED = 0x8,
-                PF_TYPE_PARTICLE_DETAIL_LEVEL = 0x9,
-                PF_TYPE_CONCURRENT_DEF_COUNT = 0xA,
-                PF_TYPE_CLOSEST_CAMERA_DISTANCE = 0xB,
-                PF_TYPE_SNAPSHOT_COUNT = 0xC,
-                PF_TYPE_RENDERER_CAMERA_DISTANCE = 0xD,
-                PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT = 0xE,
-                PF_TYPE_PARTICLE_NOISE = 0xF,
-                PF_TYPE_PARTICLE_AGE = 0x10,
-                PF_TYPE_PARTICLE_AGE_NORMALIZED = 0x11,
-                PF_TYPE_PARTICLE_FLOAT = 0x12,
-                PF_TYPE_PARTICLE_INITIAL_FLOAT = 0x13,
-                PF_TYPE_PARTICLE_VECTOR_COMPONENT = 0x14,
-                PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT = 0x15,
-                PF_TYPE_PARTICLE_SPEED = 0x16,
-                PF_TYPE_PARTICLE_NUMBER = 0x17,
-                PF_TYPE_PARTICLE_NUMBER_NORMALIZED = 0x18,
-                PF_TYPE_PARTICLE_ROPE_SEGMENT = 0x19,
-                PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED = 0x1A,
-                PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE = 0x1B,
-                PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT = 0x1C,
-                PF_TYPE_COUNT = 0x1D
+                PF_TYPE_CONTROL_POINT_DISTANCE = 0x9,
+                PF_TYPE_PARTICLE_DETAIL_LEVEL = 0xA,
+                PF_TYPE_CONCURRENT_DEF_COUNT = 0xB,
+                PF_TYPE_CLOSEST_CAMERA_DISTANCE = 0xC,
+                PF_TYPE_SNAPSHOT_COUNT = 0xD,
+                PF_TYPE_SNAPSHOT_CHANGED = 0xE,
+                PF_TYPE_CONTROL_POINT_IS_SET = 0xF,
+                PF_TYPE_RENDERER_CAMERA_DISTANCE = 0x10,
+                PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT = 0x11,
+                PF_TYPE_PARTICLE_NOISE = 0x12,
+                PF_TYPE_PARTICLE_AGE = 0x13,
+                PF_TYPE_PARTICLE_AGE_NORMALIZED = 0x14,
+                PF_TYPE_PARTICLE_FLOAT = 0x15,
+                PF_TYPE_PARTICLE_INITIAL_FLOAT = 0x16,
+                PF_TYPE_PARTICLE_VECTOR_COMPONENT = 0x17,
+                PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT = 0x18,
+                PF_TYPE_PARTICLE_SPEED = 0x19,
+                PF_TYPE_PARTICLE_NUMBER = 0x1A,
+                PF_TYPE_PARTICLE_NUMBER_NORMALIZED = 0x1B,
+                PF_TYPE_PARTICLE_ROPE_SEGMENT = 0x1C,
+                PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED = 0x1D,
+                PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE = 0x1E,
+                PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT = 0x1F,
+                PF_TYPE_COUNT = 0x20
             }
             // Alignment: 1
             // Member count: 4
@@ -300,6 +331,34 @@ pub mod cs2_dumper {
                 HermiteFeaturePreserving = 0x2,
                 Bezier = 0x3
             }
+            // Alignment: 4
+            // Member count: 5
+            #[repr(u32)]
+            pub enum ParticleColorBlendMode_t {
+                PARTICLEBLEND_DEFAULT = 0x0,
+                PARTICLEBLEND_OVERLAY = 0x1,
+                PARTICLEBLEND_DARKEN = 0x2,
+                PARTICLEBLEND_LIGHTEN = 0x3,
+                PARTICLEBLEND_MULTIPLY = 0x4
+            }
+            // Alignment: 4
+            // Member count: 13
+            #[repr(u32)]
+            pub enum ParticleColorBlendType_t {
+                PARTICLE_COLOR_BLEND_MULTIPLY = 0x0,
+                PARTICLE_COLOR_BLEND_MULTIPLY2X = 0x1,
+                PARTICLE_COLOR_BLEND_DIVIDE = 0x2,
+                PARTICLE_COLOR_BLEND_ADD = 0x3,
+                PARTICLE_COLOR_BLEND_SUBTRACT = 0x4,
+                PARTICLE_COLOR_BLEND_MOD2X = 0x5,
+                PARTICLE_COLOR_BLEND_SCREEN = 0x6,
+                PARTICLE_COLOR_BLEND_MAX = 0x7,
+                PARTICLE_COLOR_BLEND_MIN = 0x8,
+                PARTICLE_COLOR_BLEND_REPLACE = 0x9,
+                PARTICLE_COLOR_BLEND_AVERAGE = 0xA,
+                PARTICLE_COLOR_BLEND_NEGATE = 0xB,
+                PARTICLE_COLOR_BLEND_LUMINANCE = 0xC
+            }
             // Alignment: 1
             // Member count: 4
             #[repr(u8)]
@@ -309,9 +368,9 @@ pub mod cs2_dumper {
                 ConditionallyAllowed = 0x2,
                 Blocked = 0x3
             }
-            // Alignment: 1
-            // Member count: 7
-            #[repr(u8)]
+            // Alignment: 2
+            // Member count: 10
+            #[repr(u16)]
             pub enum ModelMeshBufferUsage_t {
                 MESH_BUFFER_USAGE_NONE = 0x0,
                 MESH_BUFFER_USAGE_VB = 0x1,
@@ -319,7 +378,17 @@ pub mod cs2_dumper {
                 MESH_BUFFER_USAGE_ADJACENCY = 0x4,
                 MESH_BUFFER_USAGE_MESHLET_TRIS = 0x8,
                 MESH_BUFFER_USAGE_RT_PROXY = 0x10,
-                MESH_BUFFER_USAGE_VERTEX_ALBEDO = 0x20
+                MESH_BUFFER_USAGE_VERTEX_ALBEDO = 0x20,
+                MESH_BUFFER_USAGE_VERTEX_EMISSIVE = 0x40,
+                MESH_BUFFER_USAGE_MESHLETS = 0x80,
+                MESH_BUFFER_USAGE_ALIAS_TABLE = 0x100
+            }
+            // Alignment: 4
+            // Member count: 2
+            #[repr(u32)]
+            pub enum NmGraphDebugMode_t {
+                Off = 0x0,
+                On = 0x1
             }
             // Alignment: 4
             // Member count: 2
@@ -347,15 +416,24 @@ pub mod cs2_dumper {
                 CaptureSelectedBones = 0x1
             }
             // Alignment: 4
-            // Member count: 6
+            // Member count: 1
+            #[repr(u32)]
+            pub enum PulseDurationStringFormat_t {
+                MM_SS_LEADING_ZERO = 0x0
+            }
+            // Alignment: 4
+            // Member count: 9
             #[repr(u32)]
             pub enum EPulseGraphExecutionHistoryFlag {
                 NO_FLAGS = 0x0,
                 CURSOR_ADD_TAG = 0x1,
                 CURSOR_REMOVE_TAG = 0x2,
                 CURSOR_RETIRED = 0x4,
-                REQUIREMENT_PASS = 0x8,
-                REQUIREMENT_FAIL = 0x10
+                CURSOR_CREATE_CHILD = 0x8,
+                REQUIREMENT_PASS = 0x10,
+                REQUIREMENT_FAIL = 0x20,
+                CALL_TO_PULSE = 0x40,
+                RETURN = 0x80
             }
             // Alignment: 4
             // Member count: 2
@@ -532,6 +610,14 @@ pub mod cs2_dumper {
             // Alignment: 4
             // Member count: 3
             #[repr(u32)]
+            pub enum ParticleDirectionNoiseType_t {
+                PARTICLE_DIR_NOISE_PERLIN = 0x0,
+                PARTICLE_DIR_NOISE_CURL = 0x1,
+                PARTICLE_DIR_NOISE_WORLEY_BASIC = 0x2
+            }
+            // Alignment: 4
+            // Member count: 3
+            #[repr(u32)]
             pub enum AnimParamNetworkSetting {
                 Auto = 0x0,
                 AlwaysNetwork = 0x1,
@@ -597,6 +683,13 @@ pub mod cs2_dumper {
                 POSETYPE_DYNAMIC = 0x1,
                 POSETYPE_INVALID = 0xFF
             }
+            // Alignment: 4
+            // Member count: 2
+            #[repr(u32)]
+            pub enum CNmClothEvent__Type_t {
+                Stiffen = 0x0,
+                Effect = 0x1
+            }
             // Alignment: 1
             // Member count: 2
             #[repr(u8)]
@@ -617,6 +710,14 @@ pub mod cs2_dumper {
                 SearchOnlyGraphEvents = 0x6,
                 SearchOnlyAnimEvents = 0x7,
                 SearchBothGraphAndAnimEvents = 0x8
+            }
+            // Alignment: 4
+            // Member count: 3
+            #[repr(u32)]
+            pub enum AnimationType_t {
+                ANIMATION_TYPE_FIXED_RATE = 0x0,
+                ANIMATION_TYPE_FIT_LIFETIME = 0x1,
+                ANIMATION_TYPE_MANUAL_FRAMES = 0x2
             }
             // Alignment: 4
             // Member count: 37
@@ -715,15 +816,6 @@ pub mod cs2_dumper {
                 Blend2DMode_General = 0x0,
                 Blend2DMode_Directional = 0x1
             }
-            // Alignment: 4
-            // Member count: 4
-            #[repr(u32)]
-            pub enum PulseCursorExecResult_t {
-                Succeeded = 0x0,
-                Canceled = 0x1,
-                Failed = 0x2,
-                OngoingNotify = 0x3
-            }
             // Alignment: 1
             // Member count: 3
             #[repr(u8)]
@@ -757,7 +849,7 @@ pub mod cs2_dumper {
                 FLAG0_SHIFT_BREAKABLE_TORQUE = 0x3
             }
             // Alignment: 4
-            // Member count: 9
+            // Member count: 12
             #[repr(u32)]
             pub enum ParticleFloatMapType_t {
                 PF_MAP_TYPE_INVALID = u32::MAX,
@@ -768,7 +860,10 @@ pub mod cs2_dumper {
                 PF_MAP_TYPE_CURVE = 0x4,
                 PF_MAP_TYPE_NOTCHED = 0x5,
                 PF_MAP_TYPE_ROUND = 0x6,
-                PF_MAP_TYPE_COUNT = 0x7
+                PF_MAP_TYPE_MIN = 0x7,
+                PF_MAP_TYPE_MAX = 0x8,
+                PF_MAP_TYPE_MOD = 0x9,
+                PF_MAP_TYPE_COUNT = 0xA
             }
             // Alignment: 4
             // Member count: 5
@@ -855,6 +950,21 @@ pub mod cs2_dumper {
                 FLAG_RIGIDLENGTH = 0x200000,
                 FLAG_PROCEDURAL = 0x400000
             }
+            // Alignment: 1
+            // Member count: 2
+            #[repr(u8)]
+            pub enum CNmOrientationWarpNode__AlignmentMode_t {
+                MovementDirection = 0x0,
+                AnimationEndFacing = 0x1
+            }
+            // Alignment: 4
+            // Member count: 3
+            #[repr(u32)]
+            pub enum GPUParticleCollisionMode_t {
+                PARTICLE_GPU_COLLISION_MODE_RT = 0x0,
+                PARTICLE_GPU_COLLISION_MODE_DEPTH = 0x1,
+                PARTICLE_GPU_COLLISION_MODE_HYBRID = 0x2
+            }
             // Alignment: 4
             // Member count: 4
             #[repr(u32)]
@@ -909,6 +1019,14 @@ pub mod cs2_dumper {
                 AngleHorizontal = 0x4,
                 AngleVertical = 0x5
             }
+            // Alignment: 1
+            // Member count: 3
+            #[repr(u8)]
+            pub enum TagActionStatus {
+                Inactive = 0x0,
+                Active = 0x1,
+                Fired = 0x2
+            }
             // Alignment: 4
             // Member count: 4
             #[repr(u32)]
@@ -942,7 +1060,7 @@ pub mod cs2_dumper {
                 PF_RANDOM_MODE_COUNT = 0x2
             }
             // Alignment: 4
-            // Member count: 33
+            // Member count: 35
             #[repr(u32)]
             pub enum PulseValueType_t {
                 PVAL_VOID = u32::MAX,
@@ -977,7 +1095,9 @@ pub mod cs2_dumper {
                 PVAL_ARRAY = 0x1C,
                 PVAL_TYPESAFE_INT64 = 0x1D,
                 PVAL_PARTICLE_EHANDLE = 0x1E,
-                PVAL_COUNT = 0x1F
+                PVAL_ANIM_SEQUENCE = 0x1F,
+                PVAL_VDATA_CHOICE = 0x20,
+                PVAL_COUNT = 0x21
             }
             // Alignment: 4
             // Member count: 4
@@ -989,7 +1109,7 @@ pub mod cs2_dumper {
                 PF_NOISE_MODIFIER_RINGS = 0x3
             }
             // Alignment: 4
-            // Member count: 20
+            // Member count: 21
             #[repr(u32)]
             pub enum ParticleVecType_t {
                 PVEC_TYPE_INVALID = u32::MAX,
@@ -999,19 +1119,20 @@ pub mod cs2_dumper {
                 PVEC_TYPE_PARTICLE_VECTOR = 0x3,
                 PVEC_TYPE_PARTICLE_INITIAL_VECTOR = 0x4,
                 PVEC_TYPE_PARTICLE_VELOCITY = 0x5,
-                PVEC_TYPE_CP_VALUE = 0x6,
-                PVEC_TYPE_CP_RELATIVE_POSITION = 0x7,
-                PVEC_TYPE_CP_RELATIVE_DIR = 0x8,
-                PVEC_TYPE_CP_RELATIVE_RANDOM_DIR = 0x9,
-                PVEC_TYPE_FLOAT_COMPONENTS = 0xA,
-                PVEC_TYPE_FLOAT_INTERP_CLAMPED = 0xB,
-                PVEC_TYPE_FLOAT_INTERP_OPEN = 0xC,
-                PVEC_TYPE_FLOAT_INTERP_GRADIENT = 0xD,
-                PVEC_TYPE_RANDOM_UNIFORM = 0xE,
-                PVEC_TYPE_RANDOM_UNIFORM_OFFSET = 0xF,
-                PVEC_TYPE_CP_DELTA = 0x10,
-                PVEC_TYPE_CLOSEST_CAMERA_POSITION = 0x11,
-                PVEC_TYPE_COUNT = 0x12
+                PVEC_TYPE_PARTICLE_GRAVITY = 0x6,
+                PVEC_TYPE_CP_VALUE = 0x7,
+                PVEC_TYPE_CP_RELATIVE_POSITION = 0x8,
+                PVEC_TYPE_CP_RELATIVE_DIR = 0x9,
+                PVEC_TYPE_CP_RELATIVE_RANDOM_DIR = 0xA,
+                PVEC_TYPE_FLOAT_COMPONENTS = 0xB,
+                PVEC_TYPE_FLOAT_INTERP_CLAMPED = 0xC,
+                PVEC_TYPE_FLOAT_INTERP_OPEN = 0xD,
+                PVEC_TYPE_FLOAT_INTERP_GRADIENT = 0xE,
+                PVEC_TYPE_RANDOM_UNIFORM = 0xF,
+                PVEC_TYPE_RANDOM_UNIFORM_OFFSET = 0x10,
+                PVEC_TYPE_CP_DELTA = 0x11,
+                PVEC_TYPE_CLOSEST_CAMERA_POSITION = 0x12,
+                PVEC_TYPE_COUNT = 0x13
             }
             // Alignment: 1
             // Member count: 5
@@ -1216,134 +1337,139 @@ pub mod cs2_dumper {
                 eWorldPosition = 0x2
             }
             // Alignment: 2
-            // Member count: 125
+            // Member count: 130
             #[repr(u16)]
             pub enum PulseInstructionCode_t {
                 INVALID = 0x0,
                 IMMEDIATE_HALT = 0x1,
                 RETURN_VOID = 0x2,
                 RETURN_VALUE = 0x3,
-                NOP = 0x4,
-                JUMP = 0x5,
-                JUMP_COND = 0x6,
-                CHUNK_LEAP = 0x7,
-                CHUNK_LEAP_COND = 0x8,
-                PULSE_CALL_SYNC = 0x9,
-                PULSE_CALL_ASYNC_FIRE = 0xA,
-                CELL_INVOKE = 0xB,
-                LIBRARY_INVOKE = 0xC,
-                SET_VAR = 0xD,
-                GET_VAR = 0xE,
-                GET_VAR_DETACH = 0xF,
-                DETACH_REGISTER = 0x10,
-                SET_VAR_ARRAY_ELEMENT_1D = 0x11,
-                SET_VAR_OBSERVABLE = 0x12,
-                GET_CONST = 0x13,
-                GET_ARRAY_ELEMENT = 0x14,
-                GET_DOMAIN_VALUE = 0x15,
-                COPY = 0x16,
-                NOT = 0x17,
-                NEGATE = 0x18,
-                ADD = 0x19,
-                SUB = 0x1A,
-                MUL = 0x1B,
-                DIV = 0x1C,
-                MOD = 0x1D,
-                LT = 0x1E,
-                LTE = 0x1F,
-                EQ = 0x20,
-                NE = 0x21,
-                AND = 0x22,
-                OR = 0x23,
-                SCALE = 0x24,
-                SCALE_INV = 0x25,
-                ELEMENT_ACCESS = 0x26,
-                CONVERT_VALUE = 0x27,
-                REINTERPRET_INSTANCE = 0x28,
-                GET_BLACKBOARD_REFERENCE = 0x29,
-                SET_BLACKBOARD_REFERENCE = 0x2A,
-                LAST_SERIALIZED_CODE = 0x2B,
-                NEGATE_INT = 0x2C,
-                NEGATE_FLOAT = 0x2D,
-                NEGATE_VEC2 = 0x2E,
-                NEGATE_VEC3 = 0x2F,
-                NEGATE_VEC4 = 0x30,
-                ADD_INT = 0x31,
-                ADD_FLOAT = 0x32,
-                ADD_STRING = 0x33,
-                ADD_VEC2 = 0x34,
-                ADD_VEC3 = 0x35,
-                ADD_VEC3WS_VEC3 = 0x36,
-                ADD_VEC3_VEC3WS = 0x37,
-                ADD_VEC4 = 0x38,
-                ADD_GAMETIME_FLOAT = 0x39,
-                ADD_FLOAT_GAMETIME = 0x3A,
-                SUB_INT = 0x3B,
-                SUB_FLOAT = 0x3C,
-                SUB_VEC2 = 0x3D,
-                SUB_VEC3 = 0x3E,
-                SUB_VEC3WS_VEC3 = 0x3F,
-                SUB_VEC3WS_VEC3WS = 0x40,
-                SUB_VEC4 = 0x41,
-                SUB_GAMETIME_FLOAT = 0x42,
-                SUB_GAMETIME = 0x43,
-                MUL_INT = 0x44,
-                MUL_FLOAT = 0x45,
-                DIV_FLOAT = 0x46,
-                MOD_INT = 0x47,
-                MOD_FLOAT = 0x48,
-                LT_INT = 0x49,
-                LT_FLOAT = 0x4A,
-                LT_GAMETIME = 0x4B,
-                LTE_INT = 0x4C,
-                LTE_FLOAT = 0x4D,
-                LTE_GAMETIME = 0x4E,
-                EQ_BOOL = 0x4F,
-                EQ_INT = 0x50,
-                EQ_FLOAT = 0x51,
-                EQ_VEC2 = 0x52,
-                EQ_VEC3 = 0x53,
-                EQ_VEC3WS = 0x54,
-                EQ_VEC4 = 0x55,
-                EQ_STRING = 0x56,
-                EQ_ENTITY_NAME = 0x57,
-                EQ_SCHEMA_ENUM = 0x58,
-                EQ_EHANDLE = 0x59,
-                EQ_PANEL_HANDLE = 0x5A,
-                EQ_OPAQUE_HANDLE = 0x5B,
-                EQ_TEST_HANDLE = 0x5C,
-                EQ_COLOR_RGB = 0x5D,
-                EQ_ARRAY = 0x5E,
-                EQ_GAMETIME = 0x5F,
-                NE_BOOL = 0x60,
-                NE_INT = 0x61,
-                NE_FLOAT = 0x62,
-                NE_VEC2 = 0x63,
-                NE_VEC3 = 0x64,
-                NE_VEC3WS = 0x65,
-                NE_VEC4 = 0x66,
-                NE_STRING = 0x67,
-                NE_ENTITY_NAME = 0x68,
-                NE_SCHEMA_ENUM = 0x69,
-                NE_EHANDLE = 0x6A,
-                NE_PANEL_HANDLE = 0x6B,
-                NE_OPAQUE_HANDLE = 0x6C,
-                NE_TEST_HANDLE = 0x6D,
-                NE_COLOR_RGB = 0x6E,
-                NE_ARRAY = 0x6F,
-                NE_GAMETIME = 0x70,
-                SCALE_VEC3 = 0x71,
-                SCALE_VEC2 = 0x72,
-                SCALE_VEC4 = 0x73,
-                SCALE_INV_VEC3 = 0x74,
-                SCALE_INV_VEC2 = 0x75,
-                SCALE_INV_VEC4 = 0x76,
-                ELEMENT_ACCESS_VEC2 = 0x77,
-                ELEMENT_ACCESS_VEC3 = 0x78,
-                ELEMENT_ACCESS_VEC3WS = 0x79,
-                ELEMENT_ACCESS_VEC4 = 0x7A,
-                ELEMENT_ACCESS_COLOR_RGB = 0x7B,
-                GET_CONST_INLINE_STORAGE = 0x7C
+                LOOP_BREAK = 0x4,
+                NOP = 0x5,
+                JUMP = 0x6,
+                JUMP_COND = 0x7,
+                CHUNK_LEAP = 0x8,
+                CHUNK_LEAP_COND = 0x9,
+                PULSE_CALL_SYNC = 0xA,
+                PULSE_CALL_ASYNC_FIRE = 0xB,
+                CREATE_CHILD_CURSOR_OUTFLOW = 0xC,
+                CELL_INVOKE = 0xD,
+                LIBRARY_INVOKE = 0xE,
+                SET_VAR = 0xF,
+                GET_VAR = 0x10,
+                GET_VAR_DETACH = 0x11,
+                DETACH_REGISTER = 0x12,
+                SET_VAR_ARRAY_ELEMENT_1D = 0x13,
+                SET_VAR_OBSERVABLE = 0x14,
+                GET_CONST = 0x15,
+                GET_ARRAY_ELEMENT = 0x16,
+                GET_DOMAIN_VALUE = 0x17,
+                COPY = 0x18,
+                NOT = 0x19,
+                NEGATE = 0x1A,
+                ADD = 0x1B,
+                SUB = 0x1C,
+                MUL = 0x1D,
+                DIV = 0x1E,
+                MOD = 0x1F,
+                LT = 0x20,
+                LTE = 0x21,
+                EQ = 0x22,
+                NE = 0x23,
+                AND = 0x24,
+                OR = 0x25,
+                SCALE = 0x26,
+                SCALE_INV = 0x27,
+                ELEMENT_ACCESS = 0x28,
+                CONVERT_VALUE = 0x29,
+                REINTERPRET_INSTANCE = 0x2A,
+                GET_BLACKBOARD_REFERENCE = 0x2B,
+                SET_BLACKBOARD_REFERENCE = 0x2C,
+                GET_TEMPVAR = 0x2D,
+                SET_TEMPVAR = 0x2E,
+                SET_TEMPVAR_OBSERVABLE = 0x2F,
+                LAST_SERIALIZED_CODE = 0x30,
+                NEGATE_INT = 0x31,
+                NEGATE_FLOAT = 0x32,
+                NEGATE_VEC2 = 0x33,
+                NEGATE_VEC3 = 0x34,
+                NEGATE_VEC4 = 0x35,
+                ADD_INT = 0x36,
+                ADD_FLOAT = 0x37,
+                ADD_STRING = 0x38,
+                ADD_VEC2 = 0x39,
+                ADD_VEC3 = 0x3A,
+                ADD_VEC3WS_VEC3 = 0x3B,
+                ADD_VEC3_VEC3WS = 0x3C,
+                ADD_VEC4 = 0x3D,
+                ADD_GAMETIME_FLOAT = 0x3E,
+                ADD_FLOAT_GAMETIME = 0x3F,
+                SUB_INT = 0x40,
+                SUB_FLOAT = 0x41,
+                SUB_VEC2 = 0x42,
+                SUB_VEC3 = 0x43,
+                SUB_VEC3WS_VEC3 = 0x44,
+                SUB_VEC3WS_VEC3WS = 0x45,
+                SUB_VEC4 = 0x46,
+                SUB_GAMETIME_FLOAT = 0x47,
+                SUB_GAMETIME = 0x48,
+                MUL_INT = 0x49,
+                MUL_FLOAT = 0x4A,
+                DIV_FLOAT = 0x4B,
+                MOD_INT = 0x4C,
+                MOD_FLOAT = 0x4D,
+                LT_INT = 0x4E,
+                LT_FLOAT = 0x4F,
+                LT_GAMETIME = 0x50,
+                LTE_INT = 0x51,
+                LTE_FLOAT = 0x52,
+                LTE_GAMETIME = 0x53,
+                EQ_BOOL = 0x54,
+                EQ_INT = 0x55,
+                EQ_FLOAT = 0x56,
+                EQ_VEC2 = 0x57,
+                EQ_VEC3 = 0x58,
+                EQ_VEC3WS = 0x59,
+                EQ_VEC4 = 0x5A,
+                EQ_STRING = 0x5B,
+                EQ_ENTITY_NAME = 0x5C,
+                EQ_SCHEMA_ENUM = 0x5D,
+                EQ_EHANDLE = 0x5E,
+                EQ_PANEL_HANDLE = 0x5F,
+                EQ_OPAQUE_HANDLE = 0x60,
+                EQ_TEST_HANDLE = 0x61,
+                EQ_COLOR_RGB = 0x62,
+                EQ_ARRAY = 0x63,
+                EQ_GAMETIME = 0x64,
+                NE_BOOL = 0x65,
+                NE_INT = 0x66,
+                NE_FLOAT = 0x67,
+                NE_VEC2 = 0x68,
+                NE_VEC3 = 0x69,
+                NE_VEC3WS = 0x6A,
+                NE_VEC4 = 0x6B,
+                NE_STRING = 0x6C,
+                NE_ENTITY_NAME = 0x6D,
+                NE_SCHEMA_ENUM = 0x6E,
+                NE_EHANDLE = 0x6F,
+                NE_PANEL_HANDLE = 0x70,
+                NE_OPAQUE_HANDLE = 0x71,
+                NE_TEST_HANDLE = 0x72,
+                NE_COLOR_RGB = 0x73,
+                NE_ARRAY = 0x74,
+                NE_GAMETIME = 0x75,
+                SCALE_VEC3 = 0x76,
+                SCALE_VEC2 = 0x77,
+                SCALE_VEC4 = 0x78,
+                SCALE_INV_VEC3 = 0x79,
+                SCALE_INV_VEC2 = 0x7A,
+                SCALE_INV_VEC4 = 0x7B,
+                ELEMENT_ACCESS_VEC2 = 0x7C,
+                ELEMENT_ACCESS_VEC3 = 0x7D,
+                ELEMENT_ACCESS_VEC3WS = 0x7E,
+                ELEMENT_ACCESS_VEC4 = 0x7F,
+                ELEMENT_ACCESS_COLOR_RGB = 0x80,
+                GET_CONST_INLINE_STORAGE = 0x81
             }
             // Alignment: 4
             // Member count: 5
@@ -1377,6 +1503,15 @@ pub mod cs2_dumper {
                 PATTACH_CUSTOM_GAME_STATE_1 = 0xE,
                 PATTACH_HEALTHBAR = 0xF,
                 MAX_PATTACH_TYPES = 0x10
+            }
+            // Alignment: 4
+            // Member count: 4
+            #[repr(u32)]
+            pub enum CNmEventTargetEntity_t {
+                Self = 0x0,
+                Weapon = 0x1,
+                HeldItem = 0x2,
+                Custom = 0x3
             }
             // Alignment: 4
             // Member count: 3
@@ -1564,7 +1699,7 @@ pub mod cs2_dumper {
                 BlendSpace_Model_TranslationOnly = 0x3
             }
             // Alignment: 4
-            // Member count: 8
+            // Member count: 11
             #[repr(u32)]
             pub enum MovementCapability_t {
                 eStrafe = 0x0,
@@ -1574,7 +1709,10 @@ pub mod cs2_dumper {
                 eInstantStop = 0x4,
                 eShuffle = 0x5,
                 ePlantedTurn = 0x6,
-                eCount = 0x7
+                eUseStartAsPlantedTurn = 0x7,
+                eLean = 0x8,
+                eForwardStartOnly = 0x9,
+                eCount = 0xA
             }
             // Alignment: 4
             // Member count: 5
@@ -1594,14 +1732,16 @@ pub mod cs2_dumper {
                 Child2 = 0x1
             }
             // Alignment: 4
-            // Member count: 5
+            // Member count: 7
             #[repr(u32)]
             pub enum NPCPhysicsHullType_t {
                 eInvalid = 0x0,
                 eGroundCapsule = 0x1,
                 eCenteredCapsule = 0x2,
                 eGenericCapsule = 0x3,
-                eGroundBox = 0x4
+                eGroundBox = 0x4,
+                eGroundCylinder = 0x5,
+                eCenteredCylinder = 0x6
             }
             // Alignment: 4
             // Member count: 4
@@ -1635,8 +1775,17 @@ pub mod cs2_dumper {
             // MPropertyDescription
             // MPulseEditorHeaderIcon
             pub mod CPulseCell_WaitForCursorsWithTag {
-                pub const m_bTagSelfWhenComplete: usize = 0x98; // bool
-                pub const m_nDesiredKillPriority: usize = 0x9C; // PulseCursorCancelPriority_t
+                pub const m_bTagSelfWhenComplete: usize = 0x128; // bool
+                pub const m_nDesiredKillPriority: usize = 0x12C; // PulseCursorCancelPriority_t
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CPulseCell_RaceCursors {
+                pub const m_Outflows: usize = 0xD8; // CUtlVector<CPulse_OutflowConnection>
+                pub const m_OnFinished: usize = 0xF0; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -1674,9 +1823,10 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             // MPulseEditorHeaderIcon
             // MPropertyFriendlyName
+            // MPropertyDescription
             pub mod CPulseCell_WaitForObservable {
-                pub const m_Condition: usize = 0x48; // PulseObservableBoolExpression_t
-                pub const m_OnTrue: usize = 0xC0; // CPulse_ResumePoint
+                pub const m_Condition: usize = 0xD8; // CPulseObservableExpression<bool>
+                pub const m_OnTrue: usize = 0x168; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 4
@@ -1687,7 +1837,7 @@ pub mod cs2_dumper {
                 pub const m_OutflowRegisterMap: usize = 0x18; // PulseRegisterMap_t
             }
             // Parent: None
-            // Field count: 14
+            // Field count: 15
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -1699,24 +1849,24 @@ pub mod cs2_dumper {
                 pub const m_Chunks: usize = 0x50; // CUtlVector<CPulse_Chunk*>
                 pub const m_Cells: usize = 0x68; // CUtlVector<CPulseCell_Base*>
                 pub const m_Vars: usize = 0x80; // CUtlVector<CPulse_Variable>
-                pub const m_PublicOutputs: usize = 0x98; // CUtlVector<CPulse_PublicOutput>
-                pub const m_InvokeBindings: usize = 0xB0; // CUtlVector<CPulse_InvokeBinding*>
-                pub const m_CallInfos: usize = 0xC8; // CUtlVector<CPulse_CallInfo*>
-                pub const m_Constants: usize = 0xE0; // CUtlVector<CPulse_Constant>
-                pub const m_DomainValues: usize = 0xF8; // CUtlVector<CPulse_DomainValue>
-                pub const m_BlackboardReferences: usize = 0x110; // CUtlVector<CPulse_BlackboardReference>
-                pub const m_OutputConnections: usize = 0x128; // CUtlVector<CPulse_OutputConnection*>
+                pub const m_TempVarBanks: usize = 0x98; // CUtlVector<CPulse_TempVarBankDefinition*>
+                pub const m_PublicOutputs: usize = 0xB0; // CUtlVector<CPulse_PublicOutput>
+                pub const m_InvokeBindings: usize = 0xC8; // CUtlVector<CPulse_InvokeBinding*>
+                pub const m_CallInfos: usize = 0xE0; // CUtlVector<CPulse_CallInfo*>
+                pub const m_Constants: usize = 0xF8; // CUtlVector<CPulse_Constant>
+                pub const m_DomainValues: usize = 0x110; // CUtlVector<CPulse_DomainValue>
+                pub const m_BlackboardReferences: usize = 0x128; // CUtlVector<CPulse_BlackboardReference>
+                pub const m_OutputConnections: usize = 0x140; // CUtlVector<CPulse_OutputConnection*>
             }
             // Parent: None
-            // Field count: 4
+            // Field count: 3
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CPulseCell_FireCursors {
-                pub const m_Outflows: usize = 0x48; // CUtlVector<CPulse_OutflowConnection>
-                pub const m_bWaitForChildOutflows: usize = 0x60; // bool
-                pub const m_OnFinished: usize = 0x68; // CPulse_ResumePoint
-                pub const m_OnCanceled: usize = 0xB0; // CPulse_ResumePoint
+                pub const m_Outflows: usize = 0xD8; // CUtlVector<CPulse_OutflowConnection>
+                pub const m_bWaitForChildOutflows: usize = 0xF0; // bool
+                pub const m_OnFinished: usize = 0xF8; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 2
@@ -1782,13 +1932,6 @@ pub mod cs2_dumper {
                 pub const m_Gradient: usize = 0x48; // CColorGradient
             }
             // Parent: None
-            // Field count: 0
-            //
-            // Metadata:
-            // MPropertyDescription
-            pub mod CPulseCursorFuncs {
-            }
-            // Parent: None
             // Field count: 2
             //
             // Metadata:
@@ -1829,8 +1972,8 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             // MPulseEditorCanvasItemSpecKV3
             pub mod CPulseCell_WaitForCursorsWithTagBase {
-                pub const m_nCursorsAllowedToWait: usize = 0x48; // int32
-                pub const m_WaitComplete: usize = 0x50; // CPulse_ResumePoint
+                pub const m_nCursorsAllowedToWait: usize = 0xD8; // int32
+                pub const m_WaitComplete: usize = 0xE0; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 5
@@ -1852,16 +1995,10 @@ pub mod cs2_dumper {
             // MPropertyFriendlyName
             // MPropertyDescription
             // MPulseEditorHeaderIcon
+            // MPulseEditorCanvasItemSpecKV3
             pub mod CPulseCell_IntervalTimer {
-                pub const m_Completed: usize = 0x48; // CPulse_ResumePoint
-                pub const m_OnInterval: usize = 0x90; // SignatureOutflow_Continue
-            }
-            // Parent: None
-            // Field count: 0
-            //
-            // Metadata:
-            // MPropertyDescription
-            pub mod CPulseTestScriptLib {
+                pub const m_Completed: usize = 0xD8; // CPulse_ResumePoint
+                pub const m_OnInterval: usize = 0x120; // SignatureOutflow_Continue
             }
             // Parent: None
             // Field count: 1
@@ -1869,7 +2006,7 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CPulseCell_BaseLerp {
-                pub const m_WakeResume: usize = 0x48; // CPulse_ResumePoint
+                pub const m_WakeResume: usize = 0xD8; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -1914,31 +2051,18 @@ pub mod cs2_dumper {
                 pub const m_EndTime: usize = 0x4; // GameTime_t
             }
             // Parent: None
-            // Field count: 1
-            pub mod CPulseCell_WaitForCursorsWithTagBase__CursorState_t {
-                pub const m_TagName: usize = 0x0; // PulseSymbol_t
-            }
-            // Parent: None
-            // Field count: 0
-            //
-            // Metadata:
-            // MPropertyDescription
-            pub mod CPulseArraylib {
-            }
-            // Parent: None
             // Field count: 0
             pub mod SignatureOutflow_Continue {
             }
             // Parent: None
-            // Field count: 4
+            // Field count: 3
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CPulseCell_Timeline {
-                pub const m_TimelineEvents: usize = 0x48; // CUtlVector<CPulseCell_Timeline::TimelineEvent_t>
-                pub const m_bWaitForChildOutflows: usize = 0x60; // bool
-                pub const m_OnFinished: usize = 0x68; // CPulse_ResumePoint
-                pub const m_OnCanceled: usize = 0xB0; // CPulse_ResumePoint
+                pub const m_TimelineEvents: usize = 0xD8; // CUtlVector<CPulseCell_Timeline::TimelineEvent_t>
+                pub const m_bWaitForChildOutflows: usize = 0xF0; // bool
+                pub const m_OnFinished: usize = 0xF8; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 3
@@ -1978,11 +2102,14 @@ pub mod cs2_dumper {
             pub mod CPulseCell_Step_DebugLog {
             }
             // Parent: None
-            // Field count: 0
+            // Field count: 2
             //
             // Metadata:
             // MGetKV3ClassDefaults
+            // MCustomFGDMetadata
             pub mod CPulseCell_BaseYieldingInflow {
+                pub const m_BaseFlow_OnAfterCancel: usize = 0x48; // CPulse_ResumePoint
+                pub const m_BaseFlow_WhileActive: usize = 0x90; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -2032,7 +2159,7 @@ pub mod cs2_dumper {
             // MPulseEditorHeaderIcon
             // MPulseEditorCanvasItemSpecKV3
             pub mod CPulseCell_Inflow_Wait {
-                pub const m_WakeResume: usize = 0x48; // CPulse_ResumePoint
+                pub const m_WakeResume: usize = 0xD8; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -2051,8 +2178,8 @@ pub mod cs2_dumper {
                 pub const m_MethodName: usize = 0x80; // PulseSymbol_t
                 pub const m_Description: usize = 0x90; // CUtlString
                 pub const m_bIsPublic: usize = 0x98; // bool
-                pub const m_ReturnType: usize = 0xA0; // CPulseValueFullType
-                pub const m_Args: usize = 0xB8; // CUtlLeanVector<CPulseRuntimeMethodArg>
+                pub const m_Args: usize = 0xA0; // CUtlLeanVector<CPulseRuntimeMethodArg>
+                pub const m_ReturnValues: usize = 0xB0; // CUtlLeanVector<CPulseRuntimeMethodArg>
             }
             // Parent: None
             // Field count: 0
@@ -2062,7 +2189,7 @@ pub mod cs2_dumper {
             pub mod CPulseCell_BaseValue {
             }
             // Parent: None
-            // Field count: 4
+            // Field count: 3
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -2070,10 +2197,9 @@ pub mod cs2_dumper {
             // MPropertyDescription
             // MPulseEditorCanvasItemSpecKV3
             pub mod CPulseCell_BooleanSwitchState {
-                pub const m_Condition: usize = 0x48; // PulseObservableBoolExpression_t
-                pub const m_SubGraph: usize = 0xC0; // CPulse_OutflowConnection
-                pub const m_WhenTrue: usize = 0x108; // CPulse_OutflowConnection
-                pub const m_WhenFalse: usize = 0x150; // CPulse_OutflowConnection
+                pub const m_Condition: usize = 0xD8; // CPulseObservableExpression<bool>
+                pub const m_WhenTrue: usize = 0x168; // CPulse_OutflowConnection
+                pub const m_WhenFalse: usize = 0x1B0; // CPulse_OutflowConnection
             }
             // Parent: None
             // Field count: 1
@@ -2081,14 +2207,7 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CPulseCell_Inflow_Yield {
-                pub const m_UnyieldResume: usize = 0x48; // CPulse_ResumePoint
-            }
-            // Parent: None
-            // Field count: 0
-            //
-            // Metadata:
-            // MPropertyDescription
-            pub mod CPulseMathlib {
+                pub const m_UnyieldResume: usize = 0xD8; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -2127,13 +2246,38 @@ pub mod cs2_dumper {
             //
             // Metadata:
             // MGetKV3ClassDefaults
+            pub mod CPulseCell_ReturnValues {
+            }
+            // Parent: None
+            // Field count: 0
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             // MPropertyFriendlyName
             // MPropertyDescription
             // MPulseEditorHeaderIcon
             pub mod CPulseCell_Value_RandomInt {
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 11
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CAnimationLayer {
+                pub const m_hSequence: usize = 0x0; // CAnimNetVar<int32>
+                pub const m_flPrevCycle: usize = 0xC; // float32
+                pub const m_flCycle: usize = 0x10; // CAnimNetVar<float32>
+                pub const m_flWeight: usize = 0x1C; // CAnimNetVar<float32>
+                pub const m_nOrder: usize = 0x28; // CAnimNetVar<int32>
+                pub const m_bLooping: usize = 0x34; // bool
+                pub const m_nFlags: usize = 0x38; // int32
+                pub const m_bSequenceFinished: usize = 0x3C; // bool
+                pub const m_flKillRate: usize = 0x40; // float32
+                pub const m_flKillDelay: usize = 0x44; // float32
+                pub const m_nPriority: usize = 0x48; // int32
+            }
+            // Parent: None
+            // Field count: 8
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -2144,6 +2288,8 @@ pub mod cs2_dumper {
                 pub const m_CallMethodID: usize = 0x48; // PulseDocNodeID_t
                 pub const m_nSrcChunk: usize = 0x4C; // PulseRuntimeChunkIndex_t
                 pub const m_nSrcInstruction: usize = 0x50; // int32
+                pub const m_nBreakDestChunk: usize = 0x54; // PulseRuntimeChunkIndex_t
+                pub const m_nBreakDestInstruction: usize = 0x58; // int32
             }
             // Parent: None
             // Field count: 4
@@ -2172,21 +2318,11 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CPulseCell_Step_CallExternalMethod {
-                pub const m_MethodName: usize = 0x48; // PulseSymbol_t
-                pub const m_GameBlackboard: usize = 0x58; // PulseSymbol_t
-                pub const m_ExpectedArgs: usize = 0x68; // CUtlLeanVector<CPulseRuntimeMethodArg>
-                pub const m_nAsyncCallMode: usize = 0x78; // PulseMethodCallMode_t
-                pub const m_OnFinished: usize = 0x80; // CPulse_ResumePoint
-            }
-            // Parent: None
-            // Field count: 3
-            //
-            // Metadata:
-            // MGetKV3ClassDefaults
-            pub mod PulseObservableBoolExpression_t {
-                pub const m_EvaluateConnection: usize = 0x0; // CPulse_OutflowConnection
-                pub const m_DependentObservableVars: usize = 0x48; // CUtlVector<PulseRuntimeVarIndex_t>
-                pub const m_DependentObservableBlackboardReferences: usize = 0x60; // CUtlVector<PulseRuntimeBlackboardReferenceIndex_t>
+                pub const m_MethodName: usize = 0xD8; // PulseSymbol_t
+                pub const m_nBlackboardIndex: usize = 0xE8; // PulseRuntimeBlackboardReferenceIndex_t
+                pub const m_ExpectedArgs: usize = 0xF0; // CUtlLeanVector<CPulseRuntimeMethodArg>
+                pub const m_nAsyncCallMode: usize = 0x100; // PulseMethodCallMode_t
+                pub const m_OnFinished: usize = 0x108; // CPulse_ResumePoint
             }
             // Parent: None
             // Field count: 1
@@ -2202,7 +2338,7 @@ pub mod cs2_dumper {
             // MPropertyDescription
             // MPulseEditorHeaderIcon
             pub mod CPulseCell_CursorQueue {
-                pub const m_nCursorsAllowedToRunParallel: usize = 0x98; // int32
+                pub const m_nCursorsAllowedToRunParallel: usize = 0x128; // int32
             }
             // Parent: None
             // Field count: 0
@@ -2327,6 +2463,22 @@ pub mod cs2_dumper {
             pub mod CInputStreamUpdateNode {
             }
             // Parent: None
+            // Field count: 12
+            pub mod CNmFootIKTask {
+                pub const m_nLeftEffectorBoneIdx: usize = 0x70; // int32
+                pub const m_nRightEffectorBoneIdx: usize = 0x74; // int32
+                pub const m_leftTargetTransform: usize = 0x80; // CTransform
+                pub const m_rightTargetTransform: usize = 0xA0; // CTransform
+                pub const m_nLeftTargetBoneIdx: usize = 0xC0; // int32
+                pub const m_nRightTargetBoneIdx: usize = 0xC4; // int32
+                pub const m_leftTarget: usize = 0xD0; // CNmTarget
+                pub const m_rightTarget: usize = 0x100; // CNmTarget
+                pub const m_blendMode: usize = 0x130; // NmIKBlendMode_t
+                pub const m_flBlendWeight: usize = 0x134; // float32
+                pub const m_bIsTargetInWorldSpace: usize = 0x138; // bool
+                pub const m_bIsRunningFromDeserializedData: usize = 0x139; // bool
+            }
+            // Parent: None
             // Field count: 3
             //
             // Metadata:
@@ -2343,13 +2495,32 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmParameterizedBlendNode__CDefinition {
-                pub const m_sourceNodeIndices: usize = 0x10; // CUtlVectorFixedGrowable<int16,5>
-                pub const m_nInputParameterValueNodeIdx: usize = 0x38; // int16
-                pub const m_bAllowLooping: usize = 0x3A; // bool
+                pub const m_sourceNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_nInputParameterValueNodeIdx: usize = 0x28; // int16
+                pub const m_bAllowLooping: usize = 0x2A; // bool
             }
             // Parent: None
             // Field count: 0
             pub mod CNmScaleTask {
+            }
+            // Parent: None
+            // Field count: 12
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod PerTickSettings_t {
+                pub const m_startingLocalToWorld: usize = 0x0; // CTransform
+                pub const m_prevLocalToWorld: usize = 0x20; // CTransform
+                pub const m_finalLocalToWorld: usize = 0x40; // CTransform
+                pub const m_rootMotion: usize = 0x60; // CRootMotion
+                pub const m_updateID: usize = 0x69C; // int32
+                pub const m_flLastTimeStep: usize = 0x6A4; // float32
+                pub const m_flPrevAnimTime: usize = 0x6A8; // float32
+                pub const m_flNextAnimTime: usize = 0x6AC; // float32
+                pub const m_bAwaken: usize = 0x6B4; // bool
+                pub const m_bTeleported: usize = 0x6B5; // bool
+                pub const m_bIsClient: usize = 0x6B6; // bool
+                pub const m_bIsPredicted: usize = 0x6B7; // bool
             }
             // Parent: None
             // Field count: 1
@@ -2357,7 +2528,7 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmFrameSnapEvent {
-                pub const m_frameSnapMode: usize = 0x20; // NmFrameSnapEventMode_t
+                pub const m_frameSnapMode: usize = 0x18; // NmFrameSnapEventMode_t
             }
             // Parent: None
             // Field count: 2
@@ -2448,6 +2619,17 @@ pub mod cs2_dumper {
             pub mod CTaskStatusAnimTag {
             }
             // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CStateNodeInstanceData {
+                pub const m_stateWeights: usize = 0x0; // CRelativeArray<float32>
+                pub const m_vTransitionVelocityDeltaWS: usize = 0x8; // Vector
+                pub const m_currentStateStartTime: usize = 0x20; // CAnimNetVar<float32>
+                pub const m_resetCount: usize = 0x3C; // CAnimNetVar<uint8>
+            }
+            // Parent: None
             // Field count: 5
             //
             // Metadata:
@@ -2508,8 +2690,8 @@ pub mod cs2_dumper {
             //
             // Metadata:
             // MGetKV3ClassDefaults
-            pub mod MovementGaitId_t {
-                pub const m_sId: usize = 0x0; // CGlobalSymbol
+            pub mod CChoreoInstanceData {
+                pub const m_AnimOverlay: usize = 0x0; // CAnimationLayer[12]
             }
             // Parent: None
             // Field count: 1
@@ -2553,6 +2735,17 @@ pub mod cs2_dumper {
                 pub const m_duration: usize = 0x7C; // float32
                 pub const m_paramSpans: usize = 0x80; // CParamSpanUpdater
                 pub const m_tags: usize = 0x98; // CUtlVector<TagSpan_t>
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CStateMachineInstanceData {
+                pub const m_flTimeInState: usize = 0x0; // float32
+                pub const m_currentTransitionIndex: usize = 0x4; // CAnimNetVar<int32>
+                pub const m_prevStateIndex: usize = 0x10; // int32
+                pub const m_scheduledTransitionIndex: usize = 0x14; // int32
             }
             // Parent: None
             // Field count: 1
@@ -2604,6 +2797,14 @@ pub mod cs2_dumper {
                 pub const m_Value: usize = 0x0; // int16
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod LookData {
+                pub const m_vLookTarget: usize = 0x0; // CAnimNetVar<Vector>
+            }
+            // Parent: None
             // Field count: 11
             //
             // Metadata:
@@ -2653,7 +2854,7 @@ pub mod cs2_dumper {
                 pub const m_Name: usize = 0x0; // CUtlString
             }
             // Parent: None
-            // Field count: 3
+            // Field count: 4
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -2661,6 +2862,7 @@ pub mod cs2_dumper {
                 pub const m_Instructions: usize = 0x0; // CUtlLeanVector<PGDInstruction_t>
                 pub const m_Registers: usize = 0x10; // CUtlLeanVector<CPulse_RegisterInfo>
                 pub const m_InstructionDebugInfos: usize = 0x20; // CUtlLeanVector<CPulse_InstructionDebug>
+                pub const m_nTempVarBank: usize = 0x30; // PulseRuntimeTempVarBankIndex_t
             }
             // Parent: None
             // Field count: 1
@@ -2669,6 +2871,17 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             pub mod CStanceScaleUpdateNode {
                 pub const m_hParam: usize = 0x70; // CAnimParamHandle
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CPulseBreakpointLocation {
+                pub const m_NodeID: usize = 0x0; // PulseDocNodeID_t
+                pub const m_SequencePoint: usize = 0x8; // PulseSymbol_t
+                pub const m_PortName: usize = 0x18; // PulseSymbol_t
+                pub const m_bDeferBreak: usize = 0x28; // bool
             }
             // Parent: None
             // Field count: 1
@@ -2879,6 +3092,16 @@ pub mod cs2_dumper {
                 pub const m_sHitGroup: usize = 0x8; // CGlobalSymbol
             }
             // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CBlend2DInstanceData {
+                pub const m_dampedValue: usize = 0x8; // Vector2D
+                pub const m_flCycle: usize = 0x44; // float32
+                pub const m_flPrevCycle: usize = 0x48; // float32
+            }
+            // Parent: None
             // Field count: 2
             //
             // Metadata:
@@ -2886,6 +3109,25 @@ pub mod cs2_dumper {
             pub mod LookAtBone_t {
                 pub const m_index: usize = 0x0; // int32
                 pub const m_weight: usize = 0x4; // float32
+            }
+            // Parent: None
+            // Field count: 12
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CDirectPlaybackInstanceData {
+                pub const m_vTargetPosition: usize = 0x0; // Vector
+                pub const m_flTargetFacing: usize = 0xC; // float32
+                pub const m_flInterpEndTime: usize = 0x10; // float32
+                pub const m_weights: usize = 0x14; // float32[4]
+                pub const m_sequences: usize = 0x24; // SequenceData[4]
+                pub const m_currentSequenceIndex: usize = 0x104; // uint32
+                pub const m_currentSequenceData: usize = 0x108; // CAnimNetVar<uint64>
+                pub const m_flFadeInTime: usize = 0x118; // float32
+                pub const m_flFadeOutTime: usize = 0x11C; // float32
+                pub const m_flForcedCycle: usize = 0x120; // CAnimNetVar<float32>
+                pub const m_bResetPending: usize = 0x130; // bool
+                pub const m_SequenceCycleZeroTime: usize = 0x138; // CAnimNetVar<float32>
             }
             // Parent: None
             // Field count: 11
@@ -2923,6 +3165,14 @@ pub mod cs2_dumper {
                 pub const m_bUseStartValue: usize = 0x1B; // bool
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CAnimationGraphInstance {
+                pub const m_bTagDispatchDirty: usize = 0x329; // bool
+            }
+            // Parent: None
             // Field count: 7
             //
             // Metadata:
@@ -2953,6 +3203,15 @@ pub mod cs2_dumper {
                 pub const m_bIsBoneSpaceOffset: usize = 0x12; // bool
                 pub const m_rotationOffset: usize = 0x20; // Quaternion
                 pub const m_translationOffset: usize = 0x30; // Vector
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod MotionMatchingInstanceData {
+                pub const m_currentSelection: usize = 0x2C; // MotionSelection
+                pub const m_previousSelection: usize = 0x84; // MotionSelection
             }
             // Parent: None
             // Field count: 1
@@ -3038,8 +3297,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmClipSelectorNode__CDefinition {
-                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
-                pub const m_conditionNodeIndices: usize = 0x28; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,8>
+                pub const m_conditionNodeIndices: usize = 0x28; // CUtlLeanVectorFixedGrowable<int16,8>
             }
             // Parent: None
             // Field count: 9
@@ -3086,18 +3345,20 @@ pub mod cs2_dumper {
                 pub const m_flCycle: usize = 0x78; // float32
             }
             // Parent: None
-            // Field count: 7
+            // Field count: 9
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmChainLookatNode__CDefinition {
-                pub const m_chainEndBoneID: usize = 0x18; // CGlobalSymbol
-                pub const m_nLookatTargetNodeIdx: usize = 0x20; // int16
-                pub const m_nEnabledNodeIdx: usize = 0x22; // int16
-                pub const m_flBlendTimeSeconds: usize = 0x24; // float32
-                pub const m_nChainLength: usize = 0x28; // uint8
-                pub const m_bIsTargetInWorldSpace: usize = 0x29; // bool
-                pub const m_chainForwardDir: usize = 0x2C; // Vector
+                pub const m_endEffectorBoneID: usize = 0x18; // CGlobalSymbol
+                pub const m_endEffectorForwardAxis: usize = 0x20; // Vector
+                pub const m_endEffectorOffset: usize = 0x2C; // Vector
+                pub const m_nLookatTargetNodeIdx: usize = 0x38; // int16
+                pub const m_nEnabledNodeIdx: usize = 0x3A; // int16
+                pub const m_flBlendTimeSeconds: usize = 0x3C; // float32
+                pub const m_chainWeights: usize = 0x40; // CUtlVectorFixedGrowable<float32,5>
+                pub const m_nChainLength: usize = 0x70; // uint8
+                pub const m_bIsTargetInWorldSpace: usize = 0x71; // bool
             }
             // Parent: None
             // Field count: 4
@@ -3116,6 +3377,31 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CBlockSelectionMetricEvaluator {
+            }
+            // Parent: None
+            // Field count: 18
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod MovementData {
+                pub const m_goalWayPointPos: usize = 0x0; // Vector
+                pub const m_vMoveDir: usize = 0xC; // CAnimNetVar<Vector>
+                pub const m_vAcceleration: usize = 0x20; // CAnimNetVar<Vector>
+                pub const m_flCurrentMoveSpeed: usize = 0x34; // CAnimNetVar<float32>
+                pub const m_flTargetMoveSpeed: usize = 0x40; // CAnimNetVar<float32>
+                pub const m_flGoalDistance: usize = 0x4C; // CAnimNetVar<float32>
+                pub const m_flBoundaryRadius: usize = 0x58; // CAnimNetVar<float32>
+                pub const m_bGoalChanged: usize = 0x64; // bool
+                pub const m_bHasPath: usize = 0x68; // CAnimNetVar<bool>
+                pub const m_flFacingHeading: usize = 0x74; // CAnimNetVar<float32>
+                pub const m_vManualFacingDirection: usize = 0x80; // Vector
+                pub const m_vManualFacingTarget: usize = 0x8C; // VectorWS
+                pub const m_nFacingMode: usize = 0x98; // CAnimNetVar<uint8>
+                pub const m_bForceFacing: usize = 0xA4; // CAnimNetVar<bool>
+                pub const m_nActiveMotorIndex: usize = 0xB0; // CAnimNetVar<int32>
+                pub const m_bOnGround: usize = 0xBC; // CAnimNetVar<bool>
+                pub const m_vFacingPosition: usize = 0xC8; // CAnimNetVar<Vector>
+                pub const m_vPrevFacingPosition: usize = 0xDC; // Vector
             }
             // Parent: None
             // Field count: 1
@@ -3214,7 +3500,7 @@ pub mod cs2_dumper {
                 pub const m_eType: usize = 0x38; // int32
             }
             // Parent: None
-            // Field count: 5
+            // Field count: 6
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -3224,6 +3510,7 @@ pub mod cs2_dumper {
                 pub const nRetiredAtNodeID: usize = 0x1C; // PulseDocNodeID_t
                 pub const flLastReferenced: usize = 0x20; // float32
                 pub const nLastValidEntryIdx: usize = 0x24; // int32
+                pub const bWasAnObservableComputation: usize = 0x28; // bool
             }
             // Parent: None
             // Field count: 1
@@ -3334,6 +3621,11 @@ pub mod cs2_dumper {
             pub mod CParticleInput {
             }
             // Parent: None
+            // Field count: 1
+            pub mod PulseRuntimeTempVarIndex_t {
+                pub const m_Value: usize = 0x0; // int16
+            }
+            // Parent: None
             // Field count: 2
             //
             // Metadata:
@@ -3398,13 +3690,14 @@ pub mod cs2_dumper {
                 pub const m_id: usize = 0x0; // uint32
             }
             // Parent: None
-            // Field count: 17
+            // Field count: 18
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod VPhysXAggregateData_t {
                 pub const m_nFlags: usize = 0x0; // uint16
                 pub const m_nRefCounter: usize = 0x2; // uint16
+                pub const m_bCompoundsPacked: usize = 0x4; // bool
                 pub const m_bonesHash: usize = 0x8; // CUtlVector<uint32>
                 pub const m_boneNames: usize = 0x20; // CUtlVector<CUtlString>
                 pub const m_indexNames: usize = 0x38; // CUtlVector<uint16>
@@ -3422,24 +3715,25 @@ pub mod cs2_dumper {
                 pub const m_embeddedKeyvalues: usize = 0x148; // CUtlString
             }
             // Parent: None
-            // Field count: 13
+            // Field count: 14
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmGraphDefinition {
                 pub const m_variationID: usize = 0x0; // CGlobalSymbol
                 pub const m_skeleton: usize = 0x8; // CStrongHandle<InfoForResourceTypeCNmSkeleton>
-                pub const m_pUserData: usize = 0x10; // CNmGraphVariationUserData*
-                pub const m_persistentNodeIndices: usize = 0x18; // CUtlVector<int16>
-                pub const m_nRootNodeIdx: usize = 0x30; // int16
-                pub const m_controlParameterIDs: usize = 0x38; // CUtlVector<CGlobalSymbol>
-                pub const m_virtualParameterIDs: usize = 0x50; // CUtlVector<CGlobalSymbol>
-                pub const m_virtualParameterNodeIndices: usize = 0x68; // CUtlVector<int16>
-                pub const m_referencedGraphSlots: usize = 0x80; // CUtlVector<CNmGraphDefinition::ReferencedGraphSlot_t>
-                pub const m_externalGraphSlots: usize = 0x98; // CUtlVector<CNmGraphDefinition::ExternalGraphSlot_t>
-                pub const m_externalPoseSlots: usize = 0xB0; // CUtlVector<CNmGraphDefinition::ExternalPoseSlot_t>
-                pub const m_nodePaths: usize = 0x138; // CUtlVector<CUtlString>
-                pub const m_resources: usize = 0x150; // CUtlVector<CStrongHandleVoid>
+                pub const m_supportedSecondarySkeletons: usize = 0x10; // CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>>
+                pub const m_pUserData: usize = 0x28; // CNmGraphVariationUserData*
+                pub const m_persistentNodeIndices: usize = 0x30; // CUtlVector<int16>
+                pub const m_nRootNodeIdx: usize = 0x48; // int16
+                pub const m_controlParameterIDs: usize = 0x50; // CUtlVector<CGlobalSymbol>
+                pub const m_virtualParameterIDs: usize = 0x68; // CUtlVector<CGlobalSymbol>
+                pub const m_virtualParameterNodeIndices: usize = 0x80; // CUtlVector<int16>
+                pub const m_referencedGraphSlots: usize = 0x98; // CUtlVector<CNmGraphDefinition::ReferencedGraphSlot_t>
+                pub const m_externalGraphSlots: usize = 0xB0; // CUtlVector<CNmGraphDefinition::ExternalGraphSlot_t>
+                pub const m_externalPoseSlots: usize = 0xC8; // CUtlVector<CNmGraphDefinition::ExternalPoseSlot_t>
+                pub const m_nodePaths: usize = 0x150; // CUtlVector<CUtlString>
+                pub const m_resources: usize = 0x168; // CUtlVector<CStrongHandleVoid>
             }
             // Parent: None
             // Field count: 2
@@ -3447,8 +3741,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmSelectorNode__CDefinition {
-                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
-                pub const m_conditionNodeIndices: usize = 0x28; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,8>
+                pub const m_conditionNodeIndices: usize = 0x28; // CUtlLeanVectorFixedGrowable<int16,8>
             }
             // Parent: None
             // Field count: 15
@@ -3576,6 +3870,20 @@ pub mod cs2_dumper {
             //
             // Metadata:
             // MGetKV3ClassDefaults
+            pub mod CDirectionalBlendInstanceData {
+                pub const m_dampedValue: usize = 0x0; // float32
+                pub const m_flCycle: usize = 0x14; // float32
+                pub const m_flPrevCycle: usize = 0x18; // float32
+                pub const m_flPlaybackRate: usize = 0x1C; // CAnimNetVar<float32>
+                pub const m_flCycleZeroTime: usize = 0x28; // CAnimNetVar<float32>
+                pub const m_resetCycleValue: usize = 0x34; // CAnimNetVar<float32>
+                pub const m_resetCount: usize = 0x40; // CAnimNetVar<float32>
+            }
+            // Parent: None
+            // Field count: 7
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub mod CDampedPathAnimMotorUpdater {
                 pub const m_flAnticipationTime: usize = 0x2C; // float32
                 pub const m_flMinSpeedScale: usize = 0x30; // float32
@@ -3615,11 +3923,24 @@ pub mod cs2_dumper {
                 pub const m_MaterialGroupName: usize = 0x48; // CUtlString
             }
             // Parent: None
-            // Field count: 1
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmFloatChannelData {
+                pub const m_skeleton: usize = 0x0; // CStrongHandle<InfoForResourceTypeCNmSkeleton>
+                pub const m_setID: usize = 0x8; // CGlobalSymbol
+                pub const m_channelSettings: usize = 0x10; // CUtlVector<CNmFloatChannelData::ChannelSettings_t>
+                pub const m_compressedData: usize = 0x28; // CUtlVector<uint16>
+                pub const m_compressedOffsets: usize = 0x40; // CUtlVector<uint32>
+            }
+            // Parent: None
+            // Field count: 2
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmEntityAttributeEventBase {
+                pub const m_target: usize = 0x18; // CNmEventTargetEntity_t
                 pub const m_attributeName: usize = 0x20; // CUtlString
             }
             // Parent: None
@@ -3629,6 +3950,15 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             pub mod CNmVirtualParameterBoneMaskNode__CDefinition {
                 pub const m_nChildNodeIdx: usize = 0x10; // int16
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod SequenceData {
+                pub const m_hSequence: usize = 0x0; // HSequence
+                pub const m_cycle: usize = 0x4; // CNetworkedCycle
             }
             // Parent: None
             // Field count: 2
@@ -3729,7 +4059,7 @@ pub mod cs2_dumper {
                 pub const m_foot: usize = 0x58; // FootFallTagFoot_t
             }
             // Parent: None
-            // Field count: 17
+            // Field count: 19
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -3737,23 +4067,25 @@ pub mod cs2_dumper {
                 pub const m_flUvDensity: usize = 0x0; // float32
                 pub const m_vTintColor: usize = 0x4; // Vector
                 pub const m_flAlpha: usize = 0x10; // float32
-                pub const m_nNumMeshlets: usize = 0x16; // uint16
-                pub const m_nFirstMeshlet: usize = 0x1C; // uint32
-                pub const m_nAppliedIndexOffset: usize = 0x20; // uint32
-                pub const m_nDepthVertexBufferIndex: usize = 0x24; // uint8
-                pub const m_nMeshletPackedIVBIndex: usize = 0x25; // uint8
-                pub const m_rigidMeshParts: usize = 0x28; // CUtlLeanVector<CMaterialDrawDescriptor::RigidMeshPart_t>
-                pub const m_nPrimitiveType: usize = 0x38; // RenderPrimitiveType_t
-                pub const m_nBaseVertex: usize = 0x3C; // int32
-                pub const m_nVertexCount: usize = 0x40; // int32
-                pub const m_nStartIndex: usize = 0x44; // int32
-                pub const m_nIndexCount: usize = 0x48; // int32
-                pub const m_indexBuffer: usize = 0xB0; // CRenderBufferBinding
-                pub const m_meshletPackedIVB: usize = 0xD0; // CRenderBufferBinding
-                pub const m_material: usize = 0x100; // CStrongHandle<InfoForResourceTypeIMaterial2>
+                pub const m_nNumMeshlets: usize = 0x18; // uint32
+                pub const m_nFirstMeshlet: usize = 0x20; // uint32
+                pub const m_nAppliedIndexOffset: usize = 0x24; // uint32
+                pub const m_nEmissivePrimitiveCount: usize = 0x28; // int32
+                pub const m_nDepthVertexBufferIndex: usize = 0x2C; // uint8
+                pub const m_nMeshletPackedIVBIndex: usize = 0x2D; // uint8
+                pub const m_rigidMeshParts: usize = 0x30; // CUtlLeanVector<CMaterialDrawDescriptor::RigidMeshPart_t>
+                pub const m_rootBvhNodes: usize = 0x40; // CUtlLeanVector<uint16>
+                pub const m_nPrimitiveType: usize = 0x50; // RenderPrimitiveType_t
+                pub const m_nBaseVertex: usize = 0x54; // int32
+                pub const m_nVertexCount: usize = 0x58; // int32
+                pub const m_nStartIndex: usize = 0x5C; // int32
+                pub const m_nIndexCount: usize = 0x60; // int32
+                pub const m_indexBuffer: usize = 0xC8; // CRenderBufferBinding
+                pub const m_meshletPackedIVB: usize = 0xE8; // CRenderBufferBinding
+                pub const m_material: usize = 0x118; // CStrongHandle<InfoForResourceTypeIMaterial2>
             }
             // Parent: None
-            // Field count: 9
+            // Field count: 13
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -3764,9 +4096,13 @@ pub mod cs2_dumper {
                 pub const m_parentSpaceReferencePose: usize = 0x30; // CUtlVector<CTransform>
                 pub const m_modelSpaceReferencePose: usize = 0x48; // CUtlVector<CTransform>
                 pub const m_numBonesToSampleAtLowLOD: usize = 0x60; // int32
+                pub const m_bIsPropSkeleton: usize = 0x64; // bool
                 pub const m_maskDefinitions: usize = 0x88; // CUtlLeanVector<NmBoneMaskSetDefinition_t>
                 pub const m_secondarySkeletons: usize = 0xA8; // CUtlLeanVector<CNmSkeleton::SecondarySkeleton_t>
-                pub const m_bIsPropSkeleton: usize = 0xB8; // bool
+                pub const m_floatChannelSets: usize = 0xB8; // CUtlLeanVector<CNmFloatChannelSet_t>
+                pub const m_contactConfigs: usize = 0xC8; // CUtlVector<CNmSkeleton::ContactConfig_t>
+                pub const m_gameplayRelevantBoneIndices: usize = 0xE0; // CUtlVector<int32>
+                pub const m_nSpecialDependencyHash: usize = 0xF8; // int64
             }
             // Parent: None
             // Field count: 2
@@ -3787,6 +4123,20 @@ pub mod cs2_dumper {
             // Parent: None
             // Field count: 0
             pub mod CNmZeroPoseTask {
+            }
+            // Parent: None
+            // Field count: 7
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmClothEvent {
+                pub const m_type: usize = 0x18; // CNmClothEvent::Type_t
+                pub const m_flStiffness: usize = 0x1C; // float32
+                pub const m_flSpeedIn: usize = 0x20; // float32
+                pub const m_flSpeedOut: usize = 0x24; // float32
+                pub const m_flLengthSeconds: usize = 0x28; // float32
+                pub const m_vertexSetName: usize = 0x30; // CUtlString
+                pub const m_effectName: usize = 0x38; // CUtlString
             }
             // Parent: None
             // Field count: 2
@@ -3853,16 +4203,16 @@ pub mod cs2_dumper {
                 pub const m_vCPRelativePosition: usize = 0x90; // Vector
                 pub const m_vCPRelativeDir: usize = 0x9C; // Vector
                 pub const m_FloatComponentX: usize = 0xA8; // CParticleFloatInput
-                pub const m_FloatComponentY: usize = 0x218; // CParticleFloatInput
-                pub const m_FloatComponentZ: usize = 0x388; // CParticleFloatInput
-                pub const m_FloatInterp: usize = 0x4F8; // CParticleFloatInput
-                pub const m_flInterpInput0: usize = 0x668; // float32
-                pub const m_flInterpInput1: usize = 0x66C; // float32
-                pub const m_vInterpOutput0: usize = 0x670; // Vector
-                pub const m_vInterpOutput1: usize = 0x67C; // Vector
-                pub const m_Gradient: usize = 0x688; // CColorGradient
-                pub const m_vRandomMin: usize = 0x6A0; // Vector
-                pub const m_vRandomMax: usize = 0x6AC; // Vector
+                pub const m_FloatComponentY: usize = 0x220; // CParticleFloatInput
+                pub const m_FloatComponentZ: usize = 0x398; // CParticleFloatInput
+                pub const m_FloatInterp: usize = 0x510; // CParticleFloatInput
+                pub const m_flInterpInput0: usize = 0x688; // float32
+                pub const m_flInterpInput1: usize = 0x68C; // float32
+                pub const m_vInterpOutput0: usize = 0x690; // Vector
+                pub const m_vInterpOutput1: usize = 0x69C; // Vector
+                pub const m_Gradient: usize = 0x6A8; // CColorGradient
+                pub const m_vRandomMin: usize = 0x6C0; // Vector
+                pub const m_vRandomMax: usize = 0x6CC; // Vector
             }
             // Parent: None
             // Field count: 11
@@ -3891,9 +4241,9 @@ pub mod cs2_dumper {
                 pub const m_defaultMaskNodeIdx: usize = 0x10; // int16
                 pub const m_parameterValueNodeIdx: usize = 0x12; // int16
                 pub const m_bSwitchDynamically: usize = 0x14; // bool
-                pub const m_maskNodeIndices: usize = 0x18; // CUtlVectorFixedGrowable<int16,7>
-                pub const m_parameterValues: usize = 0x40; // CUtlVectorFixedGrowable<CGlobalSymbol,7>
-                pub const m_flBlendTimeSeconds: usize = 0x90; // float32
+                pub const m_maskNodeIndices: usize = 0x18; // CUtlLeanVectorFixedGrowable<int16,8>
+                pub const m_parameterValues: usize = 0x30; // CUtlLeanVectorFixedGrowable<CGlobalSymbol,7>
+                pub const m_flBlendTimeSeconds: usize = 0x70; // float32
             }
             // Parent: None
             // Field count: 1
@@ -3945,8 +4295,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmParameterizedSelectorNode__CDefinition {
-                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
-                pub const m_optionWeights: usize = 0x28; // CUtlLeanVectorFixedGrowable<uint8,5>
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,8>
+                pub const m_optionWeights: usize = 0x28; // CUtlLeanVectorFixedGrowable<uint8,8>
                 pub const m_parameterNodeIdx: usize = 0x38; // int16
                 pub const m_bIgnoreInvalidOptions: usize = 0x3A; // bool
                 pub const m_bHasWeightsSet: usize = 0x3B; // bool
@@ -3966,7 +4316,7 @@ pub mod cs2_dumper {
                 pub const m_boneScaleParent: usize = 0x90; // CUtlVector<float32>
             }
             // Parent: None
-            // Field count: 4
+            // Field count: 3
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -3974,7 +4324,6 @@ pub mod cs2_dumper {
                 pub const m_flStartTime: usize = 0x8; // NmPercent_t
                 pub const m_flDuration: usize = 0xC; // NmPercent_t
                 pub const m_syncID: usize = 0x10; // CGlobalSymbol
-                pub const m_bClientOnly: usize = 0x18; // bool
             }
             // Parent: None
             // Field count: 2
@@ -4037,6 +4386,11 @@ pub mod cs2_dumper {
             pub mod CMotionDataSet {
                 pub const m_groups: usize = 0x0; // CUtlVector<CMotionGraphGroup>
                 pub const m_nDimensionCount: usize = 0x18; // int32
+            }
+            // Parent: None
+            // Field count: 1
+            pub mod ParticleAttributeIndex_t {
+                pub const m_Value: usize = 0x0; // int32
             }
             // Parent: None
             // Field count: 2
@@ -4167,6 +4521,16 @@ pub mod cs2_dumper {
                 pub const m_bUseCustomDuration: usize = 0x38; // bool
             }
             // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod DampedPathMotorInstanceData_t {
+                pub const m_vVelocity: usize = 0x0; // Vector
+                pub const m_vAcceleration: usize = 0xC; // Vector
+                pub const m_bStopping: usize = 0x24; // bool
+            }
+            // Parent: None
             // Field count: 1
             //
             // Metadata:
@@ -4218,20 +4582,21 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             pub mod CNmClipNode__CDefinition {
                 pub const m_nPlayInReverseValueNodeIdx: usize = 0x10; // int16
-                pub const m_nResetTimeValueNodeIdx: usize = 0x12; // int16
-                pub const m_bSampleRootMotion: usize = 0x14; // bool
-                pub const m_bAllowLooping: usize = 0x15; // bool
-                pub const m_nDataSlotIdx: usize = 0x16; // int16
+                pub const m_bSampleRootMotion: usize = 0x12; // bool
+                pub const m_bAllowLooping: usize = 0x13; // bool
+                pub const m_nDataSlotIdx: usize = 0x14; // int16
+                pub const m_nResetTimeValueNodeIdx: usize = 0x16; // int16
                 pub const m_graphEvents: usize = 0x18; // CUtlVectorFixedGrowable<CGlobalSymbol,2>
                 pub const m_flSpeedMultiplier: usize = 0x40; // float32
                 pub const m_nStartSyncEventOffset: usize = 0x44; // int32
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmMaterialAttributeEvent {
+                pub const m_target: usize = 0x18; // CNmEventTargetEntity_t
                 pub const m_attributeName: usize = 0x20; // CUtlString
                 pub const m_attributeNameToken: usize = 0x28; // CUtlStringToken
                 pub const m_x: usize = 0x30; // CPiecewiseCurve
@@ -4240,12 +4605,21 @@ pub mod cs2_dumper {
                 pub const m_w: usize = 0xF0; // CPiecewiseCurve
             }
             // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod TagStatus {
+                pub const m_TagStatus: usize = 0x0; // TagActionStatus
+                pub const m_flTagStartAnimTime: usize = 0x4; // float32
+            }
+            // Parent: None
             // Field count: 1
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmBlend1DNode__CDefinition {
-                pub const m_parameterization: usize = 0x40; // CNmParameterizedBlendNode::Parameterization_t
+                pub const m_parameterization: usize = 0x30; // CNmParameterizedBlendNode::Parameterization_t
             }
             // Parent: None
             // Field count: 6
@@ -4349,6 +4723,14 @@ pub mod cs2_dumper {
             pub mod CAnimUser {
                 pub const m_name: usize = 0x0; // CBufferString
                 pub const m_nType: usize = 0x10; // int32
+            }
+            // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CPulse_TempVarBankDefinition {
+                pub const m_TempVars: usize = 0x0; // CUtlVector<CPulse_TempVarInfo>
             }
             // Parent: None
             // Field count: 10
@@ -4469,6 +4851,7 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             // MFgdHelper
             // MFgdHelper
+            // MCustomFGDMetadata
             pub mod CNPCPhysicsHull {
                 pub const m_sName: usize = 0x0; // CGlobalSymbol
                 pub const m_eType: usize = 0x8; // NPCPhysicsHullType_t
@@ -4557,11 +4940,11 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmFloatSelectorNode__CDefinition {
-                pub const m_conditionNodeIndices: usize = 0x10; // CUtlVectorFixedGrowable<int16,5>
-                pub const m_values: usize = 0x38; // CUtlVectorFixedGrowable<float32,5>
-                pub const m_flDefaultValue: usize = 0x68; // float32
-                pub const m_flEaseTime: usize = 0x6C; // float32
-                pub const m_easingOp: usize = 0x70; // NmEasingOperation_t
+                pub const m_conditionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_values: usize = 0x28; // CUtlLeanVectorFixedGrowable<float32,5>
+                pub const m_flDefaultValue: usize = 0x48; // float32
+                pub const m_flEaseTime: usize = 0x4C; // float32
+                pub const m_easingOp: usize = 0x50; // NmEasingOperation_t
             }
             // Parent: None
             // Field count: 10
@@ -4579,6 +4962,14 @@ pub mod cs2_dumper {
                 pub const m_bTargetFacePositionIsWorldSpace: usize = 0x8D; // bool
                 pub const m_bEnablePhaseMatching: usize = 0x8E; // bool
                 pub const m_flPhaseMatchingMaxRootMotionSkip: usize = 0x90; // float32
+            }
+            // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod SlopeData {
+                pub const m_vSlopeNormal: usize = 0x0; // Vector
             }
             // Parent: None
             // Field count: 1
@@ -4657,13 +5048,21 @@ pub mod cs2_dumper {
                 pub const m_flTransitionDurationSeconds: usize = 0x14; // float32
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmCameraFOVEvent {
+                pub const m_curve: usize = 0x18; // CPiecewiseCurve
+            }
+            // Parent: None
             // Field count: 2
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmTargetWarpEvent {
-                pub const m_rule: usize = 0x20; // NmTargetWarpRule_t
-                pub const m_algorithm: usize = 0x21; // NmTargetWarpAlgorithm_t
+                pub const m_rule: usize = 0x18; // NmTargetWarpRule_t
+                pub const m_algorithm: usize = 0x19; // NmTargetWarpAlgorithm_t
             }
             // Parent: None
             // Field count: 1
@@ -4737,7 +5136,7 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmRootMotionEvent {
-                pub const m_flBlendTimeSeconds: usize = 0x20; // float32
+                pub const m_flBlendTimeSeconds: usize = 0x18; // float32
             }
             // Parent: None
             // Field count: 3
@@ -4748,6 +5147,34 @@ pub mod cs2_dumper {
                 pub const m_Name: usize = 0x0; // PulseSymbol_t
                 pub const m_Description: usize = 0x10; // CUtlString
                 pub const m_Args: usize = 0x18; // CUtlLeanVector<CPulseRuntimeMethodArg>
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CChoiceInstanceData {
+                pub const m_currentChoice: usize = 0x10; // CAnimNetVar<int32>
+                pub const m_previousChoice: usize = 0x1C; // int32
+                pub const m_flClipStartTime: usize = 0x20; // CAnimNetVar<float32>
+                pub const m_choicePreviousCycle: usize = 0x2C; // float32
+            }
+            // Parent: None
+            // Field count: 0
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            // MVDataOverlayType
+            // MVDataAssociatedFile
+            pub mod CNmContactAudioTypeVData {
+            }
+            // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmCameraDOFEvent {
+                pub const m_curve: usize = 0x18; // CPiecewiseCurve
             }
             // Parent: None
             // Field count: 9
@@ -4764,18 +5191,6 @@ pub mod cs2_dumper {
                 pub const m_SnapshotType: usize = 0x90; // AnimationSnapshotType_t
                 pub const m_bHasDecodeDump: usize = 0x94; // bool
                 pub const m_DecodeDump: usize = 0x98; // AnimationDecodeDebugDumpElement_t
-            }
-            // Parent: None
-            // Field count: 5
-            //
-            // Metadata:
-            // MGetKV3ClassDefaults
-            pub mod CNmIKEffector {
-                pub const m_nBodyIndex: usize = 0x0; // int32
-                pub const m_bEnabled: usize = 0x4; // bool
-                pub const m_vTargetPosition: usize = 0x8; // Vector
-                pub const m_qTargetOrientation: usize = 0x20; // Quaternion
-                pub const m_flWeight: usize = 0x30; // float32
             }
             // Parent: None
             // Field count: 2
@@ -4851,25 +5266,14 @@ pub mod cs2_dumper {
                 pub const m_values: usize = 0x48; // CUtlLeanVectorFixedGrowable<float32,5>
             }
             // Parent: None
-            // Field count: 17
-            pub mod CCompressorGroup {
-                pub const m_nTotalElementCount: usize = 0x0; // int32
-                pub const m_szChannelClass: usize = 0x8; // CUtlVector<char*>
-                pub const m_szVariableName: usize = 0x20; // CUtlVector<char*>
-                pub const m_nType: usize = 0x38; // CUtlVector<fieldtype_t>
-                pub const m_nFlags: usize = 0x50; // CUtlVector<int32>
-                pub const m_szGrouping: usize = 0x68; // CUtlVector<CUtlString>
-                pub const m_nCompressorIndex: usize = 0x80; // CUtlVector<int32>
-                pub const m_szElementNames: usize = 0x98; // CUtlVector<CUtlVector<char*>>
-                pub const m_nElementUniqueID: usize = 0xB0; // CUtlVector<CUtlVector<int32>>
-                pub const m_nElementMask: usize = 0xC8; // CUtlVector<uint32>
-                pub const m_vectorCompressor: usize = 0xF8; // CUtlVector<CCompressor<Vector>*>
-                pub const m_quaternionCompressor: usize = 0x110; // CUtlVector<CCompressor<QuaternionStorage>*>
-                pub const m_intCompressor: usize = 0x128; // CUtlVector<CCompressor<int32>*>
-                pub const m_boolCompressor: usize = 0x140; // CUtlVector<CCompressor<bool>*>
-                pub const m_colorCompressor: usize = 0x158; // CUtlVector<CCompressor<Color>*>
-                pub const m_vector2DCompressor: usize = 0x170; // CUtlVector<CCompressor<Vector2D>*>
-                pub const m_vector4DCompressor: usize = 0x188; // CUtlVector<CCompressor<Vector4D>*>
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod PlayerInputMotorInstanceData_t {
+                pub const m_vInputVectorWS: usize = 0x0; // Vector
+                pub const m_vVelocityWS: usize = 0xC; // Vector
+                pub const m_vAccelerationWS: usize = 0x18; // Vector
             }
             // Parent: None
             // Field count: 10
@@ -5109,19 +5513,8 @@ pub mod cs2_dumper {
             pub mod CNmControlParameterBoolNode__CDefinition {
             }
             // Parent: None
-            // Field count: 11
+            // Field count: 0
             pub mod CNmChainLookatTask {
-                pub const m_nChainEndBoneIdx: usize = 0x58; // int32
-                pub const m_nNumBonesInChain: usize = 0x5C; // int32
-                pub const m_chainForwardDir: usize = 0x60; // Vector
-                pub const m_flBlendWeight: usize = 0x6C; // float32
-                pub const m_flHorizontalAngleLimitDegrees: usize = 0x70; // float32
-                pub const m_flVerticalAngleLimitDegrees: usize = 0x74; // float32
-                pub const m_lookatTarget: usize = 0x78; // Vector
-                pub const m_bIsTargetInWorldSpace: usize = 0x84; // bool
-                pub const m_bIsRunningFromDeserializedData: usize = 0x85; // bool
-                pub const m_flHorizontalAngleDegrees: usize = 0x88; // float32
-                pub const m_flVerticalAngleDegrees: usize = 0x8C; // float32
             }
             // Parent: None
             // Field count: 18
@@ -5165,6 +5558,17 @@ pub mod cs2_dumper {
             pub mod CWarpSectionAnimTag {
                 pub const m_bWarpPosition: usize = 0x50; // bool
                 pub const m_bWarpOrientation: usize = 0x51; // bool
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod SelectorInstanceData_t {
+                pub const m_weights: usize = 0x0; // CRelativeArray<float32>
+                pub const m_currentIndexStartTime: usize = 0x8; // CAnimNetVar<float32>
+                pub const m_currentIndex: usize = 0x14; // int32
+                pub const m_previousIndex: usize = 0x18; // int32
             }
             // Parent: None
             // Field count: 1
@@ -5259,13 +5663,14 @@ pub mod cs2_dumper {
             pub mod CPairedSequenceComponentUpdater {
             }
             // Parent: None
-            // Field count: 13
+            // Field count: 14
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmParticleEvent {
-                pub const m_relevance: usize = 0x20; // CNmEventRelevance_t
-                pub const m_type: usize = 0x24; // CNmParticleEvent::Type_t
+                pub const m_relevance: usize = 0x18; // CNmEventRelevance_t
+                pub const m_type: usize = 0x1C; // CNmParticleEvent::Type_t
+                pub const m_target: usize = 0x20; // CNmEventTargetEntity_t
                 pub const m_hParticleSystem: usize = 0x28; // CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>
                 pub const m_tags: usize = 0x30; // CUtlString
                 pub const m_bStopImmediately: usize = 0x38; // bool
@@ -5277,6 +5682,18 @@ pub mod cs2_dumper {
                 pub const m_attachmentType1: usize = 0x58; // ParticleAttachment_t
                 pub const m_config: usize = 0x60; // CUtlString
                 pub const m_effectForConfig: usize = 0x68; // CUtlString
+            }
+            // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod MotionSelection {
+                pub const m_nConfigIndex: usize = 0x24; // NetVarConfigIndex
+                pub const m_flCycleZeroTime: usize = 0x30; // CAnimNetVar<float32>
+                pub const m_flPlaybackSpeed: usize = 0x3C; // CAnimNetVar<float32>
+                pub const m_flStartTime: usize = 0x48; // CAnimNetVar<float32>
+                pub const m_nSample: usize = 0x54; // int32
             }
             // Parent: None
             // Field count: 5
@@ -5348,6 +5765,17 @@ pub mod cs2_dumper {
                 pub const m_variableType: usize = 0x38; // CPulseValueFullType
             }
             // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CMoverInstanceData {
+                pub const m_flDampedValue: usize = 0x0; // float32
+                pub const m_vMovement: usize = 0x4; // Vector
+                pub const m_Rotation: usize = 0x1C; // CRotation
+                pub const m_TargetOrientation: usize = 0x20; // CRotation
+            }
+            // Parent: None
             // Field count: 1
             pub mod HSequence {
                 pub const m_Value: usize = 0x0; // int32
@@ -5396,16 +5824,18 @@ pub mod cs2_dumper {
                 pub const m_bIsAngle: usize = 0xD8; // bool
             }
             // Parent: None
-            // Field count: 5
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod PulseGraphExecutionHistoryEntry_t {
                 pub const nCursorID: usize = 0x0; // PulseCursorID_t
                 pub const nEditorID: usize = 0x4; // PulseDocNodeID_t
-                pub const flExecTime: usize = 0x8; // float32
-                pub const unFlags: usize = 0xC; // uint32
-                pub const tagName: usize = 0x10; // PulseSymbol_t
+                pub const seqPoint: usize = 0x8; // PulseSymbol_t
+                pub const flExecTime: usize = 0x18; // float32
+                pub const unFlags: usize = 0x1C; // uint32
+                pub const tagName: usize = 0x20; // PulseSymbol_t
+                pub const childID: usize = 0x30; // PulseCursorID_t
             }
             // Parent: None
             // Field count: 2
@@ -5459,6 +5889,18 @@ pub mod cs2_dumper {
             pub mod CNmSampleTask {
             }
             // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CFollowPathInstanceData {
+                pub const m_xLastPredictedTransformsDeltas: usize = 0x0; // CRelativeArray<CMotionTransform>
+                pub const m_dampedTurnValue: usize = 0x8; // float32
+                pub const m_flTurnAmount: usize = 0xC; // float32
+                pub const m_flPredictionScale: usize = 0x10; // CAnimNetVar<float32>
+                pub const m_flLastPathTime: usize = 0x1C; // float32
+            }
+            // Parent: None
             // Field count: 0
             //
             // Metadata:
@@ -5466,7 +5908,7 @@ pub mod cs2_dumper {
             pub mod CStaticPoseCacheBuilder {
             }
             // Parent: None
-            // Field count: 12
+            // Field count: 13
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -5476,12 +5918,13 @@ pub mod cs2_dumper {
                 pub const m_nElementSizeInBytes: usize = 0x8; // uint32
                 pub const m_bMeshoptCompressed: usize = 0xC; // bool
                 pub const m_bMeshoptIndexSequence: usize = 0xD; // bool
-                pub const m_bCompressedZSTD: usize = 0xE; // bool
-                pub const m_bCreateBufferSRV: usize = 0xF; // bool
-                pub const m_bCreateBufferUAV: usize = 0x10; // bool
-                pub const m_bCreateRawBuffer: usize = 0x11; // bool
-                pub const m_bCreatePooledBuffer: usize = 0x12; // bool
-                pub const m_nBufferUsage: usize = 0x13; // uint8
+                pub const m_nMeshoptMeshletEncodeVersion: usize = 0xE; // int8
+                pub const m_bCompressedZSTD: usize = 0xF; // bool
+                pub const m_bCreateBufferSRV: usize = 0x10; // bool
+                pub const m_bCreateBufferUAV: usize = 0x11; // bool
+                pub const m_bCreateRawBuffer: usize = 0x12; // bool
+                pub const m_bCreatePooledBuffer: usize = 0x13; // bool
+                pub const m_nBufferUsage: usize = 0x14; // uint16
                 pub const m_inputLayoutFields: usize = 0x18; // CUtlVector<RenderInputLayoutField_t>
             }
             // Parent: None
@@ -5517,6 +5960,18 @@ pub mod cs2_dumper {
                 pub const m_bBlockWaningTags: usize = 0xFC; // bool
                 pub const m_bLockStateWhenWaning: usize = 0xFD; // bool
                 pub const m_bResetWhenActivated: usize = 0xFE; // bool
+            }
+            // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmIDBasedSelectorNode__CDefinition {
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_optionIDs: usize = 0x28; // CUtlLeanVectorFixedGrowable<CGlobalSymbol,5>
+                pub const m_nParameterNodeIdx: usize = 0x58; // int16
+                pub const m_nFallbackNodeIdx: usize = 0x5A; // int16
+                pub const m_bIgnoreInvalidOptions: usize = 0x5C; // bool
             }
             // Parent: None
             // Field count: 6
@@ -5555,6 +6010,15 @@ pub mod cs2_dumper {
             pub mod CModelConfigElement_Command {
                 pub const m_Command: usize = 0x48; // CUtlString
                 pub const m_Args: usize = 0x50; // KeyValues3
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod TargetSelectorInstanceData_t {
+                pub const m_currentIndex: usize = 0x0; // CAnimNetVar<int32>
+                pub const m_vMSRootMotionAnlyzerTarget: usize = 0x1C; // CAnimNetVar<Vector>
             }
             // Parent: None
             // Field count: 7
@@ -5681,6 +6145,14 @@ pub mod cs2_dumper {
                 pub const m_flErrorQuantizationScaleMax: usize = 0x1C; // float32
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod PairedSequenceData {
+                pub const m_vecPairedSequences: usize = 0x0; // PairedSequence_t[8]
+            }
+            // Parent: None
             // Field count: 2
             pub mod CBoneConstraintPoseSpaceMorph__Input_t {
                 pub const m_inputValue: usize = 0x0; // Vector
@@ -5761,18 +6233,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmTransitionEvent {
-                pub const m_rule: usize = 0x20; // NmTransitionRule_t
-                pub const m_ID: usize = 0x28; // CGlobalSymbol
-            }
-            // Parent: None
-            // Field count: 3
-            //
-            // Metadata:
-            // MGetKV3ClassDefaults
-            pub mod CNmIKRig {
-                pub const m_skeleton: usize = 0x0; // CStrongHandle<InfoForResourceTypeCNmSkeleton>
-                pub const m_vecBodies: usize = 0x8; // CUtlVector<CNmIKBody>
-                pub const m_vecJoints: usize = 0x20; // CUtlVector<CNmIKJoint>
+                pub const m_rule: usize = 0x18; // NmTransitionRule_t
+                pub const m_ID: usize = 0x20; // CGlobalSymbol
             }
             // Parent: None
             // Field count: 2
@@ -5780,8 +6242,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmFloatCurveEvent {
-                pub const m_ID: usize = 0x20; // CGlobalSymbol
-                pub const m_curve: usize = 0x28; // CPiecewiseCurve
+                pub const m_ID: usize = 0x18; // CGlobalSymbol
+                pub const m_curve: usize = 0x20; // CPiecewiseCurve
             }
             // Parent: None
             // Field count: 8
@@ -5809,7 +6271,7 @@ pub mod cs2_dumper {
                 pub const m_bLockToPath: usize = 0x20; // bool
             }
             // Parent: None
-            // Field count: 12
+            // Field count: 13
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -5826,6 +6288,7 @@ pub mod cs2_dumper {
                 pub const m_nConstIdx: usize = 0x20; // PulseRuntimeConstantIndex_t
                 pub const m_nDomainValueIdx: usize = 0x22; // PulseRuntimeDomainValueIndex_t
                 pub const m_nBlackboardReferenceIdx: usize = 0x24; // PulseRuntimeBlackboardReferenceIndex_t
+                pub const m_nTempVarIdx: usize = 0x26; // PulseRuntimeTempVarIndex_t
             }
             // Parent: None
             // Field count: 3
@@ -5906,20 +6369,6 @@ pub mod cs2_dumper {
             pub mod IParticleEffect {
             }
             // Parent: None
-            // Field count: 7
-            //
-            // Metadata:
-            // MGetKV3ClassDefaults
-            pub mod CNmIKJoint {
-                pub const m_nParentIndex: usize = 0x0; // int32
-                pub const m_nBodyIndex: usize = 0x4; // int32
-                pub const m_xLocalFrame: usize = 0x10; // CTransform
-                pub const m_flSwingLimit: usize = 0x30; // float32
-                pub const m_flMinTwistLimit: usize = 0x34; // float32
-                pub const m_flMaxTwistLimit: usize = 0x38; // float32
-                pub const m_flWeight: usize = 0x3C; // float32
-            }
-            // Parent: None
             // Field count: 2
             //
             // Metadata:
@@ -5929,7 +6378,28 @@ pub mod cs2_dumper {
                 pub const m_flTime: usize = 0x54; // float32
             }
             // Parent: None
-            // Field count: 8
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmIDBasedClipSelectorNode__CDefinition {
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_optionIDs: usize = 0x28; // CUtlLeanVectorFixedGrowable<CGlobalSymbol,5>
+                pub const m_nParameterNodeIdx: usize = 0x58; // int16
+                pub const m_nFallbackNodeIdx: usize = 0x5A; // int16
+                pub const m_bIgnoreInvalidOptions: usize = 0x5C; // bool
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CLeanMatrixInstanceData {
+                pub const m_flValueY: usize = 0x0; // float32
+                pub const m_flValueX: usize = 0x4; // float32
+            }
+            // Parent: None
+            // Field count: 9
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -5938,13 +6408,14 @@ pub mod cs2_dumper {
                 pub const m_translationRangeY: usize = 0x8; // NmCompressionSettings_t::QuantizationRange_t
                 pub const m_translationRangeZ: usize = 0x10; // NmCompressionSettings_t::QuantizationRange_t
                 pub const m_scaleRange: usize = 0x18; // NmCompressionSettings_t::QuantizationRange_t
-                pub const m_constantRotation: usize = 0x20; // Quaternion
-                pub const m_bIsRotationStatic: usize = 0x30; // bool
-                pub const m_bIsTranslationStatic: usize = 0x31; // bool
-                pub const m_bIsScaleStatic: usize = 0x32; // bool
+                pub const m_nTrackReadOffset: usize = 0x20; // int32
+                pub const m_constantRotation: usize = 0x30; // Quaternion
+                pub const m_bIsRotationStatic: usize = 0x40; // bool
+                pub const m_bIsTranslationStatic: usize = 0x41; // bool
+                pub const m_bIsScaleStatic: usize = 0x42; // bool
             }
             // Parent: None
-            // Field count: 8
+            // Field count: 9
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -5957,6 +6428,7 @@ pub mod cs2_dumper {
                 pub const m_bIsPublicBlackboardVariable: usize = 0x48; // bool
                 pub const m_bIsObservable: usize = 0x49; // bool
                 pub const m_nEditorNodeID: usize = 0x4C; // PulseDocNodeID_t
+                pub const m_Metadata: usize = 0x50; // KeyValues3
             }
             // Parent: None
             // Field count: 1
@@ -6041,17 +6513,24 @@ pub mod cs2_dumper {
                 pub const m_trajectories: usize = 0x40; // CFootTrajectories
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 13
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CSceneObjectData__RTProxyDrawDescriptor_t {
-                pub const m_drawDesc: usize = 0x0; // CMaterialDrawDescriptor
-                pub const m_mWorldFromLocal: usize = 0x108; // matrix3x4_t
-                pub const m_nVertexAlbedoFormat: usize = 0x138; // VertexAlbedoFormat_t
-                pub const m_nVertexAlbedoVB: usize = 0x139; // int8
-                pub const m_nVertexAlbedoOffset: usize = 0x13A; // uint16
-                pub const m_nVertexAlbedoStride: usize = 0x13C; // uint16
+                pub const m_materialGroupToken: usize = 0x0; // uint32
+                pub const m_nSrcDrawIndex: usize = 0x4; // int32
+                pub const m_drawDesc: usize = 0x8; // CMaterialDrawDescriptor
+                pub const m_mWorldFromLocal: usize = 0x128; // matrix3x4_t
+                pub const m_nVertexAlbedoFormat: usize = 0x158; // VertexAlbedoFormat_t
+                pub const m_nVertexAlbedoVB: usize = 0x159; // int8
+                pub const m_nVertexAlbedoOffset: usize = 0x15A; // uint16
+                pub const m_nVertexAlbedoStride: usize = 0x15C; // uint16
+                pub const m_nVertexEmissiveFormat: usize = 0x15E; // VertexAlbedoFormat_t
+                pub const m_nVertexEmissiveVB: usize = 0x15F; // int8
+                pub const m_nVertexEmissiveOffset: usize = 0x160; // uint16
+                pub const m_nVertexEmissiveStride: usize = 0x162; // uint16
+                pub const m_fEmissiveFactor: usize = 0x164; // float32
             }
             // Parent: None
             // Field count: 2
@@ -6059,8 +6538,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmLegacyEvent {
-                pub const m_animEventClassName: usize = 0x20; // CUtlString
-                pub const m_KV: usize = 0x28; // KeyValues3
+                pub const m_animEventClassName: usize = 0x18; // CUtlString
+                pub const m_KV: usize = 0x20; // KeyValues3
             }
             // Parent: None
             // Field count: 3
@@ -6117,6 +6596,17 @@ pub mod cs2_dumper {
             //
             // Metadata:
             // MGetKV3ClassDefaults
+            pub mod CWayPointHelperInstanceData {
+                pub const m_vMovement: usize = 0x0; // Vector
+                pub const m_vRotation: usize = 0xC; // QAngle
+                pub const m_vWaypointPosWS: usize = 0x18; // Vector
+                pub const m_bStopUpdatingWaypointPos: usize = 0x24; // bool
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub mod CAnimFrameSegment {
                 pub const m_nUniqueFrameIndex: usize = 0x0; // int32
                 pub const m_nLocalElementMasks: usize = 0x4; // uint32
@@ -6147,17 +6637,6 @@ pub mod cs2_dumper {
                 pub const m_speedFunction: usize = 0x8; // DampingSpeedFunction
                 pub const m_fSpeedScale: usize = 0xC; // float32
                 pub const m_fFallingSpeedScale: usize = 0x10; // float32
-            }
-            // Parent: None
-            // Field count: 4
-            //
-            // Metadata:
-            // MGetKV3ClassDefaults
-            pub mod CNmIKBody {
-                pub const m_flMass: usize = 0x0; // float32
-                pub const m_vLocalMassCenter: usize = 0x4; // Vector
-                pub const m_vRadius: usize = 0x10; // Vector
-                pub const m_flResistance: usize = 0x1C; // float32
             }
             // Parent: None
             // Field count: 4
@@ -6359,7 +6838,7 @@ pub mod cs2_dumper {
                 pub const m_nInputValueNodeIdx: usize = 0x10; // int16
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -6370,6 +6849,7 @@ pub mod cs2_dumper {
                 pub const m_nTriangleOffset: usize = 0x10; // uint32
                 pub const m_nVertexCount: usize = 0x14; // uint8
                 pub const m_nTriangleCount: usize = 0x15; // uint8
+                pub const m_nBoneIndex: usize = 0x16; // uint16
             }
             // Parent: None
             // Field count: 8
@@ -6438,13 +6918,22 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmBlend2DNode__CDefinition {
-                pub const m_sourceNodeIndices: usize = 0x10; // CUtlVectorFixedGrowable<int16,5>
-                pub const m_nInputParameterNodeIdx0: usize = 0x38; // int16
-                pub const m_nInputParameterNodeIdx1: usize = 0x3A; // int16
-                pub const m_values: usize = 0x40; // CUtlVectorFixedGrowable<Vector2D,10>
-                pub const m_indices: usize = 0xA8; // CUtlVectorFixedGrowable<uint8,30>
-                pub const m_hullIndices: usize = 0xE0; // CUtlVectorFixedGrowable<uint8,10>
-                pub const m_bAllowLooping: usize = 0x108; // bool
+                pub const m_sourceNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_values: usize = 0x28; // CUtlLeanVectorFixedGrowable<Vector2D,10>
+                pub const m_indices: usize = 0x80; // CUtlLeanVectorFixedGrowable<uint8,30>
+                pub const m_hullIndices: usize = 0xA8; // CUtlLeanVectorFixedGrowable<uint8,10>
+                pub const m_nInputParameterNodeIdx0: usize = 0xC0; // int16
+                pub const m_nInputParameterNodeIdx1: usize = 0xC2; // int16
+                pub const m_bAllowLooping: usize = 0xC4; // bool
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmFloatChannelData__ChannelSettings_t {
+                pub const m_range: usize = 0x0; // NmCompressionSettings_t::QuantizationRange_t
+                pub const m_bIsStatic: usize = 0x8; // bool
             }
             // Parent: None
             // Field count: 2
@@ -6454,6 +6943,18 @@ pub mod cs2_dumper {
             pub mod CBlendCurve {
                 pub const m_flControlPoint1: usize = 0x0; // float32
                 pub const m_flControlPoint2: usize = 0x4; // float32
+            }
+            // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmSkeleton__ContactConfig_t {
+                pub const m_ID: usize = 0x0; // CGlobalSymbol
+                pub const m_nBoneIdx: usize = 0x8; // int32
+                pub const m_vBoneLocalProbeDir: usize = 0xC; // Vector
+                pub const m_flProbeMaxDist: usize = 0x18; // float32
+                pub const m_audioInfo: usize = 0x20; // NmContactAudioInfo_t
             }
             // Parent: None
             // Field count: 1
@@ -6514,6 +7015,18 @@ pub mod cs2_dumper {
             // Field count: 1
             pub mod PulseRuntimeBlackboardReferenceIndex_t {
                 pub const m_Value: usize = 0x0; // int16
+            }
+            // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmContactEvent {
+                pub const m_configID: usize = 0x18; // CGlobalSymbol
+                pub const m_probeBoneID: usize = 0x20; // CGlobalSymbol
+                pub const m_vBoneLocalProbeDir: usize = 0x28; // Vector
+                pub const m_flProbeMaxDist: usize = 0x34; // float32
+                pub const m_audioInfo: usize = 0x38; // NmContactAudioInfo_t
             }
             // Parent: None
             // Field count: 0
@@ -6619,6 +7132,27 @@ pub mod cs2_dumper {
                 pub const m_AdditionalExtRefs: usize = 0x128; // CUtlVector<CStrongHandleVoid>
             }
             // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CPulse_TempVarInfo {
+                pub const m_Name: usize = 0x0; // PulseSymbol_t
+                pub const m_Type: usize = 0x10; // CPulseValueFullType
+                pub const m_nEditorNodeID: usize = 0x28; // PulseDocNodeID_t
+                pub const m_bIsObservable: usize = 0x2C; // bool
+            }
+            // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod NmContactAudioInfo_t {
+                pub const m_audioActionID: usize = 0x0; // CGlobalSymbol
+                pub const m_audioTypeID: usize = 0x8; // CGlobalSymbol
+                pub const m_soundeventOverrideID: usize = 0x10; // CGlobalSymbol
+            }
+            // Parent: None
             // Field count: 2
             //
             // Metadata:
@@ -6628,7 +7162,7 @@ pub mod cs2_dumper {
                 pub const m_percentageThrough: usize = 0x4; // NmPercent_t
             }
             // Parent: None
-            // Field count: 16
+            // Field count: 13
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -6639,16 +7173,13 @@ pub mod cs2_dumper {
                 pub const m_compressedPoseData: usize = 0x10; // CUtlBinaryBlock
                 pub const m_trackCompressionSettings: usize = 0x20; // CUtlVector<NmCompressionSettings_t>
                 pub const m_compressedPoseOffsets: usize = 0x38; // CUtlVector<uint32>
-                pub const m_floatCurveIDs: usize = 0x50; // CUtlVector<CGlobalSymbol>
-                pub const m_floatCurveDefs: usize = 0x68; // CUtlVector<NmFloatCurveCompressionSettings_t>
-                pub const m_compressedFloatCurveData: usize = 0x80; // CUtlVector<uint16>
-                pub const m_compressedFloatCurveOffsets: usize = 0x98; // CUtlVector<uint32>
-                pub const m_secondaryAnimations: usize = 0xD8; // CUtlVectorFixedGrowable<CNmClip*,1>
-                pub const m_syncTrack: usize = 0xF8; // CNmSyncTrack
-                pub const m_rootMotion: usize = 0x1B0; // CNmRootMotionData
-                pub const m_bIsAdditive: usize = 0x200; // bool
-                pub const m_modelSpaceSamplingChain: usize = 0x208; // CUtlVector<CNmClip::ModelSpaceSamplingChainLink_t>
-                pub const m_modelSpaceBoneSamplingIndices: usize = 0x220; // CUtlVector<int32>
+                pub const m_secondaryAnimations: usize = 0x78; // CUtlVectorFixedGrowable<CNmClip*,1>
+                pub const m_floatChannelData: usize = 0x98; // CUtlVectorFixedGrowable<CNmFloatChannelData*,2>
+                pub const m_syncTrack: usize = 0xC0; // CNmSyncTrack
+                pub const m_rootMotion: usize = 0x170; // CNmRootMotionData
+                pub const m_bIsAdditive: usize = 0x1C0; // bool
+                pub const m_modelSpaceSamplingChain: usize = 0x1C8; // CUtlVector<CNmClip::ModelSpaceSamplingChainLink_t>
+                pub const m_modelSpaceBoneSamplingIndices: usize = 0x1E0; // CUtlVector<int32>
             }
             // Parent: None
             // Field count: 2
@@ -6830,7 +7361,11 @@ pub mod cs2_dumper {
                 pub const m_flBlendTimeSeconds: usize = 0x24; // float32
                 pub const m_blendMode: usize = 0x28; // NmIKBlendMode_t
                 pub const m_bIsTargetInWorldSpace: usize = 0x29; // bool
-                pub const m_flReferencePoseTwistWeight: usize = 0x2C; // float32
+                pub const m_flChainRotationWeight: usize = 0x2C; // float32
+            }
+            // Parent: None
+            // Field count: 0
+            pub mod CNmGraphInstance {
             }
             // Parent: None
             // Field count: 1
@@ -6847,12 +7382,12 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             pub mod CRenderMesh {
                 pub const m_sceneObjects: usize = 0x10; // CUtlLeanVectorFixedGrowable<CSceneObjectData,1>
-                pub const m_constraints: usize = 0xB8; // CUtlLeanVector<CBaseConstraint*>
-                pub const m_skeleton: usize = 0xC8; // CRenderSkeleton
-                pub const m_bUseUV2ForCharting: usize = 0x1D4; // bool
-                pub const m_bEmbeddedMapMesh: usize = 0x1D5; // bool
-                pub const m_meshDeformParams: usize = 0x1F8; // DynamicMeshDeformParams_t
-                pub const m_pGroomData: usize = 0x208; // CRenderGroom*
+                pub const m_constraints: usize = 0xD0; // CUtlLeanVector<CBaseConstraint*>
+                pub const m_skeleton: usize = 0xE0; // CRenderSkeleton
+                pub const m_bUseUV2ForCharting: usize = 0x1F8; // bool
+                pub const m_bEmbeddedMapMesh: usize = 0x1F9; // bool
+                pub const m_meshDeformParams: usize = 0x220; // DynamicMeshDeformParams_t
+                pub const m_pGroomData: usize = 0x230; // CRenderGroom*
             }
             // Parent: None
             // Field count: 8
@@ -6875,16 +7410,48 @@ pub mod cs2_dumper {
                 pub const m_Value: usize = 0x0; // int16
             }
             // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CFootAdjustmentInstanceData {
+                pub const m_flStartTime: usize = 0xC; // CAnimNetVar<float32>
+                pub const m_flDuration: usize = 0x18; // CAnimNetVar<float32>
+                pub const m_flStartHeadingWS: usize = 0x3C; // float32
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmBodyGroupNode__CDefinition {
+                pub const m_nEnabledNodeIdx: usize = 0x18; // int16
+                pub const m_event: usize = 0x20; // CNmBodyGroupEvent
+            }
+            // Parent: None
             // Field count: 5
             //
             // Metadata:
             // MGetKV3ClassDefaults
+            pub mod CNmTimeControlledClipNode__CDefinition {
+                pub const m_nPlayInReverseValueNodeIdx: usize = 0x10; // int16
+                pub const m_bSampleRootMotion: usize = 0x12; // bool
+                pub const m_nDataSlotIdx: usize = 0x14; // int16
+                pub const m_nTimeValueNodeIdx: usize = 0x16; // int16
+                pub const m_graphEvents: usize = 0x18; // CUtlVectorFixedGrowable<CGlobalSymbol,2>
+            }
+            // Parent: None
+            // Field count: 6
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub mod VPhysics2ShapeDef_t {
-                pub const m_spheres: usize = 0x0; // CUtlVector<RnSphereDesc_t>
-                pub const m_capsules: usize = 0x18; // CUtlVector<RnCapsuleDesc_t>
-                pub const m_hulls: usize = 0x30; // CUtlVector<RnHullDesc_t>
-                pub const m_meshes: usize = 0x48; // CUtlVector<RnMeshDesc_t>
-                pub const m_CollisionAttributeIndices: usize = 0x60; // CUtlVector<uint16>
+                pub const m_spheres: usize = 0x0; // CUtlLeanVector<RnSphereDesc_t>
+                pub const m_capsules: usize = 0x10; // CUtlLeanVector<RnCapsuleDesc_t>
+                pub const m_hulls: usize = 0x20; // CUtlLeanVector<RnHullDesc_t>
+                pub const m_meshes: usize = 0x30; // CUtlLeanVector<RnMeshDesc_t>
+                pub const m_compounds: usize = 0x40; // CUtlLeanVector<RnCompoundDesc_t>
+                pub const m_CollisionAttributeIndices: usize = 0x50; // CUtlVector<uint16>
             }
             // Parent: None
             // Field count: 2
@@ -7011,8 +7578,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmIDEvent {
-                pub const m_ID: usize = 0x20; // CGlobalSymbol
-                pub const m_secondaryID: usize = 0x28; // CGlobalSymbol
+                pub const m_ID: usize = 0x18; // CGlobalSymbol
+                pub const m_secondaryID: usize = 0x20; // CGlobalSymbol
             }
             // Parent: None
             // Field count: 2
@@ -7045,18 +7612,30 @@ pub mod cs2_dumper {
                 pub const m_outputBones: usize = 0x38; // CUtlVector<std::pair<CUtlString,uint32>>
             }
             // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNetworkedCycle {
+                pub const m_flCycleUnclamped: usize = 0x0; // float32
+                pub const m_flPrevCycleUnclamped: usize = 0x4; // float32
+                pub const m_flCyclesPerSecond: usize = 0x10; // CAnimNetVar<float32>
+                pub const m_flCycleZeroTime: usize = 0x1C; // CAnimNetVar<float32>
+                pub const m_resetCount: usize = 0x28; // CAnimNetVar<uint8>
+            }
+            // Parent: None
             // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmSoundEvent {
-                pub const m_relevance: usize = 0x20; // CNmEventRelevance_t
-                pub const m_name: usize = 0x28; // CUtlString
-                pub const m_position: usize = 0x30; // CNmSoundEvent::Position_t
-                pub const m_attachmentName: usize = 0x38; // CUtlString
-                pub const m_tags: usize = 0x40; // CUtlString
-                pub const m_bContinuePlayingSoundAtDurationEnd: usize = 0x48; // bool
-                pub const m_flDurationInterruptionThreshold: usize = 0x4C; // float32
+                pub const m_relevance: usize = 0x18; // CNmEventRelevance_t
+                pub const m_name: usize = 0x20; // CUtlString
+                pub const m_position: usize = 0x28; // CNmSoundEvent::Position_t
+                pub const m_attachmentName: usize = 0x30; // CUtlString
+                pub const m_tags: usize = 0x38; // CUtlString
+                pub const m_bContinuePlayingSoundAtDurationEnd: usize = 0x40; // bool
+                pub const m_flDurationInterruptionThreshold: usize = 0x44; // float32
             }
             // Parent: None
             // Field count: 14
@@ -7077,7 +7656,7 @@ pub mod cs2_dumper {
                 pub const m_nAttachBoneIdx: usize = 0x90; // int32
                 pub const m_nAttachMeshIdx: usize = 0x94; // int32
                 pub const m_nAttachMeshDrawCallIdx: usize = 0x98; // int32
-                pub const m_bEnableSimulation: usize = 0x9C; // bool
+                pub const m_bEnableSimulation: usize = 0xAC; // bool
             }
             // Parent: None
             // Field count: 5
@@ -7085,8 +7664,8 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmParameterizedClipSelectorNode__CDefinition {
-                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
-                pub const m_optionWeights: usize = 0x28; // CUtlLeanVectorFixedGrowable<uint8,5>
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,8>
+                pub const m_optionWeights: usize = 0x28; // CUtlLeanVectorFixedGrowable<uint8,8>
                 pub const m_parameterNodeIdx: usize = 0x38; // int16
                 pub const m_bIgnoreInvalidOptions: usize = 0x3A; // bool
                 pub const m_bHasWeightsSet: usize = 0x3B; // bool
@@ -7114,6 +7693,18 @@ pub mod cs2_dumper {
             // MGetKV3ClassDefaults
             pub mod CVPhysXSurfacePropertiesList {
                 pub const m_surfacePropertiesList: usize = 0x0; // CUtlVector<CPhysSurfaceProperties*>
+            }
+            // Parent: None
+            // Field count: 5
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmFloatSpringNode__CDefinition {
+                pub const m_flStartValue: usize = 0x10; // float32
+                pub const m_flHertz: usize = 0x14; // float32
+                pub const m_flDampingRatio: usize = 0x18; // float32
+                pub const m_nInputValueNodeIdx: usize = 0x1C; // int16
+                pub const m_bUseStartValue: usize = 0x1E; // bool
             }
             // Parent: None
             // Field count: 7
@@ -7152,17 +7743,18 @@ pub mod cs2_dumper {
                 pub const m_bIsWorldSpaceTarget: usize = 0x12; // bool
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmTargetSelectorNode__CDefinition {
-                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_optionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,8>
                 pub const m_flOrientationScoreWeight: usize = 0x28; // float32
                 pub const m_flPositionScoreWeight: usize = 0x2C; // float32
                 pub const m_parameterNodeIdx: usize = 0x30; // int16
                 pub const m_bIgnoreInvalidOptions: usize = 0x32; // bool
                 pub const m_bIsWorldSpaceTarget: usize = 0x33; // bool
+                pub const m_alignmentBoneID: usize = 0x38; // CGlobalSymbol
             }
             // Parent: None
             // Field count: 5
@@ -7223,6 +7815,16 @@ pub mod cs2_dumper {
                 pub const m_bUseHysteresis: usize = 0xC3; // bool
             }
             // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CRootMotion {
+                pub const m_deltaTransform: usize = 0x0; // CMotionTransform
+                pub const m_vVelocityMS: usize = 0x10; // Vector
+                pub const m_vUpOverride: usize = 0x1C; // Vector
+            }
+            // Parent: None
             // Field count: 1
             //
             // Metadata:
@@ -7248,18 +7850,11 @@ pub mod cs2_dumper {
                 pub const m_inputList: usize = 0x60; // CUtlVector<CBoneConstraintPoseSpaceBone::Input_t>
             }
             // Parent: None
-            // Field count: 10
+            // Field count: 3
             pub mod CNmTwoBoneIKTask {
-                pub const m_nEffectorBoneIdx: usize = 0x58; // int32
-                pub const m_nEffectorTargetBoneIdx: usize = 0x5C; // int32
-                pub const m_targetTransform: usize = 0x60; // CTransform
-                pub const m_effectorTarget: usize = 0x80; // CNmTarget
-                pub const m_blendMode: usize = 0xB0; // NmIKBlendMode_t
-                pub const m_flBlendWeight: usize = 0xB4; // float32
-                pub const m_bIsTargetInWorldSpace: usize = 0xB8; // bool
-                pub const m_bIsRunningFromDeserializedData: usize = 0xB9; // bool
-                pub const m_flReferencePoseTwistWeight: usize = 0xBC; // float32
-                pub const m_debugEffectorBoneID: usize = 0xC0; // CGlobalSymbol
+                pub const m_nEffectorBoneIdx: usize = 0x70; // int32
+                pub const m_nEffectorTargetBoneIdx: usize = 0x74; // int32
+                pub const m_targetTransform: usize = 0x80; // CTransform
             }
             // Parent: None
             // Field count: 2
@@ -7293,6 +7888,15 @@ pub mod cs2_dumper {
                 pub const m_fMinValue: usize = 0x84; // float32
                 pub const m_fMaxValue: usize = 0x88; // float32
                 pub const m_bInterpolate: usize = 0x8C; // bool
+            }
+            // Parent: None
+            // Field count: 0
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            // MVDataOverlayType
+            // MVDataAssociatedFile
+            pub mod CNmContactAudioActionVData {
             }
             // Parent: None
             // Field count: 2
@@ -7390,7 +7994,7 @@ pub mod cs2_dumper {
                 pub const m_sequenceParams: usize = 0x1C8; // CAnimSequenceParams
             }
             // Parent: None
-            // Field count: 7
+            // Field count: 8
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -7399,12 +8003,13 @@ pub mod cs2_dumper {
                 pub const m_desiredFacingDirectionNodeIdx: usize = 0x1A; // int16
                 pub const m_linearVelocityLimitNodeIdx: usize = 0x1C; // int16
                 pub const m_angularVelocityLimitNodeIdx: usize = 0x1E; // int16
-                pub const m_maxLinearVelocity: usize = 0x20; // float32
-                pub const m_maxAngularVelocityRadians: usize = 0x24; // float32
-                pub const m_overrideFlags: usize = 0x28; // CNmBitFlags
+                pub const m_enabledNodeIdx: usize = 0x20; // int16
+                pub const m_maxLinearVelocity: usize = 0x24; // float32
+                pub const m_maxAngularVelocityRadians: usize = 0x28; // float32
+                pub const m_overrideFlags: usize = 0x2C; // CNmBitFlags
             }
             // Parent: None
-            // Field count: 10
+            // Field count: 11
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -7412,13 +8017,14 @@ pub mod cs2_dumper {
                 pub const m_nClipReferenceNodeIdx: usize = 0x10; // int16
                 pub const m_nTargetValueNodeIdx: usize = 0x12; // int16
                 pub const m_samplingMode: usize = 0x14; // CNmRootMotionData::SamplingMode_t
-                pub const m_bAllowTargetUpdate: usize = 0x15; // bool
+                pub const m_targetUpdateRule: usize = 0x15; // CNmTargetWarpNode::TargetUpdateRule_t
                 pub const m_bAlignWithTargetAtLastWarpEvent: usize = 0x16; // bool
                 pub const m_flSamplingPositionErrorThresholdSq: usize = 0x18; // float32
                 pub const m_flMaxTangentLength: usize = 0x1C; // float32
                 pub const m_flLerpFallbackDistanceThreshold: usize = 0x20; // float32
                 pub const m_flTargetUpdateDistanceThreshold: usize = 0x24; // float32
                 pub const m_flTargetUpdateAngleThresholdRadians: usize = 0x28; // float32
+                pub const m_alignmentBoneID: usize = 0x30; // CGlobalSymbol
             }
             // Parent: None
             // Field count: 6
@@ -7566,23 +8172,6 @@ pub mod cs2_dumper {
                 pub const m_flComparisonValue: usize = 0x1C; // float32
             }
             // Parent: None
-            // Field count: 13
-            pub mod CNmChainSolverTask {
-                pub const m_nEffectorBoneIdx: usize = 0x58; // int32
-                pub const m_nEffectorTargetBoneIdx: usize = 0x5C; // int32
-                pub const m_targetTransform: usize = 0x60; // CTransform
-                pub const m_nNumBonesInChain: usize = 0x80; // int32
-                pub const m_effectorTarget: usize = 0x90; // CNmTarget
-                pub const m_blendMode: usize = 0xC0; // NmIKBlendMode_t
-                pub const m_flBlendWeight: usize = 0xC4; // float32
-                pub const m_bIsTargetInWorldSpace: usize = 0xC8; // bool
-                pub const m_bIsRunningFromDeserializedData: usize = 0xC9; // bool
-                pub const m_debugEffectorBoneID: usize = 0xD0; // CGlobalSymbol
-                pub const m_chainStartTransformMS: usize = 0xE0; // CTransform
-                pub const m_debugRequestedTargetTransformMS: usize = 0x100; // CTransform
-                pub const m_debugTotalChainLength: usize = 0x120; // float32
-            }
-            // Parent: None
             // Field count: 10
             //
             // Metadata:
@@ -7600,6 +8189,16 @@ pub mod cs2_dumper {
                 pub const m_bPreEvaluatePassthroughTransitionPath: usize = 0x0; // bitfield:1
             }
             // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CTurnHelperInstanceData {
+                pub const m_turnAmount: usize = 0x0; // float32
+                pub const m_turnStartTime: usize = 0x4; // float32
+                pub const m_duration: usize = 0x8; // float32
+            }
+            // Parent: None
             // Field count: 0
             pub mod CNmTargetValueNode__CDefinition {
             }
@@ -7609,6 +8208,20 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod COrientConstraint {
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CCycleClipInstanceData {
+                pub const m_flCycle: usize = 0x0; // CAnimNetVar<float32>
+                pub const m_flPrevCycle: usize = 0xC; // CAnimNetVar<float32>
+            }
+            // Parent: None
+            // Field count: 1
+            pub mod PulseRuntimeTempVarBankIndex_t {
+                pub const m_Value: usize = 0x0; // int16
             }
             // Parent: None
             // Field count: 12
@@ -7638,6 +8251,21 @@ pub mod cs2_dumper {
                 pub const m_nBaseNodeIdx: usize = 0x10; // int16
                 pub const m_bOnlySampleBaseRootMotion: usize = 0x12; // bool
                 pub const m_layerDefinition: usize = 0x18; // CUtlLeanVectorFixedGrowable<CNmLayerBlendNode::LayerDefinition_t,3>
+            }
+            // Parent: None
+            // Field count: 8
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmFootIKNode__CDefinition {
+                pub const m_leftEffectorBoneID: usize = 0x18; // CGlobalSymbol
+                pub const m_rightEffectorBoneID: usize = 0x20; // CGlobalSymbol
+                pub const m_nLeftTargetNodeIdx: usize = 0x28; // int16
+                pub const m_nRightTargetNodeIdx: usize = 0x2A; // int16
+                pub const m_nEnabledNodeIdx: usize = 0x2C; // int16
+                pub const m_flBlendTimeSeconds: usize = 0x30; // float32
+                pub const m_blendMode: usize = 0x34; // NmIKBlendMode_t
+                pub const m_bIsTargetInWorldSpace: usize = 0x35; // bool
             }
             // Parent: None
             // Field count: 2
@@ -7767,7 +8395,7 @@ pub mod cs2_dumper {
                 pub const m_Value: usize = 0x18; // KeyValues3
             }
             // Parent: None
-            // Field count: 49
+            // Field count: 50
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -7822,6 +8450,7 @@ pub mod cs2_dumper {
                 pub const m_nBiasType: usize = 0x124; // ParticleFloatBiasType_t
                 pub const m_flBiasParameter: usize = 0x128; // float32
                 pub const m_Curve: usize = 0x130; // CPiecewiseCurve
+                pub const m_flCompareValue: usize = 0x170; // float32
             }
             // Parent: None
             // Field count: 1
@@ -7845,9 +8474,9 @@ pub mod cs2_dumper {
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmIDSelectorNode__CDefinition {
-                pub const m_conditionNodeIndices: usize = 0x10; // CUtlVectorFixedGrowable<int16,5>
-                pub const m_values: usize = 0x38; // CUtlVectorFixedGrowable<CGlobalSymbol,5>
-                pub const m_defaultValue: usize = 0x78; // CGlobalSymbol
+                pub const m_conditionNodeIndices: usize = 0x10; // CUtlLeanVectorFixedGrowable<int16,5>
+                pub const m_values: usize = 0x28; // CUtlLeanVectorFixedGrowable<CGlobalSymbol,5>
+                pub const m_defaultValue: usize = 0x58; // CGlobalSymbol
             }
             // Parent: None
             // Field count: 15
@@ -7921,6 +8550,16 @@ pub mod cs2_dumper {
                 pub const m_nInputValueNodeIdx: usize = 0x10; // int16
                 pub const m_comparison: usize = 0x12; // CNmIDComparisonNode::Comparison_t
                 pub const m_comparisionIDs: usize = 0x18; // CUtlLeanVectorFixedGrowable<CGlobalSymbol,4>
+            }
+            // Parent: None
+            // Field count: 3
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod PairedSequence_t {
+                pub const m_sRole: usize = 0x0; // CGlobalSymbol
+                pub const m_sSequenceName: usize = 0x8; // CGlobalSymbol
+                pub const m_hSequence: usize = 0x10; // CAnimNetVar<uint32>
             }
             // Parent: None
             // Field count: 0
@@ -8003,7 +8642,7 @@ pub mod cs2_dumper {
             pub mod CNmZeroPoseNode__CDefinition {
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -8013,7 +8652,8 @@ pub mod cs2_dumper {
                 pub const m_bIsOffsetNode: usize = 0x14; // bool
                 pub const m_bIsOffsetRelativeToCharacter: usize = 0x15; // bool
                 pub const m_bWarpTranslation: usize = 0x16; // bool
-                pub const m_samplingMode: usize = 0x17; // CNmRootMotionData::SamplingMode_t
+                pub const m_alignmentMode: usize = 0x17; // CNmOrientationWarpNode::AlignmentMode_t
+                pub const m_samplingMode: usize = 0x18; // CNmRootMotionData::SamplingMode_t
             }
             // Parent: None
             // Field count: 1
@@ -8213,15 +8853,15 @@ pub mod cs2_dumper {
                 pub const m_nFlags: usize = 0x0; // uint32
                 pub const m_flMass: usize = 0x4; // float32
                 pub const m_rnShape: usize = 0x8; // VPhysics2ShapeDef_t
-                pub const m_nCollisionAttributeIndex: usize = 0x80; // uint16
-                pub const m_nReserved: usize = 0x82; // uint16
-                pub const m_flInertiaScale: usize = 0x84; // float32
-                pub const m_flLinearDamping: usize = 0x88; // float32
-                pub const m_flAngularDamping: usize = 0x8C; // float32
-                pub const m_flLinearDrag: usize = 0x90; // float32
-                pub const m_flAngularDrag: usize = 0x94; // float32
-                pub const m_bOverrideMassCenter: usize = 0x98; // bool
-                pub const m_vMassCenterOverride: usize = 0x9C; // Vector
+                pub const m_nCollisionAttributeIndex: usize = 0x70; // uint16
+                pub const m_nReserved: usize = 0x72; // uint16
+                pub const m_flInertiaScale: usize = 0x74; // float32
+                pub const m_flLinearDamping: usize = 0x78; // float32
+                pub const m_flAngularDamping: usize = 0x7C; // float32
+                pub const m_flLinearDrag: usize = 0x80; // float32
+                pub const m_flAngularDrag: usize = 0x84; // float32
+                pub const m_bOverrideMassCenter: usize = 0x88; // bool
+                pub const m_vMassCenterOverride: usize = 0x8C; // Vector
             }
             // Parent: None
             // Field count: 1
@@ -8330,12 +8970,21 @@ pub mod cs2_dumper {
                 pub const m_eventConditionRules: usize = 0x14; // CNmBitFlags
             }
             // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CNmFloatChannelSet_t {
+                pub const m_ID: usize = 0x0; // CGlobalSymbol
+                pub const m_channelIDs: usize = 0x8; // CUtlLeanVector<CGlobalSymbol>
+            }
+            // Parent: None
             // Field count: 1
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmFootEvent {
-                pub const m_phase: usize = 0x20; // NmFootPhase_t
+                pub const m_phase: usize = 0x18; // NmFootPhase_t
             }
             // Parent: None
             // Field count: 8
@@ -8467,6 +9116,14 @@ pub mod cs2_dumper {
                 pub const m_scriptsToRun: usize = 0x30; // CUtlVector<CGlobalSymbol>
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod NetVarConfigIndex {
+                pub const m_index: usize = 0x0; // CAnimNetVar<uint32>
+            }
+            // Parent: None
             // Field count: 5
             //
             // Metadata:
@@ -8497,6 +9154,20 @@ pub mod cs2_dumper {
                 pub const m_flTimingBlend: usize = 0x84; // float32
                 pub const m_bResetChild1: usize = 0x88; // bool
                 pub const m_bResetChild2: usize = 0x89; // bool
+            }
+            // Parent: None
+            // Field count: 7
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod CBlendNodeInstanceData {
+                pub const m_dampedValue: usize = 0x0; // float32
+                pub const m_flCycle: usize = 0x4; // float32
+                pub const m_flCycleZeroTime: usize = 0x8; // float32
+                pub const m_flPlaybackRate: usize = 0xC; // float32
+                pub const m_flBlendValue: usize = 0x10; // CAnimNetVar<float32>
+                pub const m_flDuration: usize = 0x1C; // float32
+                pub const m_resetCount: usize = 0x20; // CAnimNetVar<uint8>
             }
             // Parent: None
             // Field count: 3
@@ -8572,7 +9243,7 @@ pub mod cs2_dumper {
             pub mod CPulse_InstructionDebug {
                 pub const m_nFlowNodeID: usize = 0x0; // PulseDocNodeID_t
                 pub const m_nValueNodeID: usize = 0x4; // PulseDocNodeID_t
-                pub const m_SequencePointName: usize = 0x8; // CGlobalSymbol
+                pub const m_SequencePointName: usize = 0x8; // PulseSymbol_t
             }
             // Parent: None
             // Field count: 1
@@ -8621,13 +9292,14 @@ pub mod cs2_dumper {
             pub mod CNmControlParameterIDNode__CDefinition {
             }
             // Parent: None
-            // Field count: 2
+            // Field count: 3
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod CNmBodyGroupEvent {
+                pub const m_target: usize = 0x18; // CNmEventTargetEntity_t
                 pub const m_groupName: usize = 0x20; // CUtlString
-                pub const m_nGroupValue: usize = 0x28; // int32
+                pub const m_choiceName: usize = 0x28; // CUtlString
             }
             // Parent: None
             // Field count: 5
@@ -8653,7 +9325,7 @@ pub mod cs2_dumper {
                 pub const m_animationLayers: usize = 0xE8; // CUtlVector<MoodAnimationLayer_t>
             }
             // Parent: None
-            // Field count: 13
+            // Field count: 15
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -8671,6 +9343,8 @@ pub mod cs2_dumper {
                 pub const m_bUserSpecifiedMaterialGroup: usize = 0x8E; // bool
                 pub const m_BodygroupOnOtherModels: usize = 0x90; // CUtlString
                 pub const m_MaterialGroupOnOtherModels: usize = 0x98; // CUtlString
+                pub const m_bCollideWithHierarchy: usize = 0xA0; // bool
+                pub const m_bCollideOutsideHierarchy: usize = 0xA1; // bool
             }
             // Parent: None
             // Field count: 1
@@ -8682,6 +9356,9 @@ pub mod cs2_dumper {
             }
             // Parent: None
             // Field count: 0
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub mod CParticleProperty {
             }
         }

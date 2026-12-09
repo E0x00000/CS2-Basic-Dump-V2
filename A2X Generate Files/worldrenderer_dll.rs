@@ -1,12 +1,12 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 #![allow(non_upper_case_globals, non_camel_case_types, non_snake_case, unused)]
 
 pub mod cs2_dumper {
     pub mod schemas {
         // Module: worldrenderer.dll
-        // Class count: 32
+        // Class count: 33
         // Enum count: 3
         pub mod worldrenderer_dll {
             // Alignment: 1
@@ -17,7 +17,7 @@ pub mod cs2_dumper {
                 RTPROXY_INSTANCE_UNIQUE_MESH = 0x1
             }
             // Alignment: 4
-            // Member count: 15
+            // Member count: 17
             #[repr(u32)]
             pub enum ObjectTypeFlags_t {
                 OBJECT_TYPE_NONE = 0x0,
@@ -26,7 +26,6 @@ pub mod cs2_dumper {
                 OBJECT_TYPE_NO_SHADOWS = 0x20,
                 OBJECT_TYPE_WORLDSPACE_TEXURE_BLEND = 0x40,
                 OBJECT_TYPE_DISABLED_IN_LOW_QUALITY = 0x80,
-                OBJECT_TYPE_NO_SUN_SHADOWS = 0x100,
                 OBJECT_TYPE_RENDER_WITH_DYNAMIC = 0x200,
                 OBJECT_TYPE_RENDER_TO_CUBEMAPS = 0x400,
                 OBJECT_TYPE_MODEL_HAS_LODS = 0x800,
@@ -34,7 +33,10 @@ pub mod cs2_dumper {
                 OBJECT_TYPE_PRECOMPUTED_VISMEMBERS = 0x4000,
                 OBJECT_TYPE_STATIC_CUBE_MAP = 0x8000,
                 OBJECT_TYPE_DISABLE_VIS_CULLING = 0x10000,
-                OBJECT_TYPE_BAKED_GEOMETRY = 0x20000
+                OBJECT_TYPE_BAKED_GEOMETRY = 0x20000,
+                OBJECT_TYPE_NEEDS_DYNAMIC_SHADOWS = 0x40000,
+                OBJECT_TYPE_HAS_AGGREGATE_RTPROXY = 0x80000,
+                OBJECT_TYPE_HAS_EMISSIVE_GI = 0x100000
             }
             // Alignment: 1
             // Member count: 4
@@ -47,21 +49,20 @@ pub mod cs2_dumper {
             }
             // Parent: None
             // Field count: 3
-            //
-            // Metadata:
-            // NetworkVarNames: m_pEntity (CEntityIdentity*)
-            // NetworkVarNames: m_CScriptComponent (CScriptComponent::Storage_t)
             pub mod CEntityInstance {
                 pub const m_iszPrivateVScripts: usize = 0x8; // CUtlSymbolLarge
                 pub const m_pEntity: usize = 0x10; // CEntityIdentity*
-                pub const m_CScriptComponent: usize = 0x30; // CScriptComponent*
+                pub const m_CScriptComponent: usize = 0x28; // CScriptComponent*
             }
             // Parent: None
             // Field count: 0
             pub mod CEntityComponent {
             }
-            // Parent: CEntityComponent
+            // Parent: None
             // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub mod CScriptComponent {
                 pub const m_scriptClassName: usize = 0x30; // CUtlSymbolLarge
             }
@@ -69,9 +70,9 @@ pub mod cs2_dumper {
             // Field count: 12
             //
             // Metadata:
-            // NetworkVarNames: m_nameStringableIndex (int32)
+            // MGetKV3ClassDefaults
             pub mod CEntityIdentity {
-                pub const m_nameStringableIndex: usize = 0x14; // int32
+                pub const m_nameStringTableIndex: usize = 0x14; // int32
                 pub const m_name: usize = 0x18; // CUtlSymbolLarge
                 pub const m_designerName: usize = 0x20; // CUtlSymbolLarge
                 pub const m_flags: usize = 0x30; // uint32
@@ -85,17 +86,21 @@ pub mod cs2_dumper {
                 pub const m_pNextByClass: usize = 0x68; // CEntityIdentity*
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 10
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod RTProxyInstanceInfo_t {
                 pub const m_nFlags: usize = 0x0; // RTProxyInstanceFlags_t
                 pub const m_albedoFormat: usize = 0x1; // VertexAlbedoFormat_t
-                pub const m_nBLASCount: usize = 0x2; // uint16
-                pub const m_nBLASIndex: usize = 0x4; // uint32
-                pub const m_nVertexAlbedoByteOffset: usize = 0x8; // uint32
-                pub const m_mWorldFromLocal: usize = 0xC; // matrix3x4_t
+                pub const m_emissiveFormat: usize = 0x2; // VertexAlbedoFormat_t
+                pub const m_nBLASCount: usize = 0x4; // uint16
+                pub const m_nBLASIndex: usize = 0x8; // uint32
+                pub const m_nVertexAlbedoByteOffset: usize = 0xC; // uint32
+                pub const m_nVertexEmissiveByteOffset: usize = 0x10; // uint32
+                pub const m_fEmissiveFactor: usize = 0x14; // float32
+                pub const m_mWorldFromLocal: usize = 0x18; // matrix3x4_t
+                pub const m_vTintColorSRGB: usize = 0x48; // Color
             }
             // Parent: None
             // Field count: 1
@@ -106,7 +111,7 @@ pub mod cs2_dumper {
                 pub const m_BufferData: usize = 0x0; // CUtlBinaryBlock
             }
             // Parent: None
-            // Field count: 14
+            // Field count: 15
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -123,8 +128,9 @@ pub mod cs2_dumper {
                 pub const m_nLODOverride: usize = 0x6A; // int16
                 pub const m_nCubeMapPrecomputedHandshake: usize = 0x6C; // int32
                 pub const m_nLightProbeVolumePrecomputedHandshake: usize = 0x70; // int32
-                pub const m_renderableModel: usize = 0x78; // CStrongHandle<InfoForResourceTypeCModel>
-                pub const m_renderable: usize = 0x80; // CStrongHandle<InfoForResourceTypeCRenderMesh>
+                pub const m_flEmissiveLightingBoost: usize = 0x74; // float32
+                pub const m_renderableModel: usize = 0x80; // CStrongHandle<InfoForResourceTypeCModel>
+                pub const m_renderable: usize = 0x88; // CStrongHandle<InfoForResourceTypeCRenderMesh>
             }
             // Parent: None
             // Field count: 3
@@ -158,7 +164,7 @@ pub mod cs2_dumper {
                 pub const m_BoundsWs: usize = 0x8; // AABB_t
             }
             // Parent: None
-            // Field count: 10
+            // Field count: 11
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -168,6 +174,7 @@ pub mod cs2_dumper {
                 pub const m_nLayer: usize = 0x8; // int16
                 pub const m_instanceStream: usize = 0xA; // int16
                 pub const m_vertexAlbedoStream: usize = 0xC; // int16
+                pub const m_vertexEmissiveStream: usize = 0xE; // int16
                 pub const m_aggregateMeshes: usize = 0x10; // CUtlVector<AggregateMeshInfo_t>
                 pub const m_lodSetups: usize = 0x28; // CUtlVector<AggregateLODSetup_t>
                 pub const m_visClusterMembership: usize = 0x40; // CUtlVector<uint16>
@@ -175,18 +182,15 @@ pub mod cs2_dumper {
                 pub const m_renderableModel: usize = 0x70; // CStrongHandle<InfoForResourceTypeCModel>
             }
             // Parent: None
-            // Field count: 7
+            // Field count: 4
             //
             // Metadata:
             // MGetKV3ClassDefaults
             pub mod NodeData_t {
-                pub const m_nParent: usize = 0x0; // int32
-                pub const m_vOrigin: usize = 0x4; // Vector
-                pub const m_vMinBounds: usize = 0x10; // Vector
-                pub const m_vMaxBounds: usize = 0x1C; // Vector
-                pub const m_flMinimumDistance: usize = 0x28; // float32
-                pub const m_ChildNodeIndices: usize = 0x30; // CUtlVector<int32>
-                pub const m_worldNodePrefix: usize = 0x48; // CUtlString
+                pub const m_vOrigin: usize = 0x0; // Vector
+                pub const m_vMinBounds: usize = 0xC; // Vector
+                pub const m_vMaxBounds: usize = 0x18; // Vector
+                pub const m_worldNodePrefix: usize = 0x28; // CUtlString
             }
             // Parent: None
             // Field count: 0
@@ -216,6 +220,14 @@ pub mod cs2_dumper {
                 pub const m_boundLs: usize = 0x14; // AABB_t
                 pub const m_vVertexOriginLs: usize = 0x2C; // Vector
                 pub const m_vVertexExtentLs: usize = 0x38; // Vector
+            }
+            // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub mod AggregateVertexEmissiveStreamOnDiskData_t {
+                pub const m_BufferData: usize = 0x0; // CUtlBinaryBlock
             }
             // Parent: None
             // Field count: 11
@@ -259,7 +271,7 @@ pub mod cs2_dumper {
                 pub const m_entityKeyValues: usize = 0x28; // CUtlLeanVector<EntityKeyValueData_t>
             }
             // Parent: None
-            // Field count: 15
+            // Field count: 16
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -274,11 +286,12 @@ pub mod cs2_dumper {
                 pub const m_extraVertexStreams: usize = 0xA8; // CUtlVector<WorldNodeOnDiskBufferData_t>
                 pub const m_aggregateInstanceStreams: usize = 0xC0; // CUtlVector<AggregateInstanceStreamOnDiskData_t>
                 pub const m_vertexAlbedoStreams: usize = 0xD8; // CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t>
-                pub const m_layerNames: usize = 0xF0; // CUtlVector<CUtlString>
-                pub const m_sceneObjectLayerIndices: usize = 0x108; // CUtlVector<uint8>
-                pub const m_grassFileName: usize = 0x120; // CUtlString
-                pub const m_nodeLightingInfo: usize = 0x128; // BakedLightingInfo_t
-                pub const m_bHasBakedGeometryFlag: usize = 0x170; // bool
+                pub const m_vertexEmissiveStreams: usize = 0xF0; // CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t>
+                pub const m_layerNames: usize = 0x108; // CUtlVector<CUtlString>
+                pub const m_sceneObjectLayerIndices: usize = 0x120; // CUtlVector<uint8>
+                pub const m_grassFileName: usize = 0x138; // CUtlString
+                pub const m_nodeLightingInfo: usize = 0x140; // BakedLightingInfo_t
+                pub const m_bHasBakedGeometryFlag: usize = 0x188; // bool
             }
             // Parent: None
             // Field count: 1
@@ -304,7 +317,7 @@ pub mod cs2_dumper {
                 pub const m_paramMap: usize = 0x30; // KeyValues3
             }
             // Parent: None
-            // Field count: 11
+            // Field count: 12
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -315,9 +328,10 @@ pub mod cs2_dumper {
                 pub const m_bHasLightmaps: usize = 0x10; // bool
                 pub const m_bBakedShadowsGamma20: usize = 0x11; // bool
                 pub const m_bCompressionEnabled: usize = 0x12; // bool
-                pub const m_bSHLightmaps: usize = 0x13; // bool
-                pub const m_nChartPackIterations: usize = 0x14; // uint8
-                pub const m_nVradQuality: usize = 0x15; // uint8
+                pub const m_nLPVEncoding: usize = 0x13; // int8
+                pub const m_nLightmapEncoding: usize = 0x14; // int8
+                pub const m_nChartPackIterations: usize = 0x15; // uint8
+                pub const m_nVradQuality: usize = 0x16; // uint8
                 pub const m_lightMaps: usize = 0x18; // CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>
                 pub const m_bakedShadows: usize = 0x30; // CUtlVector<BakedLightingInfo_t::BakedShadowAssignment_t>
             }
@@ -349,7 +363,7 @@ pub mod cs2_dumper {
                 pub const m_pData: usize = 0x20; // CUtlVector<uint8>
             }
             // Parent: None
-            // Field count: 12
+            // Field count: 14
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -365,7 +379,9 @@ pub mod cs2_dumper {
                 pub const m_nLightProbeVolumePrecomputedHandshake: usize = 0x14; // int32
                 pub const m_nInstanceStreamOffset: usize = 0x18; // uint32
                 pub const m_nVertexAlbedoStreamOffset: usize = 0x1C; // uint32
-                pub const m_instanceStreams: usize = 0x20; // AggregateInstanceStream_t
+                pub const m_nVertexEmissiveStreamOffset: usize = 0x20; // uint32
+                pub const m_instanceStreams: usize = 0x24; // AggregateInstanceStream_t
+                pub const m_fEmissiveFactor: usize = 0x28; // float32
             }
             // Parent: None
             // Field count: 4
@@ -400,7 +416,7 @@ pub mod cs2_dumper {
                 pub const m_vLinearTintColor: usize = 0x18; // Vector
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 7
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -411,6 +427,7 @@ pub mod cs2_dumper {
                 pub const m_VBData: usize = 0x38; // CUtlBinaryBlock
                 pub const m_IBData: usize = 0x48; // CUtlBinaryBlock
                 pub const m_InstanceAlbedoData: usize = 0x58; // CUtlBinaryBlock
+                pub const m_InstanceEmissiveData: usize = 0x68; // CUtlBinaryBlock
             }
             // Parent: None
             // Field count: 2

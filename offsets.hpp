@@ -3,6 +3,11 @@ inline struct CPulseCell_WaitForCursorsWithTagOffsets {
 	DWORD m_nDesiredKillPriority;
 } CPulseCell_WaitForCursorsWithTag;
 
+inline struct CPulseCell_RaceCursorsOffsets {
+	DWORD m_Outflows;
+	DWORD m_OnFinished;
+} CPulseCell_RaceCursors;
+
 inline struct CPulseCell_BaseOffsets {
 	DWORD m_nEditorNodeID;
 } CPulseCell_Base;
@@ -32,6 +37,7 @@ inline struct CPulseGraphDefOffsets {
 	DWORD m_Chunks;
 	DWORD m_Cells;
 	DWORD m_Vars;
+	DWORD m_TempVarBanks;
 	DWORD m_PublicOutputs;
 	DWORD m_InvokeBindings;
 	DWORD m_CallInfos;
@@ -45,7 +51,6 @@ inline struct CPulseCell_FireCursorsOffsets {
 	DWORD m_Outflows;
 	DWORD m_bWaitForChildOutflows;
 	DWORD m_OnFinished;
-	DWORD m_OnCanceled;
 } CPulseCell_FireCursors;
 
 inline struct CPulseCell_Timeline__TimelineEvent_tOffsets {
@@ -126,15 +131,10 @@ inline struct CPulseCell_BaseLerp__CursorState_tOffsets {
 	DWORD m_EndTime;
 } CPulseCell_BaseLerp__CursorState_t;
 
-inline struct CPulseCell_WaitForCursorsWithTagBase__CursorState_tOffsets {
-	DWORD m_TagName;
-} CPulseCell_WaitForCursorsWithTagBase__CursorState_t;
-
 inline struct CPulseCell_TimelineOffsets {
 	DWORD m_TimelineEvents;
 	DWORD m_bWaitForChildOutflows;
 	DWORD m_OnFinished;
-	DWORD m_OnCanceled;
 } CPulseCell_Timeline;
 
 inline struct CPulseCell_Inflow_EntOutputHandlerOffsets {
@@ -150,6 +150,11 @@ inline struct CPulseCell_Outflow_CycleOrdered__InstanceState_tOffsets {
 inline struct CPulseCell_LimitCount__InstanceState_tOffsets {
 	DWORD m_nCurrentCount;
 } CPulseCell_LimitCount__InstanceState_t;
+
+inline struct CPulseCell_BaseYieldingInflowOffsets {
+	DWORD m_BaseFlow_OnAfterCancel;
+	DWORD m_BaseFlow_WhileActive;
+} CPulseCell_BaseYieldingInflow;
 
 inline struct PulseNodeDynamicOutflows_tOffsets {
 	DWORD m_Outflows;
@@ -184,13 +189,12 @@ inline struct CPulseCell_Inflow_MethodOffsets {
 	DWORD m_MethodName;
 	DWORD m_Description;
 	DWORD m_bIsPublic;
-	DWORD m_ReturnType;
 	DWORD m_Args;
+	DWORD m_ReturnValues;
 } CPulseCell_Inflow_Method;
 
 inline struct CPulseCell_BooleanSwitchStateOffsets {
 	DWORD m_Condition;
-	DWORD m_SubGraph;
 	DWORD m_WhenTrue;
 	DWORD m_WhenFalse;
 } CPulseCell_BooleanSwitchState;
@@ -218,6 +222,20 @@ inline struct CPulse_BlackboardReferenceOffsets {
 	DWORD m_NodeName;
 } CPulse_BlackboardReference;
 
+inline struct CAnimationLayerOffsets {
+	DWORD m_hSequence;
+	DWORD m_flPrevCycle;
+	DWORD m_flCycle;
+	DWORD m_flWeight;
+	DWORD m_nOrder;
+	DWORD m_bLooping;
+	DWORD m_nFlags;
+	DWORD m_bSequenceFinished;
+	DWORD m_flKillRate;
+	DWORD m_flKillDelay;
+	DWORD m_nPriority;
+} CAnimationLayer;
+
 inline struct CPulse_CallInfoOffsets {
 	DWORD m_PortName;
 	DWORD m_nEditorNodeID;
@@ -225,6 +243,8 @@ inline struct CPulse_CallInfoOffsets {
 	DWORD m_CallMethodID;
 	DWORD m_nSrcChunk;
 	DWORD m_nSrcInstruction;
+	DWORD m_nBreakDestChunk;
+	DWORD m_nBreakDestInstruction;
 } CPulse_CallInfo;
 
 inline struct CPulseCell_InlineNodeSkipSelectorOffsets {
@@ -240,17 +260,11 @@ inline struct CPulseCell_LimitCountOffsets {
 
 inline struct CPulseCell_Step_CallExternalMethodOffsets {
 	DWORD m_MethodName;
-	DWORD m_GameBlackboard;
+	DWORD m_nBlackboardIndex;
 	DWORD m_ExpectedArgs;
 	DWORD m_nAsyncCallMode;
 	DWORD m_OnFinished;
 } CPulseCell_Step_CallExternalMethod;
-
-inline struct PulseObservableBoolExpression_tOffsets {
-	DWORD m_EvaluateConnection;
-	DWORD m_DependentObservableVars;
-	DWORD m_DependentObservableBlackboardReferences;
-} PulseObservableBoolExpression_t;
 
 inline struct CPulseCell_LimitCount__Criteria_tOffsets {
 	DWORD m_bLimitCountPasses;
@@ -316,6 +330,21 @@ inline struct CParticleModelInputOffsets {
 	DWORD m_nControlPoint;
 } CParticleModelInput;
 
+inline struct CNmFootIKTaskOffsets {
+	DWORD m_nLeftEffectorBoneIdx;
+	DWORD m_nRightEffectorBoneIdx;
+	DWORD m_leftTargetTransform;
+	DWORD m_rightTargetTransform;
+	DWORD m_nLeftTargetBoneIdx;
+	DWORD m_nRightTargetBoneIdx;
+	DWORD m_leftTarget;
+	DWORD m_rightTarget;
+	DWORD m_blendMode;
+	DWORD m_flBlendWeight;
+	DWORD m_bIsTargetInWorldSpace;
+	DWORD m_bIsRunningFromDeserializedData;
+} CNmFootIKTask;
+
 inline struct CIntAnimParameterOffsets {
 	DWORD m_defaultValue;
 	DWORD m_minValue;
@@ -327,6 +356,21 @@ inline struct CNmParameterizedBlendNode__CDefinitionOffsets {
 	DWORD m_nInputParameterValueNodeIdx;
 	DWORD m_bAllowLooping;
 } CNmParameterizedBlendNode__CDefinition;
+
+inline struct PerTickSettings_tOffsets {
+	DWORD m_startingLocalToWorld;
+	DWORD m_prevLocalToWorld;
+	DWORD m_finalLocalToWorld;
+	DWORD m_rootMotion;
+	DWORD m_updateID;
+	DWORD m_flLastTimeStep;
+	DWORD m_flPrevAnimTime;
+	DWORD m_flNextAnimTime;
+	DWORD m_bAwaken;
+	DWORD m_bTeleported;
+	DWORD m_bIsClient;
+	DWORD m_bIsPredicted;
+} PerTickSettings_t;
 
 inline struct CNmFrameSnapEventOffsets {
 	DWORD m_frameSnapMode;
@@ -380,6 +424,13 @@ inline struct CNmTransitionEventConditionNode__CDefinitionOffsets {
 	DWORD m_ruleCondition;
 } CNmTransitionEventConditionNode__CDefinition;
 
+inline struct CStateNodeInstanceDataOffsets {
+	DWORD m_stateWeights;
+	DWORD m_vTransitionVelocityDeltaWS;
+	DWORD m_currentStateStartTime;
+	DWORD m_resetCount;
+} CStateNodeInstanceData;
+
 inline struct CMotionGraphConfigOffsets {
 	DWORD m_paramValues;
 	DWORD m_flDuration;
@@ -416,9 +467,9 @@ inline struct AnimationDecodeDebugDumpElement_tOffsets {
 	DWORD m_decodedAnims;
 } AnimationDecodeDebugDumpElement_t;
 
-inline struct MovementGaitId_tOffsets {
-	DWORD m_sId;
-} MovementGaitId_t;
+inline struct CChoreoInstanceDataOffsets {
+	DWORD m_AnimOverlay;
+} CChoreoInstanceData;
 
 inline struct PulseRuntimeVarIndex_tOffsets {
 	DWORD m_Value;
@@ -450,6 +501,13 @@ inline struct CSequenceUpdateNodeOffsets {
 	DWORD m_tags;
 } CSequenceUpdateNode;
 
+inline struct CStateMachineInstanceDataOffsets {
+	DWORD m_flTimeInState;
+	DWORD m_currentTransitionIndex;
+	DWORD m_prevStateIndex;
+	DWORD m_scheduledTransitionIndex;
+} CStateMachineInstanceData;
+
 inline struct CNmPassthroughNode__CDefinitionOffsets {
 	DWORD m_nChildNodeIdx;
 } CNmPassthroughNode__CDefinition;
@@ -477,6 +535,10 @@ inline struct CAimCameraUpdateNodeOffsets {
 inline struct PulseRuntimeDomainValueIndex_tOffsets {
 	DWORD m_Value;
 } PulseRuntimeDomainValueIndex_t;
+
+inline struct LookDataOffsets {
+	DWORD m_vLookTarget;
+} LookData;
 
 inline struct CSeqSeqDescFlagOffsets {
 	DWORD m_bLooping;
@@ -518,11 +580,19 @@ inline struct CPulse_ChunkOffsets {
 	DWORD m_Instructions;
 	DWORD m_Registers;
 	DWORD m_InstructionDebugInfos;
+	DWORD m_nTempVarBank;
 } CPulse_Chunk;
 
 inline struct CStanceScaleUpdateNodeOffsets {
 	DWORD m_hParam;
 } CStanceScaleUpdateNode;
+
+inline struct CPulseBreakpointLocationOffsets {
+	DWORD m_NodeID;
+	DWORD m_SequencePoint;
+	DWORD m_PortName;
+	DWORD m_bDeferBreak;
+} CPulseBreakpointLocation;
 
 inline struct PulseRuntimeInvokeIndex_tOffsets {
 	DWORD m_Value;
@@ -635,10 +705,31 @@ inline struct PhysShapeMarkup_tOffsets {
 	DWORD m_sHitGroup;
 } PhysShapeMarkup_t;
 
+inline struct CBlend2DInstanceDataOffsets {
+	DWORD m_dampedValue;
+	DWORD m_flCycle;
+	DWORD m_flPrevCycle;
+} CBlend2DInstanceData;
+
 inline struct LookAtBone_tOffsets {
 	DWORD m_index;
 	DWORD m_weight;
 } LookAtBone_t;
+
+inline struct CDirectPlaybackInstanceDataOffsets {
+	DWORD m_vTargetPosition;
+	DWORD m_flTargetFacing;
+	DWORD m_flInterpEndTime;
+	DWORD m_weights;
+	DWORD m_sequences;
+	DWORD m_currentSequenceIndex;
+	DWORD m_currentSequenceData;
+	DWORD m_flFadeInTime;
+	DWORD m_flFadeOutTime;
+	DWORD m_flForcedCycle;
+	DWORD m_bResetPending;
+	DWORD m_SequenceCycleZeroTime;
+} CDirectPlaybackInstanceData;
 
 inline struct CNmTransitionNode__CDefinitionOffsets {
 	DWORD m_nTargetStateNodeIdx;
@@ -666,6 +757,10 @@ inline struct CNmFloatEaseNode__CDefinitionOffsets {
 	DWORD m_bUseStartValue;
 } CNmFloatEaseNode__CDefinition;
 
+inline struct CAnimationGraphInstanceOffsets {
+	DWORD m_bTagDispatchDirty;
+} CAnimationGraphInstance;
+
 inline struct CAnimEncodeDifferenceOffsets {
 	DWORD m_boneArray;
 	DWORD m_morphArray;
@@ -682,6 +777,11 @@ inline struct CNmTargetOffsetNode__CDefinitionOffsets {
 	DWORD m_rotationOffset;
 	DWORD m_translationOffset;
 } CNmTargetOffsetNode__CDefinition;
+
+inline struct MotionMatchingInstanceDataOffsets {
+	DWORD m_currentSelection;
+	DWORD m_previousSelection;
+} MotionMatchingInstanceData;
 
 inline struct CMotionGraphUpdateNodeOffsets {
 	DWORD m_pMotionGraph;
@@ -761,13 +861,15 @@ inline struct CSingleFrameUpdateNodeOffsets {
 } CSingleFrameUpdateNode;
 
 inline struct CNmChainLookatNode__CDefinitionOffsets {
-	DWORD m_chainEndBoneID;
+	DWORD m_endEffectorBoneID;
+	DWORD m_endEffectorForwardAxis;
+	DWORD m_endEffectorOffset;
 	DWORD m_nLookatTargetNodeIdx;
 	DWORD m_nEnabledNodeIdx;
 	DWORD m_flBlendTimeSeconds;
+	DWORD m_chainWeights;
 	DWORD m_nChainLength;
 	DWORD m_bIsTargetInWorldSpace;
-	DWORD m_chainForwardDir;
 } CNmChainLookatNode__CDefinition;
 
 inline struct CNmFollowBoneNode__CDefinitionOffsets {
@@ -776,6 +878,27 @@ inline struct CNmFollowBoneNode__CDefinitionOffsets {
 	DWORD m_nEnabledNodeIdx;
 	DWORD m_mode;
 } CNmFollowBoneNode__CDefinition;
+
+inline struct MovementDataOffsets {
+	DWORD m_goalWayPointPos;
+	DWORD m_vMoveDir;
+	DWORD m_vAcceleration;
+	DWORD m_flCurrentMoveSpeed;
+	DWORD m_flTargetMoveSpeed;
+	DWORD m_flGoalDistance;
+	DWORD m_flBoundaryRadius;
+	DWORD m_bGoalChanged;
+	DWORD m_bHasPath;
+	DWORD m_flFacingHeading;
+	DWORD m_vManualFacingDirection;
+	DWORD m_vManualFacingTarget;
+	DWORD m_nFacingMode;
+	DWORD m_bForceFacing;
+	DWORD m_nActiveMotorIndex;
+	DWORD m_bOnGround;
+	DWORD m_vFacingPosition;
+	DWORD m_vPrevFacingPosition;
+} MovementData;
 
 inline struct CRemapValueComponentUpdaterOffsets {
 	DWORD m_items;
@@ -843,6 +966,7 @@ inline struct PulseGraphExecutionHistoryCursorDesc_tOffsets {
 	DWORD nRetiredAtNodeID;
 	DWORD flLastReferenced;
 	DWORD nLastValidEntryIdx;
+	DWORD bWasAnObservableComputation;
 } PulseGraphExecutionHistoryCursorDesc_t;
 
 inline struct CNmVirtualParameterFloatNode__CDefinitionOffsets {
@@ -918,6 +1042,10 @@ inline struct CTimeRemainingMetricEvaluatorOffsets {
 	DWORD m_flMinTimeRemaining;
 } CTimeRemainingMetricEvaluator;
 
+inline struct PulseRuntimeTempVarIndex_tOffsets {
+	DWORD m_Value;
+} PulseRuntimeTempVarIndex_t;
+
 inline struct CModelConfigElementOffsets {
 	DWORD m_ElementName;
 	DWORD m_NestedElements;
@@ -958,6 +1086,7 @@ inline struct AnimComponentIDOffsets {
 inline struct VPhysXAggregateData_tOffsets {
 	DWORD m_nFlags;
 	DWORD m_nRefCounter;
+	DWORD m_bCompoundsPacked;
 	DWORD m_bonesHash;
 	DWORD m_boneNames;
 	DWORD m_indexNames;
@@ -978,6 +1107,7 @@ inline struct VPhysXAggregateData_tOffsets {
 inline struct CNmGraphDefinitionOffsets {
 	DWORD m_variationID;
 	DWORD m_skeleton;
+	DWORD m_supportedSecondarySkeletons;
 	DWORD m_pUserData;
 	DWORD m_persistentNodeIndices;
 	DWORD m_nRootNodeIdx;
@@ -1073,6 +1203,16 @@ inline struct CActionComponentUpdaterOffsets {
 	DWORD m_actions;
 } CActionComponentUpdater;
 
+inline struct CDirectionalBlendInstanceDataOffsets {
+	DWORD m_dampedValue;
+	DWORD m_flCycle;
+	DWORD m_flPrevCycle;
+	DWORD m_flPlaybackRate;
+	DWORD m_flCycleZeroTime;
+	DWORD m_resetCycleValue;
+	DWORD m_resetCount;
+} CDirectionalBlendInstanceData;
+
 inline struct CDampedPathAnimMotorUpdaterOffsets {
 	DWORD m_flAnticipationTime;
 	DWORD m_flMinSpeedScale;
@@ -1100,13 +1240,27 @@ inline struct CModelConfigElement_SetMaterialGroupOnAttachedModelsOffsets {
 	DWORD m_MaterialGroupName;
 } CModelConfigElement_SetMaterialGroupOnAttachedModels;
 
+inline struct CNmFloatChannelDataOffsets {
+	DWORD m_skeleton;
+	DWORD m_setID;
+	DWORD m_channelSettings;
+	DWORD m_compressedData;
+	DWORD m_compressedOffsets;
+} CNmFloatChannelData;
+
 inline struct CNmEntityAttributeEventBaseOffsets {
+	DWORD m_target;
 	DWORD m_attributeName;
 } CNmEntityAttributeEventBase;
 
 inline struct CNmVirtualParameterBoneMaskNode__CDefinitionOffsets {
 	DWORD m_nChildNodeIdx;
 } CNmVirtualParameterBoneMaskNode__CDefinition;
+
+inline struct SequenceDataOffsets {
+	DWORD m_hSequence;
+	DWORD m_cycle;
+} SequenceData;
 
 inline struct CPathHelperUpdateNodeOffsets {
 	DWORD m_flStoppingRadius;
@@ -1169,9 +1323,11 @@ inline struct CMaterialDrawDescriptorOffsets {
 	DWORD m_nNumMeshlets;
 	DWORD m_nFirstMeshlet;
 	DWORD m_nAppliedIndexOffset;
+	DWORD m_nEmissivePrimitiveCount;
 	DWORD m_nDepthVertexBufferIndex;
 	DWORD m_nMeshletPackedIVBIndex;
 	DWORD m_rigidMeshParts;
+	DWORD m_rootBvhNodes;
 	DWORD m_nPrimitiveType;
 	DWORD m_nBaseVertex;
 	DWORD m_nVertexCount;
@@ -1189,15 +1345,29 @@ inline struct CNmSkeletonOffsets {
 	DWORD m_parentSpaceReferencePose;
 	DWORD m_modelSpaceReferencePose;
 	DWORD m_numBonesToSampleAtLowLOD;
+	DWORD m_bIsPropSkeleton;
 	DWORD m_maskDefinitions;
 	DWORD m_secondarySkeletons;
-	DWORD m_bIsPropSkeleton;
+	DWORD m_floatChannelSets;
+	DWORD m_contactConfigs;
+	DWORD m_gameplayRelevantBoneIndices;
+	DWORD m_nSpecialDependencyHash;
 } CNmSkeleton;
 
 inline struct CStepsRemainingMetricEvaluatorOffsets {
 	DWORD m_footIndices;
 	DWORD m_flMinStepsRemaining;
 } CStepsRemainingMetricEvaluator;
+
+inline struct CNmClothEventOffsets {
+	DWORD m_type;
+	DWORD m_flStiffness;
+	DWORD m_flSpeedIn;
+	DWORD m_flSpeedOut;
+	DWORD m_flLengthSeconds;
+	DWORD m_vertexSetName;
+	DWORD m_effectName;
+} CNmClothEvent;
 
 inline struct CBodyGroupSettingOffsets {
 	DWORD m_BodyGroupName;
@@ -1325,7 +1495,6 @@ inline struct CNmEventOffsets {
 	DWORD m_flStartTime;
 	DWORD m_flDuration;
 	DWORD m_syncID;
-	DWORD m_bClientOnly;
 } CNmEvent;
 
 inline struct NmCompressionSettings_t__QuantizationRange_tOffsets {
@@ -1361,6 +1530,10 @@ inline struct CMotionDataSetOffsets {
 	DWORD m_groups;
 	DWORD m_nDimensionCount;
 } CMotionDataSet;
+
+inline struct ParticleAttributeIndex_tOffsets {
+	DWORD m_Value;
+} ParticleAttributeIndex_t;
 
 inline struct CProductQuantizerOffsets {
 	DWORD m_subQuantizers;
@@ -1439,6 +1612,12 @@ inline struct BlendItem_tOffsets {
 	DWORD m_bUseCustomDuration;
 } BlendItem_t;
 
+inline struct DampedPathMotorInstanceData_tOffsets {
+	DWORD m_vVelocity;
+	DWORD m_vAcceleration;
+	DWORD m_bStopping;
+} DampedPathMotorInstanceData_t;
+
 inline struct CNmIsExternalGraphSlotFilledNode__CDefinitionOffsets {
 	DWORD m_nExternalGraphNodeIdx;
 } CNmIsExternalGraphSlotFilledNode__CDefinition;
@@ -1481,16 +1660,17 @@ inline struct CNewParticleEffectOffsets {
 
 inline struct CNmClipNode__CDefinitionOffsets {
 	DWORD m_nPlayInReverseValueNodeIdx;
-	DWORD m_nResetTimeValueNodeIdx;
 	DWORD m_bSampleRootMotion;
 	DWORD m_bAllowLooping;
 	DWORD m_nDataSlotIdx;
+	DWORD m_nResetTimeValueNodeIdx;
 	DWORD m_graphEvents;
 	DWORD m_flSpeedMultiplier;
 	DWORD m_nStartSyncEventOffset;
 } CNmClipNode__CDefinition;
 
 inline struct CNmMaterialAttributeEventOffsets {
+	DWORD m_target;
 	DWORD m_attributeName;
 	DWORD m_attributeNameToken;
 	DWORD m_x;
@@ -1498,6 +1678,11 @@ inline struct CNmMaterialAttributeEventOffsets {
 	DWORD m_z;
 	DWORD m_w;
 } CNmMaterialAttributeEvent;
+
+inline struct TagStatusOffsets {
+	DWORD m_TagStatus;
+	DWORD m_flTagStartAnimTime;
+} TagStatus;
 
 inline struct CNmBlend1DNode__CDefinitionOffsets {
 	DWORD m_parameterization;
@@ -1565,6 +1750,10 @@ inline struct CAnimUserOffsets {
 	DWORD m_name;
 	DWORD m_nType;
 } CAnimUser;
+
+inline struct CPulse_TempVarBankDefinitionOffsets {
+	DWORD m_TempVars;
+} CPulse_TempVarBankDefinition;
 
 inline struct CRagdollComponentUpdaterOffsets {
 	DWORD m_ragdollNodePaths;
@@ -1718,6 +1907,10 @@ inline struct CTargetSelectorUpdateNodeOffsets {
 	DWORD m_flPhaseMatchingMaxRootMotionSkip;
 } CTargetSelectorUpdateNode;
 
+inline struct SlopeDataOffsets {
+	DWORD m_vSlopeNormal;
+} SlopeData;
+
 inline struct CHitBoxSetListOffsets {
 	DWORD m_HitBoxSets;
 } CHitBoxSetList;
@@ -1750,6 +1943,10 @@ inline struct CNmStateCompletedConditionNode__CDefinitionOffsets {
 	DWORD m_nTransitionDurationOverrideNodeIdx;
 	DWORD m_flTransitionDurationSeconds;
 } CNmStateCompletedConditionNode__CDefinition;
+
+inline struct CNmCameraFOVEventOffsets {
+	DWORD m_curve;
+} CNmCameraFOVEvent;
 
 inline struct CNmTargetWarpEventOffsets {
 	DWORD m_rule;
@@ -1804,6 +2001,17 @@ inline struct CPulse_PublicOutputOffsets {
 	DWORD m_Args;
 } CPulse_PublicOutput;
 
+inline struct CChoiceInstanceDataOffsets {
+	DWORD m_currentChoice;
+	DWORD m_previousChoice;
+	DWORD m_flClipStartTime;
+	DWORD m_choicePreviousCycle;
+} CChoiceInstanceData;
+
+inline struct CNmCameraDOFEventOffsets {
+	DWORD m_curve;
+} CNmCameraDOFEvent;
+
 inline struct AnimationSnapshotBase_tOffsets {
 	DWORD m_flRealTime;
 	DWORD m_rootToWorld;
@@ -1815,14 +2023,6 @@ inline struct AnimationSnapshotBase_tOffsets {
 	DWORD m_bHasDecodeDump;
 	DWORD m_DecodeDump;
 } AnimationSnapshotBase_t;
-
-inline struct CNmIKEffectorOffsets {
-	DWORD m_nBodyIndex;
-	DWORD m_bEnabled;
-	DWORD m_vTargetPosition;
-	DWORD m_qTargetOrientation;
-	DWORD m_flWeight;
-} CNmIKEffector;
 
 inline struct CEmitTagActionUpdaterOffsets {
 	DWORD m_nTagIndex;
@@ -1869,25 +2069,11 @@ inline struct CNmIDToFloatNode__CDefinitionOffsets {
 	DWORD m_values;
 } CNmIDToFloatNode__CDefinition;
 
-inline struct CCompressorGroupOffsets {
-	DWORD m_nTotalElementCount;
-	DWORD m_szChannelClass;
-	DWORD m_szVariableName;
-	DWORD m_nType;
-	DWORD m_nFlags;
-	DWORD m_szGrouping;
-	DWORD m_nCompressorIndex;
-	DWORD m_szElementNames;
-	DWORD m_nElementUniqueID;
-	DWORD m_nElementMask;
-	DWORD m_vectorCompressor;
-	DWORD m_quaternionCompressor;
-	DWORD m_intCompressor;
-	DWORD m_boolCompressor;
-	DWORD m_colorCompressor;
-	DWORD m_vector2DCompressor;
-	DWORD m_vector4DCompressor;
-} CCompressorGroup;
+inline struct PlayerInputMotorInstanceData_tOffsets {
+	DWORD m_vInputVectorWS;
+	DWORD m_vVelocityWS;
+	DWORD m_vAccelerationWS;
+} PlayerInputMotorInstanceData_t;
 
 inline struct CSelectorUpdateNodeOffsets {
 	DWORD m_children;
@@ -2028,20 +2214,6 @@ inline struct CJumpHelperUpdateNodeOffsets {
 	DWORD m_bScaleSpeed;
 } CJumpHelperUpdateNode;
 
-inline struct CNmChainLookatTaskOffsets {
-	DWORD m_nChainEndBoneIdx;
-	DWORD m_nNumBonesInChain;
-	DWORD m_chainForwardDir;
-	DWORD m_flBlendWeight;
-	DWORD m_flHorizontalAngleLimitDegrees;
-	DWORD m_flVerticalAngleLimitDegrees;
-	DWORD m_lookatTarget;
-	DWORD m_bIsTargetInWorldSpace;
-	DWORD m_bIsRunningFromDeserializedData;
-	DWORD m_flHorizontalAngleDegrees;
-	DWORD m_flVerticalAngleDegrees;
-} CNmChainLookatTask;
-
 inline struct FootLockPoseOpFixedSettingsOffsets {
 	DWORD m_footInfo;
 	DWORD m_hipDampingSettings;
@@ -2071,6 +2243,13 @@ inline struct CWarpSectionAnimTagOffsets {
 	DWORD m_bWarpPosition;
 	DWORD m_bWarpOrientation;
 } CWarpSectionAnimTag;
+
+inline struct SelectorInstanceData_tOffsets {
+	DWORD m_weights;
+	DWORD m_currentIndexStartTime;
+	DWORD m_currentIndex;
+	DWORD m_previousIndex;
+} SelectorInstanceData_t;
 
 inline struct CModelConfigElement_RandomColorOffsets {
 	DWORD m_Gradient;
@@ -2123,6 +2302,7 @@ inline struct CAnimDataChannelDescOffsets {
 inline struct CNmParticleEventOffsets {
 	DWORD m_relevance;
 	DWORD m_type;
+	DWORD m_target;
 	DWORD m_hParticleSystem;
 	DWORD m_tags;
 	DWORD m_bStopImmediately;
@@ -2135,6 +2315,14 @@ inline struct CNmParticleEventOffsets {
 	DWORD m_config;
 	DWORD m_effectForConfig;
 } CNmParticleEvent;
+
+inline struct MotionSelectionOffsets {
+	DWORD m_nConfigIndex;
+	DWORD m_flCycleZeroTime;
+	DWORD m_flPlaybackSpeed;
+	DWORD m_flStartTime;
+	DWORD m_nSample;
+} MotionSelection;
 
 inline struct CMorphRectDataOffsets {
 	DWORD m_nXLeftDst;
@@ -2172,6 +2360,13 @@ inline struct CParticleVariableRefOffsets {
 	DWORD m_variableName;
 	DWORD m_variableType;
 } CParticleVariableRef;
+
+inline struct CMoverInstanceDataOffsets {
+	DWORD m_flDampedValue;
+	DWORD m_vMovement;
+	DWORD m_Rotation;
+	DWORD m_TargetOrientation;
+} CMoverInstanceData;
 
 inline struct HSequenceOffsets {
 	DWORD m_Value;
@@ -2211,9 +2406,11 @@ inline struct CBlendUpdateNodeOffsets {
 inline struct PulseGraphExecutionHistoryEntry_tOffsets {
 	DWORD nCursorID;
 	DWORD nEditorID;
+	DWORD seqPoint;
 	DWORD flExecTime;
 	DWORD unFlags;
 	DWORD tagName;
+	DWORD childID;
 } PulseGraphExecutionHistoryEntry_t;
 
 inline struct CQuaternionAnimParameterOffsets {
@@ -2253,12 +2450,21 @@ inline struct PulseCursorYieldToken_tOffsets {
 	DWORD m_Value;
 } PulseCursorYieldToken_t;
 
+inline struct CFollowPathInstanceDataOffsets {
+	DWORD m_xLastPredictedTransformsDeltas;
+	DWORD m_dampedTurnValue;
+	DWORD m_flTurnAmount;
+	DWORD m_flPredictionScale;
+	DWORD m_flLastPathTime;
+} CFollowPathInstanceData;
+
 inline struct ModelMeshBufferData_tOffsets {
 	DWORD m_nBlockIndex;
 	DWORD m_nElementCount;
 	DWORD m_nElementSizeInBytes;
 	DWORD m_bMeshoptCompressed;
 	DWORD m_bMeshoptIndexSequence;
+	DWORD m_nMeshoptMeshletEncodeVersion;
 	DWORD m_bCompressedZSTD;
 	DWORD m_bCreateBufferSRV;
 	DWORD m_bCreateBufferUAV;
@@ -2294,6 +2500,14 @@ inline struct CStateMachineUpdateNodeOffsets {
 	DWORD m_bResetWhenActivated;
 } CStateMachineUpdateNode;
 
+inline struct CNmIDBasedSelectorNode__CDefinitionOffsets {
+	DWORD m_optionNodeIndices;
+	DWORD m_optionIDs;
+	DWORD m_nParameterNodeIdx;
+	DWORD m_nFallbackNodeIdx;
+	DWORD m_bIgnoreInvalidOptions;
+} CNmIDBasedSelectorNode__CDefinition;
+
 inline struct CAimMatrixUpdateNodeOffsets {
 	DWORD m_opFixedSettings;
 	DWORD m_target;
@@ -2319,6 +2533,11 @@ inline struct CModelConfigElement_CommandOffsets {
 	DWORD m_Command;
 	DWORD m_Args;
 } CModelConfigElement_Command;
+
+inline struct TargetSelectorInstanceData_tOffsets {
+	DWORD m_currentIndex;
+	DWORD m_vMSRootMotionAnlyzerTarget;
+} TargetSelectorInstanceData_t;
 
 inline struct CAnimEventDefinitionOffsets {
 	DWORD m_nFrame;
@@ -2404,6 +2623,10 @@ inline struct BoneDemoCaptureSettings_tOffsets {
 	DWORD m_flErrorQuantizationScaleMax;
 } BoneDemoCaptureSettings_t;
 
+inline struct PairedSequenceDataOffsets {
+	DWORD m_vecPairedSequences;
+} PairedSequenceData;
+
 inline struct CBoneConstraintPoseSpaceMorph__Input_tOffsets {
 	DWORD m_inputValue;
 	DWORD m_outputWeightList;
@@ -2451,12 +2674,6 @@ inline struct CNmTransitionEventOffsets {
 	DWORD m_ID;
 } CNmTransitionEvent;
 
-inline struct CNmIKRigOffsets {
-	DWORD m_skeleton;
-	DWORD m_vecBodies;
-	DWORD m_vecJoints;
-} CNmIKRig;
-
 inline struct CNmFloatCurveEventOffsets {
 	DWORD m_ID;
 	DWORD m_curve;
@@ -2490,6 +2707,7 @@ inline struct PGDInstruction_tOffsets {
 	DWORD m_nConstIdx;
 	DWORD m_nDomainValueIdx;
 	DWORD m_nBlackboardReferenceIdx;
+	DWORD m_nTempVarIdx;
 } PGDInstruction_t;
 
 inline struct CNmFootstepEventPercentageThroughNode__CDefinitionOffsets {
@@ -2538,26 +2756,30 @@ inline struct CModelConfigElement_SetMaterialGroupOffsets {
 	DWORD m_MaterialGroupName;
 } CModelConfigElement_SetMaterialGroup;
 
-inline struct CNmIKJointOffsets {
-	DWORD m_nParentIndex;
-	DWORD m_nBodyIndex;
-	DWORD m_xLocalFrame;
-	DWORD m_flSwingLimit;
-	DWORD m_flMinTwistLimit;
-	DWORD m_flMaxTwistLimit;
-	DWORD m_flWeight;
-} CNmIKJoint;
-
 inline struct CFutureFacingMetricEvaluatorOffsets {
 	DWORD m_flDistance;
 	DWORD m_flTime;
 } CFutureFacingMetricEvaluator;
+
+inline struct CNmIDBasedClipSelectorNode__CDefinitionOffsets {
+	DWORD m_optionNodeIndices;
+	DWORD m_optionIDs;
+	DWORD m_nParameterNodeIdx;
+	DWORD m_nFallbackNodeIdx;
+	DWORD m_bIgnoreInvalidOptions;
+} CNmIDBasedClipSelectorNode__CDefinition;
+
+inline struct CLeanMatrixInstanceDataOffsets {
+	DWORD m_flValueY;
+	DWORD m_flValueX;
+} CLeanMatrixInstanceData;
 
 inline struct NmCompressionSettings_tOffsets {
 	DWORD m_translationRangeX;
 	DWORD m_translationRangeY;
 	DWORD m_translationRangeZ;
 	DWORD m_scaleRange;
+	DWORD m_nTrackReadOffset;
 	DWORD m_constantRotation;
 	DWORD m_bIsRotationStatic;
 	DWORD m_bIsTranslationStatic;
@@ -2573,6 +2795,7 @@ inline struct CPulse_VariableOffsets {
 	DWORD m_bIsPublicBlackboardVariable;
 	DWORD m_bIsObservable;
 	DWORD m_nEditorNodeID;
+	DWORD m_Metadata;
 } CPulse_Variable;
 
 inline struct PARTICLE_EHANDLE__Offsets {
@@ -2620,12 +2843,19 @@ inline struct CFootStrideOffsets {
 } CFootStride;
 
 inline struct CSceneObjectData__RTProxyDrawDescriptor_tOffsets {
+	DWORD m_materialGroupToken;
+	DWORD m_nSrcDrawIndex;
 	DWORD m_drawDesc;
 	DWORD m_mWorldFromLocal;
 	DWORD m_nVertexAlbedoFormat;
 	DWORD m_nVertexAlbedoVB;
 	DWORD m_nVertexAlbedoOffset;
 	DWORD m_nVertexAlbedoStride;
+	DWORD m_nVertexEmissiveFormat;
+	DWORD m_nVertexEmissiveVB;
+	DWORD m_nVertexEmissiveOffset;
+	DWORD m_nVertexEmissiveStride;
+	DWORD m_fEmissiveFactor;
 } CSceneObjectData__RTProxyDrawDescriptor_t;
 
 inline struct CNmLegacyEventOffsets {
@@ -2661,6 +2891,13 @@ inline struct AnimTagIDOffsets {
 	DWORD m_id;
 } AnimTagID;
 
+inline struct CWayPointHelperInstanceDataOffsets {
+	DWORD m_vMovement;
+	DWORD m_vRotation;
+	DWORD m_vWaypointPosWS;
+	DWORD m_bStopUpdatingWaypointPos;
+} CWayPointHelperInstanceData;
+
 inline struct CAnimFrameSegmentOffsets {
 	DWORD m_nUniqueFrameIndex;
 	DWORD m_nLocalElementMasks;
@@ -2683,13 +2920,6 @@ inline struct CAnimInputDampingOffsets {
 	DWORD m_fSpeedScale;
 	DWORD m_fFallingSpeedScale;
 } CAnimInputDamping;
-
-inline struct CNmIKBodyOffsets {
-	DWORD m_flMass;
-	DWORD m_vLocalMassCenter;
-	DWORD m_vRadius;
-	DWORD m_flResistance;
-} CNmIKBody;
 
 inline struct CHitBoxSetOffsets {
 	DWORD m_name;
@@ -2816,6 +3046,7 @@ inline struct CMeshletDescriptorOffsets {
 	DWORD m_nTriangleOffset;
 	DWORD m_nVertexCount;
 	DWORD m_nTriangleCount;
+	DWORD m_nBoneIndex;
 } CMeshletDescriptor;
 
 inline struct CMorphSetDataOffsets {
@@ -2860,18 +3091,31 @@ inline struct CAnimDesc_FlagOffsets {
 
 inline struct CNmBlend2DNode__CDefinitionOffsets {
 	DWORD m_sourceNodeIndices;
-	DWORD m_nInputParameterNodeIdx0;
-	DWORD m_nInputParameterNodeIdx1;
 	DWORD m_values;
 	DWORD m_indices;
 	DWORD m_hullIndices;
+	DWORD m_nInputParameterNodeIdx0;
+	DWORD m_nInputParameterNodeIdx1;
 	DWORD m_bAllowLooping;
 } CNmBlend2DNode__CDefinition;
+
+inline struct CNmFloatChannelData__ChannelSettings_tOffsets {
+	DWORD m_range;
+	DWORD m_bIsStatic;
+} CNmFloatChannelData__ChannelSettings_t;
 
 inline struct CBlendCurveOffsets {
 	DWORD m_flControlPoint1;
 	DWORD m_flControlPoint2;
 } CBlendCurve;
+
+inline struct CNmSkeleton__ContactConfig_tOffsets {
+	DWORD m_ID;
+	DWORD m_nBoneIdx;
+	DWORD m_vBoneLocalProbeDir;
+	DWORD m_flProbeMaxDist;
+	DWORD m_audioInfo;
+} CNmSkeleton__ContactConfig_t;
 
 inline struct CNmGraphNode__CDefinitionOffsets {
 	DWORD m_nNodeIdx;
@@ -2904,6 +3148,14 @@ inline struct CTransitionUpdateDataOffsets {
 inline struct PulseRuntimeBlackboardReferenceIndex_tOffsets {
 	DWORD m_Value;
 } PulseRuntimeBlackboardReferenceIndex_t;
+
+inline struct CNmContactEventOffsets {
+	DWORD m_configID;
+	DWORD m_probeBoneID;
+	DWORD m_vBoneLocalProbeDir;
+	DWORD m_flProbeMaxDist;
+	DWORD m_audioInfo;
+} CNmContactEvent;
 
 inline struct CBoneConstraintPoseSpaceBone__Input_tOffsets {
 	DWORD m_inputValue;
@@ -2974,6 +3226,19 @@ inline struct CAnimationGroupOffsets {
 	DWORD m_AdditionalExtRefs;
 } CAnimationGroup;
 
+inline struct CPulse_TempVarInfoOffsets {
+	DWORD m_Name;
+	DWORD m_Type;
+	DWORD m_nEditorNodeID;
+	DWORD m_bIsObservable;
+} CPulse_TempVarInfo;
+
+inline struct NmContactAudioInfo_tOffsets {
+	DWORD m_audioActionID;
+	DWORD m_audioTypeID;
+	DWORD m_soundeventOverrideID;
+} NmContactAudioInfo_t;
+
 inline struct NmSyncTrackTime_tOffsets {
 	DWORD m_nEventIdx;
 	DWORD m_percentageThrough;
@@ -2986,11 +3251,8 @@ inline struct CNmClipOffsets {
 	DWORD m_compressedPoseData;
 	DWORD m_trackCompressionSettings;
 	DWORD m_compressedPoseOffsets;
-	DWORD m_floatCurveIDs;
-	DWORD m_floatCurveDefs;
-	DWORD m_compressedFloatCurveData;
-	DWORD m_compressedFloatCurveOffsets;
 	DWORD m_secondaryAnimations;
+	DWORD m_floatChannelData;
 	DWORD m_syncTrack;
 	DWORD m_rootMotion;
 	DWORD m_bIsAdditive;
@@ -3103,7 +3365,7 @@ inline struct CNmTwoBoneIKNode__CDefinitionOffsets {
 	DWORD m_flBlendTimeSeconds;
 	DWORD m_blendMode;
 	DWORD m_bIsTargetInWorldSpace;
-	DWORD m_flReferencePoseTwistWeight;
+	DWORD m_flChainRotationWeight;
 } CNmTwoBoneIKNode__CDefinition;
 
 inline struct CFlexDescOffsets {
@@ -3135,11 +3397,31 @@ inline struct PulseRuntimeConstantIndex_tOffsets {
 	DWORD m_Value;
 } PulseRuntimeConstantIndex_t;
 
+inline struct CFootAdjustmentInstanceDataOffsets {
+	DWORD m_flStartTime;
+	DWORD m_flDuration;
+	DWORD m_flStartHeadingWS;
+} CFootAdjustmentInstanceData;
+
+inline struct CNmBodyGroupNode__CDefinitionOffsets {
+	DWORD m_nEnabledNodeIdx;
+	DWORD m_event;
+} CNmBodyGroupNode__CDefinition;
+
+inline struct CNmTimeControlledClipNode__CDefinitionOffsets {
+	DWORD m_nPlayInReverseValueNodeIdx;
+	DWORD m_bSampleRootMotion;
+	DWORD m_nDataSlotIdx;
+	DWORD m_nTimeValueNodeIdx;
+	DWORD m_graphEvents;
+} CNmTimeControlledClipNode__CDefinition;
+
 inline struct VPhysics2ShapeDef_tOffsets {
 	DWORD m_spheres;
 	DWORD m_capsules;
 	DWORD m_hulls;
 	DWORD m_meshes;
+	DWORD m_compounds;
 	DWORD m_CollisionAttributeIndices;
 } VPhysics2ShapeDef_t;
 
@@ -3240,6 +3522,14 @@ inline struct CBoneConstraintRbfOffsets {
 	DWORD m_outputBones;
 } CBoneConstraintRbf;
 
+inline struct CNetworkedCycleOffsets {
+	DWORD m_flCycleUnclamped;
+	DWORD m_flPrevCycleUnclamped;
+	DWORD m_flCyclesPerSecond;
+	DWORD m_flCycleZeroTime;
+	DWORD m_resetCount;
+} CNetworkedCycle;
+
 inline struct CNmSoundEventOffsets {
 	DWORD m_relevance;
 	DWORD m_name;
@@ -3284,6 +3574,14 @@ inline struct CVPhysXSurfacePropertiesListOffsets {
 	DWORD m_surfacePropertiesList;
 } CVPhysXSurfacePropertiesList;
 
+inline struct CNmFloatSpringNode__CDefinitionOffsets {
+	DWORD m_flStartValue;
+	DWORD m_flHertz;
+	DWORD m_flDampingRatio;
+	DWORD m_nInputValueNodeIdx;
+	DWORD m_bUseStartValue;
+} CNmFloatSpringNode__CDefinition;
+
 inline struct RenderHairStrandInfo_tOffsets {
 	DWORD m_nGuideHairIndices_nSurfaceTriIndex;
 	DWORD m_vGuideBary_vBaseBary;
@@ -3315,6 +3613,7 @@ inline struct CNmTargetSelectorNode__CDefinitionOffsets {
 	DWORD m_parameterNodeIdx;
 	DWORD m_bIgnoreInvalidOptions;
 	DWORD m_bIsWorldSpaceTarget;
+	DWORD m_alignmentBoneID;
 } CNmTargetSelectorNode__CDefinition;
 
 inline struct CPulse_RegisterInfoOffsets {
@@ -3345,6 +3644,12 @@ inline struct LookAtOpFixedSettings_tOffsets {
 	DWORD m_bUseHysteresis;
 } LookAtOpFixedSettings_t;
 
+inline struct CRootMotionOffsets {
+	DWORD m_deltaTransform;
+	DWORD m_vVelocityMS;
+	DWORD m_vUpOverride;
+} CRootMotion;
+
 inline struct CAnimGraphSettingsManagerOffsets {
 	DWORD m_settingsGroups;
 } CAnimGraphSettingsManager;
@@ -3362,13 +3667,6 @@ inline struct CNmTwoBoneIKTaskOffsets {
 	DWORD m_nEffectorBoneIdx;
 	DWORD m_nEffectorTargetBoneIdx;
 	DWORD m_targetTransform;
-	DWORD m_effectorTarget;
-	DWORD m_blendMode;
-	DWORD m_flBlendWeight;
-	DWORD m_bIsTargetInWorldSpace;
-	DWORD m_bIsRunningFromDeserializedData;
-	DWORD m_flReferencePoseTwistWeight;
-	DWORD m_debugEffectorBoneID;
 } CNmTwoBoneIKTask;
 
 inline struct MotionBlendItemOffsets {
@@ -3458,6 +3756,7 @@ inline struct CNmRootMotionOverrideNode__CDefinitionOffsets {
 	DWORD m_desiredFacingDirectionNodeIdx;
 	DWORD m_linearVelocityLimitNodeIdx;
 	DWORD m_angularVelocityLimitNodeIdx;
+	DWORD m_enabledNodeIdx;
 	DWORD m_maxLinearVelocity;
 	DWORD m_maxAngularVelocityRadians;
 	DWORD m_overrideFlags;
@@ -3467,13 +3766,14 @@ inline struct CNmTargetWarpNode__CDefinitionOffsets {
 	DWORD m_nClipReferenceNodeIdx;
 	DWORD m_nTargetValueNodeIdx;
 	DWORD m_samplingMode;
-	DWORD m_bAllowTargetUpdate;
+	DWORD m_targetUpdateRule;
 	DWORD m_bAlignWithTargetAtLastWarpEvent;
 	DWORD m_flSamplingPositionErrorThresholdSq;
 	DWORD m_flMaxTangentLength;
 	DWORD m_flLerpFallbackDistanceThreshold;
 	DWORD m_flTargetUpdateDistanceThreshold;
 	DWORD m_flTargetUpdateAngleThresholdRadians;
+	DWORD m_alignmentBoneID;
 } CNmTargetWarpNode__CDefinition;
 
 inline struct CPhysSurfacePropertiesPhysicsOffsets {
@@ -3571,22 +3871,6 @@ inline struct CNmFloatComparisonNode__CDefinitionOffsets {
 	DWORD m_flComparisonValue;
 } CNmFloatComparisonNode__CDefinition;
 
-inline struct CNmChainSolverTaskOffsets {
-	DWORD m_nEffectorBoneIdx;
-	DWORD m_nEffectorTargetBoneIdx;
-	DWORD m_targetTransform;
-	DWORD m_nNumBonesInChain;
-	DWORD m_effectorTarget;
-	DWORD m_blendMode;
-	DWORD m_flBlendWeight;
-	DWORD m_bIsTargetInWorldSpace;
-	DWORD m_bIsRunningFromDeserializedData;
-	DWORD m_debugEffectorBoneID;
-	DWORD m_chainStartTransformMS;
-	DWORD m_debugRequestedTargetTransformMS;
-	DWORD m_debugTotalChainLength;
-} CNmChainSolverTask;
-
 inline struct CStateUpdateDataOffsets {
 	DWORD m_name;
 	DWORD m_hScript;
@@ -3599,6 +3883,21 @@ inline struct CStateUpdateDataOffsets {
 	DWORD m_bIsPassthroughRootMotion;
 	DWORD m_bPreEvaluatePassthroughTransitionPath;
 } CStateUpdateData;
+
+inline struct CTurnHelperInstanceDataOffsets {
+	DWORD m_turnAmount;
+	DWORD m_turnStartTime;
+	DWORD m_duration;
+} CTurnHelperInstanceData;
+
+inline struct CCycleClipInstanceDataOffsets {
+	DWORD m_flCycle;
+	DWORD m_flPrevCycle;
+} CCycleClipInstanceData;
+
+inline struct PulseRuntimeTempVarBankIndex_tOffsets {
+	DWORD m_Value;
+} PulseRuntimeTempVarBankIndex_t;
 
 inline struct CMoverUpdateNodeOffsets {
 	DWORD m_damping;
@@ -3620,6 +3919,17 @@ inline struct CNmLayerBlendNode__CDefinitionOffsets {
 	DWORD m_bOnlySampleBaseRootMotion;
 	DWORD m_layerDefinition;
 } CNmLayerBlendNode__CDefinition;
+
+inline struct CNmFootIKNode__CDefinitionOffsets {
+	DWORD m_leftEffectorBoneID;
+	DWORD m_rightEffectorBoneID;
+	DWORD m_nLeftTargetNodeIdx;
+	DWORD m_nRightTargetNodeIdx;
+	DWORD m_nEnabledNodeIdx;
+	DWORD m_flBlendTimeSeconds;
+	DWORD m_blendMode;
+	DWORD m_bIsTargetInWorldSpace;
+} CNmFootIKNode__CDefinition;
 
 inline struct CAnimMotorUpdaterBaseOffsets {
 	DWORD m_name;
@@ -3746,6 +4056,7 @@ inline struct CParticleFloatInputOffsets {
 	DWORD m_nBiasType;
 	DWORD m_flBiasParameter;
 	DWORD m_Curve;
+	DWORD m_flCompareValue;
 } CParticleFloatInput;
 
 inline struct SolveIKChainPoseOpFixedSettings_tOffsets {
@@ -3811,6 +4122,12 @@ inline struct CNmIDComparisonNode__CDefinitionOffsets {
 	DWORD m_comparisionIDs;
 } CNmIDComparisonNode__CDefinition;
 
+inline struct PairedSequence_tOffsets {
+	DWORD m_sRole;
+	DWORD m_sSequenceName;
+	DWORD m_hSequence;
+} PairedSequence_t;
+
 inline struct CNmConstFloatNode__CDefinitionOffsets {
 	DWORD m_flValue;
 } CNmConstFloatNode__CDefinition;
@@ -3844,6 +4161,7 @@ inline struct CNmOrientationWarpNode__CDefinitionOffsets {
 	DWORD m_bIsOffsetNode;
 	DWORD m_bIsOffsetRelativeToCharacter;
 	DWORD m_bWarpTranslation;
+	DWORD m_alignmentMode;
 	DWORD m_samplingMode;
 } CNmOrientationWarpNode__CDefinition;
 
@@ -4028,6 +4346,11 @@ inline struct CNmFootEventConditionNode__CDefinitionOffsets {
 	DWORD m_eventConditionRules;
 } CNmFootEventConditionNode__CDefinition;
 
+inline struct CNmFloatChannelSet_tOffsets {
+	DWORD m_ID;
+	DWORD m_channelIDs;
+} CNmFloatChannelSet_t;
+
 inline struct CNmFootEventOffsets {
 	DWORD m_phase;
 } CNmFootEvent;
@@ -4120,6 +4443,10 @@ inline struct CCPPScriptComponentUpdaterOffsets {
 	DWORD m_scriptsToRun;
 } CCPPScriptComponentUpdater;
 
+inline struct NetVarConfigIndexOffsets {
+	DWORD m_index;
+} NetVarConfigIndex;
+
 inline struct CAnimDataOffsets {
 	DWORD m_name;
 	DWORD m_animArray;
@@ -4142,6 +4469,16 @@ inline struct CBinaryUpdateNodeOffsets {
 	DWORD m_bResetChild1;
 	DWORD m_bResetChild2;
 } CBinaryUpdateNode;
+
+inline struct CBlendNodeInstanceDataOffsets {
+	DWORD m_dampedValue;
+	DWORD m_flCycle;
+	DWORD m_flCycleZeroTime;
+	DWORD m_flPlaybackRate;
+	DWORD m_flBlendValue;
+	DWORD m_flDuration;
+	DWORD m_resetCount;
+} CBlendNodeInstanceData;
 
 inline struct CNmParameterizedBlendNode__BlendRange_tOffsets {
 	DWORD m_nInputIdx0;
@@ -4214,8 +4551,9 @@ inline struct CNmTargetOffsets {
 } CNmTarget;
 
 inline struct CNmBodyGroupEventOffsets {
+	DWORD m_target;
 	DWORD m_groupName;
-	DWORD m_nGroupValue;
+	DWORD m_choiceName;
 } CNmBodyGroupEvent;
 
 inline struct CWayPointHelperUpdateNodeOffsets {
@@ -4246,6 +4584,8 @@ inline struct CModelConfigElement_AttachedModelOffsets {
 	DWORD m_bUserSpecifiedMaterialGroup;
 	DWORD m_BodygroupOnOtherModels;
 	DWORD m_MaterialGroupOnOtherModels;
+	DWORD m_bCollideWithHierarchy;
+	DWORD m_bCollideOutsideHierarchy;
 } CModelConfigElement_AttachedModel;
 
 inline struct CAnimTagManagerUpdaterOffsets {
@@ -4287,13 +4627,6 @@ inline struct CEconItemAttributeOffsets {
 	DWORD m_nRefundableCurrency;
 	DWORD m_bSetBonus;
 } CEconItemAttribute;
-
-inline struct PredictedDamageTag_tOffsets {
-	DWORD nTagTick;
-	DWORD flFlinchModSmall;
-	DWORD flFlinchModLarge;
-	DWORD flFriendlyFireDamageReductionRatio;
-} PredictedDamageTag_t;
 
 inline struct C_EnvWindSharedOffsets {
 	DWORD m_flStartTime;
@@ -4345,18 +4678,16 @@ inline struct C_EnvCubemapFogOffsets {
 	DWORD m_nCubemapSourceType;
 	DWORD m_hSkyMaterial;
 	DWORD m_iszSkyEntity;
+	DWORD m_nHeightFogType;
+	DWORD m_nFogHeightBlendMode;
+	DWORD m_nFogHeightCoordinateSpace;
+	DWORD m_nDistanceFogType;
+	DWORD m_DistanceFogCurveString;
+	DWORD m_HeightFogCurveString;
 	DWORD m_hFogCubemapTexture;
 	DWORD m_bHasHeightFogEnd;
 	DWORD m_bFirstTime;
 } C_EnvCubemapFog;
-
-inline struct C_BaseFlex__Emphasized_PhonemeOffsets {
-	DWORD m_sClassName;
-	DWORD m_flAmount;
-	DWORD m_bRequired;
-	DWORD m_bBasechecked;
-	DWORD m_bValid;
-} C_BaseFlex__Emphasized_Phoneme;
 
 inline struct C_EnvParticleGlowOffsets {
 	DWORD m_flAlphaScale;
@@ -4484,7 +4815,6 @@ inline struct CPulseCell_PlaySequenceOffsets {
 	DWORD m_SequenceName;
 	DWORD m_PulseAnimEvents;
 	DWORD m_OnFinished;
-	DWORD m_OnCanceled;
 } CPulseCell_PlaySequence;
 
 inline struct C_BarnLightOffsets {
@@ -4518,6 +4848,7 @@ inline struct C_BarnLightOffsets {
 	DWORD m_vShear;
 	DWORD m_nBakeSpecularToCubemaps;
 	DWORD m_vBakeSpecularToCubemapsSize;
+	DWORD m_flBakeSpecularToCubemapsScale;
 	DWORD m_nCastShadows;
 	DWORD m_nShadowMapSize;
 	DWORD m_nShadowPriority;
@@ -4525,7 +4856,6 @@ inline struct C_BarnLightOffsets {
 	DWORD m_bForceShadowsEnabled;
 	DWORD m_nBounceLight;
 	DWORD m_flBounceScale;
-	DWORD m_bDynamicBounce;
 	DWORD m_flMinRoughness;
 	DWORD m_vAlternateColor;
 	DWORD m_fAlternateColorBrightness;
@@ -4533,7 +4863,6 @@ inline struct C_BarnLightOffsets {
 	DWORD m_flFogStrength;
 	DWORD m_nFogShadows;
 	DWORD m_flFogScale;
-	DWORD m_bFogMixedShadows;
 	DWORD m_flFadeSizeStart;
 	DWORD m_flFadeSizeEnd;
 	DWORD m_flShadowFadeSizeStart;
@@ -4595,6 +4924,18 @@ inline struct C_PostProcessingVolumeOffsets {
 	DWORD m_bExposureControl;
 } C_PostProcessingVolume;
 
+inline struct CCSMinimapVolumeOffsets {
+	DWORD m_strMinimapName;
+} CCSMinimapVolume;
+
+inline struct C_BaseModelEntity__Emphasized_PhonemeOffsets {
+	DWORD m_sClassName;
+	DWORD m_flAmount;
+	DWORD m_bRequired;
+	DWORD m_bBasechecked;
+	DWORD m_bValid;
+} C_BaseModelEntity__Emphasized_Phoneme;
+
 inline struct CInfoFanOffsets {
 	DWORD m_fFanForceMaxRadius;
 	DWORD m_fFanForceMinRadius;
@@ -4611,6 +4952,19 @@ inline struct C_VoteControllerOffsets {
 	DWORD m_bTypeDirty;
 	DWORD m_bIsYesNoVote;
 } C_VoteController;
+
+inline struct C_C4Offsets {
+	DWORD m_activeLightParticleIndex;
+	DWORD m_eActiveLightEffect;
+	DWORD m_bStartedArming;
+	DWORD m_fArmedTime;
+	DWORD m_bBombPlacedAnimation;
+	DWORD m_bIsPlantingViaUse;
+	DWORD m_entitySpottedState;
+	DWORD m_nSpotRules;
+	DWORD m_bPlayedArmingBeeps;
+	DWORD m_bBombPlanted;
+} C_C4;
 
 inline struct C_CSPlayerPawnBaseOffsets {
 	DWORD m_pPingServices;
@@ -4641,19 +4995,6 @@ inline struct C_CSPlayerPawnBaseOffsets {
 	DWORD m_hOriginalController;
 } C_CSPlayerPawnBase;
 
-inline struct C_C4Offsets {
-	DWORD m_activeLightParticleIndex;
-	DWORD m_eActiveLightEffect;
-	DWORD m_bStartedArming;
-	DWORD m_fArmedTime;
-	DWORD m_bBombPlacedAnimation;
-	DWORD m_bIsPlantingViaUse;
-	DWORD m_entitySpottedState;
-	DWORD m_nSpotRules;
-	DWORD m_bPlayedArmingBeeps;
-	DWORD m_bBombPlanted;
-} C_C4;
-
 inline struct C_BreakablePropOffsets {
 	DWORD m_CPropDataComponent;
 	DWORD m_OnStartDeath;
@@ -4674,7 +5015,7 @@ inline struct C_BreakablePropOffsets {
 	DWORD m_bHasBreakPiecesOrCommands;
 	DWORD m_explodeDamage;
 	DWORD m_explodeRadius;
-	DWORD m_nExplosionType;
+	DWORD m_sExplosionType;
 	DWORD m_explosionDelay;
 	DWORD m_explosionBuildupSound;
 	DWORD m_explosionCustomEffect;
@@ -4686,16 +5027,6 @@ inline struct C_BreakablePropOffsets {
 	DWORD m_hLastAttacker;
 } C_BreakableProp;
 
-inline struct CPrecipitationVDataOffsets {
-	DWORD m_szParticlePrecipitationEffect;
-	DWORD m_flInnerDistance;
-	DWORD m_nAttachType;
-	DWORD m_bBatchSameVolumeType;
-	DWORD m_nRTEnvCP;
-	DWORD m_nRTEnvCPComponent;
-	DWORD m_szModifier;
-} CPrecipitationVData;
-
 inline struct C_RetakeGameRulesOffsets {
 	DWORD m_nMatchSeed;
 	DWORD m_bBlockersPresent;
@@ -4704,6 +5035,20 @@ inline struct C_RetakeGameRulesOffsets {
 	DWORD m_iBombSite;
 	DWORD m_hBombPlanter;
 } C_RetakeGameRules;
+
+inline struct CPrecipitationVDataOffsets {
+	DWORD m_szParticlePrecipitationEffect;
+	DWORD m_szParticlePrecipitationPuddleEffect;
+	DWORD m_szParticlePrecipitationPostEffect;
+	DWORD m_flInnerDistance;
+	DWORD m_nAttachType;
+	DWORD m_bBatchSameVolumeType;
+	DWORD m_nRTEnvCP;
+	DWORD m_nRTEnvCPComponent;
+	DWORD m_szModifier;
+	DWORD m_nUseSnapshotFromSurfaceGraph;
+	DWORD m_snapshotFilter;
+} CPrecipitationVData;
 
 inline struct C_SoundAreaEntitySphereOffsets {
 	DWORD m_flRadius;
@@ -4727,6 +5072,15 @@ inline struct CHitboxComponentOffsets {
 	DWORD m_flBoundsExpandRadius;
 } CHitboxComponent;
 
+inline struct C_SoundEventBoxHelperOffsets {
+	DWORD m_vMins;
+	DWORD m_vMaxs;
+} C_SoundEventBoxHelper;
+
+inline struct C_SoundEventBoxEntityOffsets {
+	DWORD m_vecBoxHelpersNetworked;
+} C_SoundEventBoxEntity;
+
 inline struct ServerAuthoritativeWeaponSlot_tOffsets {
 	DWORD unClass;
 	DWORD unSlot;
@@ -4745,6 +5099,8 @@ inline struct C_PrecipitationOffsets {
 } C_Precipitation;
 
 inline struct CLogicRelayOffsets {
+	DWORD m_OnSpawn;
+	DWORD m_OnTrigger;
 	DWORD m_bDisabled;
 	DWORD m_bWaitForRefire;
 	DWORD m_bTriggerOnce;
@@ -4836,18 +5192,6 @@ inline struct C_EnvDetailControllerOffsets {
 	DWORD m_flFadeEndDist;
 } C_EnvDetailController;
 
-inline struct C_EnvWindVolumeOffsets {
-	DWORD m_bActive;
-	DWORD m_vBoxMins;
-	DWORD m_vBoxMaxs;
-	DWORD m_bStartDisabled;
-	DWORD m_nShape;
-	DWORD m_fWindSpeedMultiplier;
-	DWORD m_fWindTurbulenceMultiplier;
-	DWORD m_fWindSpeedVariationMultiplier;
-	DWORD m_fWindDirectionVariationMultiplier;
-} C_EnvWindVolume;
-
 inline struct CCSPlayer_HostageServicesOffsets {
 	DWORD m_hCarriedHostage;
 	DWORD m_hCarriedHostageProp;
@@ -4902,6 +5246,9 @@ inline struct CPlayer_MovementServicesOffsets {
 	DWORD m_pButtonPressedCmdNumber;
 	DWORD m_nLastCommandNumberProcessed;
 	DWORD m_nToggleButtonDownMask;
+	DWORD m_flCmdForwardMove;
+	DWORD m_flCmdLeftMove;
+	DWORD m_flCmdUpMove;
 	DWORD m_flMaxspeed;
 	DWORD m_arrForceSubtickMoveWhen;
 	DWORD m_flForwardMove;
@@ -4918,10 +5265,8 @@ inline struct CInfoDynamicShadowHintBoxOffsets {
 
 inline struct CBaseAnimGraphControllerOffsets {
 	DWORD m_nAnimationAlgorithm;
-	DWORD m_animGraphNetworkedVars;
-	DWORD m_pAnimGraphInstance;
 	DWORD m_nNextExternalGraphHandle;
-	DWORD m_vecSecondarySkeletonNames;
+	DWORD m_vecSecondarySkeletonSlotIDs;
 	DWORD m_vecSecondarySkeletons;
 	DWORD m_nSecondarySkeletonMasterCount;
 	DWORD m_flSoundSyncTime;
@@ -4938,8 +5283,9 @@ inline struct CBaseAnimGraphControllerOffsets {
 	DWORD m_bSequenceFinished;
 	DWORD m_nPrevAnimUpdateTick;
 	DWORD m_hGraphDefinitionAG2;
-	DWORD m_serializedPoseRecipeAG2;
-	DWORD m_nSerializePoseRecipeSizeAG2;
+	DWORD m_SerializePoseRecipeAG2Slots;
+	DWORD m_SerializePoseRecipeAG2Dynamic;
+	DWORD m_nSerializePoseRecipeAG2ActiveSlot;
 	DWORD m_nSerializePoseRecipeVersionAG2;
 	DWORD m_nServerGraphInstanceIteration;
 	DWORD m_nServerSerializationContextIteration;
@@ -4947,6 +5293,7 @@ inline struct CBaseAnimGraphControllerOffsets {
 	DWORD m_vecExternalGraphIds;
 	DWORD m_vecExternalClipIds;
 	DWORD m_sAnimGraph2Identifier;
+	DWORD m_pGraphInstanceAG2;
 	DWORD m_vecExternalGraphs;
 	DWORD m_nPrevAnimationAlgorithm;
 } CBaseAnimGraphController;
@@ -4972,7 +5319,12 @@ inline struct C_ColorCorrectionOffsets {
 	DWORD m_flFadeDuration;
 } C_ColorCorrection;
 
+inline struct AnimGraph2SerializedPoseRecipeSlot_tOffsets {
+	DWORD m_topology;
+} AnimGraph2SerializedPoseRecipeSlot_t;
+
 inline struct CBuoyancyHelperOffsets {
+	DWORD m_pController;
 	DWORD m_nFluidType;
 	DWORD m_flFluidDensity;
 	DWORD m_flNeutrallyBuoyantGravity;
@@ -4987,6 +5339,8 @@ inline struct CBuoyancyHelperOffsets {
 
 inline struct CCSPlayer_CameraServicesOffsets {
 	DWORD m_flDeathCamTilt;
+	DWORD m_hDeathCamBounds;
+	DWORD m_bDeathCamBoundsSearched;
 	DWORD m_vClientScopeInaccuracy;
 } CCSPlayer_CameraServices;
 
@@ -5020,6 +5374,20 @@ inline struct CBodyComponentPointOffsets {
 	DWORD m_sceneNode;
 } CBodyComponentPoint;
 
+inline struct C_SkyCameraVolumeOffsets {
+	DWORD m_vBoxMins;
+	DWORD m_vBoxMaxs;
+	DWORD m_hTarget;
+	DWORD m_nPriority;
+	DWORD m_bIsEnabled;
+	DWORD m_bSkyboxBlurEffect;
+	DWORD m_vBlurOrigin;
+	DWORD m_bSkyboxReceivesWorldCsm;
+	DWORD m_bWorldReceivesSkyboxCsm;
+	DWORD m_bStartDisabled;
+	DWORD m_iszTargetName;
+} C_SkyCameraVolume;
+
 inline struct C_EconItemViewOffsets {
 	DWORD m_bInventoryImageRgbaRequested;
 	DWORD m_bInventoryImageTriedCache;
@@ -5049,6 +5417,8 @@ inline struct C_EconItemViewOffsets {
 	DWORD m_NetworkedDynamicAttributes;
 	DWORD m_szCustomName;
 	DWORD m_szCustomNameOverride;
+	DWORD m_szCustomNameOverride2;
+	DWORD m_szCustomNameOverride3;
 	DWORD m_bInitializedTags;
 } C_EconItemView;
 
@@ -5117,8 +5487,6 @@ inline struct C_CSWeaponBaseOffsets {
 	DWORD m_flInspectCancelCompleteTime;
 	DWORD m_bInspectPending;
 	DWORD m_bInspectShouldLoop;
-	DWORD m_flCrosshairDistance;
-	DWORD m_iAmmoLastCheck;
 	DWORD m_nLastEmptySoundCmdNum;
 	DWORD m_bFireOnEmpty;
 	DWORD m_OnPlayerPickup;
@@ -5136,10 +5504,16 @@ inline struct C_CSWeaponBaseOffsets {
 	DWORD m_nPostponeFireReadyTicks;
 	DWORD m_flPostponeFireReadyFrac;
 	DWORD m_bInReload;
+	DWORD m_nDeployTick;
+	DWORD m_flAttackHoldStartTime;
 	DWORD m_flDroppedAtTime;
 	DWORD m_bIsHauledBack;
 	DWORD m_bSilencerOn;
 	DWORD m_flTimeSilencerSwitchComplete;
+	DWORD m_bIsInStealthReload;
+	DWORD m_bInSilentReloadSection;
+	DWORD m_flStealthReloadHoldStartTime;
+	DWORD m_bReloadHeldSinceStart;
 	DWORD m_flWeaponActionPlaybackRate;
 	DWORD m_iOriginalTeamNumber;
 	DWORD m_iMostRecentTeamNumber;
@@ -5149,6 +5523,7 @@ inline struct C_CSWeaponBaseOffsets {
 	DWORD m_bVisualsDataSet;
 	DWORD m_bUIWeapon;
 	DWORD m_nCustomEconReloadEventId;
+	DWORD m_bCanBePickedUp;
 	DWORD m_nextPrevOwnerUseTime;
 	DWORD m_hPrevOwner;
 	DWORD m_nDropTick;
@@ -5190,6 +5565,10 @@ inline struct CountdownTimerOffsets {
 	DWORD m_timescale;
 	DWORD m_nWorldGroupId;
 } CountdownTimer;
+
+inline struct CNoiseStreamDataOffsets {
+	DWORD m_Stream;
+} CNoiseStreamData;
 
 inline struct WeaponPurchaseCount_tOffsets {
 	DWORD m_nItemDefIndex;
@@ -5316,6 +5695,7 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_pBuyServices;
 	DWORD m_pGlowServices;
 	DWORD m_pActionTrackingServices;
+	DWORD m_pAimPunchServices;
 	DWORD m_pDamageReactServices;
 	DWORD m_flHealthShotBoostExpirationTime;
 	DWORD m_flLastFiredWeaponTime;
@@ -5331,10 +5711,6 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_unWeaponHash;
 	DWORD m_bInBuyZone;
 	DWORD m_bPreviouslyInBuyZone;
-	DWORD m_aimPunchAngle;
-	DWORD m_aimPunchAngleVel;
-	DWORD m_aimPunchTickBase;
-	DWORD m_aimPunchTickFraction;
 	DWORD m_bInLanding;
 	DWORD m_flLandingStartTime;
 	DWORD m_bInHostageRescueZone;
@@ -5354,7 +5730,6 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_bMustSyncRagdollState;
 	DWORD m_nRagdollDamageBone;
 	DWORD m_vRagdollDamageForce;
-	DWORD m_vRagdollDamagePosition;
 	DWORD m_szRagdollDamageWeaponName;
 	DWORD m_bRagdollDamageHeadshot;
 	DWORD m_vRagdollServerOrigin;
@@ -5362,7 +5737,6 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_bOnGroundLastTick;
 	DWORD m_hHudModelArms;
 	DWORD m_qDeathEyeAngles;
-	DWORD m_bSkipOneHeadConstraintUpdate;
 	DWORD m_bLeftHanded;
 	DWORD m_fSwitchedHandednessTime;
 	DWORD m_flViewmodelOffsetX;
@@ -5373,10 +5747,6 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_GunGameImmunityColor;
 	DWORD m_vecBulletHitModels;
 	DWORD m_bIsWalking;
-	DWORD m_thirdPersonHeading;
-	DWORD m_flSlopeDropOffset;
-	DWORD m_flSlopeDropHeight;
-	DWORD m_vHeadConstraintOffset;
 	DWORD m_entitySpottedState;
 	DWORD m_bIsScoped;
 	DWORD m_bResumeZoom;
@@ -5384,13 +5754,12 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_bIsGrabbingHostage;
 	DWORD m_iBlockingUseActionInProgress;
 	DWORD m_flEmitSoundTime;
+	DWORD m_flEmitSoundTime_Client;
 	DWORD m_bInNoDefuseArea;
 	DWORD m_nWhichBombZone;
 	DWORD m_iShotsFired;
 	DWORD m_flFlinchStack;
 	DWORD m_flVelocityModifier;
-	DWORD m_flHitHeading;
-	DWORD m_nHitBodyPart;
 	DWORD m_bWaitForNoAttack;
 	DWORD m_ignoreLadderJumpTime;
 	DWORD m_bKilledByHeadshot;
@@ -5407,26 +5776,15 @@ inline struct C_CSPlayerPawnOffsets {
 	DWORD m_bGrenadeParametersStashed;
 	DWORD m_angStashedShootAngles;
 	DWORD m_vecStashedGrenadeThrowPosition;
+	DWORD m_vecStashedGrenadeThrowPawnCenter;
 	DWORD m_vecStashedVelocity;
-	DWORD m_angShootAngleHistory;
-	DWORD m_vecThrowPositionHistory;
-	DWORD m_vecVelocityHistory;
-	DWORD m_PredictedDamageTags;
-	DWORD m_nPrevHighestReceivedDamageTagTick;
-	DWORD m_nHighestAppliedDamageTagTick;
+	DWORD m_flInterpolatedInaccuracy;
 	DWORD m_bShouldAutobuyDMWeapons;
 	DWORD m_fImmuneToGunGameDamageTime;
 	DWORD m_bGunGameImmunity;
 	DWORD m_fImmuneToGunGameDamageTimeLast;
+	DWORD m_flBigHeadScale;
 	DWORD m_fMolotovDamageTime;
-	DWORD m_vecLastAliveLocalVelocity;
-	DWORD m_fRenderingClipPlane;
-	DWORD m_nLastClipPlaneSetupFrame;
-	DWORD m_vecLastClipCameraPos;
-	DWORD m_vecLastClipCameraForward;
-	DWORD m_bClipHitStaticWorld;
-	DWORD m_bCachedPlaneIsValid;
-	DWORD m_pClippingWeapon;
 	DWORD m_nPlayerInfernoBodyFx;
 	DWORD m_angEyeAngles;
 	DWORD m_arrOldEyeAnglesTimes;
@@ -5454,7 +5812,6 @@ inline struct C_HostageOffsets {
 	DWORD m_flRescueStartTime;
 	DWORD m_flGrabSuccessTime;
 	DWORD m_flDropStartTime;
-	DWORD m_flDeadOrRescuedTime;
 	DWORD m_blinkTimer;
 	DWORD m_lookAt;
 	DWORD m_lookAroundTimer;
@@ -5516,9 +5873,7 @@ inline struct CGameSceneNodeOffsets {
 	DWORD m_nDoNotSetAnimTimeInInvalidatePhysicsCount;
 	DWORD m_name;
 	DWORD m_hierarchyAttachName;
-	DWORD m_flZOffset;
 	DWORD m_flClientLocalScale;
-	DWORD m_vRenderOrigin;
 } CGameSceneNode;
 
 inline struct CPlayer_ObserverServicesOffsets {
@@ -5529,6 +5884,10 @@ inline struct CPlayer_ObserverServicesOffsets {
 	DWORD m_flObserverChaseDistance;
 	DWORD m_flObserverChaseDistanceCalcTime;
 } CPlayer_ObserverServices;
+
+inline struct CCashStackOffsets {
+	DWORD m_nCashStackValue;
+} CCashStack;
 
 inline struct C_SoundAreaEntityBaseOffsets {
 	DWORD m_bDisabled;
@@ -5583,20 +5942,6 @@ inline struct C_EnvSkyOffsets {
 	DWORD m_flFogMaxEnd;
 	DWORD m_bEnabled;
 } C_EnvSky;
-
-inline struct C_EnvWindControllerOffsets {
-	DWORD m_EnvWindShared;
-	DWORD m_fDirectionVariation;
-	DWORD m_fSpeedVariation;
-	DWORD m_fTurbulence;
-	DWORD m_fVolumeHalfExtentXY;
-	DWORD m_fVolumeHalfExtentZ;
-	DWORD m_nVolumeResolutionXY;
-	DWORD m_nVolumeResolutionZ;
-	DWORD m_nClipmapLevels;
-	DWORD m_bIsMaster;
-	DWORD m_bFirstTime;
-} C_EnvWindController;
 
 inline struct C_GameRulesOffsets {
 	DWORD __m_pChainEntity;
@@ -5708,6 +6053,15 @@ inline struct CPathNodeOffsets {
 	DWORD m_hPath;
 } CPathNode;
 
+inline struct C_EnvShakeVolumeOffsets {
+	DWORD m_vBoxMins;
+	DWORD m_vBoxMaxs;
+	DWORD m_flAmplitude;
+	DWORD m_flFrequency;
+	DWORD m_flFalloffDistance;
+	DWORD m_flRollScale;
+} C_EnvShakeVolume;
+
 inline struct C_SoundEventOBBEntityOffsets {
 	DWORD m_vMins;
 	DWORD m_vMaxs;
@@ -5735,6 +6089,16 @@ inline struct CNetworkedSequenceOperationOffsets {
 	DWORD m_flPrevCycleForAnimEventDetection;
 } CNetworkedSequenceOperation;
 
+inline struct CCSCustomHudLayoutOffsets {
+	DWORD m_strLayout;
+	DWORD m_bObservable;
+	DWORD m_vecPlayerLayoutStates;
+	DWORD m_globalLayoutState;
+	DWORD m_vecPanelIds;
+	DWORD m_vecClassNames;
+	DWORD m_vecDialogVariableNames;
+} CCSCustomHudLayout;
+
 inline struct CEntityInstanceOffsets {
 	DWORD m_iszPrivateVScripts;
 	DWORD m_pEntity;
@@ -5744,6 +6108,7 @@ inline struct CEntityInstanceOffsets {
 inline struct C_BaseModelEntityOffsets {
 	DWORD m_CRenderComponent;
 	DWORD m_CHitboxComponent;
+	DWORD m_pChoreoComponent;
 	DWORD m_nDestructiblePartInitialStateDestructed0;
 	DWORD m_nDestructiblePartInitialStateDestructed1;
 	DWORD m_nDestructiblePartInitialStateDestructed2;
@@ -5754,10 +6119,14 @@ inline struct C_BaseModelEntityOffsets {
 	DWORD m_nDestructiblePartInitialStateDestructed2_PartIndex;
 	DWORD m_nDestructiblePartInitialStateDestructed3_PartIndex;
 	DWORD m_nDestructiblePartInitialStateDestructed4_PartIndex;
+	DWORD m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces;
 	DWORD m_pDestructiblePartsSystemComponent;
 	DWORD m_bInitModelEffects;
 	DWORD m_bDoingModelEffects;
-	DWORD m_bIsStaticProp;
 	DWORD m_iOldHealth;
 	DWORD m_nRenderMode;
 	DWORD m_nRenderFX;
@@ -5765,6 +6134,7 @@ inline struct C_BaseModelEntityOffsets {
 	DWORD m_clrRender;
 	DWORD m_vecRenderAttributes;
 	DWORD m_bRenderToCubemaps;
+	DWORD m_bExpandRenderBoundsToIncludeCloth;
 	DWORD m_bNoInterpolate;
 	DWORD m_Collision;
 	DWORD m_Glow;
@@ -5775,6 +6145,9 @@ inline struct C_BaseModelEntityOffsets {
 	DWORD m_flShadowStrength;
 	DWORD m_nObjectCulling;
 	DWORD m_nRequiredDecalRtEncoding;
+	DWORD m_bodyGroupTotalRequestCount;
+	DWORD m_bodyGroupRequests;
+	DWORD m_bodyGroupChoices;
 	DWORD m_vecViewOffset;
 	DWORD m_pClientAlphaProperty;
 	DWORD m_ClientOverrideTint;
@@ -5794,9 +6167,7 @@ inline struct C_EnvCombinedLightProbeVolumeOffsets {
 	DWORD m_Entity_hLightProbeTexture_AmbientCube;
 	DWORD m_Entity_hLightProbeTexture_SDF;
 	DWORD m_Entity_hLightProbeTexture_SH2_DC;
-	DWORD m_Entity_hLightProbeTexture_SH2_R;
-	DWORD m_Entity_hLightProbeTexture_SH2_G;
-	DWORD m_Entity_hLightProbeTexture_SH2_B;
+	DWORD m_Entity_hLightProbeTexture_SH2_L1;
 	DWORD m_Entity_hLightProbeDirectLightIndicesTexture;
 	DWORD m_Entity_hLightProbeDirectLightScalarsTexture;
 	DWORD m_Entity_hLightProbeDirectLightShadowsTexture;
@@ -5857,7 +6228,6 @@ inline struct C_BaseEntityOffsets {
 	DWORD m_nInterpolationLatchDirtyFlags;
 	DWORD m_ListEntry;
 	DWORD m_flCreateTime;
-	DWORD m_flSpeed;
 	DWORD m_EntClientFlags;
 	DWORD m_bClientSideRagdoll;
 	DWORD m_iTeamNum;
@@ -5909,7 +6279,19 @@ inline struct ActiveModelConfig_tOffsets {
 	DWORD m_Name;
 	DWORD m_AssociatedEntities;
 	DWORD m_AssociatedEntityNames;
+	DWORD m_vecAssociatedEntityCollidesWithHierarchy;
+	DWORD m_vecAssociatedEntityCollidesOutsideHierarchy;
 } ActiveModelConfig_t;
+
+inline struct C_ChickenOffsets {
+	DWORD m_leader;
+	DWORD m_owner;
+	DWORD m_AttributeManager;
+	DWORD m_bAttributesInitialized;
+	DWORD m_hWaterWakeParticles;
+	DWORD m_bIsPreviewModel;
+	DWORD m_bSpawnDyingParticles;
+} C_Chicken;
 
 inline struct C_BasePlayerPawnOffsets {
 	DWORD m_pWeaponServices;
@@ -5942,19 +6324,13 @@ inline struct C_BasePlayerPawnOffsets {
 	DWORD m_bIsSwappingToPredictableController;
 } C_BasePlayerPawn;
 
-inline struct C_ChickenOffsets {
-	DWORD m_hHolidayHatAddon;
-	DWORD m_jumpedThisFrame;
-	DWORD m_leader;
-	DWORD m_AttributeManager;
-	DWORD m_bAttributesInitialized;
-	DWORD m_hWaterWakeParticles;
-	DWORD m_bIsPreviewModel;
-} C_Chicken;
-
 inline struct C_StattrakModuleOffsets {
 	DWORD m_bKnife;
 } C_StattrakModule;
+
+inline struct CCSObserver_CameraServicesOffsets {
+	DWORD m_hPrevPostProcessingVolume;
+} CCSObserver_CameraServices;
 
 inline struct CEnvSoundscapeProxyOffsets {
 	DWORD m_MainSoundscapeName;
@@ -5996,7 +6372,6 @@ inline struct C_KnifeOffsets {
 
 inline struct CSkeletonInstanceOffsets {
 	DWORD m_modelState;
-	DWORD m_bIsAnimationEnabled;
 	DWORD m_bUseParentRenderBounds;
 	DWORD m_bDisableSolidCollisionsForHierarchy;
 	DWORD m_bDirtyMotionType;
@@ -6031,6 +6406,7 @@ inline struct CBasePropOffsets {
 
 inline struct CInfoOffscreenPanoramaTextureOffsets {
 	DWORD m_bDisabled;
+	DWORD m_bEnableMipGen;
 	DWORD m_nResolutionX;
 	DWORD m_nResolutionY;
 	DWORD m_szPanelType;
@@ -6064,12 +6440,13 @@ inline struct CCSWeaponBaseVDataOffsets {
 	DWORD m_bCannotShootUnderwater;
 	DWORD m_szName;
 	DWORD m_eSilencerType;
-	DWORD m_nCrosshairMinDistance;
-	DWORD m_nCrosshairDeltaDistance;
+	DWORD m_bShowCrosshair;
 	DWORD m_bIsFullAuto;
 	DWORD m_nNumBullets;
 	DWORD m_bReloadsSingleShells;
 	DWORD m_flCycleTime;
+	DWORD m_flCycleTimeWhenInBurstMode;
+	DWORD m_flTimeBetweenBurstShots;
 	DWORD m_flMaxSpeed;
 	DWORD m_flSpread;
 	DWORD m_flInaccuracyCrouch;
@@ -6195,6 +6572,7 @@ inline struct CPointTemplateOffsets {
 	DWORD m_SpawnedEntityHandles;
 	DWORD m_ScriptSpawnCallback;
 	DWORD m_ScriptCallbackScope;
+	DWORD m_OnEntitySpawned;
 } CPointTemplate;
 
 inline struct CCSPlayerControllerOffsets {
@@ -6212,7 +6590,9 @@ inline struct CCSPlayerControllerOffsets {
 	DWORD m_bEverPlayedOnTeam;
 	DWORD m_flPreviousForceJoinTeamTime;
 	DWORD m_szClan;
+	DWORD m_unClanId32bit;
 	DWORD m_sSanitizedPlayerName;
+	DWORD m_sSanitizedClanTag;
 	DWORD m_iCoachingTeam;
 	DWORD m_nPlayerDominated;
 	DWORD m_nPlayerDominatingMe;
@@ -6302,12 +6682,22 @@ inline struct C_CSGO_PreviewModelOffsets {
 	DWORD m_sInitialWeaponState;
 } C_CSGO_PreviewModel;
 
+inline struct CCSObservableElementOffsets {
+	DWORD m_iszObservableModelEntity;
+	DWORD m_hObservableModelEntity;
+	DWORD m_hObservableModelEntity2;
+	DWORD m_nTeamFilter;
+} CCSObservableElement;
+
 inline struct C_SoundEventAABBEntityOffsets {
 	DWORD m_vMins;
 	DWORD m_vMaxs;
 } C_SoundEventAABBEntity;
 
 inline struct CCSPlayer_MovementServicesOffsets {
+	DWORD m_AnimationState;
+	DWORD m_bUsingGroundTopologyOffset;
+	DWORD m_flUsingGroundTopologyOffsetTransitionSmoothing;
 	DWORD m_vecLadderNormal;
 	DWORD m_nLadderSurfacePropIndex;
 	DWORD m_bDucked;
@@ -6316,11 +6706,10 @@ inline struct CCSPlayer_MovementServicesOffsets {
 	DWORD m_bDuckOverride;
 	DWORD m_bDesiresDuck;
 	DWORD m_bDucking;
-	DWORD m_flDuckOffset;
-	DWORD m_nDuckTimeMsecs;
-	DWORD m_nDuckJumpTimeMsecs;
-	DWORD m_nJumpTimeMsecs;
+	DWORD m_flDuckRootOffset;
+	DWORD m_flDuckViewOffset;
 	DWORD m_flLastDuckTime;
+	DWORD m_flBombPlantViewOffset;
 	DWORD m_vecLastPositionAtFullCrouchSpeed;
 	DWORD m_duckUntilOnGround;
 	DWORD m_bHasWalkMovedSinceLastJump;
@@ -6335,9 +6724,9 @@ inline struct CCSPlayer_MovementServicesOffsets {
 	DWORD m_vecUp;
 	DWORD m_nGameCodeHasMovedPlayerAfterCommand;
 	DWORD m_fStashGrenadeParameterWhen;
-	DWORD m_nButtonDownMaskPrev;
-	DWORD m_flOffsetTickCompleteTime;
-	DWORD m_flOffsetTickStashedSpeed;
+	DWORD m_bUseFrictionStashedSpeed;
+	DWORD m_flUseFrictionStashedSpeedUntilFrac;
+	DWORD m_flFrictionStashedSpeed;
 	DWORD m_flStamina;
 	DWORD m_flHeightAtJumpStart;
 	DWORD m_flMaxJumpHeightThisJump;
@@ -6353,7 +6742,8 @@ inline struct CCSPlayer_MovementServicesOffsets {
 	DWORD m_bJumpApexPending;
 	DWORD m_flTicksSinceLastSurfingDetected;
 	DWORD m_bWasSurfing;
-	DWORD m_vecInputRotated;
+	DWORD m_vecWalkWishVel;
+	DWORD m_bHasEverProcessedCommand;
 	DWORD m_bMadeFootstepNoise;
 	DWORD m_iFootsteps;
 } CCSPlayer_MovementServices;
@@ -6372,7 +6762,7 @@ inline struct C_WeaponBaseItemOffsets {
 } C_WeaponBaseItem;
 
 inline struct PhysicsRagdollPose_tOffsets {
-	DWORD m_Transforms;
+	DWORD m_RelativeTransforms;
 	DWORD m_hOwner;
 	DWORD m_bSetFromDebugHistory;
 } PhysicsRagdollPose_t;
@@ -6403,6 +6793,37 @@ inline struct C_DynamicLightOffsets {
 	DWORD m_OuterAngle;
 	DWORD m_SpotRadius;
 } C_DynamicLight;
+
+inline struct CCS2PawnGraphControllerOffsets {
+	DWORD m_bIsDefusing;
+	DWORD m_moveType;
+	DWORD m_moveDirectionID;
+	DWORD m_flMoveSpeedX;
+	DWORD m_flMoveSpeedY;
+	DWORD m_flMoveSpeedHorizontal;
+	DWORD m_flPreviousMoveSpeedHorizontal;
+	DWORD m_flCrouchAmount;
+	DWORD m_bIsWalking;
+	DWORD m_flWeaponDropAmount;
+	DWORD m_groundAction;
+	DWORD m_groundActionDirectionID;
+	DWORD m_flGroundTurnAngleOrVelocity;
+	DWORD m_flLadderCycle;
+	DWORD m_flLadderYaw;
+	DWORD m_flLadderYawBackwards;
+	DWORD m_airAction;
+	DWORD m_flAirHeightAboveGround;
+	DWORD m_leftFootTarget;
+	DWORD m_rightFootTarget;
+	DWORD m_flFlashedAmount;
+	DWORD m_flAimPitchAngle;
+	DWORD m_flAimYawAngle;
+	DWORD m_flinchHead;
+	DWORD m_flinchHeadRestart;
+	DWORD m_flinchBody;
+	DWORD m_flinchBodyRestart;
+	DWORD m_flinchIsOnFire;
+} CCS2PawnGraphController;
 
 inline struct EngineCountdownTimerOffsets {
 	DWORD m_duration;
@@ -6485,11 +6906,18 @@ inline struct CDestructiblePartsComponentOffsets {
 	DWORD __m_pChainEntity;
 	DWORD m_vecDamageTakenByHitGroup;
 	DWORD m_hOwner;
+	DWORD m_pAnimGraphDestructibleGraphController;
 } CDestructiblePartsComponent;
 
 inline struct C_EnvWindOffsets {
 	DWORD m_EnvWindShared;
 } C_EnvWind;
+
+inline struct C_PointDeathcamBoundsOffsets {
+	DWORD m_vBoxMins;
+	DWORD m_vBoxMaxs;
+	DWORD m_flLerpDistance;
+} C_PointDeathcamBounds;
 
 inline struct CCSPlayerController_ActionTrackingServicesOffsets {
 	DWORD m_perRoundStats;
@@ -6562,7 +6990,13 @@ inline struct EntityRenderAttribute_tOffsets {
 inline struct CModelStateOffsets {
 	DWORD m_hModel;
 	DWORD m_ModelName;
+	DWORD m_pVPhysicsAggregate;
+	DWORD m_flRootBoneOffset_x;
+	DWORD m_flRootBoneOffset_y;
+	DWORD m_flRootBoneOffset_z;
+	DWORD m_nRootBoneOffsetResetSerialNumber;
 	DWORD m_bClientClothCreationSuppressed;
+	DWORD m_nAnimStateNoInterpSerialNumber;
 	DWORD m_MeshGroupMask;
 	DWORD m_nBodyGroupChoices;
 	DWORD m_nIdealMotionType;
@@ -6610,13 +7044,13 @@ inline struct CCollisionPropertyOffsets {
 	DWORD m_flCapsuleRadius;
 } CCollisionProperty;
 
-inline struct C_ShatterGlassShardPhysicsOffsets {
-	DWORD m_ShardDesc;
-} C_ShatterGlassShardPhysics;
-
 inline struct CFilterMassGreaterOffsets {
 	DWORD m_fFilterMass;
 } CFilterMassGreater;
+
+inline struct C_ShatterGlassShardPhysicsOffsets {
+	DWORD m_ShardDesc;
+} C_ShatterGlassShardPhysics;
 
 inline struct C_EntityDissolveOffsets {
 	DWORD m_flStartTime;
@@ -6626,13 +7060,24 @@ inline struct C_EntityDissolveOffsets {
 	DWORD m_flFadeOutModelLength;
 	DWORD m_flFadeOutStart;
 	DWORD m_flFadeOutLength;
-	DWORD m_flNextSparkTime;
 	DWORD m_nDissolveType;
-	DWORD m_vDissolverOrigin;
 	DWORD m_nMagnitude;
+	DWORD m_vDissolverOrigin;
+	DWORD m_flNextSparkTime;
 	DWORD m_bCoreExplode;
 	DWORD m_bLinkedToServerEnt;
 } C_EntityDissolve;
+
+inline struct CCSCustomPlayerCameraOffsets {
+	DWORD m_hPawn;
+	DWORD m_nCameraMode;
+	DWORD m_hFollowEntity;
+	DWORD m_bFollowEyes;
+	DWORD m_vecFollowOffset;
+	DWORD m_vecCameraOffset;
+	DWORD m_bClipCameraOffset;
+	DWORD m_flCameraOffsetReturnStrength;
+} CCSCustomPlayerCamera;
 
 inline struct CCSGameModeRules_ArmsRaceOffsets {
 	DWORD m_WeaponSequence;
@@ -6666,6 +7111,15 @@ inline struct C_ClientRagdollOffsets {
 	DWORD m_flScaleTimeEnd;
 } C_ClientRagdoll;
 
+inline struct C_BaseModelEntity__BodyGroupRequest_tOffsets {
+	DWORD m_uRequestID;
+	DWORD m_nGroupName;
+	DWORD m_sChoiceName;
+	DWORD m_nGroup;
+	DWORD m_uChoice;
+	DWORD m_uRefCount;
+} C_BaseModelEntity__BodyGroupRequest_t;
+
 inline struct CPulseCell_PlaySequence__CursorState_tOffsets {
 	DWORD m_hTarget;
 } CPulseCell_PlaySequence__CursorState_t;
@@ -6683,6 +7137,7 @@ inline struct C_CSGO_TeamPreviewCharacterPositionOffsets {
 	DWORD m_agentItem;
 	DWORD m_glovesItem;
 	DWORD m_weaponItem;
+	DWORD m_petItem;
 } C_CSGO_TeamPreviewCharacterPosition;
 
 inline struct C_SmokeGrenadeProjectileOffsets {
@@ -6694,6 +7149,7 @@ inline struct C_SmokeGrenadeProjectileOffsets {
 	DWORD m_VoxelFrameData;
 	DWORD m_nVoxelFrameDataSize;
 	DWORD m_nVoxelUpdate;
+	DWORD m_nSmokeLightProbeRegen;
 	DWORD m_bSmokeVolumeDataReceived;
 	DWORD m_bSmokeEffectSpawned;
 } C_SmokeGrenadeProjectile;
@@ -6706,7 +7162,13 @@ inline struct CCSPlayer_BuyServicesOffsets {
 	DWORD m_vecSellbackPurchaseEntries;
 } CCSPlayer_BuyServices;
 
+inline struct C_SkyCameraVolumeTargetOffsets {
+	DWORD m_nSkyboxScale;
+	DWORD m_hSkyMaterial;
+} C_SkyCameraVolumeTarget;
+
 inline struct C_DynamicPropOffsets {
+	DWORD m_bGraphControllerEnabled;
 	DWORD m_bUseHitboxesForRenderBox;
 	DWORD m_bUseAnimGraph;
 	DWORD m_pOutputAnimBegun;
@@ -6720,6 +7182,7 @@ inline struct C_DynamicPropOffsets {
 	DWORD m_bStartDisabled;
 	DWORD m_bFiredStartEndOutput;
 	DWORD m_bForceNpcExclude;
+	DWORD m_bCreateMovableSurfaceGraph;
 	DWORD m_bCreateNonSolid;
 	DWORD m_bIsOverrideProp;
 	DWORD m_iInitialGlowState;
@@ -6769,6 +7232,7 @@ inline struct C_TriggerPhysicsOffsets {
 	DWORD m_bCollapseToForcePoint;
 	DWORD m_vecLinearForcePointAtWorld;
 	DWORD m_vecLinearForceDirection;
+	DWORD m_bForceDirectionIsInLocalSpace;
 	DWORD m_bConvertToDebrisWhenPossible;
 } C_TriggerPhysics;
 
@@ -6800,6 +7264,7 @@ inline struct C_BaseTriggerOffsets {
 	DWORD m_OnTouching;
 	DWORD m_OnTouchingEachEntity;
 	DWORD m_OnNotTouching;
+	DWORD m_OnTouchingChanged;
 	DWORD m_hTouchingEntities;
 	DWORD m_iFilterName;
 	DWORD m_hFilter;
@@ -6863,7 +7328,6 @@ inline struct CEffectDataOffsets {
 	DWORD m_nAttachmentIndex;
 	DWORD m_nAttachmentName;
 	DWORD m_iEffectName;
-	DWORD m_nExplosionType;
 } CEffectData;
 
 inline struct C_ParticleSystemOffsets {
@@ -6879,6 +7343,8 @@ inline struct C_ParticleSystemOffsets {
 	DWORD m_vServerControlPoints;
 	DWORD m_iServerControlPointAssignments;
 	DWORD m_hControlPointEnts;
+	DWORD m_bDataStringLocalized;
+	DWORD m_strDataString;
 	DWORD m_bNoSave;
 	DWORD m_bNoFreeze;
 	DWORD m_bNoRamp;
@@ -6892,21 +7358,6 @@ inline struct C_ParticleSystemOffsets {
 	DWORD m_bOldActive;
 	DWORD m_bOldFrozen;
 } C_ParticleSystem;
-
-inline struct C_BaseFlexOffsets {
-	DWORD m_flexWeight;
-	DWORD m_vLookTargetPosition;
-	DWORD m_nLastFlexUpdateFrameCount;
-	DWORD m_CachedViewTarget;
-	DWORD m_nNextSceneEventId;
-	DWORD m_iMouthAttachment;
-	DWORD m_iEyeAttachment;
-	DWORD m_bResetFlexWeightsOnModelChange;
-	DWORD m_nEyeOcclusionRendererBone;
-	DWORD m_mEyeOcclusionRendererCameraToBoneTransform;
-	DWORD m_vEyeOcclusionRendererHalfExtent;
-	DWORD m_PhonemeClasses;
-} C_BaseFlex;
 
 inline struct CCSPlayerController_InventoryServices__NetworkedLoadoutSlot_tOffsets {
 	DWORD pItem;
@@ -6959,8 +7410,8 @@ inline struct CLightComponentOffsets {
 	DWORD m_bRenderToCubemaps;
 	DWORD m_bAllowSSTGeneration;
 	DWORD m_nDirectLight;
-	DWORD m_nIndirectLight;
-	DWORD m_bDynamicBounce;
+	DWORD m_nBounceLight;
+	DWORD m_flBounceScale;
 	DWORD m_flFadeMinDist;
 	DWORD m_flFadeMaxDist;
 	DWORD m_flShadowFadeMinDist;
@@ -6985,6 +7436,20 @@ inline struct CLightComponentOffsets {
 	DWORD m_flLightStyleStartTime;
 	DWORD m_flCapsuleLength;
 	DWORD m_flMinRoughness;
+	DWORD m_bAmbientOcclusionProxyOverride;
+	DWORD m_hAmbientOcclusionProxyPosition0;
+	DWORD m_hAmbientOcclusionProxyPosition1;
+	DWORD m_hAmbientOcclusionProxyPosition2;
+	DWORD m_hAmbientOcclusionProxyPosition3;
+	DWORD m_flAmbientOcclusionProxyStrength0;
+	DWORD m_flAmbientOcclusionProxyStrength1;
+	DWORD m_flAmbientOcclusionProxyStrength2;
+	DWORD m_flAmbientOcclusionProxyStrength3;
+	DWORD m_flAmbientOcclusionProxyAmbientStrength;
+	DWORD m_flAmbientOcclusionProxyConeAngle0;
+	DWORD m_flAmbientOcclusionProxyConeAngle1;
+	DWORD m_flAmbientOcclusionProxyConeAngle2;
+	DWORD m_flAmbientOcclusionProxyConeAngle3;
 	DWORD m_bPvsModifyEntity;
 } CLightComponent;
 
@@ -6993,6 +7458,7 @@ inline struct CCSPlayer_ActionTrackingServicesOffsets {
 	DWORD m_bIsRescuing;
 	DWORD m_weaponPurchasesThisMatch;
 	DWORD m_weaponPurchasesThisRound;
+	DWORD m_weaponCarryOverIntoThisRound;
 } CCSPlayer_ActionTrackingServices;
 
 inline struct C_EnvCubemapOffsets {
@@ -7108,6 +7574,7 @@ inline struct C_SceneEntityOffsets {
 	DWORD m_bPaused;
 	DWORD m_bMultiplayer;
 	DWORD m_bAutogenerated;
+	DWORD m_bAllRequirementsComplete;
 	DWORD m_flForceClientTime;
 	DWORD m_nSceneStringIndex;
 	DWORD m_bClientOnly;
@@ -7257,6 +7724,7 @@ inline struct C_CSGameRulesOffsets {
 	DWORD m_iMatchStats_PlayersAlive_CT;
 	DWORD m_iMatchStats_PlayersAlive_T;
 	DWORD m_TeamRespawnWaveTimes;
+	DWORD m_nActiveMutators;
 	DWORD m_flNextRespawnWave;
 	DWORD m_vMinimapMins;
 	DWORD m_vMinimapMaxs;
@@ -7347,32 +7815,14 @@ inline struct CCSPlayerController_InGameMoneyServicesOffsets {
 	DWORD m_iMoneyEarnedForNextRound;
 } CCSPlayerController_InGameMoneyServices;
 
-inline struct CAnimGraphNetworkedVariablesOffsets {
-	DWORD m_PredNetBoolVariables;
-	DWORD m_PredNetByteVariables;
-	DWORD m_PredNetUInt16Variables;
-	DWORD m_PredNetIntVariables;
-	DWORD m_PredNetUInt32Variables;
-	DWORD m_PredNetUInt64Variables;
-	DWORD m_PredNetFloatVariables;
-	DWORD m_PredNetVectorVariables;
-	DWORD m_PredNetQuaternionVariables;
-	DWORD m_PredNetGlobalSymbolVariables;
-	DWORD m_OwnerOnlyPredNetBoolVariables;
-	DWORD m_OwnerOnlyPredNetByteVariables;
-	DWORD m_OwnerOnlyPredNetUInt16Variables;
-	DWORD m_OwnerOnlyPredNetIntVariables;
-	DWORD m_OwnerOnlyPredNetUInt32Variables;
-	DWORD m_OwnerOnlyPredNetUInt64Variables;
-	DWORD m_OwnerOnlyPredNetFloatVariables;
-	DWORD m_OwnerOnlyPredNetVectorVariables;
-	DWORD m_OwnerOnlyPredNetQuaternionVariables;
-	DWORD m_OwnerOnlyPredNetGlobalSymbolVariables;
-	DWORD m_nBoolVariablesCount;
-	DWORD m_nOwnerOnlyBoolVariablesCount;
-	DWORD m_nRandomSeedOffset;
-	DWORD m_flLastTeleportTime;
-} CAnimGraphNetworkedVariables;
+inline struct CCSPlayer_AimPunchServicesOffsets {
+	DWORD m_predictableBaseTick;
+	DWORD m_predictableBaseTickInterpAmount;
+	DWORD m_predictableBaseAngle;
+	DWORD m_predictableBaseAngleVel;
+	DWORD m_unpredictableBaseTick;
+	DWORD m_unpredictableBaseAngle;
+} CCSPlayer_AimPunchServices;
 
 inline struct CFilterModelOffsets {
 	DWORD m_iFilterModel;
@@ -7387,6 +7837,15 @@ inline struct CPulseGameBlackboardOffsets {
 	DWORD m_strGraphName;
 	DWORD m_strStateBlob;
 } CPulseGameBlackboard;
+
+inline struct CChoreoComponentOffsets {
+	DWORD __m_pChainEntity;
+	DWORD m_hOwner;
+	DWORD m_nExernalChoreoGraphCount;
+	DWORD m_sActiveExternalChoreoGraphSlotID;
+	DWORD m_nNextSceneEventId;
+	DWORD m_flAllowResponsesEndTime;
+} CChoreoComponent;
 
 inline struct C_RagdollPropAttachedOffsets {
 	DWORD m_boneIndexAttached;
@@ -7406,6 +7865,12 @@ inline struct C_CSGO_PreviewPlayerOffsets {
 inline struct C_RectLightOffsets {
 	DWORD m_bShowLight;
 } C_RectLight;
+
+inline struct CCSRadarElementOffsets {
+	DWORD m_nElementType;
+	DWORD m_nElementColor;
+	DWORD m_nTeamFilter;
+} CCSRadarElement;
 
 inline struct CPathSimpleOffsets {
 	DWORD m_CPathQueryComponent;
@@ -7494,7 +7959,6 @@ inline struct C_BeamOffsets {
 	DWORD m_fStartFrame;
 	DWORD m_fSpeed;
 	DWORD m_flFrame;
-	DWORD m_nClipStyle;
 	DWORD m_bTurnedOff;
 	DWORD m_vecEndPos;
 	DWORD m_hEndEntity;
@@ -7504,9 +7968,7 @@ inline struct C_EnvLightProbeVolumeOffsets {
 	DWORD m_Entity_hLightProbeTexture_AmbientCube;
 	DWORD m_Entity_hLightProbeTexture_SDF;
 	DWORD m_Entity_hLightProbeTexture_SH2_DC;
-	DWORD m_Entity_hLightProbeTexture_SH2_R;
-	DWORD m_Entity_hLightProbeTexture_SH2_G;
-	DWORD m_Entity_hLightProbeTexture_SH2_B;
+	DWORD m_Entity_hLightProbeTexture_SH2_L1;
 	DWORD m_Entity_hLightProbeDirectLightIndicesTexture;
 	DWORD m_Entity_hLightProbeDirectLightScalarsTexture;
 	DWORD m_Entity_hLightProbeDirectLightShadowsTexture;
@@ -7525,12 +7987,21 @@ inline struct C_EnvLightProbeVolumeOffsets {
 	DWORD m_Entity_bEnabled;
 } C_EnvLightProbeVolume;
 
+inline struct CExplosionTypeDataOffsets {
+	DWORD m_SoundName;
+	DWORD m_ParticleEffect;
+	DWORD m_bIsIncindiary;
+	DWORD m_bHasForces;
+	DWORD m_DecalType;
+} CExplosionTypeData;
+
 inline struct C_FuncConveyorOffsets {
 	DWORD m_vecMoveDirEntitySpace;
 	DWORD m_flTargetSpeed;
 	DWORD m_nTransitionStartTick;
 	DWORD m_nTransitionDurationTicks;
 	DWORD m_flTransitionStartSpeed;
+	DWORD m_flFrictionScale;
 	DWORD m_hConveyorModels;
 	DWORD m_flCurrentConveyorOffset;
 	DWORD m_flCurrentConveyorSpeed;
@@ -7538,8 +8009,6 @@ inline struct C_FuncConveyorOffsets {
 
 inline struct CCSPlayer_WeaponServicesOffsets {
 	DWORD m_flNextAttack;
-	DWORD m_bIsLookingAtWeapon;
-	DWORD m_bIsHoldingLookAtWeapon;
 	DWORD m_nOldTotalShootPositionHistoryCount;
 	DWORD m_nOldTotalInputHistoryCount;
 	DWORD m_networkAnimTiming;
@@ -7593,6 +8062,13 @@ inline struct C_PlantedC4Offsets {
 	DWORD m_flC4ExplodeSpectateDuration;
 } C_PlantedC4;
 
+inline struct CCSCustomHudLayoutStateOffsets {
+	DWORD m_playerSlot;
+	DWORD m_bInputCaptureEnabled;
+	DWORD m_vecHasClasses;
+	DWORD m_vecDialogVariableStrings;
+} CCSCustomHudLayoutState;
+
 inline struct CFilterNameOffsets {
 	DWORD m_iFilterName;
 } CFilterName;
@@ -7614,18 +8090,19 @@ inline struct CBaseAnimGraphOffsets {
 	DWORD m_pMainGraphController;
 	DWORD m_bInitiallyPopulateInterpHistory;
 	DWORD m_bSuppressAnimEventSounds;
+	DWORD m_OnLayerCycleUpdated;
+	DWORD m_OnExternalChoreoGraphChanged;
 	DWORD m_bAnimGraphUpdateEnabled;
-	DWORD m_flMaxSlopeDistance;
-	DWORD m_vLastSlopeCheckPos;
-	DWORD m_nAnimGraphUpdateId;
 	DWORD m_bAnimationUpdateScheduled;
 	DWORD m_vecForce;
 	DWORD m_nForceBone;
 	DWORD m_pClientsideRagdoll;
 	DWORD m_bBuiltRagdoll;
+	DWORD m_pRagdollControl;
 	DWORD m_RagdollPose;
 	DWORD m_bRagdollEnabled;
 	DWORD m_bRagdollClientSide;
+	DWORD m_bShouldUpdateTransformations;
 	DWORD m_bHasAnimatedMaterialAttributes;
 	DWORD m_pChoreoServices;
 	DWORD m_xParentedRagdollRootInEntitySpace;
@@ -7755,6 +8232,8 @@ inline struct C_PointCameraOffsets {
 inline struct CPathWithDynamicNodesOffsets {
 	DWORD m_vecPathNodes;
 	DWORD m_xInitialPathWorldToLocal;
+	DWORD m_eDesiredDirection;
+	DWORD m_bIgnoreParentRotation;
 } CPathWithDynamicNodes;
 
 inline struct CBaseFilterOffsets {
@@ -7777,11 +8256,13 @@ inline struct CMapInfoOffsets {
 	DWORD m_iHostageCount;
 	DWORD m_bFadePlayerVisibilityFarZ;
 	DWORD m_bRainTraceToSkyEnabled;
+	DWORD m_bGPUCullSkybox;
 	DWORD m_flEnvRainStrength;
 	DWORD m_flEnvPuddleRippleStrength;
 	DWORD m_flEnvPuddleRippleDirection;
 	DWORD m_flEnvWetnessCoverage;
 	DWORD m_flEnvWetnessDryingAmount;
+	DWORD m_bFrostEnabled;
 } CMapInfo;
 
 inline struct C_BaseGrenadeOffsets {
@@ -7819,7 +8300,7 @@ inline struct C_PlayerSprayDecalOffsets {
 } C_PlayerSprayDecal;
 
 inline struct CEntityIdentityOffsets {
-	DWORD m_nameStringableIndex;
+	DWORD m_nameStringTableIndex;
 	DWORD m_name;
 	DWORD m_designerName;
 	DWORD m_flags;
@@ -7835,6 +8316,7 @@ inline struct CEntityIdentityOffsets {
 
 inline struct CBasePlayerVDataOffsets {
 	DWORD m_sModelName;
+	DWORD m_sModelNameAg2Override;
 	DWORD m_flHeadDamageMultiplier;
 	DWORD m_flChestDamageMultiplier;
 	DWORD m_flStomachDamageMultiplier;
@@ -7880,6 +8362,7 @@ inline struct C_SpriteOffsets {
 	DWORD m_flBrightnessTimeStart;
 	DWORD m_nSpriteWidth;
 	DWORD m_nSpriteHeight;
+	DWORD m_flSpeed;
 } C_Sprite;
 
 inline struct C_CsmFovOverrideOffsets {
@@ -7895,14 +8378,9 @@ inline struct CFilterTeamOffsets {
 	DWORD m_iFilterTeam;
 } CFilterTeam;
 
-inline struct CInfoInteractionOffsets {
-	DWORD m_strSlotEntityName;
-	DWORD m_strInteractVData;
-	DWORD m_flInteractRadius;
-} CInfoInteraction;
-
 inline struct CBasePlayerWeaponVDataOffsets {
 	DWORD m_szWorldModel;
+	DWORD m_szWorldModelAg2Override;
 	DWORD m_sToolsOnlyOwnerModelName;
 	DWORD m_bBuiltRightHanded;
 	DWORD m_bAllowFlipping;
@@ -7914,6 +8392,7 @@ inline struct CBasePlayerWeaponVDataOffsets {
 	DWORD m_flMuzzleSmokeTimeout;
 	DWORD m_flMuzzleSmokeDecrementRate;
 	DWORD m_bGenerateMuzzleLight;
+	DWORD m_bShouldAnimateInWorld;
 	DWORD m_bLinkedCooldowns;
 	DWORD m_iFlags;
 	DWORD m_iWeight;
@@ -7947,6 +8426,7 @@ inline struct C_PointClientUIWorldPanelOffsets {
 	DWORD m_flWidth;
 	DWORD m_flHeight;
 	DWORD m_flDPI;
+	DWORD m_flWindowUIScale;
 	DWORD m_flInteractDistance;
 	DWORD m_flDepthOffset;
 	DWORD m_unOwnerContext;
@@ -7965,6 +8445,7 @@ inline struct C_PointClientUIWorldPanelOffsets {
 	DWORD m_bOnlyRenderToTexture;
 	DWORD m_bDisableMipGen;
 	DWORD m_nExplicitImageLayout;
+	DWORD m_bIgnoreParentOrientation;
 } C_PointClientUIWorldPanel;
 
 inline struct C_EntityFlameOffsets {
@@ -7985,6 +8466,7 @@ inline struct CBasePlayerControllerOffsets {
 	DWORD m_hSplitScreenPlayers;
 	DWORD m_bIsHLTV;
 	DWORD m_iConnected;
+	DWORD m_iMostConnected;
 	DWORD m_iszPlayerName;
 	DWORD m_steamID;
 	DWORD m_bIsLocalPlayerController;
@@ -8065,6 +8547,37 @@ inline struct CompositeMaterialInputLooseVariable_tOffsets {
 	DWORD m_nPanoramaRenderRes;
 } CompositeMaterialInputLooseVariable_t;
 
+inline struct screenshake_tOffsets {
+	DWORD endtime;
+	DWORD duration;
+	DWORD amplitude;
+	DWORD frequency;
+	DWORD nextShake;
+	DWORD offset;
+	DWORD angle;
+	DWORD direction;
+	DWORD nShakeType;
+} screenshake_t;
+
+inline struct CCS2UIPawnGraphControllerOffsets {
+	DWORD m_nAnimationSeed;
+	DWORD m_characterMode;
+	DWORD m_bCharacterModeReset;
+	DWORD m_nTeamPreviewVariant;
+	DWORD m_nTeamPreviewRandom;
+	DWORD m_nTeamPreviewPosition;
+	DWORD m_endOfMatchCelebration;
+	DWORD m_action;
+	DWORD m_bannerAnimation;
+	DWORD m_weaponCategory;
+	DWORD m_weaponType;
+	DWORD m_weaponState;
+	DWORD m_inspectTurnAngle;
+	DWORD m_nChickSnapshotVariant;
+	DWORD m_nChickLifeStage;
+	DWORD m_bCT;
+} CCS2UIPawnGraphController;
+
 inline struct inv_image_light_barn_tOffsets {
 	DWORD color;
 	DWORD angle;
@@ -8120,7 +8633,8 @@ inline struct CFlashlightEffectOffsets {
 
 inline struct inv_image_camera_tOffsets {
 	DWORD angle;
-	DWORD fov;
+	DWORD fov_h;
+	DWORD fov_v;
 	DWORD znear;
 	DWORD zfar;
 	DWORD target;
@@ -8133,17 +8647,6 @@ inline struct CInventoryImageDataOffsets {
 	DWORD name;
 	DWORD inventory_image_data;
 } CInventoryImageData;
-
-inline struct C_CSGO_PreviewPlayer_GraphControllerOffsets {
-	DWORD m_pszCharacterMode;
-	DWORD m_pszTeamPreviewVariant;
-	DWORD m_pszTeamPreviewPosition;
-	DWORD m_pszEndOfMatchCelebration;
-	DWORD m_nTeamPreviewRandom;
-	DWORD m_pszWeaponState;
-	DWORD m_pszWeaponType;
-	DWORD m_bCT;
-} C_CSGO_PreviewPlayer_GraphController;
 
 inline struct inv_image_clearcolor_tOffsets {
 	DWORD color;
@@ -8252,6 +8755,14 @@ inline struct CClientAlphaPropertyOffsets {
 	DWORD m_flRenderFxDuration;
 } CClientAlphaProperty;
 
+inline struct screenfade_tOffsets {
+	DWORD Speed;
+	DWORD End;
+	DWORD Reset;
+	DWORD m_Color;
+	DWORD Flags;
+} screenfade_t;
+
 inline struct CGlobalLightBaseOffsets {
 	DWORD m_bSpotLight;
 	DWORD m_SpotLightOrigin;
@@ -8358,6 +8869,19 @@ inline struct GameTime_tOffsets {
 	DWORD m_Value;
 } GameTime_t;
 
+inline struct EntityIOQueuePrioritizedEvent_tOffsets {
+	DWORD m_flFireTime;
+	DWORD m_targetType;
+	DWORD m_pTarget;
+	DWORD m_pTargetInput;
+	DWORD m_hActivator;
+	DWORD m_hCaller;
+	DWORD m_hEntTarget;
+	DWORD m_variantValue;
+	DWORD m_PulseArguments;
+	DWORD m_paramMap;
+} EntityIOQueuePrioritizedEvent_t;
+
 inline struct CNetworkVarChainerOffsets {
 	DWORD m_PathIndex;
 } CNetworkVarChainer;
@@ -8425,6 +8949,10 @@ inline struct EventAdvanceTick_tOffsets {
 	DWORD m_nTotalTicks;
 } EventAdvanceTick_t;
 
+inline struct EventBugBugComplete_tOffsets {
+	DWORD m_pPayload;
+} EventBugBugComplete_t;
+
 inline struct EventClientPreOutput_tOffsets {
 	DWORD m_LoopState;
 	DWORD m_flRenderTime;
@@ -8477,6 +9005,7 @@ inline struct EngineLoopState_tOffsets {
 
 inline struct EventClientPollNetworking_tOffsets {
 	DWORD m_nTickCount;
+	DWORD m_nTotalTicks;
 } EventClientPollNetworking_t;
 
 inline struct EventServerBeginAsyncPostTickWork_tOffsets {
@@ -8508,6 +9037,7 @@ inline struct animationsystem_dllOffsets {
 } animationsystem_dll;
 
 inline struct client_dllOffsets {
+	DWORD ClientBugBugServic001_Client;
 	DWORD ClientToolsInfo_001;
 	DWORD EmptyWorldService001_Client;
 	DWORD GameClientExports001;
@@ -8529,6 +9059,7 @@ inline struct client_dllOffsets {
 	DWORD dwPrediction;
 	DWORD dwSensitivity;
 	DWORD dwSensitivity_sensitivity;
+	DWORD dwServerConfirmedReservation;
 	DWORD dwViewAngles;
 	DWORD dwViewMatrix;
 	DWORD dwViewRender;
@@ -8537,8 +9068,10 @@ inline struct client_dllOffsets {
 
 inline struct engine2_dllOffsets {
 	DWORD BenchmarkService001;
+	DWORD BugBugService001;
 	DWORD BugService001;
 	DWORD ClientServerEngineLoopService_001;
+	DWORD ClientServerSharedHandleSystem001;
 	DWORD EngineGameUI001;
 	DWORD EngineServiceMgr001;
 	DWORD GameEventSystemClientV001;
@@ -8699,6 +9232,7 @@ inline struct server_dllOffsets {
 } server_dll;
 
 inline struct soundsystem_dllOffsets {
+	DWORD SoundBugBugService001_Client;
 	DWORD SoundOpSystem001;
 	DWORD SoundOpSystemEdit001;
 	DWORD SoundSystem001;
@@ -8711,30 +9245,6 @@ inline struct steamaudio_dllOffsets {
 	DWORD SteamAudio001;
 } steamaudio_dll;
 
-inline struct steamclient64_dllOffsets {
-	DWORD IVALIDATE001;
-	DWORD SteamClient006;
-	DWORD SteamClient007;
-	DWORD SteamClient008;
-	DWORD SteamClient009;
-	DWORD SteamClient010;
-	DWORD SteamClient011;
-	DWORD SteamClient012;
-	DWORD SteamClient013;
-	DWORD SteamClient014;
-	DWORD SteamClient015;
-	DWORD SteamClient016;
-	DWORD SteamClient017;
-	DWORD SteamClient018;
-	DWORD SteamClient019;
-	DWORD SteamClient020;
-	DWORD SteamClient021;
-	DWORD SteamClient022;
-	DWORD SteamClient023;
-	DWORD p2pvoice002;
-	DWORD p2pvoicesingleton002;
-} steamclient64_dll;
-
 inline struct tier0_dllOffsets {
 	DWORD TestScriptMgr001;
 	DWORD VEngineCvar007;
@@ -8746,23 +9256,13 @@ inline struct v8system_dllOffsets {
 	DWORD Source2V8System001;
 } v8system_dll;
 
-inline struct vconcomm_dllOffsets {
-	DWORD VConComm001;
-} vconcomm_dll;
-
 inline struct vphysics2_dllOffsets {
-	DWORD VPhysics2_Handle_Interface_001;
 	DWORD VPhysics2_Interface_001;
 } vphysics2_dll;
 
 inline struct vscript_dllOffsets {
 	DWORD VScriptManager010;
 } vscript_dll;
-
-inline struct vstdlib_s64_dllOffsets {
-	DWORD IVALIDATE001;
-	DWORD VEngineCvar002;
-} vstdlib_s64_dll;
 
 inline struct worldrenderer_dllOffsets {
 	DWORD WorldRendererMgr001;
@@ -8794,6 +9294,8 @@ inline struct PostProcessingResource_tOffsets {
 	DWORD m_bHasColorCorrection;
 	DWORD m_bHasFogScatteringParams;
 	DWORD m_fogScatteringParams;
+	DWORD m_bHasLocalExposureParams;
+	DWORD m_localExposureParams;
 } PostProcessingResource_t;
 
 inline struct MaterialParamInt_tOffsets {
@@ -8841,6 +9343,9 @@ inline struct PostProcessingFogScatteringParameters_tOffsets {
 	DWORD m_fCubemapScale;
 	DWORD m_fVolumetricScale;
 	DWORD m_fGradientScale;
+	DWORD m_fWaterScale;
+	DWORD m_fWaterDensity;
+	DWORD m_fWaterDepthBlurRadius;
 } PostProcessingFogScatteringParameters_t;
 
 inline struct MaterialParamBuffer_tOffsets {
@@ -8887,6 +9392,13 @@ inline struct MaterialParamFloat_tOffsets {
 	DWORD m_flValue;
 } MaterialParamFloat_t;
 
+inline struct PostProcessingLocalExposureParameters_tOffsets {
+	DWORD m_fShadowOffsetEV;
+	DWORD m_fHighlightOffsetEV;
+	DWORD m_fSigma;
+	DWORD m_fBoostLocalContrast;
+} PostProcessingLocalExposureParameters_t;
+
 inline struct MaterialParamTexture_tOffsets {
 	DWORD m_pValue;
 } MaterialParamTexture_t;
@@ -8894,10 +9406,6 @@ inline struct MaterialParamTexture_tOffsets {
 inline struct ChangeAccessorFieldPathIndex_tOffsets {
 	DWORD m_Value;
 } ChangeAccessorFieldPathIndex_t;
-
-inline struct ParticleAttributeIndex_tOffsets {
-	DWORD m_Value;
-} ParticleAttributeIndex_t;
 
 inline struct C_OP_RemapGravityToVectorOffsets {
 	DWORD m_vInput1;
@@ -8912,21 +9420,21 @@ inline struct C_OP_DecayOffsets {
 } C_OP_Decay;
 
 inline struct C_OP_RenderDeferredLightOffsets {
-	DWORD m_bUseAlphaTestWindow;
-	DWORD m_bUseTexture;
 	DWORD m_flRadiusScale;
 	DWORD m_flAlphaScale;
 	DWORD m_nAlpha2Field;
 	DWORD m_vecColorScale;
 	DWORD m_nColorBlendType;
+	DWORD m_bUseTexture;
+	DWORD m_bUseAlphaTestWindow;
+	DWORD m_hTexture;
+	DWORD m_nAlphaTestPointField;
+	DWORD m_nAlphaTestRangeField;
+	DWORD m_nAlphaTestSharpnessField;
 	DWORD m_flLightDistance;
 	DWORD m_flStartFalloff;
 	DWORD m_flDistanceFalloff;
 	DWORD m_flSpotFoV;
-	DWORD m_nAlphaTestPointField;
-	DWORD m_nAlphaTestRangeField;
-	DWORD m_nAlphaTestSharpnessField;
-	DWORD m_hTexture;
 	DWORD m_nHSVShiftControlPoint;
 } C_OP_RenderDeferredLight;
 
@@ -8974,6 +9482,7 @@ inline struct C_OP_RenderRopesOffsets {
 	DWORD m_flEndFadeSize;
 	DWORD m_flStartFadeDot;
 	DWORD m_flEndFadeDot;
+	DWORD m_flSubPixelAAScale;
 	DWORD m_flRadiusTaper;
 	DWORD m_nMinTesselation;
 	DWORD m_nMaxTesselation;
@@ -9081,6 +9590,7 @@ inline struct C_OP_RemapCPVelocityToVectorOffsets {
 inline struct C_OP_PointVectorAtNextParticleOffsets {
 	DWORD m_nFieldOutput;
 	DWORD m_flInterpolation;
+	DWORD m_bPrevious;
 } C_OP_PointVectorAtNextParticle;
 
 inline struct ParticlePreviewBodyGroup_tOffsets {
@@ -9273,6 +9783,7 @@ inline struct CBaseRendererSource2Offsets {
 	DWORD m_flSourceAlphaValueToMapToOne;
 	DWORD m_bRefract;
 	DWORD m_bRefractSolid;
+	DWORD m_bRefract2Passes;
 	DWORD m_flRefractAmount;
 	DWORD m_nRefractBlurRadius;
 	DWORD m_nRefractBlurType;
@@ -9299,6 +9810,7 @@ inline struct CBaseRendererSource2Offsets {
 } CBaseRendererSource2;
 
 inline struct C_OP_OrientTo2dDirectionOffsets {
+	DWORD m_vecInput;
 	DWORD m_flRotOffset;
 	DWORD m_flSpinStrength;
 	DWORD m_nFieldOutput;
@@ -9541,6 +10053,29 @@ inline struct C_INIT_MoveBetweenPointsOffsets {
 	DWORD m_bTrailBias;
 } C_INIT_MoveBetweenPoints;
 
+inline struct C_INIT_StatusEffectTfOffsets {
+	DWORD m_flSFXColorWarpAmount;
+	DWORD m_flSFXNormalAmount;
+	DWORD m_flSFXMetalnessAmount;
+	DWORD m_flSFXRoughnessAmount;
+	DWORD m_flSFXSelfIllumAmount;
+	DWORD m_flSFXSScale;
+	DWORD m_flSFXSScrollX;
+	DWORD m_flSFXSScrollY;
+	DWORD m_flSFXSScrollZ;
+	DWORD m_flSFXSOffsetX;
+	DWORD m_flSFXSOffsetY;
+	DWORD m_flSFXSOffsetZ;
+	DWORD m_nDetailCombo;
+	DWORD m_flSFXSDetailAmount;
+	DWORD m_flSFXSDetailScale;
+	DWORD m_flSFXSDetailScrollX;
+	DWORD m_flSFXSDetailScrollY;
+	DWORD m_flSFXSDetailScrollZ;
+	DWORD m_flSFXSUseModelUVs;
+	DWORD m_flSFXEnvMapAmount;
+} C_INIT_StatusEffectTf;
+
 inline struct C_OP_SetUserEventOffsets {
 	DWORD m_flInput;
 	DWORD m_flRisingEdge;
@@ -9579,6 +10114,7 @@ inline struct C_INIT_InitFromParentKilledOffsets {
 inline struct CParticleFunctionOffsets {
 	DWORD m_flOpStrength;
 	DWORD m_nOpEndCapState;
+	DWORD m_nToolsState;
 	DWORD m_flOpStartFadeInTime;
 	DWORD m_flOpEndFadeInTime;
 	DWORD m_flOpStartFadeOutTime;
@@ -9656,6 +10192,7 @@ inline struct C_INIT_CreatePhyllotaxisOffsets {
 inline struct C_OP_AttractToControlPointOffsets {
 	DWORD m_vecComponentScale;
 	DWORD m_fForceAmount;
+	DWORD m_fMinimumDistance;
 	DWORD m_fFalloffPower;
 	DWORD m_TransformInput;
 	DWORD m_fForceAmountMin;
@@ -9737,6 +10274,11 @@ inline struct C_OP_LightningSnapshotGeneratorOffsets {
 	DWORD m_flUVScale;
 	DWORD m_flUVOffset;
 	DWORD m_flSplitRate;
+	DWORD m_flRecursionSplitScale;
+	DWORD m_bScaleBranchDistance;
+	DWORD m_flBranchDistanceScale;
+	DWORD m_bScaleBranchOffset;
+	DWORD m_flBranchOffsetScale;
 	DWORD m_flBranchTwist;
 	DWORD m_nBranchBehavior;
 	DWORD m_flRadiusStart;
@@ -9858,6 +10400,7 @@ inline struct C_INIT_InitFloatCollectionOffsets {
 
 inline struct CPathParametersOffsets {
 	DWORD m_nStartControlPointNumber;
+	DWORD m_nMidControlPointNumber;
 	DWORD m_nEndControlPointNumber;
 	DWORD m_nBulgeControl;
 	DWORD m_flBulge;
@@ -9937,6 +10480,8 @@ inline struct C_INIT_CreationNoiseOffsets {
 inline struct C_OP_GameLiquidSpillOffsets {
 	DWORD m_flLiquidContentsField;
 	DWORD m_flExpirationTime;
+	DWORD m_flRadius;
+	DWORD m_bCheckExposedToSky;
 	DWORD m_nAmountAttribute;
 } C_OP_GameLiquidSpill;
 
@@ -9974,6 +10519,7 @@ inline struct CBaseTrailRendererOffsets {
 	DWORD m_flMaxSize;
 	DWORD m_flStartFadeSize;
 	DWORD m_flEndFadeSize;
+	DWORD m_flSubPixelAAScale;
 	DWORD m_bClampV;
 } CBaseTrailRenderer;
 
@@ -10009,6 +10555,24 @@ inline struct C_OP_MovementSkinnedPositionFromCPSnapshotOffsets {
 	DWORD m_nSnapShotStartPoint;
 	DWORD m_flInterpolation;
 } C_OP_MovementSkinnedPositionFromCPSnapshot;
+
+inline struct C_OP_MultiSegmentDisplaySnapshotGeneratorOffsets {
+	DWORD m_nCPSnapshot;
+	DWORD m_nSegCount;
+	DWORD m_nInputType;
+	DWORD m_strDefaultString;
+	DWORD m_flValue;
+	DWORD m_flScollOffset;
+	DWORD m_SpecialCharList;
+	DWORD m_vecColorUnlit;
+	DWORD m_vecColorLit;
+	DWORD m_flRadius;
+	DWORD m_flSpacing;
+	DWORD m_flMinCount;
+	DWORD m_flMaxCount;
+	DWORD m_bPrependEmpty;
+	DWORD m_flDigitsAfterDecimal;
+} C_OP_MultiSegmentDisplaySnapshotGenerator;
 
 inline struct C_OP_OscillateVectorOffsets {
 	DWORD m_RateMin;
@@ -10111,6 +10675,8 @@ inline struct C_OP_SetControlPointToPlayerOffsets {
 	DWORD m_vecCP1Pos;
 	DWORD m_bOrientToEyes;
 	DWORD m_nPosition;
+	DWORD m_nRadiusCP;
+	DWORD m_nRadiusCPField;
 } C_OP_SetControlPointToPlayer;
 
 inline struct C_OP_EndCapTimedFreezeOffsets {
@@ -10138,6 +10704,24 @@ inline struct C_OP_SetRandomControlPointPositionOffsets {
 	DWORD m_vecCPMaxPos;
 	DWORD m_flInterpolation;
 } C_OP_SetRandomControlPointPosition;
+
+inline struct C_OP_RenderVolumetricEmitterOffsets {
+	DWORD m_strChannelType;
+	DWORD m_nType;
+	DWORD m_nCreationType;
+	DWORD m_nEventType;
+	DWORD m_vecPos;
+	DWORD m_vecVelocity;
+	DWORD m_vPrevPosition;
+	DWORD m_flSpeed;
+	DWORD m_flRadius;
+	DWORD m_flDensity;
+	DWORD m_flTemperature;
+	DWORD m_flMagnitude;
+	DWORD m_flKillRadius;
+	DWORD m_flKillDensityScale;
+	DWORD m_flFalloff;
+} C_OP_RenderVolumetricEmitter;
 
 inline struct C_OP_RemapTransformVisibilityToScalarOffsets {
 	DWORD m_nSetMethod;
@@ -10217,7 +10801,6 @@ inline struct C_OP_RemapCPtoScalarOffsets {
 inline struct CParticleFunctionRendererOffsets {
 	DWORD VisibilityInputs;
 	DWORD m_bCannotBeRefracted;
-	DWORD m_bSkipRenderingOnMobile;
 } CParticleFunctionRenderer;
 
 inline struct CParticleSystemDefinitionOffsets {
@@ -10267,6 +10850,7 @@ inline struct CParticleSystemDefinitionOffsets {
 	DWORD m_flMinimumSimTime;
 	DWORD m_flMinimumTimeStep;
 	DWORD m_nMinimumFrames;
+	DWORD m_bIsGPUParticleSystem;
 	DWORD m_nMinCPULevel;
 	DWORD m_nMinGPULevel;
 	DWORD m_flNoDrawTimeToGoToSleep;
@@ -10394,15 +10978,15 @@ inline struct C_OP_CylindricalDistanceToTransformOffsets {
 inline struct C_INIT_PositionPlaceOnGroundOffsets {
 	DWORD m_flOffset;
 	DWORD m_flMaxTraceLength;
+	DWORD m_vecTraceDir;
 	DWORD m_CollisionGroupName;
 	DWORD m_nTraceSet;
 	DWORD m_nTraceMissBehavior;
 	DWORD m_bIncludeWater;
-	DWORD m_bSetNormal;
 	DWORD m_nAttribute;
 	DWORD m_bSetPXYZOnly;
-	DWORD m_bTraceAlongNormal;
-	DWORD m_nTraceDirectionAttribute;
+	DWORD m_bSetNormal;
+	DWORD m_nGroundNormalAttribute;
 	DWORD m_bOffsetonColOnly;
 	DWORD m_flOffsetByRadiusFactor;
 	DWORD m_nPreserveOffsetCP;
@@ -10445,6 +11029,7 @@ inline struct C_OP_WorldTraceConstraintOffsets {
 	DWORD m_bDecayBounce;
 	DWORD m_bKillonContact;
 	DWORD m_flMinSpeed;
+	DWORD m_bKillonContactBounce;
 	DWORD m_bSetNormal;
 	DWORD m_nStickOnCollisionField;
 	DWORD m_flStopSpeed;
@@ -10611,6 +11196,7 @@ inline struct ParticlePreviewState_tOffsets {
 	DWORD m_bAnimationNonLooping;
 	DWORD m_bSequenceNameIsAnimClipPath;
 	DWORD m_vecPreviewGravity;
+	DWORD m_vecPreviewWind;
 } ParticlePreviewState_t;
 
 inline struct C_OP_LocalAccelerationForceOffsets {
@@ -10656,6 +11242,16 @@ inline struct C_OP_ScreenSpaceDistanceToEdgeOffsets {
 	DWORD m_flOutputRemap;
 	DWORD m_nSetMethod;
 } C_OP_ScreenSpaceDistanceToEdge;
+
+inline struct C_OP_RenderStatusEffectTfOffsets {
+	DWORD m_pTextureColorWarp;
+	DWORD m_pTextureNormal;
+	DWORD m_pTextureMetalness;
+	DWORD m_pTextureRoughness;
+	DWORD m_pTextureSelfIllum;
+	DWORD m_pTextureDetail;
+	DWORD m_pTextureEnvMap;
+} C_OP_RenderStatusEffectTf;
 
 inline struct C_OP_RemapDistanceToLineSegmentToScalarOffsets {
 	DWORD m_nFieldOutput;
@@ -10731,6 +11327,7 @@ inline struct C_OP_DistanceCullOffsets {
 
 inline struct C_INIT_CreateAlongPathOffsets {
 	DWORD m_fMaxDistance;
+	DWORD m_fT;
 	DWORD m_PathParams;
 	DWORD m_bUseRandomCPs;
 	DWORD m_vEndOffset;
@@ -11005,10 +11602,21 @@ inline struct C_OP_LockToPointListOffsets {
 	DWORD m_nNumPointsAlongPath;
 } C_OP_LockToPointList;
 
+inline struct C_INIT_CreateWithinConeOffsets {
+	DWORD m_TransformInput;
+	DWORD m_flInnerAngle;
+	DWORD m_flOuterAngle;
+	DWORD m_flSpeed;
+	DWORD m_flOffset;
+	DWORD m_bCollapseOffset;
+	DWORD m_randomnessParameters;
+} C_INIT_CreateWithinCone;
+
 inline struct C_OP_MovementPlaceOnGroundOffsets {
 	DWORD m_flOffset;
 	DWORD m_flMaxTraceLength;
 	DWORD m_flTolerance;
+	DWORD m_vecTraceDir;
 	DWORD m_flTraceOffset;
 	DWORD m_flLerpRate;
 	DWORD m_CollisionGroupName;
@@ -11048,6 +11656,7 @@ inline struct C_OP_InheritFromParentParticlesV2Offsets {
 	DWORD m_flScale;
 	DWORD m_nFieldOutput;
 	DWORD m_nIncrement;
+	DWORD m_bSubSample;
 	DWORD m_bRandomDistribution;
 	DWORD m_bReverse;
 	DWORD m_nMissingParentBehavior;
@@ -11214,15 +11823,29 @@ inline struct C_INIT_CheckParticleForWaterOffsets {
 
 inline struct C_OP_RenderOmni2LightOffsets {
 	DWORD m_nLightType;
+	DWORD m_nMaxAllowed;
 	DWORD m_vColorBlend;
 	DWORD m_nColorBlendType;
+	DWORD m_strLightStyle;
+	DWORD m_flLightStyleTime;
 	DWORD m_nBrightnessUnit;
 	DWORD m_flBrightnessLumens;
 	DWORD m_flBrightnessCandelas;
 	DWORD m_bCastShadows;
+	DWORD m_bDynamicBounce;
+	DWORD m_flBounceScale;
 	DWORD m_bFog;
 	DWORD m_flFogScale;
 	DWORD m_flLuminaireRadius;
+	DWORD m_nOrientationType;
+	DWORD m_vNormal;
+	DWORD m_vTarget;
+	DWORD m_flFOVAngle;
+	DWORD m_flBarnShape;
+	DWORD m_flBarnNearSizeX;
+	DWORD m_flBarnNearSizeY;
+	DWORD m_flBarnSoftX;
+	DWORD m_flBarnSoftY;
 	DWORD m_flSkirt;
 	DWORD m_flRange;
 	DWORD m_flInnerConeAngle;
@@ -11471,6 +12094,7 @@ inline struct C_OP_RenderCablesOffsets {
 	DWORD m_nMaxTesselation;
 	DWORD m_nRoundness;
 	DWORD m_nForceRoundnessFixed;
+	DWORD m_bOnlyRenderInEffectsBloomPass;
 	DWORD m_LightingTransform;
 	DWORD m_MaterialFloatVars;
 	DWORD m_MaterialVecVars;
@@ -11743,8 +12367,6 @@ inline struct C_OP_RenderProjectedOffsets {
 inline struct C_OP_MaxVelocityOffsets {
 	DWORD m_flMaxVelocity;
 	DWORD m_flMinVelocity;
-	DWORD m_nOverrideCP;
-	DWORD m_nOverrideCPField;
 } C_OP_MaxVelocity;
 
 inline struct C_INIT_VelocityFromNormalOffsets {
@@ -11883,10 +12505,15 @@ inline struct C_OP_SetVariableOffsets {
 
 inline struct C_OP_RenderStandardLightOffsets {
 	DWORD m_nLightType;
+	DWORD m_nMaxAllowed;
 	DWORD m_vecColorScale;
 	DWORD m_nColorBlendType;
+	DWORD m_strLightStyle;
+	DWORD m_flLightStyleTime;
 	DWORD m_flIntensity;
 	DWORD m_bCastShadows;
+	DWORD m_bDynamicBounce;
+	DWORD m_flBounceScale;
 	DWORD m_flTheta;
 	DWORD m_flPhi;
 	DWORD m_flRadiusMultiplier;
@@ -12041,6 +12668,11 @@ inline struct C_OP_HSVShiftToCPOffsets {
 	DWORD m_nOutputCP;
 	DWORD m_DefaultHSVColor;
 } C_OP_HSVShiftToCP;
+
+inline struct C_OP_RemapVectorToRotationsOffsets {
+	DWORD m_vecInput;
+	DWORD m_vecRotation;
+} C_OP_RemapVectorToRotations;
 
 inline struct C_INIT_GlobalScaleOffsets {
 	DWORD m_flScale;
@@ -12227,9 +12859,8 @@ inline struct C_OP_LockPointsOffsets {
 } C_OP_LockPoints;
 
 inline struct C_INIT_CreateSpiralSphereOffsets {
-	DWORD m_nControlPointNumber;
-	DWORD m_nOverrideCP;
-	DWORD m_nDensity;
+	DWORD m_TransformInput;
+	DWORD m_flDensity;
 	DWORD m_flInitialRadius;
 	DWORD m_flInitialSpeedMin;
 	DWORD m_flInitialSpeedMax;
@@ -12305,6 +12936,7 @@ inline struct C_OP_SetGravityToCPOffsets {
 	DWORD m_nCPInput;
 	DWORD m_nCPOutput;
 	DWORD m_flScale;
+	DWORD m_bSetPosition;
 	DWORD m_bSetOrientation;
 	DWORD m_bSetZDown;
 } C_OP_SetGravityToCP;
@@ -12367,14 +12999,33 @@ inline struct C_OP_RenderFlattenGrassOffsets {
 } C_OP_RenderFlattenGrass;
 
 inline struct C_OP_RenderLightBeamOffsets {
+	DWORD m_nMaxAllowed;
 	DWORD m_vColorBlend;
 	DWORD m_nColorBlendType;
+	DWORD m_strLightStyle;
+	DWORD m_flLightStyleTime;
 	DWORD m_flBrightnessLumensPerMeter;
+	DWORD m_flNumberOfLightsToCreate;
 	DWORD m_bCastShadows;
+	DWORD m_bDynamicBounce;
+	DWORD m_flBounceScale;
 	DWORD m_flSkirt;
 	DWORD m_flRange;
 	DWORD m_flThickness;
+	DWORD m_flInnerConeAngle;
+	DWORD m_flOuterConeAngle;
+	DWORD m_vecConeRotationOffset;
+	DWORD m_nFogLightingMode;
+	DWORD m_flFogContribution;
+	DWORD m_flRenderFilter;
+	DWORD m_bDebugOrientation;
 } C_OP_RenderLightBeam;
+
+inline struct C_INIT_SkyVisCullOffsets {
+	DWORD m_vecTestDir;
+	DWORD m_nTraceSet;
+	DWORD m_bCullOnSky;
+} C_INIT_SkyVisCull;
 
 inline struct C_OP_EnableChildrenFromParentParticleCountOffsets {
 	DWORD m_nChildGroupID;
@@ -12402,16 +13053,6 @@ inline struct C_INIT_DistanceToCPInitOffsets {
 	DWORD m_vecDistanceScale;
 	DWORD m_flRemapBias;
 } C_INIT_DistanceToCPInit;
-
-inline struct CReplicationParametersOffsets {
-	DWORD m_nReplicationMode;
-	DWORD m_bScaleChildParticleRadii;
-	DWORD m_flMinRandomRadiusScale;
-	DWORD m_flMaxRandomRadiusScale;
-	DWORD m_vMinRandomDisplacement;
-	DWORD m_vMaxRandomDisplacement;
-	DWORD m_flModellingScale;
-} CReplicationParameters;
 
 inline struct C_OP_ForceBasedOnDistanceToPlaneOffsets {
 	DWORD m_flMinDist;
@@ -12493,6 +13134,7 @@ inline struct C_OP_RenderModelsOffsets {
 	DWORD m_ActivityName;
 	DWORD m_SequenceName;
 	DWORD m_bEnableClothSimulation;
+	DWORD m_bDisableClothGroundCollision;
 	DWORD m_ClothEffectName;
 	DWORD m_hOverrideMaterial;
 	DWORD m_bOverrideTranslucentMaterials;
@@ -12519,6 +13161,8 @@ inline struct C_OP_RenderModelsOffsets {
 	DWORD m_nAlpha2Field;
 	DWORD m_vecColorScale;
 	DWORD m_nColorBlendType;
+	DWORD m_strLightStyle;
+	DWORD m_flLightStyleTime;
 } C_OP_RenderModels;
 
 inline struct C_OP_RenderClientPhysicsImpulseOffsets {
@@ -12640,6 +13284,8 @@ inline struct C_OP_ClientPhysicsOffsets {
 	DWORD m_nForcedSimId;
 	DWORD m_nColorBlendType;
 	DWORD m_nForcedStatusEffects;
+	DWORD m_nNoCollisionAttribute;
+	DWORD m_nZeroGravityAttribute;
 } C_OP_ClientPhysics;
 
 inline struct PointDefinitionWithTimeValues_tOffsets {
@@ -12689,7 +13335,7 @@ inline struct C_OP_RenderSpritesOffsets {
 	DWORD m_bUseYawWithNormalAligned;
 	DWORD m_flMinSize;
 	DWORD m_flMaxSize;
-	DWORD m_flAlphaAdjustWithSizeAdjust;
+	DWORD m_flSubPixelAAScale;
 	DWORD m_flStartFadeSize;
 	DWORD m_flEndFadeSize;
 	DWORD m_flStartFadeDot;
@@ -12711,7 +13357,6 @@ inline struct C_OP_RenderSpritesOffsets {
 	DWORD m_flLightingDirectionality;
 	DWORD m_bParticleShadows;
 	DWORD m_flShadowDensity;
-	DWORD m_replicationParameters;
 } C_OP_RenderSprites;
 
 inline struct C_OP_PercentageBetweenTransformLerpCPsOffsets {
@@ -12849,6 +13494,15 @@ inline struct CTestDomainDerived_CursorOffsets {
 	DWORD m_nCursorValueB;
 } CTestDomainDerived_Cursor;
 
+inline struct CPulseCell_TestWaitWithCursorState__InstanceState_tOffsets {
+	DWORD m_nDummy;
+} CPulseCell_TestWaitWithCursorState__InstanceState_t;
+
+inline struct CPulseCell_TestWaitWithAutoTracepointsOffsets {
+	DWORD m_TracePrefix;
+	DWORD m_WakeResume;
+} CPulseCell_TestWaitWithAutoTracepoints;
+
 inline struct CPulseCell_Test_MultiOutflow_WithParamsOffsets {
 	DWORD m_Out1;
 	DWORD m_Out2;
@@ -12867,7 +13521,10 @@ inline struct CPulseTurtleGraphicsCursorOffsets {
 
 inline struct CPulseCell_TestWaitWithCursorState__CursorState_tOffsets {
 	DWORD flWaitValue;
-	DWORD bFailOnCancel;
+	DWORD bFail;
+	DWORD m_hSelfCursor;
+	DWORD m_hSelfCellInstanceUntyped;
+	DWORD m_hSelfCellInstance;
 } CPulseCell_TestWaitWithCursorState__CursorState_t;
 
 inline struct CPulseCell_Test_MultiOutflow_WithParams_YieldingOffsets {
@@ -12906,9 +13563,13 @@ inline struct CPulseCell_Outflow_TestRandomYesNoOffsets {
 
 inline struct CPulseCell_TestWaitWithCursorStateOffsets {
 	DWORD m_WakeResume;
-	DWORD m_WakeCancel;
 	DWORD m_WakeFail;
 } CPulseCell_TestWaitWithCursorState;
+
+inline struct CPulseCell_TestEnumsOffsets {
+	DWORD m_nReferenceColor;
+	DWORD m_nReferenceFlags;
+} CPulseCell_TestEnums;
 
 inline struct CPulseCell_Step_TestDomainEntFireOffsets {
 	DWORD m_Input;
@@ -12923,6 +13584,18 @@ inline struct CPulseCell_ExampleCriteria__Criteria_tOffsets {
 	DWORD m_flFloatValue2;
 	DWORD m_bMyBool;
 } CPulseCell_ExampleCriteria__Criteria_t;
+
+inline struct CPulseCell_TestYieldWithObservablesOffsets {
+	DWORD m_flWatchForFloatValue;
+	DWORD m_LiveFloatValue;
+	DWORD m_WatchForStringValue;
+	DWORD m_LiveStringValue;
+	DWORD m_WakeResume;
+} CPulseCell_TestYieldWithObservables;
+
+inline struct TestComponent_tOffsets {
+	DWORD m_ComponentData;
+} TestComponent_t;
 
 inline struct RsDepthStencilStateDesc_tOffsets {
 	DWORD m_bDepthTestEnable;
@@ -12967,15 +13640,15 @@ inline struct RsRasterizerStateDesc_tOffsets {
 } RsRasterizerStateDesc_t;
 
 inline struct RsStencilStateDesc_tOffsets {
+	DWORD m_frontStencilFunc;
+	DWORD m_backStencilFunc;
 	DWORD m_bStencilEnable;
 	DWORD m_frontStencilFailOp;
 	DWORD m_frontStencilDepthFailOp;
 	DWORD m_frontStencilPassOp;
-	DWORD m_frontStencilFunc;
 	DWORD m_backStencilFailOp;
 	DWORD m_backStencilDepthFailOp;
 	DWORD m_backStencilPassOp;
-	DWORD m_backStencilFunc;
 	DWORD m_nStencilReadMask;
 	DWORD m_nStencilWriteMask;
 } RsStencilStateDesc_t;
@@ -12993,6 +13666,11 @@ inline struct RenderInputLayoutField_tOffsets {
 	DWORD m_nSlotType;
 	DWORD m_szShaderSemantic;
 } RenderInputLayoutField_t;
+
+inline struct AABBWS_tOffsets {
+	DWORD m_vMinBounds;
+	DWORD m_vMaxBounds;
+} AABBWS_t;
 
 inline struct PackedAABB_tOffsets {
 	DWORD m_nPackedMin;
@@ -13053,6 +13731,27 @@ inline struct FunctionInfo_tOffsets {
 	DWORD m_nIndex;
 	DWORD m_bIsPure;
 } FunctionInfo_t;
+
+inline struct NoiseOscillatorDef_tOffsets {
+	DWORD m_flPhase;
+	DWORD m_flFrequency;
+	DWORD m_flAmplitude;
+} NoiseOscillatorDef_t;
+
+inline struct NoiseStreamDef_tOffsets {
+	DWORD m_nType;
+	DWORD m_nModifier;
+	DWORD m_nTurbulence;
+	DWORD m_flOutputMin;
+	DWORD m_flOutputMax;
+	DWORD m_flScale;
+	DWORD m_vOffsetRate;
+	DWORD m_flOffset;
+	DWORD m_nOctaves;
+	DWORD m_flTurbulenceScale;
+	DWORD m_flTurbulenceMix;
+	DWORD m_Oscillators;
+} NoiseStreamDef_t;
 
 inline struct FuseVariableIndex_tOffsets {
 	DWORD m_Value;
@@ -13296,6 +13995,7 @@ inline struct CFogTriggerOffsets {
 } CFogTrigger;
 
 inline struct CPhysicsSpringOffsets {
+	DWORD m_pSpringJoint;
 	DWORD m_flFrequency;
 	DWORD m_flDampingRatio;
 	DWORD m_flRestLength;
@@ -13327,6 +14027,7 @@ inline struct CPathTrackOffsets {
 	DWORD m_pnext;
 	DWORD m_pprevious;
 	DWORD m_paltpath;
+	DWORD m_flSpeed;
 	DWORD m_flRadius;
 	DWORD m_length;
 	DWORD m_altName;
@@ -13358,15 +14059,6 @@ inline struct CGameTextOffsets {
 	DWORD m_textParms;
 } CGameText;
 
-inline struct CBaseFlexOffsets {
-	DWORD m_flexWeight;
-	DWORD m_vLookTargetPosition;
-	DWORD m_flAllowResponsesEndTime;
-	DWORD m_flLastFlexAnimationTime;
-	DWORD m_nNextSceneEventId;
-	DWORD m_bUpdateLayerPriorities;
-} CBaseFlex;
-
 inline struct CLogicCaseOffsets {
 	DWORD m_nCase;
 	DWORD m_nShuffleCases;
@@ -13375,6 +14067,10 @@ inline struct CLogicCaseOffsets {
 	DWORD m_OnCase;
 	DWORD m_OnDefault;
 } CLogicCase;
+
+inline struct CPulseCell_Outflow_PlayVOLineOffsets {
+	DWORD m_OnFinished;
+} CPulseCell_Outflow_PlayVOLine;
 
 inline struct CInfoGameEventProxyOffsets {
 	DWORD m_iszEventName;
@@ -13441,7 +14137,6 @@ inline struct CInfernoOffsets {
 
 inline struct CPulseCell_Outflow_PlaySceneBaseOffsets {
 	DWORD m_OnFinished;
-	DWORD m_OnCanceled;
 	DWORD m_Triggers;
 } CPulseCell_Outflow_PlaySceneBase;
 
@@ -13738,6 +14433,7 @@ inline struct CFuncMoveLinearOffsets {
 	DWORD m_flStartPosition;
 	DWORD m_OnFullyOpen;
 	DWORD m_OnFullyClosed;
+	DWORD m_flSpeed;
 	DWORD m_bCreateMovableNavMesh;
 	DWORD m_bAllowMovableNavMeshDockingOnEntireEntity;
 	DWORD m_bCreateNavObstacle;
@@ -13755,6 +14451,7 @@ inline struct CBaseTriggerOffsets {
 	DWORD m_OnTouching;
 	DWORD m_OnTouchingEachEntity;
 	DWORD m_OnNotTouching;
+	DWORD m_OnTouchingChanged;
 	DWORD m_hTouchingEntities;
 	DWORD m_iFilterName;
 	DWORD m_hFilter;
@@ -13810,12 +14507,16 @@ inline struct CBaseCombatCharacterOffsets {
 	DWORD m_impactEnergyScale;
 	DWORD m_bApplyStressDamage;
 	DWORD m_bDeathEventsDispatched;
-	DWORD m_pVecRelationships;
+	DWORD m_vecRelationships;
 	DWORD m_strRelationships;
 	DWORD m_eHull;
 	DWORD m_nNavHullIdx;
 	DWORD m_movementStats;
 } CBaseCombatCharacter;
+
+inline struct CLogicGameStateReportOffsets {
+	DWORD m_bDisabled;
+} CLogicGameStateReport;
 
 inline struct CTestPulseIOOffsets {
 	DWORD m_OnVariantVoid;
@@ -13826,6 +14527,21 @@ inline struct CTestPulseIOOffsets {
 	DWORD m_OnVariantColor;
 	DWORD m_OnVariantVector;
 	DWORD m_bAllowEmptyInputs;
+	DWORD m_TestComponent;
+	DWORD m_OnInternalTestVoid;
+	DWORD m_OnInternalTestBool;
+	DWORD m_OnInternalTestInt;
+	DWORD m_OnInternalTestFloat;
+	DWORD m_OnInternalTestString;
+	DWORD m_OnInternalTestColor;
+	DWORD m_OnInternalTestVector;
+	DWORD m_OnInternalTestEntityName;
+	DWORD m_OnInternalTestEntityHandle;
+	DWORD m_OnInternalTestSchemaEnum;
+	DWORD m_OnInternalTestFloatString;
+	DWORD m_OnInternalTestEntityNameString;
+	DWORD m_OnInternalTestEntityHandleInt;
+	DWORD m_OnInternalTestStringStringString;
 } CTestPulseIO;
 
 inline struct CPointEntityFinderOffsets {
@@ -13842,28 +14558,25 @@ inline struct CKnifeOffsets {
 	DWORD m_bFirstAttack;
 } CKnife;
 
-inline struct CLogicPlayerProxyOffsets {
-	DWORD m_PlayerHasAmmo;
-	DWORD m_PlayerHasNoAmmo;
-	DWORD m_PlayerDied;
-	DWORD m_RequestedPlayerHealth;
-	DWORD m_hPlayer;
-} CLogicPlayerProxy;
-
 inline struct CTriggerSoundscapeOffsets {
 	DWORD m_hSoundscape;
 	DWORD m_SoundscapeName;
 	DWORD m_spectators;
 } CTriggerSoundscape;
 
+inline struct CPulseCell_Outflow_PlayVOLine__CursorState_tOffsets {
+	DWORD m_sceneInstance;
+} CPulseCell_Outflow_PlayVOLine__CursorState_t;
+
 inline struct CHostageExpresserShimOffsets {
 	DWORD m_pExpresser;
 } CHostageExpresserShim;
 
 inline struct CShatterGlassShardPhysicsOffsets {
-	DWORD m_bDebris;
 	DWORD m_hParentShard;
 	DWORD m_ShardDesc;
+	DWORD m_nPoolState;
+	DWORD m_bTouchedByPlayer;
 } CShatterGlassShardPhysics;
 
 inline struct CPathParticleRopeOffsets {
@@ -13922,7 +14635,7 @@ inline struct CBreakablePropOffsets {
 	DWORD m_bHasBreakPiecesOrCommands;
 	DWORD m_explodeDamage;
 	DWORD m_explodeRadius;
-	DWORD m_nExplosionType;
+	DWORD m_sExplosionType;
 	DWORD m_explosionDelay;
 	DWORD m_explosionBuildupSound;
 	DWORD m_explosionCustomEffect;
@@ -13994,12 +14707,15 @@ inline struct CPhysBoxOffsets {
 	DWORD m_bEnableUseOutput;
 	DWORD m_nHoverPoseFlags;
 	DWORD m_flTouchOutputPerEntityDelay;
+	DWORD m_iszCollisionGroup;
+	DWORD m_iszInteractsAs;
+	DWORD m_iszInteractsWith;
+	DWORD m_iszInteractsExclude;
 	DWORD m_OnDamaged;
 	DWORD m_OnAwakened;
 	DWORD m_OnMotionEnabled;
 	DWORD m_OnPlayerUse;
 	DWORD m_OnStartTouch;
-	DWORD m_hCarryingPlayer;
 } CPhysBox;
 
 inline struct CSoundEventAABBEntityOffsets {
@@ -14030,6 +14746,7 @@ inline struct CEnvExplosionOffsets {
 	DWORD m_flDamageForce;
 	DWORD m_hInflictor;
 	DWORD m_iCustomDamageType;
+	DWORD m_bHasCustomDamageType;
 	DWORD m_bCreateDebris;
 	DWORD m_iszCustomEffectName;
 	DWORD m_iszCustomSoundName;
@@ -14039,6 +14756,12 @@ inline struct CEnvExplosionOffsets {
 	DWORD m_iszEntityIgnoreName;
 	DWORD m_hEntityIgnore;
 } CEnvExplosion;
+
+inline struct CTestPulseIO__ThreeStringArgs_tOffsets {
+	DWORD strArg1;
+	DWORD strArg2;
+	DWORD strArg3;
+} CTestPulseIO__ThreeStringArgs_t;
 
 inline struct CFootstepControlOffsets {
 	DWORD m_source;
@@ -14058,6 +14781,8 @@ inline struct CParticleSystemOffsets {
 	DWORD m_vServerControlPoints;
 	DWORD m_iServerControlPointAssignments;
 	DWORD m_hControlPointEnts;
+	DWORD m_bDataStringLocalized;
+	DWORD m_strDataString;
 	DWORD m_bNoSave;
 	DWORD m_bNoFreeze;
 	DWORD m_bNoRamp;
@@ -14078,11 +14803,24 @@ inline struct CTriggerBrushOffsets {
 	DWORD m_iDontMessageParent;
 } CTriggerBrush;
 
+inline struct CSoundEventMultiPointEntityOffsets {
+	DWORD m_iCountMax;
+	DWORD m_flDistanceMax;
+	DWORD m_flDistMaxSqr;
+	DWORD m_flDotProductMax;
+	DWORD m_bPlaying;
+} CSoundEventMultiPointEntity;
+
 inline struct CSoundAreaEntityBaseOffsets {
 	DWORD m_bDisabled;
 	DWORD m_iszSoundAreaType;
 	DWORD m_vPos;
 } CSoundAreaEntityBase;
+
+inline struct CTestPulseIO__FloatStringArgs_tOffsets {
+	DWORD flOutFloat;
+	DWORD strOutString;
+} CTestPulseIO__FloatStringArgs_t;
 
 inline struct CBeamOffsets {
 	DWORD m_flFrameRate;
@@ -14104,7 +14842,6 @@ inline struct CBeamOffsets {
 	DWORD m_fStartFrame;
 	DWORD m_fSpeed;
 	DWORD m_flFrame;
-	DWORD m_nClipStyle;
 	DWORD m_bTurnedOff;
 	DWORD m_vecEndPos;
 	DWORD m_hEndEntity;
@@ -14154,9 +14891,47 @@ inline struct CMathColorBlendOffsets {
 	DWORD m_OutValue;
 } CMathColorBlend;
 
+inline struct CShowerOffsets {
+	DWORD m_flSpeed;
+} CShower;
+
 inline struct CScriptNavBlockerOffsets {
 	DWORD m_vExtent;
 } CScriptNavBlocker;
+
+inline struct CSoundOpvarSetDomeEntityOffsets {
+	DWORD m_arDirections;
+	DWORD m_arOpenness;
+	DWORD m_arNeighbors;
+	DWORD m_nCurrentIndex;
+	DWORD m_arClusterParent;
+	DWORD m_arClusterSize;
+	DWORD m_arClusterWeight;
+	DWORD m_arClusterDirSum;
+	DWORD m_nClusterIndex;
+	DWORD m_flClusteredOpenness;
+	DWORD m_vClusterDirection;
+	DWORD m_vSmoothedOpenDir;
+	DWORD m_nDirWarmupThinksRemaining;
+	DWORD m_vLastTraceOrigin;
+	DWORD m_bTraceOriginValid;
+	DWORD m_nCatchUpThinksRemaining;
+	DWORD m_bDiscontinuityPending;
+	DWORD m_flSmoothedOpenness;
+	DWORD m_flLastSmoothTime;
+	DWORD m_flSize;
+	DWORD m_nTotalDirections;
+	DWORD m_nTracesPerFrame;
+	DWORD m_bDomeMode;
+	DWORD m_bMultiWall;
+	DWORD m_flWallTransmission;
+	DWORD m_nClusterK;
+	DWORD m_flClusterP;
+	DWORD m_flClusterBlend;
+	DWORD m_flOpennessExponent;
+	DWORD m_flShoulderExponent;
+	DWORD m_flSmoothHalfLife;
+} CSoundOpvarSetDomeEntity;
 
 inline struct CTriggerActiveWeaponDetectOffsets {
 	DWORD m_OnTouchedActiveWeapon;
@@ -14180,6 +14955,11 @@ inline struct CPlayerSprayDecalOffsets {
 	DWORD m_nVersion;
 	DWORD m_ubSignature;
 } CPlayerSprayDecal;
+
+inline struct CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_tOffsets {
+	DWORD m_nEventID;
+	DWORD m_Outflow;
+} CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t;
 
 inline struct CEconEntityOffsets {
 	DWORD m_AttributeManager;
@@ -14216,9 +14996,7 @@ inline struct CEnvCombinedLightProbeVolumeOffsets {
 	DWORD m_Entity_hLightProbeTexture_AmbientCube;
 	DWORD m_Entity_hLightProbeTexture_SDF;
 	DWORD m_Entity_hLightProbeTexture_SH2_DC;
-	DWORD m_Entity_hLightProbeTexture_SH2_R;
-	DWORD m_Entity_hLightProbeTexture_SH2_G;
-	DWORD m_Entity_hLightProbeTexture_SH2_B;
+	DWORD m_Entity_hLightProbeTexture_SH2_L1;
 	DWORD m_Entity_hLightProbeDirectLightIndicesTexture;
 	DWORD m_Entity_hLightProbeDirectLightScalarsTexture;
 	DWORD m_Entity_hLightProbeDirectLightShadowsTexture;
@@ -14265,7 +15043,6 @@ inline struct CPulseCell_Outflow_ScriptedSequenceOffsets {
 	DWORD m_scriptedSequenceDataMain;
 	DWORD m_vecAdditionalActors;
 	DWORD m_OnFinished;
-	DWORD m_OnCanceled;
 	DWORD m_Triggers;
 } CPulseCell_Outflow_ScriptedSequence;
 
@@ -14286,6 +15063,7 @@ inline struct CFuncTrackTrainOffsets {
 	DWORD m_length;
 	DWORD m_vPosPrev;
 	DWORD m_angPrev;
+	DWORD m_flSpeed;
 	DWORD m_controlMins;
 	DWORD m_controlMaxs;
 	DWORD m_lastBlockPos;
@@ -14354,13 +15132,14 @@ inline struct CEnvWindOffsets {
 
 inline struct CSoundEventPathCornerEntityOffsets {
 	DWORD m_iszPathCorner;
-	DWORD m_iCountMax;
-	DWORD m_flDistanceMax;
-	DWORD m_flDistMaxSqr;
-	DWORD m_flDotProductMax;
-	DWORD m_bPlaying;
 	DWORD m_vecCornerPairsNetworked;
 } CSoundEventPathCornerEntity;
+
+inline struct CPulseCell_ApplyAnimGraphParam__CursorState_tOffsets {
+	DWORD hEntity;
+	DWORD sParamName;
+	DWORD bApplyToExternalGraphs;
+} CPulseCell_ApplyAnimGraphParam__CursorState_t;
 
 inline struct CDynamicNavConnectionsVolumeOffsets {
 	DWORD m_iszConnectionTarget;
@@ -14381,6 +15160,7 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_pHostageServices;
 	DWORD m_pBuyServices;
 	DWORD m_pActionTrackingServices;
+	DWORD m_pAimPunchServices;
 	DWORD m_pRadioServices;
 	DWORD m_pDamageReactServices;
 	DWORD m_nCharacterDefIndex;
@@ -14402,11 +15182,6 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_RetakesMVPBoostExtraUtility;
 	DWORD m_flHealthShotBoostExpirationTime;
 	DWORD m_flLandingTimeSeconds;
-	DWORD m_aimPunchAngle;
-	DWORD m_aimPunchAngleVel;
-	DWORD m_aimPunchTickBase;
-	DWORD m_aimPunchTickFraction;
-	DWORD m_aimPunchCache;
 	DWORD m_bIsBuyMenuOpen;
 	DWORD m_lastLandTime;
 	DWORD m_bOnGroundLastTick;
@@ -14416,14 +15191,12 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_bNextSprayDecalTimeExpedited;
 	DWORD m_nRagdollDamageBone;
 	DWORD m_vRagdollDamageForce;
-	DWORD m_vRagdollDamagePosition;
 	DWORD m_szRagdollDamageWeaponName;
 	DWORD m_bRagdollDamageHeadshot;
 	DWORD m_vRagdollServerOrigin;
 	DWORD m_EconGloves;
 	DWORD m_nEconGlovesChanged;
 	DWORD m_qDeathEyeAngles;
-	DWORD m_bSkipOneHeadConstraintUpdate;
 	DWORD m_bLeftHanded;
 	DWORD m_fSwitchedHandednessTime;
 	DWORD m_flViewmodelOffsetX;
@@ -14455,8 +15228,6 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_iShotsFired;
 	DWORD m_flFlinchStack;
 	DWORD m_flVelocityModifier;
-	DWORD m_flHitHeading;
-	DWORD m_nHitBodyPart;
 	DWORD m_vecTotalBulletForce;
 	DWORD m_bWaitForNoAttack;
 	DWORD m_ignoreLadderJumpTime;
@@ -14464,10 +15235,6 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_LastHitBox;
 	DWORD m_pBot;
 	DWORD m_bBotAllowActive;
-	DWORD m_thirdPersonHeading;
-	DWORD m_flSlopeDropOffset;
-	DWORD m_flSlopeDropHeight;
-	DWORD m_vHeadConstraintOffset;
 	DWORD m_nLastPickupPriority;
 	DWORD m_flLastPickupPriorityTime;
 	DWORD m_ArmorValue;
@@ -14486,16 +15253,13 @@ inline struct CCSPlayerPawnOffsets {
 	DWORD m_bGrenadeParametersStashed;
 	DWORD m_angStashedShootAngles;
 	DWORD m_vecStashedGrenadeThrowPosition;
+	DWORD m_vecStashedGrenadeThrowPawnCenter;
 	DWORD m_vecStashedVelocity;
-	DWORD m_angShootAngleHistory;
-	DWORD m_vecThrowPositionHistory;
-	DWORD m_vecVelocityHistory;
-	DWORD m_PredictedDamageTags;
-	DWORD m_nHighestAppliedDamageTagTick;
 	DWORD m_bCommittingSuicideOnTeamChange;
 	DWORD m_wasNotKilledNaturally;
 	DWORD m_fImmuneToGunGameDamageTime;
 	DWORD m_bGunGameImmunity;
+	DWORD m_flBigHeadScale;
 	DWORD m_fMolotovDamageTime;
 	DWORD m_angEyeAngles;
 } CCSPlayerPawn;
@@ -14504,9 +15268,7 @@ inline struct CEnvLightProbeVolumeOffsets {
 	DWORD m_Entity_hLightProbeTexture_AmbientCube;
 	DWORD m_Entity_hLightProbeTexture_SDF;
 	DWORD m_Entity_hLightProbeTexture_SH2_DC;
-	DWORD m_Entity_hLightProbeTexture_SH2_R;
-	DWORD m_Entity_hLightProbeTexture_SH2_G;
-	DWORD m_Entity_hLightProbeTexture_SH2_B;
+	DWORD m_Entity_hLightProbeTexture_SH2_L1;
 	DWORD m_Entity_hLightProbeDirectLightIndicesTexture;
 	DWORD m_Entity_hLightProbeDirectLightScalarsTexture;
 	DWORD m_Entity_hLightProbeDirectLightShadowsTexture;
@@ -14539,6 +15301,18 @@ inline struct CPulseGraphInstance_ServerEntityOffsets {
 	DWORD m_sNameFixupLocal;
 	DWORD m_sProceduralWorldNameForRelays;
 } CPulseGraphInstance_ServerEntity;
+
+inline struct CSoundOpvarSetBoxEntityOffsets {
+	DWORD m_vDistanceInnerMins;
+	DWORD m_vDistanceInnerMaxs;
+	DWORD m_vDistanceOuterMins;
+	DWORD m_vDistanceOuterMaxs;
+	DWORD m_nBoxDirection;
+	DWORD m_vInnerMins;
+	DWORD m_vInnerMaxs;
+	DWORD m_vOuterMins;
+	DWORD m_vOuterMaxs;
+} CSoundOpvarSetBoxEntity;
 
 inline struct CPostProcessingVolumeOffsets {
 	DWORD m_hPostSettings;
@@ -14583,6 +15357,7 @@ inline struct CPulseCell_Outflow_PlayVCDOffsets {
 	DWORD m_hChoreoScene;
 	DWORD m_OnPaused;
 	DWORD m_OnResumed;
+	DWORD m_OutRequirements;
 } CPulseCell_Outflow_PlayVCD;
 
 inline struct CPhysTorqueOffsets {
@@ -14688,6 +15463,7 @@ inline struct CPointPrefabOffsets {
 	DWORD m_fixupNames;
 	DWORD m_bLoadDynamic;
 	DWORD m_associatedRelayEntity;
+	DWORD m_ProceduralRelaySources;
 } CPointPrefab;
 
 inline struct CEnvInstructorVRHintOffsets {
@@ -14736,6 +15512,7 @@ inline struct CSceneEntityOffsets {
 	DWORD m_hTarget6;
 	DWORD m_hTarget7;
 	DWORD m_hTarget8;
+	DWORD m_hLocatorOrigin;
 	DWORD m_sTargetAttachment;
 	DWORD m_bIsPlayingBack;
 	DWORD m_bPaused;
@@ -14745,6 +15522,7 @@ inline struct CSceneEntityOffsets {
 	DWORD m_flCurrentTime;
 	DWORD m_flFrameTime;
 	DWORD m_bCancelAtNextInterrupt;
+	DWORD m_bRemoveOnCompletion;
 	DWORD m_fPitch;
 	DWORD m_bAutomated;
 	DWORD m_nAutomatedAction;
@@ -14766,8 +15544,16 @@ inline struct CSceneEntityOffsets {
 	DWORD m_OnCanceled;
 	DWORD m_OnPaused;
 	DWORD m_OnResumed;
+	DWORD m_OnPulseRequirement;
+	DWORD m_TargetNameMap;
+	DWORD m_AnchorNameMap;
+	DWORD m_ActorGraphMap;
+	DWORD m_ActorClipMap;
+	DWORD m_ActorMap;
 	DWORD m_hInterruptScene;
 	DWORD m_nInterruptCount;
+	DWORD m_responseConcept;
+	DWORD m_responseCriteria;
 	DWORD m_bSceneMissing;
 	DWORD m_bInterrupted;
 	DWORD m_bCompletedEarly;
@@ -14861,6 +15647,13 @@ inline struct CLogicMeasureMovementOffsets {
 	DWORD m_flScale;
 	DWORD m_nMeasureType;
 } CLogicMeasureMovement;
+
+inline struct CLogicActivityEventOffsets {
+	DWORD m_nEventType;
+	DWORD m_flDuration;
+	DWORD m_iszSourceEntityName;
+	DWORD m_hSource;
+} CLogicActivityEvent;
 
 inline struct CC4Offsets {
 	DWORD m_vecLastValidPlayerHeldPosition;
@@ -15021,6 +15814,7 @@ inline struct CTriggerPushOffsets {
 	DWORD m_iszPathSimpleName;
 	DWORD m_PathSimple;
 	DWORD m_splinePushType;
+	DWORD m_flSpeed;
 } CTriggerPush;
 
 inline struct CPointAngularVelocitySensorOffsets {
@@ -15068,6 +15862,7 @@ inline struct CBasePlayerWeaponOffsets {
 } CBasePlayerWeapon;
 
 inline struct CPhysForceOffsets {
+	DWORD m_pController;
 	DWORD m_nameAttach;
 	DWORD m_force;
 	DWORD m_forceTime;
@@ -15076,13 +15871,10 @@ inline struct CPhysForceOffsets {
 	DWORD m_integrator;
 } CPhysForce;
 
-inline struct CScenePayloadVDataOffsets {
-	DWORD m_sSceneFile;
-} CScenePayloadVData;
-
 inline struct CKeepUprightOffsets {
 	DWORD m_worldGoalAxis;
 	DWORD m_localTestAxis;
+	DWORD m_pController;
 	DWORD m_nameAttach;
 	DWORD m_attachedObject;
 	DWORD m_angularLimit;
@@ -15175,7 +15967,6 @@ inline struct CChickenOffsets {
 	DWORD m_AttributeManager;
 	DWORD m_updateTimer;
 	DWORD m_stuckAnchor;
-	DWORD m_stuckTimer;
 	DWORD m_collisionStuckTimer;
 	DWORD m_isOnGround;
 	DWORD m_vFallVelocity;
@@ -15187,19 +15978,17 @@ inline struct CChickenOffsets {
 	DWORD m_moveRateThrottleTimer;
 	DWORD m_startleTimer;
 	DWORD m_vocalizeTimer;
-	DWORD m_flWhenZombified;
-	DWORD m_jumpedThisFrame;
 	DWORD m_leader;
+	DWORD m_owner;
 	DWORD m_reuseTimer;
-	DWORD m_hasBeenUsed;
 	DWORD m_jumpTimer;
 	DWORD m_flLastJumpTime;
-	DWORD m_bInJump;
 	DWORD m_repathTimer;
 	DWORD m_vecPathGoal;
 	DWORD m_flActiveFollowStartTime;
 	DWORD m_followMinuteTimer;
 	DWORD m_BlockDirectionTimer;
+	DWORD m_bSpawnDyingParticles;
 } CChicken;
 
 inline struct CPhysicsPropRespawnableOffsets {
@@ -15247,8 +16036,21 @@ inline struct CEnvShakeOffsets {
 	DWORD m_nextShake;
 	DWORD m_currentAmp;
 	DWORD m_maxForce;
+	DWORD m_pShakeController;
 	DWORD m_shakeCallback;
 } CEnvShake;
+
+inline struct CTestPulseIO__EntityNameStringArgs_tOffsets {
+	DWORD nameA;
+	DWORD strValueB;
+} CTestPulseIO__EntityNameStringArgs_t;
+
+inline struct CFuncMoverRouterOffsets {
+	DWORD m_nMoverIndex;
+	DWORD m_bRouteToAllMovers;
+	DWORD m_hPathMover;
+	DWORD m_iszPathMoverName;
+} CFuncMoverRouter;
 
 inline struct CSoundOpvarSetAutoRoomEntityOffsets {
 	DWORD m_traceResults;
@@ -15260,16 +16062,9 @@ inline struct CSoundOpvarSetAutoRoomEntityOffsets {
 
 inline struct CPulseCell_Outflow_ListenForEntityOutputOffsets {
 	DWORD m_OnFired;
-	DWORD m_OnCanceled;
 	DWORD m_strEntityOutput;
-	DWORD m_strEntityOutputParam;
 	DWORD m_bListenUntilCanceled;
 } CPulseCell_Outflow_ListenForEntityOutput;
-
-inline struct CRotatorTargetOffsets {
-	DWORD m_OnArrivedAt;
-	DWORD m_eSpace;
-} CRotatorTarget;
 
 inline struct CPhysicsEntitySolverOffsets {
 	DWORD m_hMovingEntity;
@@ -15285,6 +16080,7 @@ inline struct CLogicCollisionPairOffsets {
 	DWORD m_supportMultipleEntitiesWithSameName;
 	DWORD m_disabled;
 	DWORD m_succeeded;
+	DWORD m_allowMissing;
 } CLogicCollisionPair;
 
 inline struct CTestEffectOffsets {
@@ -15342,6 +16138,11 @@ inline struct CMathRemapOffsets {
 	DWORD m_OnFellBelowMax;
 } CMathRemap;
 
+inline struct CSkyCameraVolumeTargetOffsets {
+	DWORD m_nSkyboxScale;
+	DWORD m_hSkyMaterial;
+} CSkyCameraVolumeTarget;
+
 inline struct CSoundOpvarSetOBBWindEntityOffsets {
 	DWORD m_vMins;
 	DWORD m_vMaxs;
@@ -15352,6 +16153,11 @@ inline struct CSoundOpvarSetOBBWindEntityOffsets {
 	DWORD m_flWindMapMin;
 	DWORD m_flWindMapMax;
 } CSoundOpvarSetOBBWindEntity;
+
+inline struct CPulseCell_ApplyDynamicAttributeBase__CursorState_tOffsets {
+	DWORD m_hEntity;
+	DWORD m_szAttributeKey;
+} CPulseCell_ApplyDynamicAttributeBase__CursorState_t;
 
 inline struct CScriptTriggerOnceOffsets {
 	DWORD m_vExtent;
@@ -15392,6 +16198,7 @@ inline struct CCSGO_TeamPreviewCharacterPositionOffsets {
 	DWORD m_agentItem;
 	DWORD m_glovesItem;
 	DWORD m_weaponItem;
+	DWORD m_petItem;
 } CCSGO_TeamPreviewCharacterPosition;
 
 inline struct CMessageOffsets {
@@ -15411,6 +16218,10 @@ inline struct CPointVelocitySensorOffsets {
 	DWORD m_flAvgInterval;
 	DWORD m_Velocity;
 } CPointVelocitySensor;
+
+inline struct CScriptTriggerMultipleOffsets {
+	DWORD m_vExtent;
+} CScriptTriggerMultiple;
 
 inline struct CHostageOffsets {
 	DWORD m_OnHostageBeginGrab;
@@ -15443,6 +16254,7 @@ inline struct CHostageOffsets {
 	DWORD m_bHandsHaveBeenCut;
 	DWORD m_hHostageGrabber;
 	DWORD m_fLastGrabTime;
+	DWORD m_flGrabStartTime;
 	DWORD m_vecPositionWhenStartedDroppingToGround;
 	DWORD m_vecGrabbedPos;
 	DWORD m_flRescueStartTime;
@@ -15454,10 +16266,6 @@ inline struct CHostageOffsets {
 	DWORD m_vecHostageResetPosition;
 } CHostage;
 
-inline struct CScriptTriggerMultipleOffsets {
-	DWORD m_vExtent;
-} CScriptTriggerMultiple;
-
 inline struct CEnvSparkOffsets {
 	DWORD m_flDelay;
 	DWORD m_nMagnitude;
@@ -15465,6 +16273,13 @@ inline struct CEnvSparkOffsets {
 	DWORD m_nType;
 	DWORD m_OnSpark;
 } CEnvSpark;
+
+inline struct CBaseModelEntity__OnDamageLevelChangedArgs_tOffsets {
+	DWORD nHitGroup;
+	DWORD nDamageLevel;
+	DWORD nDamageLevelsRemaining;
+	DWORD nPrevDamageLevel;
+} CBaseModelEntity__OnDamageLevelChangedArgs_t;
 
 inline struct CChangeLevelOffsets {
 	DWORD m_sMapName;
@@ -15487,6 +16302,7 @@ inline struct CBaseButtonOffsets {
 	DWORD m_sOverrideAnticipationName;
 	DWORD m_bLocked;
 	DWORD m_bDisabled;
+	DWORD m_flSpeed;
 	DWORD m_flUseLockedTime;
 	DWORD m_bSolidBsp;
 	DWORD m_OnDamaged;
@@ -15509,6 +16325,7 @@ inline struct CPulseCell_SoundEventStartOffsets {
 } CPulseCell_SoundEventStart;
 
 inline struct CBaseGrenadeOffsets {
+	DWORD m_bDamageDetonating;
 	DWORD m_OnPlayerPickup;
 	DWORD m_OnExplode;
 	DWORD m_bHasWarnedAI;
@@ -15549,6 +16366,7 @@ inline struct CFuncRotatingOffsets {
 	DWORD m_OnStarted;
 	DWORD m_OnReachedStart;
 	DWORD m_localRotationVector;
+	DWORD m_flSpeed;
 	DWORD m_flFanFriction;
 	DWORD m_flAttenuation;
 	DWORD m_flVolume;
@@ -15617,6 +16435,7 @@ inline struct CInfoVisibilityBoxOffsets {
 } CInfoVisibilityBox;
 
 inline struct CGunTargetOffsets {
+	DWORD m_flSpeed;
 	DWORD m_on;
 	DWORD m_hTargetEnt;
 	DWORD m_OnDeath;
@@ -15644,17 +16463,44 @@ inline struct CSoundOpvarSetPathCornerEntityOffsets {
 	DWORD m_iszPathCornerEntityName;
 } CSoundOpvarSetPathCornerEntity;
 
+inline struct CPulseCell_ApplyParent__CursorState_tOffsets {
+	DWORD m_hParentEntity;
+	DWORD m_hChildEntity;
+} CPulseCell_ApplyParent__CursorState_t;
+
 inline struct CPathMoverEntitySpawnerOffsets {
+	DWORD m_eTemplateChoiceStrategy;
 	DWORD m_szSpawnTemplates;
+	DWORD m_szSpawnTemplateParams;
+	DWORD m_szSpawnTemplateCount;
 	DWORD m_nSpawnIndex;
 	DWORD m_hPathMover;
 	DWORD m_flSpawnFrequencySeconds;
 	DWORD m_flSpawnFrequencyDistToNearestMover;
 	DWORD m_mapSpawnedMoverTemplates;
 	DWORD m_nMaxActive;
+	DWORD m_nSpawnNum;
 	DWORD m_flLastSpawnTime;
 	DWORD m_bEnabled;
+	DWORD m_bDestroyMoverOnArrivedAtEnd;
+	DWORD m_vecQueuedRemovals;
+	DWORD m_OnTemplateSpawned;
+	DWORD m_OnTemplateGroupSpawned;
+	DWORD m_iszPathMoverName;
+	DWORD m_bPrepopulateOnSpawn;
+	DWORD m_iszPathNodeStartName;
+	DWORD m_vMoverSpawnPos;
+	DWORD m_bRunningDebugThink;
 } CPathMoverEntitySpawner;
+
+inline struct CBaseModelEntity__BodyGroupRequest_tOffsets {
+	DWORD m_uRequestID;
+	DWORD m_nGroupName;
+	DWORD m_sChoiceName;
+	DWORD m_nGroup;
+	DWORD m_uChoice;
+	DWORD m_uRefCount;
+} CBaseModelEntity__BodyGroupRequest_t;
 
 inline struct CCSWeaponBaseGunOffsets {
 	DWORD m_zoomLevel;
@@ -15689,6 +16535,14 @@ inline struct CMathCounterOffsets {
 	DWORD m_OnChangedFromMin;
 	DWORD m_OnChangedFromMax;
 } CMathCounter;
+
+inline struct CLogicPlayerProxyBaseOffsets {
+	DWORD m_PlayerHasAmmo;
+	DWORD m_PlayerHasNoAmmo;
+	DWORD m_PlayerDied;
+	DWORD m_RequestedPlayerHealth;
+	DWORD m_hPlayer;
+} CLogicPlayerProxyBase;
 
 inline struct CAttributeContainerOffsets {
 	DWORD m_Item;
@@ -15824,14 +16678,21 @@ inline struct CBtNodeConditionInactiveOffsets {
 } CBtNodeConditionInactive;
 
 inline struct CRagdollPropOffsets {
+	DWORD m_CPropDataComponent;
 	DWORD m_ragdoll;
 	DWORD m_bStartDisabled;
+	DWORD m_massScale;
+	DWORD m_buoyancyScale;
 	DWORD m_ragEnabled;
 	DWORD m_ragPos;
 	DWORD m_ragAngles;
 	DWORD m_lastUpdateTickCount;
 	DWORD m_allAsleep;
 	DWORD m_bFirstCollisionAfterLaunch;
+	DWORD m_nNavObstacleType;
+	DWORD m_bUpdateNavWhenMoving;
+	DWORD m_bForceNavObstacleCut;
+	DWORD m_bAttachedToReferenceFrame;
 	DWORD m_hDamageEntity;
 	DWORD m_hKiller;
 	DWORD m_hPhysicsAttacker;
@@ -15850,6 +16711,7 @@ inline struct CRagdollPropOffsets {
 	DWORD m_ragdollMins;
 	DWORD m_ragdollMaxs;
 	DWORD m_bShouldDeleteActivationRecord;
+	DWORD m_vecNavObstacles;
 } CRagdollProp;
 
 inline struct CFuncTrainOffsets {
@@ -15859,6 +16721,7 @@ inline struct CFuncTrainOffsets {
 	DWORD m_flBlockDamage;
 	DWORD m_flNextBlockTime;
 	DWORD m_iszLastTarget;
+	DWORD m_flSpeed;
 } CFuncTrain;
 
 inline struct CAI_ChangeHintGroupOffsets {
@@ -15893,6 +16756,11 @@ inline struct CPhysHingeOffsets {
 inline struct CBuyZoneOffsets {
 	DWORD m_LegacyTeamNum;
 } CBuyZone;
+
+inline struct CInfoChoreoAnchorOffsets {
+	DWORD m_vecTargetEntries;
+	DWORD m_vecTargetWarps;
+} CInfoChoreoAnchor;
 
 inline struct CPointGiveAmmoOffsets {
 	DWORD m_pActivator;
@@ -16003,6 +16871,7 @@ inline struct CCSGameRulesOffsets {
 	DWORD m_iMatchStats_PlayersAlive_CT;
 	DWORD m_iMatchStats_PlayersAlive_T;
 	DWORD m_TeamRespawnWaveTimes;
+	DWORD m_nActiveMutators;
 	DWORD m_flNextRespawnWave;
 	DWORD m_vMinimapMins;
 	DWORD m_vMinimapMaxs;
@@ -16041,6 +16910,7 @@ inline struct CCSGameRulesOffsets {
 	DWORD m_numSpectatorsCountMax;
 	DWORD m_numSpectatorsCountMaxTV;
 	DWORD m_numSpectatorsCountMaxLnk;
+	DWORD m_bQueuedMatchmakingReportedRoundStatsPendingSend;
 	DWORD m_nCTsAliveAtFreezetimeEnd;
 	DWORD m_nTerroristsAliveAtFreezetimeEnd;
 	DWORD m_bForceTeamChangeSilent;
@@ -16132,6 +17002,11 @@ inline struct CCSGameRulesOffsets {
 	DWORD m_flLastPerfSampleTime;
 } CCSGameRules;
 
+inline struct CPulseCell_ApplyEntityFlags__CursorState_tOffsets {
+	DWORD m_hEntity;
+	DWORD m_uFlags;
+} CPulseCell_ApplyEntityFlags__CursorState_t;
+
 inline struct CBaseCSGrenadeProjectileOffsets {
 	DWORD m_vInitialPosition;
 	DWORD m_vInitialVelocity;
@@ -16152,6 +17027,7 @@ inline struct CBaseCSGrenadeProjectileOffsets {
 } CBaseCSGrenadeProjectile;
 
 inline struct CPhysConstraintOffsets {
+	DWORD m_hJoint;
 	DWORD m_nameAttach1;
 	DWORD m_nameAttach2;
 	DWORD m_hAttach1;
@@ -16198,10 +17074,17 @@ inline struct CCSWeaponBaseOffsets {
 	DWORD m_nPostponeFireReadyTicks;
 	DWORD m_flPostponeFireReadyFrac;
 	DWORD m_bInReload;
+	DWORD m_nDeployTick;
+	DWORD m_flAttackHoldStartTime;
 	DWORD m_flDroppedAtTime;
 	DWORD m_bIsHauledBack;
 	DWORD m_bSilencerOn;
 	DWORD m_flTimeSilencerSwitchComplete;
+	DWORD m_bIsInStealthReload;
+	DWORD m_bInSilentReloadSection;
+	DWORD m_bSilentReloadStatPending;
+	DWORD m_flStealthReloadHoldStartTime;
+	DWORD m_bReloadHeldSinceStart;
 	DWORD m_flWeaponActionPlaybackRate;
 	DWORD m_iOriginalTeamNumber;
 	DWORD m_iMostRecentTeamNumber;
@@ -16267,7 +17150,6 @@ inline struct CSoundAreaEntityOrientedBoxOffsets {
 inline struct CPulseCell_Outflow_ListenForAnimgraphTagOffsets {
 	DWORD m_OnStart;
 	DWORD m_OnEnd;
-	DWORD m_OnCanceled;
 	DWORD m_TagName;
 } CPulseCell_Outflow_ListenForAnimgraphTag;
 
@@ -16285,6 +17167,8 @@ inline struct CEconItemViewOffsets {
 	DWORD m_NetworkedDynamicAttributes;
 	DWORD m_szCustomName;
 	DWORD m_szCustomNameOverride;
+	DWORD m_szCustomNameOverride2;
+	DWORD m_szCustomNameOverride3;
 } CEconItemView;
 
 inline struct CBaseDMStartOffsets {
@@ -16294,6 +17178,7 @@ inline struct CBaseDMStartOffsets {
 inline struct CBaseModelEntityOffsets {
 	DWORD m_CRenderComponent;
 	DWORD m_CHitboxComponent;
+	DWORD m_pChoreoComponent;
 	DWORD m_nDestructiblePartInitialStateDestructed0;
 	DWORD m_nDestructiblePartInitialStateDestructed1;
 	DWORD m_nDestructiblePartInitialStateDestructed2;
@@ -16304,7 +17189,13 @@ inline struct CBaseModelEntityOffsets {
 	DWORD m_nDestructiblePartInitialStateDestructed2_PartIndex;
 	DWORD m_nDestructiblePartInitialStateDestructed3_PartIndex;
 	DWORD m_nDestructiblePartInitialStateDestructed4_PartIndex;
+	DWORD m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces;
+	DWORD m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces;
 	DWORD m_pDestructiblePartsSystemComponent;
+	DWORD m_OnDestructibleHitGroupDamageLevelChanged;
 	DWORD m_flDissolveStartTime;
 	DWORD m_OnIgnite;
 	DWORD m_nRenderMode;
@@ -16313,6 +17204,7 @@ inline struct CBaseModelEntityOffsets {
 	DWORD m_clrRender;
 	DWORD m_vecRenderAttributes;
 	DWORD m_bRenderToCubemaps;
+	DWORD m_bExpandRenderBoundsToIncludeCloth;
 	DWORD m_bNoInterpolate;
 	DWORD m_Collision;
 	DWORD m_Glow;
@@ -16322,6 +17214,9 @@ inline struct CBaseModelEntityOffsets {
 	DWORD m_flFadeScale;
 	DWORD m_flShadowStrength;
 	DWORD m_nObjectCulling;
+	DWORD m_bodyGroupTotalRequestCount;
+	DWORD m_bodyGroupRequests;
+	DWORD m_bodyGroupChoices;
 	DWORD m_vecViewOffset;
 	DWORD m_bvDisabledHitGroups;
 } CBaseModelEntity;
@@ -16349,7 +17244,6 @@ inline struct CInstancedSceneEntityOffsets {
 	DWORD m_flPostSpeakDelay;
 	DWORD m_flPreDelay;
 	DWORD m_bIsBackground;
-	DWORD m_bRemoveOnCompletion;
 	DWORD m_hTarget;
 } CInstancedSceneEntity;
 
@@ -16454,8 +17348,13 @@ inline struct CBaseEntityOffsets {
 	DWORD m_bDisabledContextThinks;
 	DWORD m_isSteadyState;
 	DWORD m_lastNetworkChange;
+	DWORD m_think;
 	DWORD m_ResponseContexts;
 	DWORD m_iszResponseContext;
+	DWORD m_pfnTouch;
+	DWORD m_pfnUse;
+	DWORD m_pfnBlocked;
+	DWORD m_pfnMoveDone;
 	DWORD m_iHealth;
 	DWORD m_iMaxHealth;
 	DWORD m_lifeState;
@@ -16465,6 +17364,7 @@ inline struct CBaseEntityOffsets {
 	DWORD m_nPlatformType;
 	DWORD m_MoveCollide;
 	DWORD m_MoveType;
+	DWORD m_nPreviouslySetMoveType;
 	DWORD m_nActualMoveType;
 	DWORD m_nWaterTouch;
 	DWORD m_nSlimeTouch;
@@ -16483,7 +17383,6 @@ inline struct CBaseEntityOffsets {
 	DWORD m_iTeamNum;
 	DWORD m_iGlobalname;
 	DWORD m_iSentToClients;
-	DWORD m_flSpeed;
 	DWORD m_sUniqueHammerID;
 	DWORD m_spawnflags;
 	DWORD m_nNextThinkTick;
@@ -16527,6 +17426,10 @@ inline struct CBaseEntityOffsets {
 	DWORD m_nBloodType;
 	DWORD m_pPulseGraphInstance;
 } CBaseEntity;
+
+inline struct CPulseCell_ApplyAnimGraphParamOffsets {
+	DWORD m_value;
+} CPulseCell_ApplyAnimGraphParam;
 
 inline struct CMarkupVolumeWithRefOffsets {
 	DWORD m_bUseRef;
@@ -16584,21 +17487,8 @@ inline struct CPointAngleSensorOffsets {
 	DWORD m_FacingPercentage;
 } CPointAngleSensor;
 
-inline struct CEnvWindControllerOffsets {
-	DWORD m_EnvWindShared;
-	DWORD m_fDirectionVariation;
-	DWORD m_fSpeedVariation;
-	DWORD m_fTurbulence;
-	DWORD m_fVolumeHalfExtentXY;
-	DWORD m_fVolumeHalfExtentZ;
-	DWORD m_nVolumeResolutionXY;
-	DWORD m_nVolumeResolutionZ;
-	DWORD m_nClipmapLevels;
-	DWORD m_bIsMaster;
-	DWORD m_bFirstTime;
-} CEnvWindController;
-
 inline struct CGenericConstraintOffsets {
+	DWORD m_bPlaceAnchorsAtConstraintTransform;
 	DWORD m_nLinearMotionX;
 	DWORD m_nLinearMotionY;
 	DWORD m_nLinearMotionZ;
@@ -16686,6 +17576,8 @@ inline struct CPhysMotorOffsets {
 	DWORD m_flTorqueScale;
 	DWORD m_flTargetSpeed;
 	DWORD m_flSpeedWhenSpinUpOrSpinDownStarted;
+	DWORD m_pFixedWorldBody;
+	DWORD m_pMotorJoint;
 	DWORD m_motor;
 } CPhysMotor;
 
@@ -16699,16 +17591,19 @@ inline struct CPhysExplosionOffsets {
 	DWORD m_flDamage;
 	DWORD m_radius;
 	DWORD m_targetEntityName;
+	DWORD m_ignoreEntityName;
 	DWORD m_flInnerRadius;
 	DWORD m_flPushScale;
 	DWORD m_bConvertToDebrisWhenPossible;
 	DWORD m_bAffectInvulnerableEnts;
+	DWORD m_bDisablePushClamp;
 	DWORD m_OnPushedPlayer;
 } CPhysExplosion;
 
 inline struct CSplineConstraintOffsets {
 	DWORD m_vAnchorOffsetRestore;
 	DWORD m_hSplineEntity;
+	DWORD m_pSplineBody;
 	DWORD m_bEnableLateralConstraint;
 	DWORD m_bEnableVerticalConstraint;
 	DWORD m_bEnableAngularConstraint;
@@ -16732,6 +17627,11 @@ inline struct CLogicCompareOffsets {
 	DWORD m_OnGreaterThan;
 } CLogicCompare;
 
+inline struct CSoundEventBoxEntityOffsets {
+	DWORD m_iszBoxEntities;
+	DWORD m_vecBoxHelpersNetworked;
+} CSoundEventBoxEntity;
+
 inline struct CFuncTankTrainOffsets {
 	DWORD m_OnDeath;
 } CFuncTankTrain;
@@ -16743,6 +17643,7 @@ inline struct CPointClientUIWorldPanelOffsets {
 	DWORD m_flWidth;
 	DWORD m_flHeight;
 	DWORD m_flDPI;
+	DWORD m_flWindowUIScale;
 	DWORD m_flInteractDistance;
 	DWORD m_flDepthOffset;
 	DWORD m_unOwnerContext;
@@ -16761,7 +17662,13 @@ inline struct CPointClientUIWorldPanelOffsets {
 	DWORD m_bOnlyRenderToTexture;
 	DWORD m_bDisableMipGen;
 	DWORD m_nExplicitImageLayout;
+	DWORD m_bIgnoreParentOrientation;
 } CPointClientUIWorldPanel;
+
+inline struct CSoundEventBoxHelperOffsets {
+	DWORD m_vMins;
+	DWORD m_vMaxs;
+} CSoundEventBoxHelper;
 
 inline struct CSoundEventSphereEntityOffsets {
 	DWORD m_flRadius;
@@ -16847,21 +17754,8 @@ inline struct CSpriteOffsets {
 	DWORD m_flBrightnessTimeStart;
 	DWORD m_nSpriteWidth;
 	DWORD m_nSpriteHeight;
+	DWORD m_flSpeed;
 } CSprite;
-
-inline struct CBaseMoveBehaviorOffsets {
-	DWORD m_iPositionInterpolator;
-	DWORD m_iRotationInterpolator;
-	DWORD m_flAnimStartTime;
-	DWORD m_flAnimEndTime;
-	DWORD m_flAverageSpeedAcrossFrame;
-	DWORD m_pCurrentKeyFrame;
-	DWORD m_pTargetKeyFrame;
-	DWORD m_pPreKeyFrame;
-	DWORD m_pPostKeyFrame;
-	DWORD m_flTimeIntoFrame;
-	DWORD m_iDirection;
-} CBaseMoveBehavior;
 
 inline struct CDynamicLightOffsets {
 	DWORD m_ActualFlags;
@@ -16886,8 +17780,11 @@ inline struct CRotDoorOffsets {
 
 inline struct CPathMoverOffsets {
 	DWORD m_vecMovers;
-	DWORD m_hMoverSpawner;
+	DWORD m_vecSpawners;
 	DWORD m_iszMoverSpawnerName;
+	DWORD m_hMoverRouter;
+	DWORD m_iszMoverRouterName;
+	DWORD m_flSampleSpacing;
 } CPathMover;
 
 inline struct CFuncVPhysicsClipOffsets {
@@ -16909,18 +17806,6 @@ inline struct CLogicNavigationOffsets {
 	DWORD m_isOn;
 	DWORD m_navProperty;
 } CLogicNavigation;
-
-inline struct CEnvWindVolumeOffsets {
-	DWORD m_bActive;
-	DWORD m_vBoxMins;
-	DWORD m_vBoxMaxs;
-	DWORD m_bStartDisabled;
-	DWORD m_nShape;
-	DWORD m_fWindSpeedMultiplier;
-	DWORD m_fWindTurbulenceMultiplier;
-	DWORD m_fWindSpeedVariationMultiplier;
-	DWORD m_fWindDirectionVariationMultiplier;
-} CEnvWindVolume;
 
 inline struct CFuncElectrifiedVolumeOffsets {
 	DWORD m_EffectName;
@@ -17013,6 +17898,20 @@ inline struct CTriggerHurtOffsets {
 	DWORD m_hurtEntities;
 } CTriggerHurt;
 
+inline struct CSkyCameraVolumeOffsets {
+	DWORD m_vBoxMins;
+	DWORD m_vBoxMaxs;
+	DWORD m_hTarget;
+	DWORD m_nPriority;
+	DWORD m_bIsEnabled;
+	DWORD m_bSkyboxBlurEffect;
+	DWORD m_vBlurOrigin;
+	DWORD m_bSkyboxReceivesWorldCsm;
+	DWORD m_bWorldReceivesSkyboxCsm;
+	DWORD m_bStartDisabled;
+	DWORD m_iszTargetName;
+} CSkyCameraVolume;
+
 inline struct CRetakeGameRulesOffsets {
 	DWORD m_nMatchSeed;
 	DWORD m_bBlockersPresent;
@@ -17039,6 +17938,7 @@ inline struct CSmokeGrenadeProjectileOffsets {
 	DWORD m_VoxelFrameData;
 	DWORD m_nVoxelFrameDataSize;
 	DWORD m_nVoxelUpdate;
+	DWORD m_nSmokeLightProbeRegen;
 	DWORD m_flLastBounce;
 	DWORD m_fllastSimulationTime;
 	DWORD m_bExplodeFromInferno;
@@ -17089,6 +17989,12 @@ inline struct CEnvCubemapFogOffsets {
 	DWORD m_nCubemapSourceType;
 	DWORD m_hSkyMaterial;
 	DWORD m_iszSkyEntity;
+	DWORD m_nHeightFogType;
+	DWORD m_nFogHeightBlendMode;
+	DWORD m_nFogHeightCoordinateSpace;
+	DWORD m_nDistanceFogType;
+	DWORD m_DistanceFogCurveString;
+	DWORD m_HeightFogCurveString;
 	DWORD m_hFogCubemapTexture;
 	DWORD m_bHasHeightFogEnd;
 	DWORD m_bFirstTime;
@@ -17121,6 +18027,7 @@ inline struct CBaseDoorOffsets {
 	DWORD m_OnLockedUse;
 	DWORD m_bLoopMoveSound;
 	DWORD m_bCreateNavObstacle;
+	DWORD m_flSpeed;
 	DWORD m_isChaining;
 	DWORD m_bIsUsable;
 } CBaseDoor;
@@ -17160,6 +18067,7 @@ inline struct CItemDogtagsOffsets {
 } CItemDogtags;
 
 inline struct CFuncPlatOffsets {
+	DWORD m_flSpeed;
 	DWORD m_sNoise;
 } CFuncPlat;
 
@@ -17194,6 +18102,7 @@ inline struct CBarnLightOffsets {
 	DWORD m_vShear;
 	DWORD m_nBakeSpecularToCubemaps;
 	DWORD m_vBakeSpecularToCubemapsSize;
+	DWORD m_flBakeSpecularToCubemapsScale;
 	DWORD m_nCastShadows;
 	DWORD m_nShadowMapSize;
 	DWORD m_nShadowPriority;
@@ -17201,7 +18110,6 @@ inline struct CBarnLightOffsets {
 	DWORD m_bForceShadowsEnabled;
 	DWORD m_nBounceLight;
 	DWORD m_flBounceScale;
-	DWORD m_bDynamicBounce;
 	DWORD m_flMinRoughness;
 	DWORD m_vAlternateColor;
 	DWORD m_fAlternateColorBrightness;
@@ -17209,7 +18117,6 @@ inline struct CBarnLightOffsets {
 	DWORD m_flFogStrength;
 	DWORD m_nFogShadows;
 	DWORD m_flFogScale;
-	DWORD m_bFogMixedShadows;
 	DWORD m_flFadeSizeStart;
 	DWORD m_flFadeSizeEnd;
 	DWORD m_flShadowFadeSizeStart;
@@ -17240,6 +18147,7 @@ inline struct CBarnLightOffsets {
 	DWORD m_vPrecomputedOBBAngles5;
 	DWORD m_vPrecomputedOBBExtent5;
 	DWORD m_bPvsModifyEntity;
+	DWORD m_bTransmitAlways;
 	DWORD m_VisClusters;
 } CBarnLight;
 
@@ -17250,8 +18158,15 @@ inline struct CInstructorEventEntityOffsets {
 } CInstructorEventEntity;
 
 inline struct CPathCornerOffsets {
+	DWORD m_bTriggerLocomotionStop;
+	DWORD m_bSmoothArrival;
+	DWORD m_bExactPositioning;
 	DWORD m_flWait;
 	DWORD m_flRadius;
+	DWORD m_flWaypointSuccessRadiusWhenBlocked;
+	DWORD m_flWaypointSuccessRadius;
+	DWORD m_flPathEndDistanceFromGoal;
+	DWORD m_flSpeed;
 	DWORD m_OnPass;
 } CPathCorner;
 
@@ -17341,6 +18256,7 @@ inline struct CFuncMoverOffsets {
 	DWORD m_hPrevPathMover;
 	DWORD m_iszPathNodeStart;
 	DWORD m_iszPathNodeEnd;
+	DWORD m_bIgnoreEndNode;
 	DWORD m_eMoveType;
 	DWORD m_bIsReversing;
 	DWORD m_flStartSpeed;
@@ -17375,26 +18291,35 @@ inline struct CFuncMoverOffsets {
 	DWORD m_bStartAtClosestPoint;
 	DWORD m_bStartAtEnd;
 	DWORD m_bStartFollowingClosestMover;
+	DWORD m_flStartFollowingClosestMoverWhenWithinDistance;
+	DWORD m_flStartFollowingClosestMoverWhenOutsideDistance;
 	DWORD m_eOrientationUpdate;
 	DWORD m_flTimeStartOrientationChange;
 	DWORD m_flTimeToBlendToNewOrientation;
 	DWORD m_flDurationBlendToNewOrientationRan;
-	DWORD m_nOriginalOrientationIndex;
 	DWORD m_bCreateMovableNavMesh;
+	DWORD m_bCreateMovableSurfaceGraph;
 	DWORD m_bAllowMovableNavMeshDockingOnEntireEntity;
 	DWORD m_OnNodePassed;
 	DWORD m_iszOrientationMatchEntityName;
 	DWORD m_hOrientationMatchEntity;
-	DWORD m_flTimeToTraverseToNextNode;
-	DWORD m_vLerpToNewPosStartInPathEntitySpace;
-	DWORD m_vLerpToNewPosEndInPathEntitySpace;
+	DWORD m_vLerpToNewPosStartWS;
+	DWORD m_flLerpToPositionTargetT;
 	DWORD m_flLerpToPositionT;
 	DWORD m_flLerpToPositionDeltaT;
+	DWORD m_hTransitionSourcePath;
+	DWORD m_flTransitionSourceT;
+	DWORD m_flTransitionSourcePathLocation;
+	DWORD m_iszTransitionSourcePathNodeStart;
+	DWORD m_bStoppedDuringTransition;
 	DWORD m_OnLerpToPositionComplete;
 	DWORD m_bIsPaused;
 	DWORD m_eTransitionedToPathNodeAction;
+	DWORD m_qTransitionSourceOrientation;
 	DWORD m_nDelayedTeleportToNode;
-	DWORD m_bIsVerboseLogging;
+	DWORD m_bIsImGuiLogging;
+	DWORD m_bIsImGuiEntTextLogging;
+	DWORD m_flSpeed;
 	DWORD m_hFollowEntity;
 	DWORD m_flFollowDistance;
 	DWORD m_flFollowMinimumSpeed;
@@ -17411,15 +18336,28 @@ inline struct CFuncMoverOffsets {
 	DWORD m_bStartedMoving;
 	DWORD m_eFollowEntityDirection;
 	DWORD m_hFollowMover;
+	DWORD m_iszFollowEntityName;
 	DWORD m_iszFollowMoverEntityName;
 	DWORD m_flFollowMoverDistance;
+	DWORD m_flFollowMoverRatio;
 	DWORD m_flFollowMoverCalculatedDistance;
 	DWORD m_flFollowMoverSpringStrength;
+	DWORD m_nFollowMoverConstraintPriority;
+	DWORD m_vecFollowMoverCouplerRange;
 	DWORD m_bFollowConstraintsInitialized;
 	DWORD m_eFollowConstraint;
 	DWORD m_flFollowMoverSpeed;
 	DWORD m_flFollowMoverVelocity;
 	DWORD m_nTickMovementRan;
+	DWORD m_movementSummary;
+	DWORD m_bStopFromBeginStopTarget;
+	DWORD m_bQueueStop;
+	DWORD m_bQueueStopMoving;
+	DWORD m_bQueueSetupPathMover;
+	DWORD m_ePathRebuildStrategy;
+	DWORD m_eFindFollowMoverStrategy;
+	DWORD m_bDisableDecelerationToStop;
+	DWORD m_vOffsetFromPath;
 } CFuncMover;
 
 inline struct CPhysicsPropOffsets {
@@ -17438,7 +18376,6 @@ inline struct CPhysicsPropOffsets {
 	DWORD m_damageType;
 	DWORD m_damageToEnableMotion;
 	DWORD m_flForceToEnableMotion;
-	DWORD m_bThrownByPlayer;
 	DWORD m_bDroppedByPlayer;
 	DWORD m_bTouchedByPlayer;
 	DWORD m_bFirstCollisionAfterLaunch;
@@ -17453,9 +18390,9 @@ inline struct CPhysicsPropOffsets {
 	DWORD m_glowColor;
 	DWORD m_bShouldAutoConvertBackFromDebris;
 	DWORD m_bMuteImpactEffects;
+	DWORD m_nNavObstacleType;
 	DWORD m_bUpdateNavWhenMoving;
 	DWORD m_bForceNavObstacleCut;
-	DWORD m_bAllowObstacleConvexHullMerging;
 	DWORD m_bAcceptDamageFromHeldObjects;
 	DWORD m_bEnableUseOutput;
 	DWORD m_CrateType;
@@ -17558,6 +18495,7 @@ inline struct CBreakableOffsets {
 inline struct CPulseCell_Outflow_PlaySceneBase__CursorState_tOffsets {
 	DWORD m_sceneInstance;
 	DWORD m_mainActor;
+	DWORD m_cursorIDToEventID;
 } CPulseCell_Outflow_PlaySceneBase__CursorState_t;
 
 inline struct CGradientFogOffsets {
@@ -17579,18 +18517,6 @@ inline struct CGradientFogOffsets {
 	DWORD m_bGradientFogNeedsTextures;
 } CGradientFog;
 
-inline struct CSoundOpvarSetAABBEntityOffsets {
-	DWORD m_vDistanceInnerMins;
-	DWORD m_vDistanceInnerMaxs;
-	DWORD m_vDistanceOuterMins;
-	DWORD m_vDistanceOuterMaxs;
-	DWORD m_nAABBDirection;
-	DWORD m_vInnerMins;
-	DWORD m_vInnerMaxs;
-	DWORD m_vOuterMins;
-	DWORD m_vOuterMaxs;
-} CSoundOpvarSetAABBEntity;
-
 inline struct CPulseCell_Outflow_PlaySequenceOffsets {
 	DWORD m_ParamSequenceName;
 } CPulseCell_Outflow_PlaySequence;
@@ -17600,19 +18526,14 @@ inline struct CPointClientUIWorldTextPanelOffsets {
 } CPointClientUIWorldTextPanel;
 
 inline struct CFuncRotatorOffsets {
-	DWORD m_hRotatorTarget;
+	DWORD m_eRotateType;
 	DWORD m_bIsRotating;
-	DWORD m_bIsReversing;
-	DWORD m_flTimeToReachMaxSpeed;
-	DWORD m_flTimeToReachZeroSpeed;
-	DWORD m_flDistanceAlongArcTraveled;
-	DWORD m_flTimeToWaitOscillate;
-	DWORD m_flTimeRotationStart;
-	DWORD m_qLSPrevChange;
-	DWORD m_qWSPrev;
-	DWORD m_qWSInit;
-	DWORD m_qLSInit;
-	DWORD m_qLSOrientation;
+	DWORD m_eSolidType;
+	DWORD m_flSpeed;
+	DWORD m_flRotationDistanceDegrees;
+	DWORD m_flTimeToCompleteRotation;
+	DWORD m_hRotatorTarget;
+	DWORD m_strRotatorTarget;
 	DWORD m_OnRotationStarted;
 	DWORD m_OnRotationCompleted;
 	DWORD m_OnOscillate;
@@ -17620,27 +18541,27 @@ inline struct CFuncRotatorOffsets {
 	DWORD m_OnOscillateStartDepart;
 	DWORD m_OnOscillateEndArrive;
 	DWORD m_OnOscillateEndDepart;
-	DWORD m_bOscillateDepart;
-	DWORD m_nOscillateCount;
-	DWORD m_eRotateType;
-	DWORD m_ePrevRotateType;
-	DWORD m_bHasTargetOverride;
-	DWORD m_qOrientationOverride;
-	DWORD m_eSpaceOverride;
-	DWORD m_qAngularVelocity;
-	DWORD m_vLookAtForcedUp;
-	DWORD m_strRotatorTarget;
-	DWORD m_bRecordHistory;
-	DWORD m_vecRotatorHistory;
-	DWORD m_bReturningToPreviousOrientation;
-	DWORD m_vecRotatorQueue;
-	DWORD m_vecRotatorQueueHistory;
-	DWORD m_eSolidType;
-	DWORD m_hSpeedFromMover;
-	DWORD m_iszSpeedFromMover;
-	DWORD m_flSpeedScale;
+	DWORD m_nTickRotateRan;
+	DWORD m_bStartedRotating;
+	DWORD m_rotationSummary;
+	DWORD m_flTimeToReachMaxSpeed;
+	DWORD m_flTimeToReachZeroSpeed;
+	DWORD m_flTimeRotationStart;
+	DWORD m_flTimeRotationStop;
+	DWORD m_flStartSpeed;
+	DWORD m_qSpawnOrientation;
+	DWORD m_bReturningToInitialRotation;
 	DWORD m_flMinYawRotation;
 	DWORD m_flMaxYawRotation;
+	DWORD m_bOscillationFromStart;
+	DWORD m_iszStartSound;
+	DWORD m_iszLoopSound;
+	DWORD m_iszStopSound;
+	DWORD m_flTargetAngle;
+	DWORD m_flCurrentAngle;
+	DWORD m_eRotationAxis;
+	DWORD m_flSpeedDriftFromOverRotate;
+	DWORD m_bQueueStop;
 } CFuncRotator;
 
 inline struct CSoundEventEntityOffsets {
@@ -17674,6 +18595,11 @@ inline struct CTriggerImpactOffsets {
 	DWORD m_pOutputForce;
 } CTriggerImpact;
 
+inline struct CTestPulseIO__EntityHandleIntArgs_tOffsets {
+	DWORD handleA;
+	DWORD valueB;
+} CTestPulseIO__EntityHandleIntArgs_t;
+
 inline struct CBasePropDoorOffsets {
 	DWORD m_flAutoReturnDelay;
 	DWORD m_hDoorList;
@@ -17690,6 +18616,7 @@ inline struct CBasePropDoorOffsets {
 	DWORD m_bForceClosed;
 	DWORD m_vecLatchWorldPosition;
 	DWORD m_hActivator;
+	DWORD m_flSpeed;
 	DWORD m_SoundMoving;
 	DWORD m_SoundOpen;
 	DWORD m_SoundClose;
@@ -17729,6 +18656,7 @@ inline struct CBtActionParachutePositioningOffsets {
 } CBtActionParachutePositioning;
 
 inline struct CDynamicPropOffsets {
+	DWORD m_bGraphControllerEnabled;
 	DWORD m_bCreateNavObstacle;
 	DWORD m_bNavObstacleUpdatesOverridden;
 	DWORD m_bUseHitboxesForRenderBox;
@@ -17744,6 +18672,7 @@ inline struct CDynamicPropOffsets {
 	DWORD m_bStartDisabled;
 	DWORD m_bFiredStartEndOutput;
 	DWORD m_bForceNpcExclude;
+	DWORD m_bCreateMovableSurfaceGraph;
 	DWORD m_bCreateNonSolid;
 	DWORD m_bIsOverrideProp;
 	DWORD m_iInitialGlowState;
@@ -17756,16 +18685,19 @@ inline struct CDynamicPropOffsets {
 inline struct CFuncConveyorOffsets {
 	DWORD m_szConveyorModels;
 	DWORD m_flTransitionDurationSeconds;
+	DWORD m_flSpeed;
 	DWORD m_angMoveEntitySpace;
 	DWORD m_vecMoveDirEntitySpace;
 	DWORD m_flTargetSpeed;
 	DWORD m_nTransitionStartTick;
 	DWORD m_nTransitionDurationTicks;
 	DWORD m_flTransitionStartSpeed;
+	DWORD m_flFrictionScale;
 	DWORD m_hConveyorModels;
 } CFuncConveyor;
 
 inline struct CTriggerPhysicsOffsets {
+	DWORD m_pController;
 	DWORD m_gravityScale;
 	DWORD m_linearLimit;
 	DWORD m_linearDamping;
@@ -17778,6 +18710,7 @@ inline struct CTriggerPhysicsOffsets {
 	DWORD m_bCollapseToForcePoint;
 	DWORD m_vecLinearForcePointAtWorld;
 	DWORD m_vecLinearForceDirection;
+	DWORD m_bForceDirectionIsInLocalSpace;
 	DWORD m_bConvertToDebrisWhenPossible;
 } CTriggerPhysics;
 
@@ -17870,6 +18803,7 @@ inline struct CTriggerSaveOffsets {
 	DWORD m_bForceNewLevelUnit;
 	DWORD m_fDangerousTimer;
 	DWORD m_minHitPoints;
+	DWORD m_flRetriggerDelay;
 } CTriggerSave;
 
 inline struct CPointHurtOffsets {
@@ -17895,6 +18829,11 @@ inline struct CDestructiblePartOffsets {
 	DWORD m_DamageLevels;
 } CDestructiblePart;
 
+inline struct PhysBlockHeader_tOffsets {
+	DWORD nSaved;
+	DWORD pWorldObject;
+} PhysBlockHeader_t;
+
 inline struct RelationshipOverride_tOffsets {
 	DWORD entity;
 	DWORD classType;
@@ -17905,6 +18844,27 @@ inline struct AutoRoomDoorwayPairs_tOffsets {
 	DWORD vP2;
 } AutoRoomDoorwayPairs_t;
 
+inline struct NavHull_tOffsets {
+	DWORD m_nHullIdx;
+} NavHull_t;
+
+inline struct CDebugSnapshotData_tOffsets {
+	DWORD m_text;
+	DWORD m_dataType;
+	DWORD m_userFlags;
+	DWORD m_userData;
+	DWORD m_userVector;
+	DWORD m_userTransform;
+	DWORD m_userShape;
+	DWORD m_drawColor;
+	DWORD m_vecDebugOverlayData;
+	DWORD m_pStructuredData;
+	DWORD m_hEntity;
+	DWORD m_sEntityName;
+	DWORD m_nEntityIndex;
+	DWORD m_children;
+} CDebugSnapshotData_t;
+
 inline struct CRemapFloatOffsets {
 	DWORD m_pValue;
 } CRemapFloat;
@@ -17914,6 +18874,28 @@ inline struct CHintMessageOffsets {
 	DWORD m_args;
 	DWORD m_duration;
 } CHintMessage;
+
+inline struct AI_GroundRootMotionMotor_DebugSnapshotData_tOffsets {
+	DWORD desired_movement_gait_set;
+	DWORD desired_movement_gait;
+	DWORD current_movement_gait_set;
+	DWORD current_movement_gait;
+	DWORD movement_setting_id;
+	DWORD gait_switch_blocked_reason;
+	DWORD b_goal_completion_allowed;
+	DWORD state;
+	DWORD n_state_active_tick_count;
+	DWORD b_has_path;
+	DWORD f_remaining_ground_path_length;
+	DWORD f_current_speed;
+	DWORD move_type;
+	DWORD f_forward_strafing_angle_actual;
+	DWORD f_forward_strafing_angle_desired;
+	DWORD f_forward_strafing_angle_committed;
+	DWORD f_current_lean;
+	DWORD f_target_lean;
+	DWORD vec_events;
+} AI_GroundRootMotionMotor_DebugSnapshotData_t;
 
 inline struct ParticleNode_tOffsets {
 	DWORD m_hEntity;
@@ -17957,6 +18939,10 @@ inline struct lerpdata_tOffsets {
 	DWORD m_nFXIndex;
 } lerpdata_t;
 
+inline struct WrappedPhysicsJoint_tOffsets {
+	DWORD m_pJoint;
+} WrappedPhysicsJoint_t;
+
 inline struct SimpleConstraintSoundProfileOffsets {
 	DWORD m_flKeyPointMinSoundThreshold;
 	DWORD m_flKeyPointMaxSoundThreshold;
@@ -17970,15 +18956,97 @@ inline struct CSimpleSimTimerOffsets {
 	DWORD m_nWorldGroupId;
 } CSimpleSimTimer;
 
+inline struct AI_BaseNPCAnimGraph_DebugSnapshotData_tOffsets {
+	DWORD ag2_update_id;
+	DWORD e_action_desired;
+	DWORD e_action_handshake_restart;
+	DWORD e_action_handshake_body_authority_current;
+	DWORD e_action_handshake_body_authority_desired;
+	DWORD e_movement_type_desired;
+	DWORD e_movement_handshake_restart;
+	DWORD e_movement_handshake_body_authority_current;
+	DWORD e_movement_handshake_body_authority_desired;
+} AI_BaseNPCAnimGraph_DebugSnapshotData_t;
+
 inline struct CPhysicsBodyGameMarkupDataOffsets {
 	DWORD m_PhysicsBodyMarkupByBoneName;
 } CPhysicsBodyGameMarkupData;
+
+inline struct SoundCommand_tOffsets {
+	DWORD m_time;
+	DWORD m_deltaTime;
+	DWORD m_command;
+	DWORD m_value;
+} SoundCommand_t;
+
+inline struct modifiedconvars_tOffsets {
+	DWORD pszConvar;
+	DWORD pszCurrentValue;
+	DWORD pszOrgValue;
+} modifiedconvars_t;
+
+inline struct SAVE_HEADEROffsets {
+	DWORD m_saveId;
+	DWORD m_version;
+	DWORD m_nConnectionCount;
+	DWORD m_nMapVersion;
+	DWORD m_sSpawnGroupName;
+	DWORD m_vecWorldOffset;
+	DWORD m_flSaveTime;
+} SAVE_HEADER;
 
 inline struct CSkillDamageOffsets {
 	DWORD m_flDamage;
 	DWORD m_flNPCDamageScalarVsNPC;
 	DWORD m_flPhysicsForceDamage;
 } CSkillDamage;
+
+inline struct AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tOffsets {
+	DWORD m_nInitialMovementId;
+	DWORD m_nCurrentMovementId;
+	DWORD m_nMode;
+	DWORD m_nType;
+	DWORD m_nState;
+} AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t;
+
+inline struct physics_save_sphere_tOffsets {
+	DWORD radius;
+} physics_save_sphere_t;
+
+inline struct GAME_HEADEROffsets {
+	DWORD m_sComment;
+	DWORD m_nSpawnGroupCount;
+	DWORD m_sLandmark;
+	DWORD m_sRequiredAddons;
+} GAME_HEADER;
+
+inline struct AI_BaseNPC_DebugSnapshotData_tOffsets {
+	DWORD npc_state;
+	DWORD current_enemy;
+	DWORD s_current_schedule;
+	DWORD s_current_task;
+	DWORD s_prev_schedule;
+	DWORD s_npc_current_movement;
+	DWORD s_last_task_end_location;
+	DWORD conditions;
+	DWORD anim_events;
+	DWORD animgraph;
+	DWORD navigator;
+	DWORD motorServices;
+	DWORD facingServices;
+} AI_BaseNPC_DebugSnapshotData_t;
+
+inline struct CDebugDrawHistoryDataOffsets {
+	DWORD m_hEntity;
+	DWORD m_etype;
+	DWORD m_vectors;
+	DWORD m_colors;
+	DWORD m_dimensions;
+	DWORD m_times;
+	DWORD m_uint64s;
+	DWORD m_bools;
+	DWORD m_strings;
+} CDebugDrawHistoryData;
 
 inline struct CNetworkViewOffsetVectorOffsets {
 	DWORD m_vecX;
@@ -18000,6 +19068,11 @@ inline struct CRopeOverlapHitOffsets {
 	DWORD m_vecOverlappingLinks;
 } CRopeOverlapHit;
 
+inline struct ActorClipEntry_tOffsets {
+	DWORD m_sClipName;
+	DWORD m_bLooping;
+} ActorClipEntry_t;
+
 inline struct ResponseContext_tOffsets {
 	DWORD m_iszName;
 	DWORD m_iszValue;
@@ -18012,7 +19085,28 @@ inline struct CNavVolumeSphericalShellOffsets {
 
 inline struct CPlayerPawnComponentOffsets {
 	DWORD __m_pChainEntity;
+	DWORD m_pComponentGraphController;
 } CPlayerPawnComponent;
+
+inline struct AI_FacingServices_DebugSnapshotData_tOffsets {
+	DWORD npc_position;
+	DWORD facing_target_source;
+	DWORD facing_target;
+	DWORD schedule_facing_priority;
+	DWORD strafing_source;
+	DWORD strafing_enabled;
+	DWORD movement_id;
+} AI_FacingServices_DebugSnapshotData_t;
+
+inline struct AI_Navigator_DebugSnapshotData_tOffsets {
+	DWORD s_movement_id;
+	DWORD s_movement_serial_number;
+	DWORD s_goal_source_location;
+	DWORD last_waypoint_pos;
+	DWORD goal_location;
+	DWORD waypoints;
+	DWORD s_arrival_movement_gait_set;
+} AI_Navigator_DebugSnapshotData_t;
 
 inline struct CDecalInstanceOffsets {
 	DWORD m_sDecalGroup;
@@ -18022,14 +19116,17 @@ inline struct CDecalInstanceOffsets {
 	DWORD m_nBoneIndex;
 	DWORD m_nTriangleIndex;
 	DWORD m_vPositionLS;
+	DWORD m_vPositionOS;
 	DWORD m_vNormalLS;
+	DWORD m_vNormalOS;
 	DWORD m_vSAxisLS;
 	DWORD m_nFlags;
 	DWORD m_Color;
 	DWORD m_flWidth;
 	DWORD m_flHeight;
 	DWORD m_flDepth;
-	DWORD m_transform;
+	DWORD m_mTransform;
+	DWORD m_mLocalToTriangle;
 	DWORD m_flAnimationScale;
 	DWORD m_flAnimationStartTime;
 	DWORD m_flPlaceTime;
@@ -18040,8 +19137,6 @@ inline struct CDecalInstanceOffsets {
 	DWORD m_nSequenceIndex;
 	DWORD m_bIsAdjacent;
 	DWORD m_bDoDecalLightmapping;
-	DWORD m_nDecalRtEncoding;
-	DWORD m_bProjectToBackfaces;
 } CDecalInstance;
 
 inline struct CGameScriptedMoveDataOffsets {
@@ -18069,17 +19164,18 @@ inline struct CSkeletonAnimationControllerOffsets {
 	DWORD m_pSkeletonInstance;
 } CSkeletonAnimationController;
 
-inline struct CPathMoverEntitySpawnOffsets {
-	DWORD hMover;
-	DWORD vecOtherEntities;
-} CPathMoverEntitySpawn;
-
 inline struct CResponseCriteriaSetOffsets {
-	DWORD m_nNumPrefixedContexts;
 	DWORD m_bOverrideOnAppend;
 } CResponseCriteriaSet;
 
+inline struct FuncRotatorRotationSummary_tOffsets {
+	DWORD nTick;
+	DWORD nFlags;
+} FuncRotatorRotationSummary_t;
+
 inline struct CAI_ExpresserOffsets {
+	DWORD m_conceptCooldowns;
+	DWORD m_ruleCooldowns;
 	DWORD m_flStopTalkTime;
 	DWORD m_flStopTalkTimeWithoutDelay;
 	DWORD m_flQueuedSpeechTime;
@@ -18102,6 +19198,25 @@ inline struct ResponseParamsOffsets {
 	DWORD flags;
 	DWORD m_pFollowup;
 } ResponseParams;
+
+inline struct SPAWNGROUP_HEADEROffsets {
+	DWORD m_sGroupName;
+	DWORD m_sEntityLumpName;
+	DWORD m_vecWorldOffset;
+	DWORD m_bClientSpawnGroup;
+	DWORD m_bSuppressAllEntities;
+} SPAWNGROUP_HEADER;
+
+inline struct globalentity_tOffsets {
+	DWORD name;
+	DWORD levelName;
+	DWORD state;
+	DWORD counter;
+} globalentity_t;
+
+inline struct CAnimGraphControllerPtrOffsets {
+	DWORD m_pController;
+} CAnimGraphControllerPtr;
 
 inline struct ConstraintSoundInfoOffsets {
 	DWORD m_vSampler;
@@ -18127,6 +19242,27 @@ inline struct PointCameraSettings_tOffsets {
 	DWORD m_flFarCrispDistance;
 	DWORD m_flFarBlurryDistance;
 } PointCameraSettings_t;
+
+inline struct HUDPanelHasClass_tOffsets {
+	DWORD m_nPanelIdIndex;
+	DWORD m_nClassNameIndex;
+	DWORD m_eClassStatus;
+} HUDPanelHasClass_t;
+
+inline struct DebugDrawBoneTransforms_tOffsets {
+	DWORD vecBones;
+} DebugDrawBoneTransforms_t;
+
+inline struct INavPathCostOffsets {
+	DWORD m_navHull;
+} INavPathCost;
+
+inline struct HUDPanelDialogVariableString_tOffsets {
+	DWORD m_nPanelIdIndex;
+	DWORD m_nDialogVariableIndex;
+	DWORD m_sValue;
+	DWORD m_bIsSet;
+} HUDPanelDialogVariableString_t;
 
 inline struct CSoundEnvelopeOffsets {
 	DWORD m_current;
@@ -18164,12 +19300,17 @@ inline struct dynpitchvol_base_tOffsets {
 } dynpitchvol_base_t;
 
 inline struct CStopwatchBaseOffsets {
-	DWORD m_fIsRunning;
+	DWORD m_bIsRunning;
 } CStopwatchBase;
 
-inline struct SceneRequestHandle_tOffsets {
-	DWORD m_Value;
-} SceneRequestHandle_t;
+inline struct AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tOffsets {
+	DWORD description;
+	DWORD location;
+} AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t;
+
+inline struct CMarkupSearch_PathCostAreaFilterOffsets {
+	DWORD m_searchHelper;
+} CMarkupSearch_PathCostAreaFilter;
 
 inline struct CNavVolumeVectorOffsets {
 	DWORD m_bHasBeenPreFiltered;
@@ -18195,10 +19336,11 @@ inline struct PulseScriptedSequenceData_tOffsets {
 	DWORD m_bIgnoreLookAt;
 } PulseScriptedSequenceData_t;
 
-inline struct RotatorQueueEntry_tOffsets {
-	DWORD qTarget;
-	DWORD eSpace;
-} RotatorQueueEntry_t;
+inline struct CChoreo_GraphControllerOffsets {
+	DWORD m_eChoreoState;
+	DWORD m_tChoreoTargetWarp;
+	DWORD m_tChoreoExitWarp;
+} CChoreo_GraphController;
 
 inline struct ExternalAnimGraphHandle_tOffsets {
 	DWORD m_Value;
@@ -18208,6 +19350,17 @@ inline struct CPhysicsShakeOffsets {
 	DWORD m_force;
 } CPhysicsShake;
 
+inline struct CInfoChoreoAnchorPositionOffsets {
+	DWORD m_vOriginLS;
+	DWORD m_qAnglesLS;
+	DWORD m_vExtentsMin;
+	DWORD m_vExtentsMax;
+	DWORD m_flRadius;
+	DWORD m_bOnlyWarpPosition;
+	DWORD m_hParent;
+	DWORD m_nShapeType;
+} CInfoChoreoAnchorPosition;
+
 inline struct VelocitySamplerOffsets {
 	DWORD m_prevSample;
 	DWORD m_fPrevSampleTime;
@@ -18216,37 +19369,43 @@ inline struct VelocitySamplerOffsets {
 
 inline struct CTakeDamageResultOffsets {
 	DWORD m_pOriginatingInfo;
+	DWORD m_DestructibleHitGroupRequests;
 	DWORD m_nHealthLost;
 	DWORD m_nHealthBefore;
-	DWORD m_nDamageDealt;
+	DWORD m_flDamageDealt;
 	DWORD m_flPreModifiedDamage;
+	DWORD m_vDamagePosition;
 	DWORD m_nTotalledHealthLost;
-	DWORD m_nTotalledDamageDealt;
+	DWORD m_flTotalledDamageDealt;
 	DWORD m_flTotalledPreModifiedDamage;
+	DWORD m_flNewDamageAccumulatorValue;
+	DWORD m_nDamageFlags;
 	DWORD m_bWasDamageSuppressed;
 	DWORD m_bSuppressFlinch;
 	DWORD m_nOverrideFlinchHitGroup;
 } CTakeDamageResult;
 
+inline struct CMarkupSearchHelperOffsets {
+	DWORD m_navHull;
+	DWORD m_tagString;
+	DWORD m_nameString;
+	DWORD m_vRefPos;
+	DWORD m_bRefPosSet;
+	DWORD m_bUseStepHeight;
+	DWORD m_bActive;
+} CMarkupSearchHelper;
+
 inline struct SceneEventId_tOffsets {
 	DWORD m_Value;
 } SceneEventId_t;
 
-inline struct ExternalAnimGraph_tOffsets {
-	DWORD m_hExtGraphHandle;
-	DWORD m_sExternalGraphSlotID;
-	DWORD m_hGraphDefinition;
-	DWORD m_hExternalGraphOwner;
-	DWORD m_nInactiveBehavior;
-} ExternalAnimGraph_t;
-
 inline struct CCommentarySystemOffsets {
-	DWORD m_bCommentaryConvarsChanging;
 	DWORD m_bCommentaryEnabledMidGame;
 	DWORD m_flNextTeleportTime;
 	DWORD m_iTeleportStage;
 	DWORD m_bCheatState;
 	DWORD m_bIsFirstSpawnGroupToLoad;
+	DWORD m_ModifiedConvars;
 	DWORD m_hCurrentNode;
 	DWORD m_hActiveCommentaryNode;
 	DWORD m_hLastCommentaryNode;
@@ -18258,10 +19417,6 @@ inline struct ResponseFollowupOffsets {
 	DWORD followup_contexts;
 	DWORD followup_delay;
 	DWORD followup_target;
-	DWORD followup_entityiotarget;
-	DWORD followup_entityioinput;
-	DWORD followup_entityiodelay;
-	DWORD bFired;
 } ResponseFollowup;
 
 inline struct AmmoTypeInfo_tOffsets {
@@ -18276,6 +19431,14 @@ inline struct CNetworkTransmitComponentOffsets {
 	DWORD m_nTransmitStateOwnedCounter;
 } CNetworkTransmitComponent;
 
+inline struct AI_MotorServices_DebugSnapshotData_tOffsets {
+	DWORD active_motor;
+	DWORD desired_speed;
+	DWORD motor_velocity;
+	DWORD motor_path;
+	DWORD ground_entity_debug_name;
+} AI_MotorServices_DebugSnapshotData_t;
+
 inline struct CPathQueryUtilOffsets {
 	DWORD m_PathToEntityTransform;
 	DWORD m_vecPathSamplePositions;
@@ -18288,13 +19451,33 @@ inline struct RagdollCreationParams_tOffsets {
 	DWORD m_vForce;
 	DWORD m_nForceBone;
 	DWORD m_bForceCurrentWorldTransform;
-	DWORD m_bUseLRURetirement;
 	DWORD m_nHealthToGrant;
 } RagdollCreationParams_t;
+
+inline struct CRelativeTransformOffsets {
+	DWORD m_bTransformIsWorldSpace;
+	DWORD m_transform;
+	DWORD m_transformWS;
+	DWORD m_hEntity;
+} CRelativeTransform;
 
 inline struct CRangeIntOffsets {
 	DWORD m_pValue;
 } CRangeInt;
+
+inline struct PathCostOffsets {
+	DWORD m_dangerFactor;
+	DWORD m_damagingAreasPenaltyCost;
+	DWORD m_flAgentMaxClimb;
+} PathCost;
+
+inline struct globalentitydatabase_tOffsets {
+	DWORD m_list;
+} globalentitydatabase_t;
+
+inline struct CNMEventPulseState_tOffsets {
+	DWORD m_eventID;
+} CNMEventPulseState_t;
 
 inline struct CWorldCompositionChunkReferenceElement_tOffsets {
 	DWORD m_strMapToLoad;
@@ -18318,6 +19501,17 @@ inline struct CGameChoreoServicesOffsets {
 	DWORD m_choreoState;
 	DWORD m_flTimeStartedState;
 } CGameChoreoServices;
+
+inline struct PhysObjectHeader_tOffsets {
+	DWORD type;
+	DWORD hEntity;
+	DWORD fieldName;
+	DWORD bSaveObject;
+	DWORD modelName;
+	DWORD bbox;
+	DWORD sphere;
+	DWORD iCollide;
+} PhysObjectHeader_t;
 
 inline struct CShatterGlassShardOffsets {
 	DWORD m_hShardHandle;
@@ -18411,6 +19605,7 @@ inline struct CSkillIntOffsets {
 } CSkillInt;
 
 inline struct thinkfunc_tOffsets {
+	DWORD m_think;
 	DWORD m_hFn;
 	DWORD m_nContext;
 	DWORD m_nNextThinkTick;
@@ -18440,6 +19635,10 @@ inline struct CSceneEventInfoOffsets {
 	DWORD m_iPriority;
 	DWORD m_hSequence;
 	DWORD m_flWeight;
+	DWORD m_flLastAccumulatedTime;
+	DWORD m_flLastJumpFromTime;
+	DWORD m_flLastJumpToTime;
+	DWORD m_flLastCycle;
 	DWORD m_hAnimClip;
 	DWORD m_sAnimClipSlot;
 	DWORD m_sAnimClipSlotWeight;
@@ -18480,16 +19679,27 @@ inline struct CSoundPatchOffsets {
 
 inline struct CCS2ChickenGraphControllerOffsets {
 	DWORD m_action;
-	DWORD m_actionSubtype;
 	DWORD m_bActionReset;
-	DWORD m_idleVariation;
-	DWORD m_runVariation;
-	DWORD m_panicVariation;
-	DWORD m_squatVariation;
+	DWORD m_actionVariation;
 	DWORD m_bInWater;
+	DWORD m_mode;
+	DWORD m_lifeStage;
+	DWORD m_idlePhase;
+	DWORD m_turnAngle;
+	DWORD m_bHasLookatTarget;
+	DWORD m_lookatTarget;
+	DWORD m_bFlinch;
+	DWORD m_flinchVariation;
 	DWORD m_bHasActionCompletedEvent;
-	DWORD m_bWaitingForCompletedEvent;
 } CCS2ChickenGraphController;
+
+inline struct levellist_tOffsets {
+	DWORD m_sMapName;
+	DWORD m_sLandmarkName;
+	DWORD m_hEntLandmark;
+	DWORD m_vecLandmarkOrigin;
+	DWORD m_vecLandmarkAngles;
+} levellist_t;
 
 inline struct locksound_tOffsets {
 	DWORD sLockedSound;
@@ -18521,6 +19731,17 @@ inline struct CCopyRecipientFilterOffsets {
 	DWORD m_slotPlayerExcludedDueToPrediction;
 } CCopyRecipientFilter;
 
+inline struct FuncMoverMovementSummary_tOffsets {
+	DWORD flStartT;
+	DWORD flEndT;
+	DWORD nStartNodeIndex;
+	DWORD nStopNodeIndex;
+	DWORD nMovementMode;
+	DWORD nFlags;
+	DWORD nTick;
+	DWORD hPathMover;
+} FuncMoverMovementSummary_t;
+
 inline struct CSmoothFuncOffsets {
 	DWORD m_flSmoothAmplitude;
 	DWORD m_flSmoothBias;
@@ -18550,10 +19771,15 @@ inline struct HullFlags_tOffsets {
 	DWORD m_bHull_Small;
 } HullFlags_t;
 
-inline struct RotatorHistoryEntry_tOffsets {
-	DWORD qInvChange;
-	DWORD flTimeRotationStart;
-} RotatorHistoryEntry_t;
+inline struct CNavFlagsOffsets {
+	DWORD m_Flags;
+} CNavFlags;
+
+inline struct CNetworkOriginQuantizedVectorWSOffsets {
+	DWORD m_vecX;
+	DWORD m_vecY;
+	DWORD m_vecZ;
+} CNetworkOriginQuantizedVectorWS;
 
 inline struct GameAmmoTypeInfo_tOffsets {
 	DWORD m_nBuySize;
@@ -18580,6 +19806,10 @@ inline struct CBaseIssueOffsets {
 	DWORD m_pVoteController;
 } CBaseIssue;
 
+inline struct CDynamicPropGraphControllerOffsets {
+	DWORD m_sActionState;
+} CDynamicPropGraphController;
+
 inline struct SummaryTakeDamageInfo_tOffsets {
 	DWORD nSummarisedCount;
 	DWORD info;
@@ -18587,25 +19817,28 @@ inline struct SummaryTakeDamageInfo_tOffsets {
 	DWORD hTarget;
 } SummaryTakeDamageInfo_t;
 
-inline struct CSceneRequestOffsets {
-	DWORD m_szPayloadTypeName;
-	DWORD m_uHandle;
-	DWORD m_state;
-} CSceneRequest;
+inline struct INavObstacleOffsets {
+	DWORD m_nId;
+} INavObstacle;
 
-inline struct DestructiblePartDestructionRequest_tOffsets {
-	DWORD m_nDestroyFlags;
-	DWORD m_nDamageType;
-	DWORD m_flPartDamage;
-	DWORD m_flPartDamageRadius;
-	DWORD m_vWsPartDamageOrigin;
-	DWORD m_vWsPartDamageForce;
-} DestructiblePartDestructionRequest_t;
+inline struct entitytable_tOffsets {
+	DWORD id;
+	DWORD edictindex;
+	DWORD saveentityindex;
+	DWORD bWasSaved;
+	DWORD flags;
+	DWORD classname;
+	DWORD globalname;
+	DWORD entityname;
+	DWORD landmarkModelSpace;
+	DWORD m_pPrecacheEntityKeys;
+} entitytable_t;
 
-inline struct DestructibleHitGroupToDestroy_tOffsets {
-	DWORD m_nHitGroup;
-	DWORD m_nMaxDamageLevel;
-} DestructibleHitGroupToDestroy_t;
+inline struct AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_tOffsets {
+	DWORD position;
+	DWORD nav_type;
+	DWORD flags;
+} AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t;
 
 inline struct CRR_ResponseOffsets {
 	DWORD m_Type;
@@ -18625,11 +19858,14 @@ inline struct CNmAimCSNode__CDefinitionOffsets {
 	DWORD m_nHorizontalAngleNodeIdx;
 	DWORD m_nWeaponCategoryNodeIdx;
 	DWORD m_nWeaponTypeNodeIdx;
-	DWORD m_nIsWeaponActionActiveNodeIdx;
+	DWORD m_nWeaponActionNodeIdx;
 	DWORD m_nWeaponDropNodeIdx;
-	DWORD m_nEnabledNodeIdx;
-	DWORD m_flBlendTimeSeconds;
-	DWORD m_flReduceRangeTimeSeconds;
+	DWORD m_nIsDefusingNodeIdx;
+	DWORD m_nCrouchWeightNodeIdx;
+	DWORD m_flHandIKBlendInTimeSeconds;
+	DWORD m_flActionBlendTimeSeconds;
+	DWORD m_flPlantingBlendTimeSeconds;
+	DWORD m_flTransitionBlendTimeSeconds;
 } CNmAimCSNode__CDefinition;
 
 inline struct CConstantForceControllerOffsets {
@@ -18665,7 +19901,7 @@ inline struct CTakeDamageInfoOffsets {
 	DWORD m_nNumObjectsPenetrated;
 	DWORD m_flFriendlyFireDamageReductionRatio;
 	DWORD m_bStoppedBullet;
-	DWORD m_nDestructibleHitGroupsToForceDestroy;
+	DWORD m_DestructibleHitGroupRequests;
 	DWORD m_bInTakeDamageFlow;
 } CTakeDamageInfo;
 
@@ -18694,6 +19930,16 @@ inline struct sndopvarlatchdata_tOffsets {
 	DWORD m_vPos;
 } sndopvarlatchdata_t;
 
+inline struct PrecipitationFilter_tOffsets {
+	DWORD m_flMaxRadius;
+} PrecipitationFilter_t;
+
+inline struct PathMoverEntitySpawnOffsets {
+	DWORD hMover;
+	DWORD vecOtherEntities;
+	DWORD nSpawnNumber;
+} PathMoverEntitySpawn;
+
 inline struct CMultiplayer_ExpresserOffsets {
 	DWORD m_bAllowMultipleScenes;
 } CMultiplayer_Expresser;
@@ -18713,9 +19959,39 @@ inline struct CIronSightControllerOffsets {
 	DWORD m_flIronSightAmountBiased;
 } CIronSightController;
 
+inline struct DestructiblePartDamageRequest_tOffsets {
+	DWORD m_nHitGroup;
+	DWORD m_nDamageLevel;
+	DWORD m_nDesiredHealth;
+	DWORD m_nDestroyFlags;
+	DWORD m_nDamageType;
+	DWORD m_flBreakDamage;
+	DWORD m_flBreakDamageRadius;
+	DWORD m_hAttacker;
+	DWORD m_vWsBreakDamageOrigin;
+	DWORD m_vWsBreakDamageForce;
+} DestructiblePartDamageRequest_t;
+
 inline struct CInButtonStateOffsets {
 	DWORD m_pButtonStates;
 } CInButtonState;
+
+inline struct SoundeventBoxHelperNetworked_tOffsets {
+	DWORD vOrigin;
+	DWORD qAngles;
+	DWORD vMins;
+	DWORD vMaxs;
+} SoundeventBoxHelperNetworked_t;
+
+inline struct CNetworkOriginCellCoordQuantizedVectorWSOffsets {
+	DWORD m_cellX;
+	DWORD m_cellY;
+	DWORD m_cellZ;
+	DWORD m_nOutsideWorld;
+	DWORD m_vecX;
+	DWORD m_vecY;
+	DWORD m_vecZ;
+} CNetworkOriginCellCoordQuantizedVectorWS;
 
 inline struct CNavHullVDataOffsets {
 	DWORD m_bAgentEnabled;
@@ -18735,10 +20011,35 @@ inline struct CNavHullVDataOffsets {
 	DWORD m_flowMapNodeMaxRadius;
 } CNavHullVData;
 
+inline struct AI_DefaultNPC_DebugSnapshotData_tOffsets {
+	DWORD s_npc_current_ability;
+	DWORD s_npc_current_held_ability;
+	DWORD s_npc_tactic_current;
+	DWORD s_npc_tactic_phase;
+	DWORD tactic_interrupt_conditions;
+	DWORD path_query;
+	DWORD path_queries_speculative;
+} AI_DefaultNPC_DebugSnapshotData_t;
+
+inline struct CNavPathCostOffsets {
+	DWORD m_bAllowLadders;
+	DWORD m_bCanFly;
+	DWORD m_bCanSwim;
+	DWORD m_flWaterToGroundMaxHeight;
+	DWORD m_flGroundToWaterMaxHeight;
+	DWORD m_flGroundToWaterTransitionDistance;
+	DWORD m_flWaterToGroundTransitionDistance;
+	DWORD m_flFlyingTransitionTolerance;
+	DWORD m_bOptimizeFlySpacePathfinds;
+	DWORD m_bStringPullFlySpacePathfinds;
+	DWORD m_bSupportsTransitions;
+	DWORD m_flTransitionPenalty;
+} CNavPathCost;
+
 inline struct CNmSnapWeaponNode__CDefinitionOffsets {
-	DWORD m_nEnabledNodeIdx;
-	DWORD m_nLockLeftHandNodeIdx;
-	DWORD m_flBlendTimeSeconds;
+	DWORD m_nFlashedAmountNodeIdx;
+	DWORD m_nWeaponCategoryNodeIdx;
+	DWORD m_nWeaponTypeNodeIdx;
 } CNmSnapWeaponNode__CDefinition;
 
 inline struct SoundOpvarTraceResult_tOffsets {
@@ -18746,6 +20047,11 @@ inline struct SoundOpvarTraceResult_tOffsets {
 	DWORD bDidHit;
 	DWORD flDistSqrToCenter;
 } SoundOpvarTraceResult_t;
+
+inline struct ActorMapping_tOffsets {
+	DWORD m_sActorName;
+	DWORD m_hEntity;
+} ActorMapping_t;
 
 inline struct CFiringModeIntOffsets {
 	DWORD m_nValues;
@@ -18795,6 +20101,37 @@ inline struct CSAdditionalMatchStats_tOffsets {
 	DWORD m_flTeamDamage;
 } CSAdditionalMatchStats_t;
 
+inline struct AI_Navigator_DebugSnapshotData_t__Waypoint_tOffsets {
+	DWORD position;
+	DWORD nav_type;
+	DWORD flags;
+	DWORD is_pathcorner;
+} AI_Navigator_DebugSnapshotData_t__Waypoint_t;
+
+inline struct CTestPulseIOComponentOffsets {
+	DWORD m_ComponentData;
+	DWORD m_OnComponentTestFunc;
+} CTestPulseIOComponent;
+
+inline struct CCSPlayerAnimationStateOffsets {
+	DWORD m_currentMoveType;
+	DWORD m_groundMoveState;
+	DWORD m_groundActionDirection;
+	DWORD m_airAction;
+	DWORD m_bWasOnGroundLastUpdate;
+	DWORD m_bWasStationaryLastUpdate;
+	DWORD m_actionStartTick;
+	DWORD m_staticAimTimerStartTick;
+	DWORD m_plantAndTurnStartTick;
+	DWORD m_flTurnOnSpotAngle;
+	DWORD m_flPreviousAimYaw;
+	DWORD m_flPreviousHorizontalSpeed;
+	DWORD m_flFootIKOffsetLeft;
+	DWORD m_flFootIKOffsetRight;
+	DWORD m_flWeaponDropPercentageDueToMovement;
+	DWORD m_flWeaponDropSmoothDampVelocity;
+} CCSPlayerAnimationState;
+
 inline struct hudtextparms_tOffsets {
 	DWORD color1;
 	DWORD color2;
@@ -18803,6 +20140,10 @@ inline struct hudtextparms_tOffsets {
 	DWORD x;
 	DWORD y;
 } hudtextparms_t;
+
+inline struct QueuedAISearchId_tOffsets {
+	DWORD m_Value;
+} QueuedAISearchId_t;
 
 inline struct CAnimGraphControllerBaseOffsets {
 	DWORD m_hExternalGraph;
@@ -18849,6 +20190,7 @@ inline struct CVoiceContainerBlenderOffsets {
 
 inline struct CVMixPitchShiftProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramPitchScale;
 } CVMixPitchShiftProcessorDesc;
 
 inline struct VMixFreeverbDesc_tOffsets {
@@ -18868,11 +20210,32 @@ inline struct CVoiceContainerStaticAdditiveSynth__CHarmonicOffsets {
 	DWORD m_volumeScaling;
 } CVoiceContainerStaticAdditiveSynth__CHarmonic;
 
+inline struct CVsndTriggerSlotOffsets {
+	DWORD m_bEnableVsnd;
+	DWORD m_vsnd;
+	DWORD m_bEnableEndcap;
+	DWORD m_endcapVsnd;
+	DWORD m_bEnableLoopcap;
+	DWORD m_loopcapVsnd;
+	DWORD m_volume;
+	DWORD m_fadeOut;
+	DWORD m_mode;
+} CVsndTriggerSlot;
+
 inline struct CVoiceContainerStaticAdditiveSynth__CToneOffsets {
 	DWORD m_harmonics;
 	DWORD m_curve;
 	DWORD m_bSyncInstances;
 } CVoiceContainerStaticAdditiveSynth__CTone;
+
+inline struct CSosGroupActionOcclusionSchemaOffsets {
+	DWORD m_flCalculationInterval;
+	DWORD m_flRadius;
+	DWORD m_flOcclusionScale;
+	DWORD m_flOcclusionMin;
+	DWORD m_flOcclusionMax;
+	DWORD m_flTestDepth;
+} CSosGroupActionOcclusionSchema;
 
 inline struct CVoiceContainerRandomSamplerOffsets {
 	DWORD m_flAmplitude;
@@ -18883,18 +20246,56 @@ inline struct CVoiceContainerRandomSamplerOffsets {
 	DWORD m_grainResources;
 } CVoiceContainerRandomSampler;
 
+inline struct CVMixSteamAudioDirectProcessorDescOffsets {
+	DWORD m_paramPositionX;
+	DWORD m_paramPositionY;
+	DWORD m_paramPositionZ;
+	DWORD m_paramRightX;
+	DWORD m_paramRightY;
+	DWORD m_paramRightZ;
+	DWORD m_paramUpX;
+	DWORD m_paramUpY;
+	DWORD m_paramUpZ;
+	DWORD m_paramAheadX;
+	DWORD m_paramAheadY;
+	DWORD m_paramAheadZ;
+	DWORD m_paramApplyDistanceAttenuation;
+	DWORD m_paramApplyAirAbsorption;
+	DWORD m_paramApplyDirectivity;
+	DWORD m_paramApplyOcclusion;
+	DWORD m_paramApplyTransmission;
+	DWORD m_paramDipoleWeight;
+	DWORD m_paramDipolePower;
+	DWORD m_paramOcclusion;
+	DWORD m_paramTransmissionLow;
+	DWORD m_paramTransmissionMid;
+	DWORD m_paramTransmissionHigh;
+	DWORD m_paramBand;
+	DWORD m_paramTransmission;
+} CVMixSteamAudioDirectProcessorDesc;
+
+inline struct CVMixSteamAudioHRTFProcessorDescOffsets {
+	DWORD m_paramPositionX;
+	DWORD m_paramPositionY;
+	DWORD m_paramPositionZ;
+	DWORD m_paramInterpolation;
+	DWORD m_paramDirectMixLevel;
+	DWORD m_paramPerspectiveCorrection;
+	DWORD m_paramRelativePosition;
+	DWORD m_paramDelayLeft;
+	DWORD m_paramDelayRight;
+} CVMixSteamAudioHRTFProcessorDesc;
+
 inline struct CVSoundOffsets {
+	DWORD m_Sentences;
 	DWORD m_nRate;
 	DWORD m_nFormat;
 	DWORD m_nChannels;
 	DWORD m_nLoopStart;
 	DWORD m_nSampleCount;
 	DWORD m_flDuration;
-	DWORD m_Sentences;
 	DWORD m_nStreamingSize;
-	DWORD m_nSeekTable;
 	DWORD m_nLoopEnd;
-	DWORD m_encodedHeader;
 } CVSound;
 
 inline struct CDSPPresetMixgroupModifierTableOffsets {
@@ -18920,6 +20321,7 @@ inline struct CSosGroupActionSetSoundeventParameterSchemaOffsets {
 } CSosGroupActionSetSoundeventParameterSchema;
 
 inline struct CSoundContainerReferenceOffsets {
+	DWORD m_namespace;
 	DWORD m_bUseReference;
 	DWORD m_sound;
 	DWORD m_pSound;
@@ -18935,7 +20337,6 @@ inline struct VMixSubgraphSwitchDesc_tOffsets {
 } VMixSubgraphSwitchDesc_t;
 
 inline struct CVoiceContainerAnalysisBaseOffsets {
-	DWORD m_bRegenerateCurveOnCompile;
 	DWORD m_curve;
 } CVoiceContainerAnalysisBase;
 
@@ -18954,6 +20355,8 @@ inline struct CSosGroupActionSoundeventMinMaxValuesSchemaOffsets {
 
 inline struct CVMixEnvelopeProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_outParamLevel;
+	DWORD m_outParamdBLevel;
 } CVMixEnvelopeProcessorDesc;
 
 inline struct CVMixCommandOffsets {
@@ -18967,6 +20370,10 @@ inline struct CVMixCommandOffsets {
 	DWORD m_nInputValue1;
 } CVMixCommand;
 
+inline struct SamplerVoice_tOffsets {
+	DWORD nNoteNum;
+} SamplerVoice_t;
+
 inline struct CVMixControlInputOffsets {
 	DWORD m_flDefaultValue;
 } CVMixControlInput;
@@ -18977,6 +20384,9 @@ inline struct CVMixBoxverbProcessorDescOffsets {
 
 inline struct CVMixDynamicsCompressorProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_outParamLevel;
+	DWORD m_outParamdBLevel;
+	DWORD m_outParamReduction;
 } CVMixDynamicsCompressorProcessorDesc;
 
 inline struct VMixPannerDesc_tOffsets {
@@ -19060,6 +20470,33 @@ inline struct CSosSoundEventGroupSchemaOffsets {
 	DWORD m_vActions;
 } CSosSoundEventGroupSchema;
 
+inline struct CSndSeqInstMidiSamplerOffsets {
+	DWORD m_bIsSoundEvent;
+	DWORD m_bStopPrevious;
+	DWORD m_nMinNote;
+	DWORD m_nMaxNote;
+	DWORD m_flMinVelocityAtten;
+	DWORD m_flMaxVelocityAtten;
+	DWORD m_flAttack;
+	DWORD m_flRelease;
+	DWORD m_bBeatEnvelopes;
+	DWORD m_nNextVoiceSlot;
+	DWORD m_hSoundEventHash;
+} CSndSeqInstMidiSampler;
+
+inline struct VMixPointerFixupEntry_tOffsets {
+	DWORD m_nIndex;
+	DWORD m_offset;
+} VMixPointerFixupEntry_t;
+
+inline struct CSndSeqInstBaseSchemaOffsets {
+	DWORD m_nType;
+	DWORD m_bStopCurrentEvents;
+	DWORD m_flBPM;
+	DWORD m_flBPMFactor;
+	DWORD m_flBPMInvFactor;
+} CSndSeqInstBaseSchema;
+
 inline struct VMixDynamics3BandDesc_tOffsets {
 	DWORD m_fldbGainOutput;
 	DWORD m_flRMSTimeMS;
@@ -19075,6 +20512,7 @@ inline struct VMixDynamics3BandDesc_tOffsets {
 
 inline struct CVMixEQ8ProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramEQScale;
 } CVMixEQ8ProcessorDesc;
 
 inline struct CDSPMixgroupModifierOffsets {
@@ -19095,6 +20533,10 @@ inline struct CAudioMorphDataOffsets {
 	DWORD m_flEaseOut;
 } CAudioMorphData;
 
+inline struct SndBeatEventKeyedFloats_tOffsets {
+	DWORD m_flFloat;
+} SndBeatEventKeyedFloats_t;
+
 inline struct VMixDualCompressorDesc_tOffsets {
 	DWORD m_flRMSTimeMS;
 	DWORD m_fldbKneeWidth;
@@ -19102,6 +20544,14 @@ inline struct VMixDualCompressorDesc_tOffsets {
 	DWORD m_bPeakMode;
 	DWORD m_bandDesc;
 } VMixDualCompressorDesc_t;
+
+inline struct CVMixRuntimeGraphOffsets {
+	DWORD m_submixes;
+	DWORD m_impulseResponseValues;
+	DWORD m_inputDefaultValues;
+	DWORD m_sources;
+	DWORD m_fixups;
+} CVMixRuntimeGraph;
 
 inline struct CVoiceContainerStaticAdditiveSynthOffsets {
 	DWORD m_tones;
@@ -19125,6 +20575,8 @@ inline struct CDspPresetModifierListOffsets {
 } CDspPresetModifierList;
 
 inline struct CVoiceContainerBaseOffsets {
+	DWORD m_bRegisteredVMix;
+	DWORD m_nResourceName;
 	DWORD m_vSound;
 	DWORD m_pEnvelopeAnalyzer;
 } CVoiceContainerBase;
@@ -19137,6 +20589,14 @@ inline struct CVMixUtilityProcessorDescOffsets {
 	DWORD m_desc;
 } CVMixUtilityProcessorDesc;
 
+inline struct CRandomPannerControlsOffsets {
+	DWORD m_panningControlInputName;
+	DWORD m_volumeControlInputName;
+	DWORD m_flMinVolume;
+	DWORD m_flMaxVolume;
+	DWORD m_strVectorStackParam;
+} CRandomPannerControls;
+
 inline struct CVoiceContainerGranulatorOffsets {
 	DWORD m_flGrainLength;
 	DWORD m_flGrainCrossfadeAmount;
@@ -19144,10 +20604,13 @@ inline struct CVoiceContainerGranulatorOffsets {
 	DWORD m_flPlaybackJitter;
 	DWORD m_bShouldWraparound;
 	DWORD m_sourceAudio;
+	DWORD m_bDoubleBufferSourceAudio;
+	DWORD m_flMaxSourceLength;
 } CVoiceContainerGranulator;
 
 inline struct CVMixPresetDSPProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramEffectName;
 } CVMixPresetDSPProcessorDesc;
 
 inline struct VMixDelayDesc_tOffsets {
@@ -19166,13 +20629,13 @@ inline struct VMixEQ8Desc_tOffsets {
 
 inline struct CVMixDynamicsProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_outParamLevel;
+	DWORD m_outParamdBLevel;
 } CVMixDynamicsProcessorDesc;
 
-inline struct CVMixGraphDescDataOffsets {
-	DWORD m_name;
-	DWORD m_nGraphOutputChannels;
-	DWORD m_bIsMainGraph;
-} CVMixGraphDescData;
+inline struct VMixEQFilterDesc_tOffsets {
+	DWORD m_nChannelSet;
+} VMixEQFilterDesc_t;
 
 inline struct CVoiceContainerLoopXFadeOffsets {
 	DWORD m_sound;
@@ -19195,13 +20658,18 @@ inline struct CAudioPhonemeTagOffsets {
 	DWORD m_nPhonemeCode;
 } CAudioPhonemeTag;
 
-inline struct CVMixControlInputArrayOffsets {
-	DWORD m_nArrayIndex;
-} CVMixControlInputArray;
-
-inline struct CVMixNameInputOffsets {
-	DWORD m_defaultValue;
-} CVMixNameInput;
+inline struct CVsndRadioButtonSlotOffsets {
+	DWORD m_bEnableVsnd;
+	DWORD m_vsnd;
+	DWORD m_bEnableEndcap;
+	DWORD m_endcapVsnd;
+	DWORD m_bEnableLoopcap;
+	DWORD m_loopcapVsnd;
+	DWORD m_group;
+	DWORD m_volume;
+	DWORD m_fadeOut;
+	DWORD m_mode;
+} CVsndRadioButtonSlot;
 
 inline struct CSosGroupActionSoundeventCountSchemaOffsets {
 	DWORD m_bExcludeStoppedSounds;
@@ -19216,13 +20684,21 @@ inline struct CVoiceContainerEnvelopeAnalyzerOffsets {
 
 inline struct CVMixBaseProcessorDescOffsets {
 	DWORD m_name;
-	DWORD m_nChannels;
+	DWORD m_nDebugId;
 	DWORD m_flxfade;
+	DWORD m_nChannels;
+	DWORD m_bDebugBypass;
+	DWORD m_paramEnable;
+	DWORD m_paramMix;
 } CVMixBaseProcessorDesc;
 
-inline struct CSoundEventMetaDataOffsets {
-	DWORD m_soundEventVMix;
-} CSoundEventMetaData;
+inline struct CVMixSteamAudioHybridReverbProcessorDescOffsets {
+	DWORD m_paramReverbTimeLow;
+	DWORD m_paramReverbTimeMid;
+	DWORD m_paramReverbTimeHigh;
+	DWORD m_paramBand;
+	DWORD m_paramReverbTime;
+} CVMixSteamAudioHybridReverbProcessorDesc;
 
 inline struct VMixPitchShiftDesc_tOffsets {
 	DWORD m_nGrainSampleCount;
@@ -19237,18 +20713,72 @@ inline struct CVMixControlOutputOffsets {
 
 inline struct CVMixModDelayProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramCutoffFrequency;
+	DWORD m_paramDelay;
+	DWORD m_paramModRate;
+	DWORD m_paramModDepth;
 } CVMixModDelayProcessorDesc;
 
 inline struct CVMixShaperProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramDrive;
 } CVMixShaperProcessorDesc;
+
+inline struct CVMixParameterFloatOffsets {
+	DWORD m_offset;
+} CVMixParameterFloat;
+
+inline struct CVMixBaseGraphDescriptionOffsets {
+	DWORD m_name;
+	DWORD m_nGraphOutputChannels;
+	DWORD m_bIsMainGraph;
+	DWORD m_processorNodes;
+	DWORD m_graphInputs;
+	DWORD m_controlTransientInputs;
+	DWORD m_controlOutputs;
+	DWORD m_impulseResponseInputs;
+	DWORD m_mixCommands;
+	DWORD m_heap;
+	DWORD m_audioMeters;
+	DWORD m_controlMeters;
+	DWORD m_nameInputMeters;
+	DWORD m_additionalOutputs;
+	DWORD m_automaticControlInputs;
+} CVMixBaseGraphDescription;
 
 inline struct CVMixAutomaticControlInputOffsets {
 	DWORD m_name;
-	DWORD m_nControlInputIndex;
-	DWORD m_bIsTrackSend;
-	DWORD m_bIsStackVar;
+	DWORD m_nGraphInputIndex;
+	DWORD m_nControlType;
 } CVMixAutomaticControlInput;
+
+inline struct CSndBeatTrackOffsets {
+	DWORD m_name;
+	DWORD m_playbackType;
+	DWORD m_nTranspose;
+	DWORD m_bSyncToVoice;
+	DWORD m_flBPM;
+} CSndBeatTrack;
+
+inline struct CVoiceContainerVsndRadioButtonOffsets {
+	DWORD m_namespace;
+	DWORD m_slot1;
+	DWORD m_slot2;
+	DWORD m_slot3;
+	DWORD m_slot4;
+	DWORD m_slot5;
+	DWORD m_slot6;
+	DWORD m_slot7;
+	DWORD m_slot8;
+	DWORD m_slot9;
+	DWORD m_slot10;
+	DWORD m_slot11;
+	DWORD m_slot12;
+	DWORD m_slot13;
+	DWORD m_slot14;
+	DWORD m_slot15;
+	DWORD m_slot16;
+} CVoiceContainerVsndRadioButton;
 
 inline struct CAudioEmphasisSampleOffsets {
 	DWORD m_flTime;
@@ -19257,12 +20787,13 @@ inline struct CAudioEmphasisSampleOffsets {
 
 inline struct CVMixOscProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramFrequency;
+	DWORD m_paramPhase;
 } CVMixOscProcessorDesc;
 
-inline struct CVMixCurveHeaderOffsets {
-	DWORD m_nControlPointCount;
-	DWORD m_nControlPointStart;
-} CVMixCurveHeader;
+inline struct CVoiceContainerLoopTriggerWithRandomPannerOffsets {
+	DWORD m_randomPannerControls;
+} CVoiceContainerLoopTriggerWithRandomPanner;
 
 inline struct CVoiceContainerSetOffsets {
 	DWORD m_soundsToPlay;
@@ -19279,10 +20810,42 @@ inline struct VMixConvolutionDesc_tOffsets {
 	DWORD m_flHighCutoffFreq;
 } VMixConvolutionDesc_t;
 
+inline struct CVoiceContainerVsndTriggerOffsets {
+	DWORD m_namespace;
+	DWORD m_slot1;
+	DWORD m_slot2;
+	DWORD m_slot3;
+	DWORD m_slot4;
+	DWORD m_slot5;
+	DWORD m_slot6;
+	DWORD m_slot7;
+	DWORD m_slot8;
+	DWORD m_slot9;
+	DWORD m_slot10;
+	DWORD m_slot11;
+	DWORD m_slot12;
+	DWORD m_slot13;
+	DWORD m_slot14;
+	DWORD m_slot15;
+	DWORD m_slot16;
+} CVoiceContainerVsndTrigger;
+
 inline struct CVoiceContainerSetElementOffsets {
 	DWORD m_sound;
 	DWORD m_flVolumeDB;
 } CVoiceContainerSetElement;
+
+inline struct CSndBeatPatternManagerOffsets {
+	DWORD m_vecPatterns;
+	DWORD m_vecActiveTracks;
+} CSndBeatPatternManager;
+
+inline struct CVMixDescriptionOffsets {
+	DWORD m_submixList;
+	DWORD m_sources;
+	DWORD m_impulseResponseValues;
+	DWORD m_nNameHashCode;
+} CVMixDescription;
 
 inline struct SosEditItemInfo_tOffsets {
 	DWORD itemType;
@@ -19292,13 +20855,35 @@ inline struct SosEditItemInfo_tOffsets {
 	DWORD itemPos;
 } SosEditItemInfo_t;
 
+inline struct CVMixSubmixOffsets {
+	DWORD m_name;
+	DWORD m_SendNames;
+	DWORD m_nSoloNameHash;
+	DWORD m_nChannels;
+	DWORD m_nSendOperator;
+	DWORD m_nMixDownRule;
+	DWORD m_nUpMixRule;
+} CVMixSubmix;
+
 inline struct CVMixFlangerProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramDelay;
+	DWORD m_paramModRate;
+	DWORD m_paramModDepth;
 } CVMixFlangerProcessorDesc;
 
 inline struct CVMixEffectChainProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramEffectName;
 } CVMixEffectChainProcessorDesc;
+
+inline struct KeyGroup_tOffsets {
+	DWORD nCenterNote;
+	DWORD nMinNote;
+	DWORD nMaxNote;
+	DWORD nNumVelocityZones;
+	DWORD pVelocityZones;
+} KeyGroup_t;
 
 inline struct CVMixFreeverbProcessorDescOffsets {
 	DWORD m_desc;
@@ -19316,7 +20901,12 @@ inline struct VMixPlateverbDesc_tOffsets {
 
 inline struct CVMixConvolutionProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramImpulseResponse;
 } CVMixConvolutionProcessorDesc;
+
+inline struct CVMixParameterBoolOffsets {
+	DWORD m_offset;
+} CVMixParameterBool;
 
 inline struct CSoundContainerReferenceArrayOffsets {
 	DWORD m_bUseReference;
@@ -19326,6 +20916,8 @@ inline struct CSoundContainerReferenceArrayOffsets {
 
 inline struct CVMixFilterProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramCutoffFreq;
+	DWORD m_paramQ;
 } CVMixFilterProcessorDesc;
 
 inline struct CVMixAdditionalOutputOffsets {
@@ -19341,6 +20933,8 @@ inline struct CVoiceContainerTapePlayerOffsets {
 
 inline struct CVMixSubgraphSwitchProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramEffectName;
+	DWORD m_paramSelectionIndex;
 } CVMixSubgraphSwitchProcessorDesc;
 
 inline struct VMixDiffusorDesc_tOffsets {
@@ -19350,8 +20944,19 @@ inline struct VMixDiffusorDesc_tOffsets {
 	DWORD m_flOutputGain;
 } VMixDiffusorDesc_t;
 
+inline struct CVMixSteamAudioPathingProcessorDescOffsets {
+	DWORD m_paramPositionX;
+	DWORD m_paramPositionY;
+	DWORD m_paramPositionZ;
+	DWORD m_paramPathingMixLevel;
+	DWORD m_paramBand;
+	DWORD m_paramArrayPathingEQ;
+	DWORD m_paramArrayPathingCoefficients;
+} CVMixSteamAudioPathingProcessorDesc;
+
 inline struct CVMixPannerProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramPan;
 } CVMixPannerProcessorDesc;
 
 inline struct VMixDynamicsCompressorDesc_tOffsets {
@@ -19363,8 +20968,23 @@ inline struct VMixDynamicsCompressorDesc_tOffsets {
 	DWORD m_flReleaseTimeMS;
 	DWORD m_flRMSTimeMS;
 	DWORD m_flWetMix;
+	DWORD m_flSCHighPassFreq;
 	DWORD m_bPeakMode;
+	DWORD m_bAutoMakeupGain;
 } VMixDynamicsCompressorDesc_t;
+
+inline struct CVMixHeapOffsets {
+	DWORD m_storage;
+} CVMixHeap;
+
+inline struct CVoiceContainerVMixSndOffsets {
+	DWORD m_resourceName;
+} CVoiceContainerVMixSnd;
+
+inline struct CVMixStereoDelayProcessorDescOffsets {
+	DWORD m_paramDelayLeft;
+	DWORD m_paramDelayRight;
+} CVMixStereoDelayProcessorDesc;
 
 inline struct VMixShaperDesc_tOffsets {
 	DWORD m_nShape;
@@ -19373,6 +20993,10 @@ inline struct VMixShaperDesc_tOffsets {
 	DWORD m_flWetMix;
 	DWORD m_nOversampleFactor;
 } VMixShaperDesc_t;
+
+inline struct CVMixDataOffsetOffsets {
+	DWORD m_nOffset;
+} CVMixDataOffset;
 
 inline struct VMixEnvelopeDesc_tOffsets {
 	DWORD m_flAttackTimeMS;
@@ -19401,10 +21025,12 @@ inline struct CVoiceContainerParameterBlenderOffsets {
 inline struct CVMixAudioMeterOffsets {
 	DWORD m_name;
 	DWORD m_displayName;
+	DWORD m_nDebugId;
 } CVMixAudioMeter;
 
 inline struct CVMixVocoderProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramBandwidth;
 } CVMixVocoderProcessorDesc;
 
 inline struct CSosGroupActionLimitSchemaOffsets {
@@ -19418,11 +21044,6 @@ inline struct CSosGroupActionLimitSchemaOffsets {
 inline struct CVoiceContainerAmpedDecayingSineWaveOffsets {
 	DWORD m_flGainAmount;
 } CVoiceContainerAmpedDecayingSineWave;
-
-inline struct CVoiceContainerEnvelopeOffsets {
-	DWORD m_sound;
-	DWORD m_analysisContainer;
-} CVoiceContainerEnvelope;
 
 inline struct VMixAutoFilterDesc_tOffsets {
 	DWORD m_flEnvelopeAmount;
@@ -19464,7 +21085,6 @@ inline struct CVoiceContainerMultiBlenderOffsets {
 
 inline struct CVMixVsndInputOffsets {
 	DWORD m_defaultValue;
-	DWORD m_nProcessor;
 } CVMixVsndInput;
 
 inline struct CVoiceContainerStaticAdditiveSynth__CGainScalePerInstanceOffsets {
@@ -19474,16 +21094,46 @@ inline struct CVoiceContainerStaticAdditiveSynth__CGainScalePerInstanceOffsets {
 	DWORD m_nInstancesAtMaxVolume;
 } CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance;
 
+inline struct CVMixParameterEffectNameOffsets {
+	DWORD m_offset;
+} CVMixParameterEffectName;
+
+inline struct SndBeatTimeSignature_tOffsets {
+	DWORD nNumerator;
+	DWORD nDenominator;
+} SndBeatTimeSignature_t;
+
+inline struct VelocityZone_tOffsets {
+	DWORD nMaxVel;
+	DWORD nNextSelection;
+	DWORD nNumSamples;
+	DWORD pSamples;
+} VelocityZone_t;
+
 inline struct CVoiceContainerSelectorOffsets {
 	DWORD m_mode;
 	DWORD m_soundsToPlay;
 	DWORD m_fProbabilityWeights;
 } CVoiceContainerSelector;
 
+inline struct SndBeatEventKeyedSndEvts_tOffsets {
+	DWORD m_strSoundEventName;
+} SndBeatEventKeyedSndEvts_t;
+
+inline struct CVMixGraphInputOffsets {
+	DWORD m_nOffset;
+} CVMixGraphInput;
+
 inline struct CSosGroupActionTimeBlockLimitSchemaOffsets {
 	DWORD m_nMaxCount;
 	DWORD m_flMaxDuration;
 } CSosGroupActionTimeBlockLimitSchema;
+
+inline struct SndBeatEventKeyedMidiNotes_tOffsets {
+	DWORD m_nStatus;
+	DWORD m_nNote;
+	DWORD m_nVelocity;
+} SndBeatEventKeyedMidiNotes_t;
 
 inline struct CSosGroupActionMemberCountEnvelopeSchemaOffsets {
 	DWORD m_nBaseCount;
@@ -19498,6 +21148,9 @@ inline struct CSosGroupActionMemberCountEnvelopeSchemaOffsets {
 
 inline struct CVMixDualCompressorProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_outParamLevel;
+	DWORD m_outParamdBLevel;
+	DWORD m_outParamReduction;
 } CVMixDualCompressorProcessorDesc;
 
 inline struct CVoiceContainerSwitchOffsets {
@@ -19541,12 +21194,16 @@ inline struct VMixUtilityDesc_tOffsets {
 } VMixUtilityDesc_t;
 
 inline struct CVoiceContainerLoopTriggerOffsets {
-	DWORD m_sound;
 	DWORD m_flRetriggerTimeMin;
 	DWORD m_flRetriggerTimeMax;
 	DWORD m_flFadeTime;
 	DWORD m_bCrossFade;
+	DWORD m_sound;
 } CVoiceContainerLoopTrigger;
+
+inline struct SndBeatEventKeys_tOffsets {
+	DWORD m_flKey;
+} SndBeatEventKeys_t;
 
 inline struct CVoiceContainerDecayingSineWaveOffsets {
 	DWORD m_flFrequency;
@@ -19555,6 +21212,8 @@ inline struct CVoiceContainerDecayingSineWaveOffsets {
 
 inline struct CVMixDelayProcessorDescOffsets {
 	DWORD m_desc;
+	DWORD m_paramCutoffFrequency;
+	DWORD m_paramDelay;
 } CVMixDelayProcessorDesc;
 
 inline struct CVMixBoxverb2ProcessorDescOffsets {
@@ -19562,13 +21221,33 @@ inline struct CVMixBoxverb2ProcessorDescOffsets {
 } CVMixBoxverb2ProcessorDesc;
 
 inline struct VMixFilterDesc_tOffsets {
-	DWORD m_nFilterType;
-	DWORD m_nFilterSlope;
-	DWORD m_bEnabled;
 	DWORD m_fldbGain;
 	DWORD m_flCutoffFreq;
 	DWORD m_flQ;
+	DWORD m_nFilterType;
+	DWORD m_nFilterSlope;
+	DWORD m_bEnabled;
 } VMixFilterDesc_t;
+
+inline struct CSndBeatPatternOffsets {
+	DWORD m_name;
+	DWORD m_flSyncPriority;
+	DWORD m_syncStartType;
+	DWORD m_syncType;
+	DWORD m_timeSignature;
+	DWORD m_flLength;
+	DWORD m_bLooping;
+	DWORD m_playEventType;
+	DWORD m_flPlayBeatMult;
+	DWORD m_playKeyType;
+	DWORD m_vecPatternKeys;
+	DWORD m_vecPatternFloats;
+	DWORD m_vecPatternSndEvts;
+	DWORD m_vecPatternMidi;
+	DWORD m_syncEventType;
+	DWORD m_flSyncBeatMult;
+	DWORD m_vecSyncPatternKeys;
+} CSndBeatPattern;
 
 inline struct VMixOscDesc_tOffsets {
 	DWORD oscType;
@@ -19643,6 +21322,7 @@ inline struct SteamAudioReverbSettings_tOffsets {
 	DWORD m_nNumBounces;
 	DWORD m_flIRDuration;
 	DWORD m_nAmbisonicsOrder;
+	DWORD m_bExportScene;
 } SteamAudioReverbSettings_t;
 
 inline struct CSteamAudioProbeDataOffsets {
@@ -19665,11 +21345,12 @@ inline struct CSteamAudioBakedOcclusionDataOffsets {
 	DWORD m_probes;
 	DWORD m_vecPathingRatio;
 	DWORD m_vecPathingDeviation;
-	DWORD m_vecReflectionRatio;
+	DWORD m_vecReflectionEnergy;
 } CSteamAudioBakedOcclusionData;
 
 inline struct CSteamAudioBakedReverbDataOffsets {
 	DWORD m_nBands;
+	DWORD m_scene;
 	DWORD m_probes;
 	DWORD m_grid;
 	DWORD m_reverbSettings;
@@ -19706,6 +21387,11 @@ inline struct CSteamAudioBakedDimensionsDataOffsets {
 	DWORD m_movables;
 } CSteamAudioBakedDimensionsData;
 
+inline struct CSteamAudioSceneDataOffsets {
+	DWORD m_pScene;
+	DWORD m_pStaticMesh;
+} CSteamAudioSceneData;
+
 inline struct CSteamAudioProbeGridOffsets {
 	DWORD m_aabb;
 	DWORD m_flSpacing;
@@ -19730,6 +21416,10 @@ inline struct CSteamAudioCompressedReverbOffsets {
 inline struct RnSphereDesc_tOffsets {
 	DWORD m_Sphere;
 } RnSphereDesc_t;
+
+inline struct RnCompoundDesc_tOffsets {
+	DWORD m_Compound;
+} RnCompoundDesc_t;
 
 inline struct RnSoftbodyParticle_tOffsets {
 	DWORD m_flMassInv;
@@ -19769,6 +21459,8 @@ inline struct PhysFeModelDesc_tOffsets {
 	DWORD m_Quads;
 	DWORD m_SimdQuads;
 	DWORD m_SimdTris;
+	DWORD m_Prisms;
+	DWORD m_SimdPrisms;
 	DWORD m_SimdRods;
 	DWORD m_SimdRodsAnim;
 	DWORD m_InitPose;
@@ -19777,6 +21469,7 @@ inline struct PhysFeModelDesc_tOffsets {
 	DWORD m_HingeLimits;
 	DWORD m_AntiTunnelBytecode;
 	DWORD m_DynKinLinks;
+	DWORD m_BoneMergeLinks;
 	DWORD m_AntiTunnelProbes;
 	DWORD m_AntiTunnelTargetNodes;
 	DWORD m_NodeStrayBoxes;
@@ -19887,11 +21580,26 @@ inline struct CFeIndexedJiggleBoneOffsets {
 	DWORD m_jiggleBone;
 } CFeIndexedJiggleBone;
 
+inline struct FeBoneMergeLink_tOffsets {
+	DWORD m_nParentHash;
+	DWORD m_nChildNode;
+} FeBoneMergeLink_t;
+
+inline struct IPhysAggregateInstanceOffsets {
+	DWORD m_pSkeleton;
+	DWORD m_bIsAxisAligned;
+} IPhysAggregateInstance;
+
 inline struct FeBandBendLimit_tOffsets {
 	DWORD flDistMin;
 	DWORD flDistMax;
 	DWORD nNode;
 } FeBandBendLimit_t;
+
+inline struct RnCompoundTree_tOffsets {
+	DWORD m_Nodes;
+	DWORD m_nStartIterationIndex;
+} RnCompoundTree_t;
 
 inline struct FeTaperedCapsuleStretch_tOffsets {
 	DWORD nNode;
@@ -19967,6 +21675,11 @@ inline struct CFeNamedJiggleBoneOffsets {
 	DWORD m_nJiggleParent;
 	DWORD m_jiggleBone;
 } CFeNamedJiggleBone;
+
+inline struct FePrism_tOffsets {
+	DWORD nNode;
+	DWORD flVolume;
+} FePrism_t;
 
 inline struct FeAntiTunnelProbeBuild_tOffsets {
 	DWORD flWeight;
@@ -20050,12 +21763,20 @@ inline struct RnMesh_tOffsets {
 	DWORD m_vOrthographicAreas;
 	DWORD m_nFlags;
 	DWORD m_nDebugFlags;
+	DWORD m_flSurfaceArea;
 } RnMesh_t;
 
 inline struct VertexPositionNormal_tOffsets {
 	DWORD m_vPosition;
 	DWORD m_vNormal;
 } VertexPositionNormal_t;
+
+inline struct RnCompoundTreeNode_tOffsets {
+	DWORD m_vMin;
+	DWORD m_vMax;
+	DWORD m_nType;
+	DWORD m_nSubtreeEndOrCompoundId;
+} RnCompoundTreeNode_t;
 
 inline struct FeBuildSDFRigid_tOffsets {
 	DWORD m_nPriority;
@@ -20090,6 +21811,26 @@ inline struct FeCtrlSoftOffset_tOffsets {
 	DWORD vOffset;
 	DWORD flAlpha;
 } FeCtrlSoftOffset_t;
+
+inline struct VPhysEntityId_tOffsets {
+	DWORD m_Id;
+} VPhysEntityId_t;
+
+inline struct RnCompound_tOffsets {
+	DWORD m_Tree;
+	DWORD m_nHullBaseIndex;
+	DWORD m_nMeshBaseIndex;
+	DWORD m_nShapeCount;
+	DWORD m_Meshes;
+	DWORD m_Hulls;
+	DWORD m_Capsules;
+	DWORD m_Spheres;
+	DWORD m_CompoundMaterialIndices;
+	DWORD m_Bounds;
+	DWORD m_vOrthographicAreas;
+	DWORD m_flSurfaceArea;
+	DWORD m_flVolume;
+} RnCompound_t;
 
 inline struct FeVertexMapDesc_tOffsets {
 	DWORD sName;
@@ -20208,6 +21949,10 @@ inline struct FeWorldCollisionParams_tOffsets {
 	DWORD nListEnd;
 } FeWorldCollisionParams_t;
 
+inline struct CGenericShapeProxyOffsets {
+	DWORD m_verts;
+} CGenericShapeProxy;
+
 inline struct RnNode_tOffsets {
 	DWORD m_vMin;
 	DWORD m_nChildren;
@@ -20308,14 +22053,18 @@ inline struct FeKelagerBend2_tOffsets {
 	DWORD nReserved;
 } FeKelagerBend2_t;
 
-inline struct CastSphereSATParams_tOffsets {
-	DWORD m_vRayStart;
-	DWORD m_vRayDelta;
-	DWORD m_flRadius;
-	DWORD m_flMaxFraction;
-	DWORD m_flScale;
-	DWORD m_pHull;
-} CastSphereSATParams_t;
+inline struct vphysics_save_ragdoll_control_tOffsets {
+	DWORD m_flMinSpringFrequency;
+	DWORD m_flMaxSpringFrequency;
+	DWORD m_flMaxStretch;
+	DWORD m_bSolidCollisionAtZeroWeight;
+	DWORD m_bRequiresDynamicBodies;
+	DWORD m_bIgnoreTeleport;
+	DWORD m_vLinearVelocityAccumulator;
+	DWORD m_vAngularVelocityAccumulator;
+	DWORD m_vForceAccumulator;
+	DWORD m_nBodyCount;
+} vphysics_save_ragdoll_control_t;
 
 inline struct FeRigidColliderIndices_tOffsets {
 	DWORD m_nTaperedCapsuleRigidIndex;
@@ -20399,18 +22148,19 @@ inline struct FeTri_tOffsets {
 inline struct RnHull_tOffsets {
 	DWORD m_vCentroid;
 	DWORD m_flMaxAngularRadius;
+	DWORD m_flMinCentroidRadius;
 	DWORD m_Bounds;
 	DWORD m_vOrthographicAreas;
 	DWORD m_MassProperties;
 	DWORD m_flVolume;
 	DWORD m_flSurfaceArea;
-	DWORD m_Vertices;
 	DWORD m_VertexPositions;
-	DWORD m_Edges;
-	DWORD m_Faces;
 	DWORD m_FacePlanes;
 	DWORD m_nFlags;
 	DWORD m_pRegionSVM;
+	DWORD m_Vertices;
+	DWORD m_Edges;
+	DWORD m_Faces;
 } RnHull_t;
 
 inline struct FeModelSelfCollisionLayer_tOffsets {
@@ -20453,6 +22203,11 @@ inline struct FeDynKinLink_tOffsets {
 inline struct RnFace_tOffsets {
 	DWORD m_nEdge;
 } RnFace_t;
+
+inline struct FeSimdPrism_tOffsets {
+	DWORD nNode;
+	DWORD flVolume;
+} FeSimdPrism_t;
 
 inline struct FeCtrlOsOffset_tOffsets {
 	DWORD nCtrlParent;
@@ -20597,10 +22352,14 @@ inline struct FeHingeLimitBuild_tOffsets {
 inline struct RTProxyInstanceInfo_tOffsets {
 	DWORD m_nFlags;
 	DWORD m_albedoFormat;
+	DWORD m_emissiveFormat;
 	DWORD m_nBLASCount;
 	DWORD m_nBLASIndex;
 	DWORD m_nVertexAlbedoByteOffset;
+	DWORD m_nVertexEmissiveByteOffset;
+	DWORD m_fEmissiveFactor;
 	DWORD m_mWorldFromLocal;
+	DWORD m_vTintColorSRGB;
 } RTProxyInstanceInfo_t;
 
 inline struct AggregateVertexAlbedoStreamOnDiskData_tOffsets {
@@ -20620,6 +22379,7 @@ inline struct SceneObject_tOffsets {
 	DWORD m_nLODOverride;
 	DWORD m_nCubeMapPrecomputedHandshake;
 	DWORD m_nLightProbeVolumePrecomputedHandshake;
+	DWORD m_flEmissiveLightingBoost;
 	DWORD m_renderableModel;
 	DWORD m_renderable;
 } SceneObject_t;
@@ -20649,6 +22409,7 @@ inline struct AggregateSceneObject_tOffsets {
 	DWORD m_nLayer;
 	DWORD m_instanceStream;
 	DWORD m_vertexAlbedoStream;
+	DWORD m_vertexEmissiveStream;
 	DWORD m_aggregateMeshes;
 	DWORD m_lodSetups;
 	DWORD m_visClusterMembership;
@@ -20657,12 +22418,9 @@ inline struct AggregateSceneObject_tOffsets {
 } AggregateSceneObject_t;
 
 inline struct NodeData_tOffsets {
-	DWORD m_nParent;
 	DWORD m_vOrigin;
 	DWORD m_vMinBounds;
 	DWORD m_vMaxBounds;
-	DWORD m_flMinimumDistance;
-	DWORD m_ChildNodeIndices;
 	DWORD m_worldNodePrefix;
 } NodeData_t;
 
@@ -20682,6 +22440,10 @@ inline struct RTProxyBLAS_tOffsets {
 	DWORD m_vVertexOriginLs;
 	DWORD m_vVertexExtentLs;
 } RTProxyBLAS_t;
+
+inline struct AggregateVertexEmissiveStreamOnDiskData_tOffsets {
+	DWORD m_BufferData;
+} AggregateVertexEmissiveStreamOnDiskData_t;
 
 inline struct ClutterSceneObject_tOffsets {
 	DWORD m_Bounds;
@@ -20723,6 +22485,7 @@ inline struct WorldNode_tOffsets {
 	DWORD m_extraVertexStreams;
 	DWORD m_aggregateInstanceStreams;
 	DWORD m_vertexAlbedoStreams;
+	DWORD m_vertexEmissiveStreams;
 	DWORD m_layerNames;
 	DWORD m_sceneObjectLayerIndices;
 	DWORD m_grassFileName;
@@ -20752,7 +22515,8 @@ inline struct BakedLightingInfo_tOffsets {
 	DWORD m_bHasLightmaps;
 	DWORD m_bBakedShadowsGamma20;
 	DWORD m_bCompressionEnabled;
-	DWORD m_bSHLightmaps;
+	DWORD m_nLPVEncoding;
+	DWORD m_nLightmapEncoding;
 	DWORD m_nChartPackIterations;
 	DWORD m_nVradQuality;
 	DWORD m_lightMaps;
@@ -20783,7 +22547,9 @@ inline struct AggregateMeshInfo_tOffsets {
 	DWORD m_nLightProbeVolumePrecomputedHandshake;
 	DWORD m_nInstanceStreamOffset;
 	DWORD m_nVertexAlbedoStreamOffset;
+	DWORD m_nVertexEmissiveStreamOffset;
 	DWORD m_instanceStreams;
+	DWORD m_fEmissiveFactor;
 } AggregateMeshInfo_t;
 
 inline struct World_tOffsets {
@@ -20813,6 +22579,7 @@ inline struct AggregateRTProxySceneObject_tOffsets {
 	DWORD m_VBData;
 	DWORD m_IBData;
 	DWORD m_InstanceAlbedoData;
+	DWORD m_InstanceEmissiveData;
 } AggregateRTProxySceneObject_t;
 
 inline struct EntityKeyValueData_tOffsets {

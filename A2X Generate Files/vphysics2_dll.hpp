@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 #pragma once
 
@@ -9,8 +9,8 @@
 namespace cs2_dumper {
     namespace schemas {
         // Module: vphysics2.dll
-        // Class count: 101
-        // Enum count: 3
+        // Class count: 117
+        // Enum count: 5
         namespace vphysics2_dll {
             // Alignment: 4
             // Member count: 3
@@ -34,13 +34,42 @@ namespace cs2_dumper {
                 DYNAMIC_CONTINUOUS_ALWAYS = 0x1,
                 DYNAMIC_CONTINUOUS_NEVER = 0x2
             };
+            // Alignment: 4
+            // Member count: 8
+            enum class PhysInterfaceId_t : uint32_t {
+                PIID_UNKNOWN = 0x0,
+                PIID_IPHYSICSBODY = 0x1,
+                PIID_IPHYSAGGREGATE = 0x2,
+                PIID_IPHYSICSJOINT = 0x3,
+                PIID_IPHYSICSMOTIONCONTROLLER = 0x4,
+                PIID_IPHYSICSPARTICLEROPE = 0x5,
+                PIID_IPHYSICSRAGDOLLCONTROL = 0x6,
+                PIID_NUM_TYPES = 0x7
+            };
+            // Alignment: 1
+            // Member count: 5
+            enum class PhysGenericShapeType_t : uint8_t {
+                GENERIC_SHAPE_POINT = 0x0,
+                GENERIC_SHAPE_SPHERE = 0x1,
+                GENERIC_SHAPE_AABB = 0x2,
+                GENERIC_SHAPE_CAPSULE = 0x3,
+                GENERIC_SHAPE_HULL = 0x4
+            };
             // Parent: None
             // Field count: 1
             //
             // Metadata:
             // MGetKV3ClassDefaults
             namespace RnSphereDesc_t {
-                constexpr std::ptrdiff_t m_Sphere = 0x18; // SphereBase_t<float32>
+                constexpr std::ptrdiff_t m_Sphere = 0x18; // RnSphere_t
+            }
+            // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace RnCompoundDesc_t {
+                constexpr std::ptrdiff_t m_Compound = 0x18; // RnCompound_t
             }
             // Parent: None
             // Field count: 1
@@ -67,7 +96,7 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_Capsule = 0x18; // RnCapsule_t
             }
             // Parent: None
-            // Field count: 110
+            // Field count: 113
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -97,91 +126,94 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_Quads = 0xA8; // CUtlVector<FeQuad_t>
                 constexpr std::ptrdiff_t m_SimdQuads = 0xC0; // CUtlVector<FeSimdQuad_t>
                 constexpr std::ptrdiff_t m_SimdTris = 0xD8; // CUtlVector<FeSimdTri_t>
-                constexpr std::ptrdiff_t m_SimdRods = 0xF0; // CUtlVector<FeSimdRodConstraint_t>
-                constexpr std::ptrdiff_t m_SimdRodsAnim = 0x108; // CUtlVector<FeSimdRodConstraintAnim_t>
-                constexpr std::ptrdiff_t m_InitPose = 0x120; // CUtlVector<CTransform>
-                constexpr std::ptrdiff_t m_Rods = 0x138; // CUtlVector<FeRodConstraint_t>
-                constexpr std::ptrdiff_t m_Twists = 0x150; // CUtlVector<FeTwistConstraint_t>
-                constexpr std::ptrdiff_t m_HingeLimits = 0x168; // CUtlVector<FeHingeLimit_t>
-                constexpr std::ptrdiff_t m_AntiTunnelBytecode = 0x180; // CUtlVector<uint32>
-                constexpr std::ptrdiff_t m_DynKinLinks = 0x198; // CUtlVector<FeDynKinLink_t>
-                constexpr std::ptrdiff_t m_AntiTunnelProbes = 0x1B0; // CUtlVector<FeAntiTunnelProbe_t>
-                constexpr std::ptrdiff_t m_AntiTunnelTargetNodes = 0x1C8; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_NodeStrayBoxes = 0x1E0; // CUtlVector<FeNodeStrayBox_t>
-                constexpr std::ptrdiff_t m_AxialEdges = 0x1F8; // CUtlVector<FeAxialEdgeBend_t>
-                constexpr std::ptrdiff_t m_NodeInvMasses = 0x210; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_CtrlOffsets = 0x228; // CUtlVector<FeCtrlOffset_t>
-                constexpr std::ptrdiff_t m_CtrlOsOffsets = 0x240; // CUtlVector<FeCtrlOsOffset_t>
-                constexpr std::ptrdiff_t m_FollowNodes = 0x258; // CUtlVector<FeFollowNode_t>
-                constexpr std::ptrdiff_t m_CollisionPlanes = 0x270; // CUtlVector<FeCollisionPlane_t>
-                constexpr std::ptrdiff_t m_NodeIntegrator = 0x288; // CUtlVector<FeNodeIntegrator_t>
-                constexpr std::ptrdiff_t m_SpringIntegrator = 0x2A0; // CUtlVector<FeSpringIntegrator_t>
-                constexpr std::ptrdiff_t m_SimdSpringIntegrator = 0x2B8; // CUtlVector<FeSimdSpringIntegrator_t>
-                constexpr std::ptrdiff_t m_WorldCollisionParams = 0x2D0; // CUtlVector<FeWorldCollisionParams_t>
-                constexpr std::ptrdiff_t m_LegacyStretchForce = 0x2E8; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_NodeCollisionRadii = 0x300; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_DynNodeFriction = 0x318; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_LocalRotation = 0x330; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_LocalForce = 0x348; // CUtlVector<float32>
-                constexpr std::ptrdiff_t m_TaperedCapsuleStretches = 0x360; // CUtlVector<FeTaperedCapsuleStretch_t>
-                constexpr std::ptrdiff_t m_TaperedCapsuleRigids = 0x378; // CUtlVector<FeTaperedCapsuleRigid_t>
-                constexpr std::ptrdiff_t m_SphereRigids = 0x390; // CUtlVector<FeSphereRigid_t>
-                constexpr std::ptrdiff_t m_WorldCollisionNodes = 0x3A8; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_TreeParents = 0x3C0; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_TreeCollisionMasks = 0x3D8; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_TreeChildren = 0x3F0; // CUtlVector<FeTreeChildren_t>
-                constexpr std::ptrdiff_t m_FreeNodes = 0x408; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_FitMatrices = 0x420; // CUtlVector<FeFitMatrix_t>
-                constexpr std::ptrdiff_t m_FitWeights = 0x438; // CUtlVector<FeFitWeight_t>
-                constexpr std::ptrdiff_t m_ReverseOffsets = 0x450; // CUtlVector<FeNodeReverseOffset_t>
-                constexpr std::ptrdiff_t m_AnimStrayRadii = 0x468; // CUtlVector<FeAnimStrayRadius_t>
-                constexpr std::ptrdiff_t m_SimdAnimStrayRadii = 0x480; // CUtlVector<FeSimdAnimStrayRadius_t>
-                constexpr std::ptrdiff_t m_KelagerBends = 0x498; // CUtlVector<FeKelagerBend2_t>
-                constexpr std::ptrdiff_t m_CtrlSoftOffsets = 0x4B0; // CUtlVector<FeCtrlSoftOffset_t>
-                constexpr std::ptrdiff_t m_JiggleBones = 0x4C8; // CUtlVector<CFeIndexedJiggleBone>
-                constexpr std::ptrdiff_t m_SourceElems = 0x4E0; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_GoalDampedSpringIntegrators = 0x4F8; // CUtlVector<uint32>
-                constexpr std::ptrdiff_t m_Tris = 0x510; // CUtlVector<FeTri_t>
-                constexpr std::ptrdiff_t m_nTriCount1 = 0x528; // uint16
-                constexpr std::ptrdiff_t m_nTriCount2 = 0x52A; // uint16
-                constexpr std::ptrdiff_t m_nReservedUint8 = 0x52C; // uint8
-                constexpr std::ptrdiff_t m_nExtraPressureIterations = 0x52D; // uint8
-                constexpr std::ptrdiff_t m_nExtraGoalIterations = 0x52E; // uint8
-                constexpr std::ptrdiff_t m_nExtraIterations = 0x52F; // uint8
-                constexpr std::ptrdiff_t m_SDFRigids = 0x530; // CUtlVector<FeSDFRigid_t>
-                constexpr std::ptrdiff_t m_BoxRigids = 0x548; // CUtlVector<FeBoxRigid_t>
-                constexpr std::ptrdiff_t m_DynNodeVertexSet = 0x560; // CUtlVector<uint8>
-                constexpr std::ptrdiff_t m_VertexSetNames = 0x578; // CUtlVector<uint32>
-                constexpr std::ptrdiff_t m_RigidColliderPriorities = 0x590; // CUtlVector<FeRigidColliderIndices_t>
-                constexpr std::ptrdiff_t m_MorphLayers = 0x5A8; // CUtlVector<FeMorphLayerDepr_t>
-                constexpr std::ptrdiff_t m_MorphSetData = 0x5C0; // CUtlVector<uint8>
-                constexpr std::ptrdiff_t m_VertexMaps = 0x5D8; // CUtlVector<FeVertexMapDesc_t>
-                constexpr std::ptrdiff_t m_VertexMapValues = 0x5F0; // CUtlVector<uint8>
-                constexpr std::ptrdiff_t m_Effects = 0x608; // CUtlVector<FeEffectDesc_t>
-                constexpr std::ptrdiff_t m_LockToParent = 0x620; // CUtlVector<FeCtrlOffset_t>
-                constexpr std::ptrdiff_t m_LockToGoal = 0x638; // CUtlVector<uint16>
-                constexpr std::ptrdiff_t m_SkelParents = 0x650; // CUtlVector<int16>
-                constexpr std::ptrdiff_t m_DynNodeWindBases = 0x668; // CUtlVector<FeNodeWindBase_t>
-                constexpr std::ptrdiff_t m_SelfCollisionLayers = 0x680; // CUtlVector<FeModelSelfCollisionLayer_t>
-                constexpr std::ptrdiff_t m_flInternalPressure = 0x698; // float32
-                constexpr std::ptrdiff_t m_flDefaultTimeDilation = 0x69C; // float32
-                constexpr std::ptrdiff_t m_flWindage = 0x6A0; // float32
-                constexpr std::ptrdiff_t m_flWindDrag = 0x6A4; // float32
-                constexpr std::ptrdiff_t m_flDefaultSurfaceStretch = 0x6A8; // float32
-                constexpr std::ptrdiff_t m_flDefaultThreadStretch = 0x6AC; // float32
-                constexpr std::ptrdiff_t m_flDefaultGravityScale = 0x6B0; // float32
-                constexpr std::ptrdiff_t m_flDefaultVelAirDrag = 0x6B4; // float32
-                constexpr std::ptrdiff_t m_flDefaultExpAirDrag = 0x6B8; // float32
-                constexpr std::ptrdiff_t m_flDefaultVelQuadAirDrag = 0x6BC; // float32
-                constexpr std::ptrdiff_t m_flDefaultExpQuadAirDrag = 0x6C0; // float32
-                constexpr std::ptrdiff_t m_flRodVelocitySmoothRate = 0x6C4; // float32
-                constexpr std::ptrdiff_t m_flQuadVelocitySmoothRate = 0x6C8; // float32
-                constexpr std::ptrdiff_t m_flAddWorldCollisionRadius = 0x6CC; // float32
-                constexpr std::ptrdiff_t m_flDefaultVolumetricSolveAmount = 0x6D0; // float32
-                constexpr std::ptrdiff_t m_flMotionSmoothCDT = 0x6D4; // float32
-                constexpr std::ptrdiff_t m_flLocalDrag1 = 0x6D8; // float32
-                constexpr std::ptrdiff_t m_nRodVelocitySmoothIterations = 0x6DC; // uint16
-                constexpr std::ptrdiff_t m_nQuadVelocitySmoothIterations = 0x6DE; // uint16
+                constexpr std::ptrdiff_t m_Prisms = 0xF0; // CUtlVector<FePrism_t>
+                constexpr std::ptrdiff_t m_SimdPrisms = 0x108; // CUtlVector<FeSimdPrism_t>
+                constexpr std::ptrdiff_t m_SimdRods = 0x120; // CUtlVector<FeSimdRodConstraint_t>
+                constexpr std::ptrdiff_t m_SimdRodsAnim = 0x138; // CUtlVector<FeSimdRodConstraintAnim_t>
+                constexpr std::ptrdiff_t m_InitPose = 0x150; // CUtlVector<CTransform>
+                constexpr std::ptrdiff_t m_Rods = 0x168; // CUtlVector<FeRodConstraint_t>
+                constexpr std::ptrdiff_t m_Twists = 0x180; // CUtlVector<FeTwistConstraint_t>
+                constexpr std::ptrdiff_t m_HingeLimits = 0x198; // CUtlVector<FeHingeLimit_t>
+                constexpr std::ptrdiff_t m_AntiTunnelBytecode = 0x1B0; // CUtlVector<uint32>
+                constexpr std::ptrdiff_t m_DynKinLinks = 0x1C8; // CUtlVector<FeDynKinLink_t>
+                constexpr std::ptrdiff_t m_BoneMergeLinks = 0x1E0; // CUtlVector<FeBoneMergeLink_t>
+                constexpr std::ptrdiff_t m_AntiTunnelProbes = 0x1F8; // CUtlVector<FeAntiTunnelProbe_t>
+                constexpr std::ptrdiff_t m_AntiTunnelTargetNodes = 0x210; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_NodeStrayBoxes = 0x228; // CUtlVector<FeNodeStrayBox_t>
+                constexpr std::ptrdiff_t m_AxialEdges = 0x240; // CUtlVector<FeAxialEdgeBend_t>
+                constexpr std::ptrdiff_t m_NodeInvMasses = 0x258; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_CtrlOffsets = 0x270; // CUtlVector<FeCtrlOffset_t>
+                constexpr std::ptrdiff_t m_CtrlOsOffsets = 0x288; // CUtlVector<FeCtrlOsOffset_t>
+                constexpr std::ptrdiff_t m_FollowNodes = 0x2A0; // CUtlVector<FeFollowNode_t>
+                constexpr std::ptrdiff_t m_CollisionPlanes = 0x2B8; // CUtlVector<FeCollisionPlane_t>
+                constexpr std::ptrdiff_t m_NodeIntegrator = 0x2D0; // CUtlVector<FeNodeIntegrator_t>
+                constexpr std::ptrdiff_t m_SpringIntegrator = 0x2E8; // CUtlVector<FeSpringIntegrator_t>
+                constexpr std::ptrdiff_t m_SimdSpringIntegrator = 0x300; // CUtlVector<FeSimdSpringIntegrator_t>
+                constexpr std::ptrdiff_t m_WorldCollisionParams = 0x318; // CUtlVector<FeWorldCollisionParams_t>
+                constexpr std::ptrdiff_t m_LegacyStretchForce = 0x330; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_NodeCollisionRadii = 0x348; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_DynNodeFriction = 0x360; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_LocalRotation = 0x378; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_LocalForce = 0x390; // CUtlVector<float32>
+                constexpr std::ptrdiff_t m_TaperedCapsuleStretches = 0x3A8; // CUtlVector<FeTaperedCapsuleStretch_t>
+                constexpr std::ptrdiff_t m_TaperedCapsuleRigids = 0x3C0; // CUtlVector<FeTaperedCapsuleRigid_t>
+                constexpr std::ptrdiff_t m_SphereRigids = 0x3D8; // CUtlVector<FeSphereRigid_t>
+                constexpr std::ptrdiff_t m_WorldCollisionNodes = 0x3F0; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_TreeParents = 0x408; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_TreeCollisionMasks = 0x420; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_TreeChildren = 0x438; // CUtlVector<FeTreeChildren_t>
+                constexpr std::ptrdiff_t m_FreeNodes = 0x450; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_FitMatrices = 0x468; // CUtlVector<FeFitMatrix_t>
+                constexpr std::ptrdiff_t m_FitWeights = 0x480; // CUtlVector<FeFitWeight_t>
+                constexpr std::ptrdiff_t m_ReverseOffsets = 0x498; // CUtlVector<FeNodeReverseOffset_t>
+                constexpr std::ptrdiff_t m_AnimStrayRadii = 0x4B0; // CUtlVector<FeAnimStrayRadius_t>
+                constexpr std::ptrdiff_t m_SimdAnimStrayRadii = 0x4C8; // CUtlVector<FeSimdAnimStrayRadius_t>
+                constexpr std::ptrdiff_t m_KelagerBends = 0x4E0; // CUtlVector<FeKelagerBend2_t>
+                constexpr std::ptrdiff_t m_CtrlSoftOffsets = 0x4F8; // CUtlVector<FeCtrlSoftOffset_t>
+                constexpr std::ptrdiff_t m_JiggleBones = 0x510; // CUtlVector<CFeIndexedJiggleBone>
+                constexpr std::ptrdiff_t m_SourceElems = 0x528; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_GoalDampedSpringIntegrators = 0x540; // CUtlVector<uint32>
+                constexpr std::ptrdiff_t m_Tris = 0x558; // CUtlVector<FeTri_t>
+                constexpr std::ptrdiff_t m_nTriCount1 = 0x570; // uint16
+                constexpr std::ptrdiff_t m_nTriCount2 = 0x572; // uint16
+                constexpr std::ptrdiff_t m_nReservedUint8 = 0x574; // uint8
+                constexpr std::ptrdiff_t m_nExtraPressureIterations = 0x575; // uint8
+                constexpr std::ptrdiff_t m_nExtraGoalIterations = 0x576; // uint8
+                constexpr std::ptrdiff_t m_nExtraIterations = 0x577; // uint8
+                constexpr std::ptrdiff_t m_SDFRigids = 0x578; // CUtlVector<FeSDFRigid_t>
+                constexpr std::ptrdiff_t m_BoxRigids = 0x590; // CUtlVector<FeBoxRigid_t>
+                constexpr std::ptrdiff_t m_DynNodeVertexSet = 0x5A8; // CUtlVector<uint8>
+                constexpr std::ptrdiff_t m_VertexSetNames = 0x5C0; // CUtlVector<uint32>
+                constexpr std::ptrdiff_t m_RigidColliderPriorities = 0x5D8; // CUtlVector<FeRigidColliderIndices_t>
+                constexpr std::ptrdiff_t m_MorphLayers = 0x5F0; // CUtlVector<FeMorphLayerDepr_t>
+                constexpr std::ptrdiff_t m_MorphSetData = 0x608; // CUtlVector<uint8>
+                constexpr std::ptrdiff_t m_VertexMaps = 0x620; // CUtlVector<FeVertexMapDesc_t>
+                constexpr std::ptrdiff_t m_VertexMapValues = 0x638; // CUtlVector<uint8>
+                constexpr std::ptrdiff_t m_Effects = 0x650; // CUtlVector<FeEffectDesc_t>
+                constexpr std::ptrdiff_t m_LockToParent = 0x668; // CUtlVector<FeCtrlOffset_t>
+                constexpr std::ptrdiff_t m_LockToGoal = 0x680; // CUtlVector<uint16>
+                constexpr std::ptrdiff_t m_SkelParents = 0x698; // CUtlVector<int16>
+                constexpr std::ptrdiff_t m_DynNodeWindBases = 0x6B0; // CUtlVector<FeNodeWindBase_t>
+                constexpr std::ptrdiff_t m_SelfCollisionLayers = 0x6C8; // CUtlVector<FeModelSelfCollisionLayer_t>
+                constexpr std::ptrdiff_t m_flInternalPressure = 0x6E0; // float32
+                constexpr std::ptrdiff_t m_flDefaultTimeDilation = 0x6E4; // float32
+                constexpr std::ptrdiff_t m_flWindage = 0x6E8; // float32
+                constexpr std::ptrdiff_t m_flWindDrag = 0x6EC; // float32
+                constexpr std::ptrdiff_t m_flDefaultSurfaceStretch = 0x6F0; // float32
+                constexpr std::ptrdiff_t m_flDefaultThreadStretch = 0x6F4; // float32
+                constexpr std::ptrdiff_t m_flDefaultGravityScale = 0x6F8; // float32
+                constexpr std::ptrdiff_t m_flDefaultVelAirDrag = 0x6FC; // float32
+                constexpr std::ptrdiff_t m_flDefaultExpAirDrag = 0x700; // float32
+                constexpr std::ptrdiff_t m_flDefaultVelQuadAirDrag = 0x704; // float32
+                constexpr std::ptrdiff_t m_flDefaultExpQuadAirDrag = 0x708; // float32
+                constexpr std::ptrdiff_t m_flRodVelocitySmoothRate = 0x70C; // float32
+                constexpr std::ptrdiff_t m_flQuadVelocitySmoothRate = 0x710; // float32
+                constexpr std::ptrdiff_t m_flAddWorldCollisionRadius = 0x714; // float32
+                constexpr std::ptrdiff_t m_flDefaultVolumetricSolveAmount = 0x718; // float32
+                constexpr std::ptrdiff_t m_flMotionSmoothCDT = 0x71C; // float32
+                constexpr std::ptrdiff_t m_flLocalDrag1 = 0x720; // float32
+                constexpr std::ptrdiff_t m_nRodVelocitySmoothIterations = 0x724; // uint16
+                constexpr std::ptrdiff_t m_nQuadVelocitySmoothIterations = 0x726; // uint16
             }
             // Parent: None
             // Field count: 1
@@ -239,6 +271,21 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_jiggleBone = 0x8; // CFeJiggleBone
             }
             // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace FeBoneMergeLink_t {
+                constexpr std::ptrdiff_t m_nParentHash = 0x0; // uint32
+                constexpr std::ptrdiff_t m_nChildNode = 0x4; // uint16
+            }
+            // Parent: None
+            // Field count: 2
+            namespace IPhysAggregateInstance {
+                constexpr std::ptrdiff_t m_pSkeleton = 0x8; // void*
+                constexpr std::ptrdiff_t m_bIsAxisAligned = 0x10; // bool
+            }
+            // Parent: None
             // Field count: 3
             //
             // Metadata:
@@ -247,6 +294,15 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t flDistMin = 0x0; // float32
                 constexpr std::ptrdiff_t flDistMax = 0x4; // float32
                 constexpr std::ptrdiff_t nNode = 0x8; // uint16[6]
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace RnCompoundTree_t {
+                constexpr std::ptrdiff_t m_Nodes = 0x0; // CUtlLeanVector<RnCompoundTreeNode_t>
+                constexpr std::ptrdiff_t m_nStartIterationIndex = 0x10; // uint32
             }
             // Parent: None
             // Field count: 4
@@ -290,12 +346,23 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t f4RelaxationFactor = 0x40; // fltx4
             }
             // Parent: None
+            // Field count: 0
+            namespace IPhysicsParticleRope {
+            }
+            // Parent: None
             // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             namespace constraint_hingeparams_t {
-                constexpr std::ptrdiff_t worldPosition = 0x0; // Vector
+                constexpr std::ptrdiff_t worldPosition = 0x0; // VectorWS
                 constexpr std::ptrdiff_t worldAxisDirection = 0xC; // Vector
                 constexpr std::ptrdiff_t hingeAxis = 0x18; // constraint_axislimit_t
                 constexpr std::ptrdiff_t constraint = 0x28; // constraint_breakableparams_t
+            }
+            // Parent: None
+            // Field count: 0
+            namespace IPhysicsBodyList {
             }
             // Parent: None
             // Field count: 3
@@ -366,6 +433,15 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_jiggleBone = 0x34; // CFeJiggleBone
             }
             // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace FePrism_t {
+                constexpr std::ptrdiff_t nNode = 0x0; // uint16[6]
+                constexpr std::ptrdiff_t flVolume = 0xC; // float32
+            }
+            // Parent: None
             // Field count: 7
             //
             // Metadata:
@@ -386,7 +462,7 @@ namespace cs2_dumper {
             // MGetKV3ClassDefaults
             namespace RnBodyDesc_t {
                 constexpr std::ptrdiff_t m_sDebugName = 0x0; // CUtlString
-                constexpr std::ptrdiff_t m_vPosition = 0x8; // Vector
+                constexpr std::ptrdiff_t m_vPosition = 0x8; // VectorWS
                 constexpr std::ptrdiff_t m_qOrientation = 0x14; // QuaternionStorage
                 constexpr std::ptrdiff_t m_vLinearVelocity = 0x24; // Vector
                 constexpr std::ptrdiff_t m_vAngularVelocity = 0x30; // Vector
@@ -452,7 +528,7 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t flWeight = 0x4; // float32
             }
             // Parent: None
-            // Field count: 11
+            // Field count: 12
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -468,12 +544,28 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_vOrthographicAreas = 0xA8; // Vector
                 constexpr std::ptrdiff_t m_nFlags = 0xB4; // uint32
                 constexpr std::ptrdiff_t m_nDebugFlags = 0xB8; // uint32
+                constexpr std::ptrdiff_t m_flSurfaceArea = 0xBC; // float32
             }
             // Parent: None
             // Field count: 2
             namespace VertexPositionNormal_t {
                 constexpr std::ptrdiff_t m_vPosition = 0x0; // Vector
                 constexpr std::ptrdiff_t m_vNormal = 0xC; // Vector
+            }
+            // Parent: None
+            // Field count: 0
+            namespace IPhysicsRagdollControl {
+            }
+            // Parent: None
+            // Field count: 4
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace RnCompoundTreeNode_t {
+                constexpr std::ptrdiff_t m_vMin = 0x0; // Vector
+                constexpr std::ptrdiff_t m_vMax = 0xC; // Vector
+                constexpr std::ptrdiff_t m_nType = 0x0; // bitfield:3
+                constexpr std::ptrdiff_t m_nSubtreeEndOrCompoundId = 0x0; // bitfield:29
             }
             // Parent: None
             // Field count: 3
@@ -526,6 +618,34 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t flAlpha = 0x10; // float32
             }
             // Parent: None
+            // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace VPhysEntityId_t {
+                constexpr std::ptrdiff_t m_Id = 0x0; // uint32
+            }
+            // Parent: None
+            // Field count: 13
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace RnCompound_t {
+                constexpr std::ptrdiff_t m_Tree = 0x0; // RnCompoundTree_t
+                constexpr std::ptrdiff_t m_nHullBaseIndex = 0x18; // int32
+                constexpr std::ptrdiff_t m_nMeshBaseIndex = 0x1C; // int32
+                constexpr std::ptrdiff_t m_nShapeCount = 0x20; // int32
+                constexpr std::ptrdiff_t m_Meshes = 0x28; // CUtlLeanVectorFixedGrowable<RnMesh_t,1>
+                constexpr std::ptrdiff_t m_Hulls = 0xF0; // CUtlLeanVector<RnHull_t>
+                constexpr std::ptrdiff_t m_Capsules = 0x100; // CUtlLeanVector<RnCapsule_t>
+                constexpr std::ptrdiff_t m_Spheres = 0x110; // CUtlLeanVector<RnSphere_t>
+                constexpr std::ptrdiff_t m_CompoundMaterialIndices = 0x120; // CUtlLeanVector<uint8>
+                constexpr std::ptrdiff_t m_Bounds = 0x130; // AABB_t
+                constexpr std::ptrdiff_t m_vOrthographicAreas = 0x148; // Vector
+                constexpr std::ptrdiff_t m_flSurfaceArea = 0x154; // float32
+                constexpr std::ptrdiff_t m_flVolume = 0x158; // float32
+            }
+            // Parent: None
             // Field count: 12
             //
             // Metadata:
@@ -565,6 +685,10 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t nNode = 0x0; // uint16[2]
                 constexpr std::ptrdiff_t flMaxDist = 0x4; // float32
                 constexpr std::ptrdiff_t flRelaxationFactor = 0x8; // float32
+            }
+            // Parent: None
+            // Field count: 0
+            namespace IPhysicsJoint {
             }
             // Parent: None
             // Field count: 3
@@ -685,6 +809,11 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t flGroundFriction = 0x4; // float32
                 constexpr std::ptrdiff_t nListBegin = 0x8; // uint16
                 constexpr std::ptrdiff_t nListEnd = 0xA; // uint16
+            }
+            // Parent: None
+            // Field count: 1
+            namespace CGenericShapeProxy {
+                constexpr std::ptrdiff_t m_verts = 0x30; // CUtlLeanVectorFixedGrowable<Vector,8>
             }
             // Parent: None
             // Field count: 4
@@ -844,17 +973,21 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t nReserved = 0x16; // uint16
             }
             // Parent: None
-            // Field count: 6
+            // Field count: 10
             //
             // Metadata:
             // MGetKV3ClassDefaults
-            namespace CastSphereSATParams_t {
-                constexpr std::ptrdiff_t m_vRayStart = 0x0; // Vector
-                constexpr std::ptrdiff_t m_vRayDelta = 0xC; // Vector
-                constexpr std::ptrdiff_t m_flRadius = 0x18; // float32
-                constexpr std::ptrdiff_t m_flMaxFraction = 0x1C; // float32
-                constexpr std::ptrdiff_t m_flScale = 0x20; // float32
-                constexpr std::ptrdiff_t m_pHull = 0x28; // RnHull_t*
+            namespace vphysics_save_ragdoll_control_t {
+                constexpr std::ptrdiff_t m_flMinSpringFrequency = 0x0; // float32
+                constexpr std::ptrdiff_t m_flMaxSpringFrequency = 0x4; // float32
+                constexpr std::ptrdiff_t m_flMaxStretch = 0x8; // float32
+                constexpr std::ptrdiff_t m_bSolidCollisionAtZeroWeight = 0xC; // bool
+                constexpr std::ptrdiff_t m_bRequiresDynamicBodies = 0xD; // bool
+                constexpr std::ptrdiff_t m_bIgnoreTeleport = 0xE; // bool
+                constexpr std::ptrdiff_t m_vLinearVelocityAccumulator = 0x10; // Vector
+                constexpr std::ptrdiff_t m_vAngularVelocityAccumulator = 0x1C; // RotationVector
+                constexpr std::ptrdiff_t m_vForceAccumulator = 0x28; // Vector
+                constexpr std::ptrdiff_t m_nBodyCount = 0x34; // int32
             }
             // Parent: None
             // Field count: 5
@@ -980,25 +1113,26 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t v2 = 0x14; // Vector2D
             }
             // Parent: None
-            // Field count: 14
+            // Field count: 15
             //
             // Metadata:
             // MGetKV3ClassDefaults
             namespace RnHull_t {
                 constexpr std::ptrdiff_t m_vCentroid = 0x0; // Vector
                 constexpr std::ptrdiff_t m_flMaxAngularRadius = 0xC; // float32
-                constexpr std::ptrdiff_t m_Bounds = 0x10; // AABB_t
-                constexpr std::ptrdiff_t m_vOrthographicAreas = 0x28; // Vector
-                constexpr std::ptrdiff_t m_MassProperties = 0x34; // matrix3x4_t
-                constexpr std::ptrdiff_t m_flVolume = 0x64; // float32
-                constexpr std::ptrdiff_t m_flSurfaceArea = 0x68; // float32
-                constexpr std::ptrdiff_t m_Vertices = 0x70; // CUtlVector<RnVertex_t>
-                constexpr std::ptrdiff_t m_VertexPositions = 0x88; // CUtlVector<Vector>
-                constexpr std::ptrdiff_t m_Edges = 0xA0; // CUtlVector<RnHalfEdge_t>
-                constexpr std::ptrdiff_t m_Faces = 0xB8; // CUtlVector<RnFace_t>
-                constexpr std::ptrdiff_t m_FacePlanes = 0xD0; // CUtlVector<RnPlane_t>
-                constexpr std::ptrdiff_t m_nFlags = 0xE8; // uint32
-                constexpr std::ptrdiff_t m_pRegionSVM = 0xF0; // CRegionSVM*
+                constexpr std::ptrdiff_t m_flMinCentroidRadius = 0x10; // float32
+                constexpr std::ptrdiff_t m_Bounds = 0x14; // AABB_t
+                constexpr std::ptrdiff_t m_vOrthographicAreas = 0x2C; // Vector
+                constexpr std::ptrdiff_t m_MassProperties = 0x38; // matrix3x4_t
+                constexpr std::ptrdiff_t m_flVolume = 0x68; // float32
+                constexpr std::ptrdiff_t m_flSurfaceArea = 0x6C; // float32
+                constexpr std::ptrdiff_t m_VertexPositions = 0x70; // CUtlVector<Vector>
+                constexpr std::ptrdiff_t m_FacePlanes = 0x88; // CUtlVector<RnPlane_t>
+                constexpr std::ptrdiff_t m_nFlags = 0xA0; // uint32
+                constexpr std::ptrdiff_t m_pRegionSVM = 0xA8; // CRegionSVM*
+                constexpr std::ptrdiff_t m_Vertices = 0xB0; // CUtlVector<RnVertex_t>
+                constexpr std::ptrdiff_t m_Edges = 0xC8; // CUtlVector<RnHalfEdge_t>
+                constexpr std::ptrdiff_t m_Faces = 0xE0; // CUtlVector<RnFace_t>
             }
             // Parent: None
             // Field count: 5
@@ -1046,6 +1180,10 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_nEdge = 0x0; // uint8
             }
             // Parent: None
+            // Field count: 0
+            namespace IPhysicsMotionController {
+            }
+            // Parent: None
             // Field count: 1
             //
             // Metadata:
@@ -1069,6 +1207,15 @@ namespace cs2_dumper {
             // MGetKV3ClassDefaults
             namespace RnFace_t {
                 constexpr std::ptrdiff_t m_nEdge = 0x0; // uint8
+            }
+            // Parent: None
+            // Field count: 2
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            namespace FeSimdPrism_t {
+                constexpr std::ptrdiff_t nNode = 0x0; // uint16[4][6]
+                constexpr std::ptrdiff_t flVolume = 0x30; // fltx4
             }
             // Parent: None
             // Field count: 2
@@ -1186,6 +1333,10 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_nPriority = 0x30; // int32
                 constexpr std::ptrdiff_t m_nVertexMapHash = 0x34; // uint32
                 constexpr std::ptrdiff_t m_nAntitunnelGroupBits = 0x38; // uint32
+            }
+            // Parent: None
+            // Field count: 0
+            namespace IPhysicsBody {
             }
             // Parent: None
             // Field count: 2

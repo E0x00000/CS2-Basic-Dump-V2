@@ -1056,6 +1056,18 @@
         ],
         "parent": null
       },
+      "CAnimationGraphInstance": {
+        "fields": {
+          "m_bTagDispatchDirty": 809
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CAnimationGraphVisualizerAxis": {
         "fields": {
           "m_flAxisSize": 96,
@@ -1159,6 +1171,28 @@
         ],
         "parent": null
       },
+      "CAnimationLayer": {
+        "fields": {
+          "m_bLooping": 52,
+          "m_bSequenceFinished": 60,
+          "m_flCycle": 16,
+          "m_flKillDelay": 68,
+          "m_flKillRate": 64,
+          "m_flPrevCycle": 12,
+          "m_flWeight": 28,
+          "m_hSequence": 0,
+          "m_nFlags": 56,
+          "m_nOrder": 40,
+          "m_nPriority": 72
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CAttachment": {
         "fields": {
           "m_bIgnoreRotation": 132,
@@ -1247,6 +1281,20 @@
         ],
         "parent": null
       },
+      "CBlend2DInstanceData": {
+        "fields": {
+          "m_dampedValue": 8,
+          "m_flCycle": 68,
+          "m_flPrevCycle": 72
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CBlend2DUpdateNode": {
         "fields": {
           "m_bAnimEventsAndTagsOnMostWeightedOnly": 243,
@@ -1277,6 +1325,24 @@
         "fields": {
           "m_flControlPoint1": 0,
           "m_flControlPoint2": 4
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CBlendNodeInstanceData": {
+        "fields": {
+          "m_dampedValue": 0,
+          "m_flBlendValue": 16,
+          "m_flCycle": 4,
+          "m_flCycleZeroTime": 8,
+          "m_flDuration": 28,
+          "m_flPlaybackRate": 12,
+          "m_resetCount": 32
         },
         "metadata": [
           {
@@ -1525,6 +1591,21 @@
         ],
         "parent": null
       },
+      "CChoiceInstanceData": {
+        "fields": {
+          "m_choicePreviousCycle": 44,
+          "m_currentChoice": 16,
+          "m_flClipStartTime": 32,
+          "m_previousChoice": 28
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CChoiceUpdateNode": {
         "fields": {
           "m_bCrossFade": 184,
@@ -1537,6 +1618,18 @@
           "m_choiceChangeMethod": 172,
           "m_choiceMethod": 168,
           "m_weights": 120
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CChoreoInstanceData": {
+        "fields": {
+          "m_AnimOverlay": 0
         },
         "metadata": [
           {
@@ -1573,29 +1666,6 @@
             "type": "Unknown"
           }
         ],
-        "parent": null
-      },
-      "CCompressorGroup": {
-        "fields": {
-          "m_boolCompressor": 320,
-          "m_colorCompressor": 344,
-          "m_intCompressor": 296,
-          "m_nCompressorIndex": 128,
-          "m_nElementMask": 200,
-          "m_nElementUniqueID": 176,
-          "m_nFlags": 80,
-          "m_nTotalElementCount": 0,
-          "m_nType": 56,
-          "m_quaternionCompressor": 272,
-          "m_szChannelClass": 8,
-          "m_szElementNames": 152,
-          "m_szGrouping": 104,
-          "m_szVariableName": 32,
-          "m_vector2DCompressor": 368,
-          "m_vector4DCompressor": 392,
-          "m_vectorCompressor": 248
-        },
-        "metadata": [],
         "parent": null
       },
       "CConcreteAnimParameter": {
@@ -1671,6 +1741,19 @@
       "CCycleBase": {
         "fields": {
           "m_flCycle": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CCycleClipInstanceData": {
+        "fields": {
+          "m_flCycle": 0,
+          "m_flPrevCycle": 12
         },
         "metadata": [
           {
@@ -1767,6 +1850,29 @@
         ],
         "parent": null
       },
+      "CDirectPlaybackInstanceData": {
+        "fields": {
+          "m_SequenceCycleZeroTime": 312,
+          "m_bResetPending": 304,
+          "m_currentSequenceData": 264,
+          "m_currentSequenceIndex": 260,
+          "m_flFadeInTime": 280,
+          "m_flFadeOutTime": 284,
+          "m_flForcedCycle": 288,
+          "m_flInterpEndTime": 16,
+          "m_flTargetFacing": 12,
+          "m_sequences": 36,
+          "m_vTargetPosition": 0,
+          "m_weights": 20
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CDirectPlaybackTagData": {
         "fields": {
           "m_sequenceName": 0,
@@ -1785,6 +1891,24 @@
           "m_allTags": 120,
           "m_bFinishEarly": 116,
           "m_bResetOnFinish": 117
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CDirectionalBlendInstanceData": {
+        "fields": {
+          "m_dampedValue": 0,
+          "m_flCycle": 20,
+          "m_flCycleZeroTime": 40,
+          "m_flPlaybackRate": 28,
+          "m_flPrevCycle": 24,
+          "m_resetCount": 64,
+          "m_resetCycleValue": 52
         },
         "metadata": [
           {
@@ -1983,6 +2107,22 @@
         ],
         "parent": null
       },
+      "CFollowPathInstanceData": {
+        "fields": {
+          "m_dampedTurnValue": 8,
+          "m_flLastPathTime": 28,
+          "m_flPredictionScale": 16,
+          "m_flTurnAmount": 12,
+          "m_xLastPredictedTransformsDeltas": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CFollowPathUpdateNode": {
         "fields": {
           "m_bBlockNonPathMovement": 120,
@@ -2012,6 +2152,20 @@
           "m_hParameterOrientation": 138,
           "m_hParameterPosition": 136,
           "m_opFixedData": 112
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CFootAdjustmentInstanceData": {
+        "fields": {
+          "m_flDuration": 24,
+          "m_flStartHeadingWS": 60,
+          "m_flStartTime": 12
         },
         "metadata": [
           {
@@ -2455,6 +2609,19 @@
         ],
         "parent": null
       },
+      "CLeanMatrixInstanceData": {
+        "fields": {
+          "m_flValueX": 4,
+          "m_flValueY": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CLeanMatrixUpdateNode": {
         "fields": {
           "m_blendSource": 192,
@@ -2536,20 +2703,22 @@
         "fields": {
           "m_flAlpha": 16,
           "m_flUvDensity": 0,
-          "m_indexBuffer": 176,
-          "m_material": 256,
-          "m_meshletPackedIVB": 208,
-          "m_nAppliedIndexOffset": 32,
-          "m_nBaseVertex": 60,
-          "m_nDepthVertexBufferIndex": 36,
-          "m_nFirstMeshlet": 28,
-          "m_nIndexCount": 72,
-          "m_nMeshletPackedIVBIndex": 37,
-          "m_nNumMeshlets": 22,
-          "m_nPrimitiveType": 56,
-          "m_nStartIndex": 68,
-          "m_nVertexCount": 64,
-          "m_rigidMeshParts": 40,
+          "m_indexBuffer": 200,
+          "m_material": 280,
+          "m_meshletPackedIVB": 232,
+          "m_nAppliedIndexOffset": 36,
+          "m_nBaseVertex": 84,
+          "m_nDepthVertexBufferIndex": 44,
+          "m_nEmissivePrimitiveCount": 40,
+          "m_nFirstMeshlet": 32,
+          "m_nIndexCount": 96,
+          "m_nMeshletPackedIVBIndex": 45,
+          "m_nNumMeshlets": 24,
+          "m_nPrimitiveType": 80,
+          "m_nStartIndex": 92,
+          "m_nVertexCount": 88,
+          "m_rigidMeshParts": 48,
+          "m_rootBvhNodes": 64,
           "m_vTintColor": 4
         },
         "metadata": [
@@ -2579,6 +2748,7 @@
         "fields": {
           "m_CullingData": 8,
           "m_PackedAABB": 0,
+          "m_nBoneIndex": 22,
           "m_nTriangleCount": 21,
           "m_nTriangleOffset": 16,
           "m_nVertexCount": 20,
@@ -2631,6 +2801,8 @@
           "m_MaterialGroupOnOtherModels": 152,
           "m_aAngOffset": 108,
           "m_bBoneMergeFlex": 140,
+          "m_bCollideOutsideHierarchy": 161,
+          "m_bCollideWithHierarchy": 160,
           "m_bUserSpecifiedColor": 141,
           "m_bUserSpecifiedMaterialGroup": 142,
           "m_hModel": 88,
@@ -3093,6 +3265,21 @@
         ],
         "parent": null
       },
+      "CMoverInstanceData": {
+        "fields": {
+          "m_Rotation": 28,
+          "m_TargetOrientation": 32,
+          "m_flDampedValue": 0,
+          "m_vMovement": 4
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CMoverUpdateNode": {
         "fields": {
           "m_bAdditive": 164,
@@ -3138,6 +3325,26 @@
           },
           {
             "name": "MFgdHelper",
+            "type": "Unknown"
+          },
+          {
+            "name": "MCustomFGDMetadata",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNetworkedCycle": {
+        "fields": {
+          "m_flCycleUnclamped": 0,
+          "m_flCycleZeroTime": 28,
+          "m_flCyclesPerSecond": 16,
+          "m_flPrevCycleUnclamped": 4,
+          "m_resetCount": 40
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
             "type": "Unknown"
           }
         ],
@@ -3229,7 +3436,7 @@
       },
       "CNmBlend1DNode__CDefinition": {
         "fields": {
-          "m_parameterization": 64
+          "m_parameterization": 48
         },
         "metadata": [
           {
@@ -3241,13 +3448,13 @@
       },
       "CNmBlend2DNode__CDefinition": {
         "fields": {
-          "m_bAllowLooping": 264,
-          "m_hullIndices": 224,
-          "m_indices": 168,
-          "m_nInputParameterNodeIdx0": 56,
-          "m_nInputParameterNodeIdx1": 58,
+          "m_bAllowLooping": 196,
+          "m_hullIndices": 168,
+          "m_indices": 128,
+          "m_nInputParameterNodeIdx0": 192,
+          "m_nInputParameterNodeIdx1": 194,
           "m_sourceNodeIndices": 16,
-          "m_values": 64
+          "m_values": 40
         },
         "metadata": [
           {
@@ -3269,8 +3476,22 @@
       },
       "CNmBodyGroupEvent": {
         "fields": {
+          "m_choiceName": 40,
           "m_groupName": 32,
-          "m_nGroupValue": 40
+          "m_target": 24
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmBodyGroupNode__CDefinition": {
+        "fields": {
+          "m_event": 32,
+          "m_nEnabledNodeIdx": 24
         },
         "metadata": [
           {
@@ -3310,10 +3531,10 @@
         "fields": {
           "m_bSwitchDynamically": 20,
           "m_defaultMaskNodeIdx": 16,
-          "m_flBlendTimeSeconds": 144,
+          "m_flBlendTimeSeconds": 112,
           "m_maskNodeIndices": 24,
           "m_parameterValueNodeIdx": 18,
-          "m_parameterValues": 64
+          "m_parameterValues": 48
         },
         "metadata": [
           {
@@ -3438,15 +3659,41 @@
         ],
         "parent": null
       },
+      "CNmCameraDOFEvent": {
+        "fields": {
+          "m_curve": 24
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmCameraFOVEvent": {
+        "fields": {
+          "m_curve": 24
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CNmChainLookatNode__CDefinition": {
         "fields": {
-          "m_bIsTargetInWorldSpace": 41,
-          "m_chainEndBoneID": 24,
-          "m_chainForwardDir": 44,
-          "m_flBlendTimeSeconds": 36,
-          "m_nChainLength": 40,
-          "m_nEnabledNodeIdx": 34,
-          "m_nLookatTargetNodeIdx": 32
+          "m_bIsTargetInWorldSpace": 113,
+          "m_chainWeights": 64,
+          "m_endEffectorBoneID": 24,
+          "m_endEffectorForwardAxis": 32,
+          "m_endEffectorOffset": 44,
+          "m_flBlendTimeSeconds": 60,
+          "m_nChainLength": 112,
+          "m_nEnabledNodeIdx": 58,
+          "m_nLookatTargetNodeIdx": 56
         },
         "metadata": [
           {
@@ -3457,58 +3704,24 @@
         "parent": null
       },
       "CNmChainLookatTask": {
-        "fields": {
-          "m_bIsRunningFromDeserializedData": 133,
-          "m_bIsTargetInWorldSpace": 132,
-          "m_chainForwardDir": 96,
-          "m_flBlendWeight": 108,
-          "m_flHorizontalAngleDegrees": 136,
-          "m_flHorizontalAngleLimitDegrees": 112,
-          "m_flVerticalAngleDegrees": 140,
-          "m_flVerticalAngleLimitDegrees": 116,
-          "m_lookatTarget": 120,
-          "m_nChainEndBoneIdx": 88,
-          "m_nNumBonesInChain": 92
-        },
-        "metadata": [],
-        "parent": null
-      },
-      "CNmChainSolverTask": {
-        "fields": {
-          "m_bIsRunningFromDeserializedData": 201,
-          "m_bIsTargetInWorldSpace": 200,
-          "m_blendMode": 192,
-          "m_chainStartTransformMS": 224,
-          "m_debugEffectorBoneID": 208,
-          "m_debugRequestedTargetTransformMS": 256,
-          "m_debugTotalChainLength": 288,
-          "m_effectorTarget": 144,
-          "m_flBlendWeight": 196,
-          "m_nEffectorBoneIdx": 88,
-          "m_nEffectorTargetBoneIdx": 92,
-          "m_nNumBonesInChain": 128,
-          "m_targetTransform": 96
-        },
+        "fields": {},
         "metadata": [],
         "parent": null
       },
       "CNmClip": {
         "fields": {
-          "m_bIsAdditive": 512,
-          "m_compressedFloatCurveData": 128,
-          "m_compressedFloatCurveOffsets": 152,
+          "m_bIsAdditive": 448,
           "m_compressedPoseData": 16,
           "m_compressedPoseOffsets": 56,
           "m_flDuration": 12,
-          "m_floatCurveDefs": 104,
-          "m_floatCurveIDs": 80,
-          "m_modelSpaceBoneSamplingIndices": 544,
-          "m_modelSpaceSamplingChain": 520,
+          "m_floatChannelData": 152,
+          "m_modelSpaceBoneSamplingIndices": 480,
+          "m_modelSpaceSamplingChain": 456,
           "m_nNumFrames": 8,
-          "m_rootMotion": 432,
-          "m_secondaryAnimations": 216,
+          "m_rootMotion": 368,
+          "m_secondaryAnimations": 120,
           "m_skeleton": 0,
-          "m_syncTrack": 248,
+          "m_syncTrack": 192,
           "m_trackCompressionSettings": 32
         },
         "metadata": [
@@ -3521,13 +3734,13 @@
       },
       "CNmClipNode__CDefinition": {
         "fields": {
-          "m_bAllowLooping": 21,
-          "m_bSampleRootMotion": 20,
+          "m_bAllowLooping": 19,
+          "m_bSampleRootMotion": 18,
           "m_flSpeedMultiplier": 64,
           "m_graphEvents": 24,
-          "m_nDataSlotIdx": 22,
+          "m_nDataSlotIdx": 20,
           "m_nPlayInReverseValueNodeIdx": 16,
-          "m_nResetTimeValueNodeIdx": 18,
+          "m_nResetTimeValueNodeIdx": 22,
           "m_nStartSyncEventOffset": 68
         },
         "metadata": [
@@ -3566,6 +3779,24 @@
           "m_nBoneIdx": 0,
           "m_nParentBoneIdx": 4,
           "m_nParentChainLinkIdx": 8
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmClothEvent": {
+        "fields": {
+          "m_effectName": 56,
+          "m_flLengthSeconds": 40,
+          "m_flSpeedIn": 32,
+          "m_flSpeedOut": 36,
+          "m_flStiffness": 28,
+          "m_type": 24,
+          "m_vertexSetName": 48
         },
         "metadata": [
           {
@@ -3626,6 +3857,58 @@
       "CNmConstVectorNode__CDefinition": {
         "fields": {
           "m_value": 16
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmContactAudioActionVData": {
+        "fields": {},
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          },
+          {
+            "name": "MVDataOverlayType",
+            "type": "Unknown"
+          },
+          {
+            "name": "MVDataAssociatedFile",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmContactAudioTypeVData": {
+        "fields": {},
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          },
+          {
+            "name": "MVDataOverlayType",
+            "type": "Unknown"
+          },
+          {
+            "name": "MVDataAssociatedFile",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmContactEvent": {
+        "fields": {
+          "m_audioInfo": 56,
+          "m_configID": 24,
+          "m_flProbeMaxDist": 52,
+          "m_probeBoneID": 32,
+          "m_vBoneLocalProbeDir": 40
         },
         "metadata": [
           {
@@ -3722,7 +4005,8 @@
       },
       "CNmEntityAttributeEventBase": {
         "fields": {
-          "m_attributeName": 32
+          "m_attributeName": 32,
+          "m_target": 24
         },
         "metadata": [
           {
@@ -3758,7 +4042,6 @@
       },
       "CNmEvent": {
         "fields": {
-          "m_bClientOnly": 24,
           "m_flDuration": 12,
           "m_flStartTime": 8,
           "m_syncID": 16
@@ -3808,6 +4091,48 @@
         ],
         "parent": null
       },
+      "CNmFloatChannelData": {
+        "fields": {
+          "m_channelSettings": 16,
+          "m_compressedData": 40,
+          "m_compressedOffsets": 64,
+          "m_setID": 8,
+          "m_skeleton": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmFloatChannelData__ChannelSettings_t": {
+        "fields": {
+          "m_bIsStatic": 8,
+          "m_range": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmFloatChannelSet_t": {
+        "fields": {
+          "m_ID": 0,
+          "m_channelIDs": 8
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CNmFloatClampNode__CDefinition": {
         "fields": {
           "m_clampRange": 20,
@@ -3839,8 +4164,8 @@
       },
       "CNmFloatCurveEvent": {
         "fields": {
-          "m_ID": 32,
-          "m_curve": 40
+          "m_ID": 24,
+          "m_curve": 32
         },
         "metadata": [
           {
@@ -3955,10 +4280,26 @@
       "CNmFloatSelectorNode__CDefinition": {
         "fields": {
           "m_conditionNodeIndices": 16,
-          "m_easingOp": 112,
-          "m_flDefaultValue": 104,
-          "m_flEaseTime": 108,
-          "m_values": 56
+          "m_easingOp": 80,
+          "m_flDefaultValue": 72,
+          "m_flEaseTime": 76,
+          "m_values": 40
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmFloatSpringNode__CDefinition": {
+        "fields": {
+          "m_bUseStartValue": 30,
+          "m_flDampingRatio": 24,
+          "m_flHertz": 20,
+          "m_flStartValue": 16,
+          "m_nInputValueNodeIdx": 28
         },
         "metadata": [
           {
@@ -4011,7 +4352,7 @@
       },
       "CNmFootEvent": {
         "fields": {
-          "m_phase": 32
+          "m_phase": 24
         },
         "metadata": [
           {
@@ -4033,6 +4374,43 @@
             "type": "Unknown"
           }
         ],
+        "parent": null
+      },
+      "CNmFootIKNode__CDefinition": {
+        "fields": {
+          "m_bIsTargetInWorldSpace": 53,
+          "m_blendMode": 52,
+          "m_flBlendTimeSeconds": 48,
+          "m_leftEffectorBoneID": 24,
+          "m_nEnabledNodeIdx": 44,
+          "m_nLeftTargetNodeIdx": 40,
+          "m_nRightTargetNodeIdx": 42,
+          "m_rightEffectorBoneID": 32
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmFootIKTask": {
+        "fields": {
+          "m_bIsRunningFromDeserializedData": 313,
+          "m_bIsTargetInWorldSpace": 312,
+          "m_blendMode": 304,
+          "m_flBlendWeight": 308,
+          "m_leftTarget": 208,
+          "m_leftTargetTransform": 128,
+          "m_nLeftEffectorBoneIdx": 112,
+          "m_nLeftTargetBoneIdx": 192,
+          "m_nRightEffectorBoneIdx": 116,
+          "m_nRightTargetBoneIdx": 196,
+          "m_rightTarget": 256,
+          "m_rightTargetTransform": 160
+        },
+        "metadata": [],
         "parent": null
       },
       "CNmFootstepEventIDNode__CDefinition": {
@@ -4064,7 +4442,7 @@
       },
       "CNmFrameSnapEvent": {
         "fields": {
-          "m_frameSnapMode": 32
+          "m_frameSnapMode": 24
         },
         "metadata": [
           {
@@ -4076,19 +4454,20 @@
       },
       "CNmGraphDefinition": {
         "fields": {
-          "m_controlParameterIDs": 56,
-          "m_externalGraphSlots": 152,
-          "m_externalPoseSlots": 176,
-          "m_nRootNodeIdx": 48,
-          "m_nodePaths": 312,
-          "m_pUserData": 16,
-          "m_persistentNodeIndices": 24,
-          "m_referencedGraphSlots": 128,
-          "m_resources": 336,
+          "m_controlParameterIDs": 80,
+          "m_externalGraphSlots": 176,
+          "m_externalPoseSlots": 200,
+          "m_nRootNodeIdx": 72,
+          "m_nodePaths": 336,
+          "m_pUserData": 40,
+          "m_persistentNodeIndices": 48,
+          "m_referencedGraphSlots": 152,
+          "m_resources": 360,
           "m_skeleton": 8,
+          "m_supportedSecondarySkeletons": 16,
           "m_variationID": 0,
-          "m_virtualParameterIDs": 80,
-          "m_virtualParameterNodeIndices": 104
+          "m_virtualParameterIDs": 104,
+          "m_virtualParameterNodeIndices": 128
         },
         "metadata": [
           {
@@ -4164,6 +4543,11 @@
         ],
         "parent": null
       },
+      "CNmGraphInstance": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
       "CNmGraphNode__CDefinition": {
         "fields": {
           "m_nNodeIdx": 8
@@ -4178,6 +4562,38 @@
       },
       "CNmGraphVariationUserData": {
         "fields": {},
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmIDBasedClipSelectorNode__CDefinition": {
+        "fields": {
+          "m_bIgnoreInvalidOptions": 92,
+          "m_nFallbackNodeIdx": 90,
+          "m_nParameterNodeIdx": 88,
+          "m_optionIDs": 40,
+          "m_optionNodeIndices": 16
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmIDBasedSelectorNode__CDefinition": {
+        "fields": {
+          "m_bIgnoreInvalidOptions": 92,
+          "m_nFallbackNodeIdx": 90,
+          "m_nParameterNodeIdx": 88,
+          "m_optionIDs": 40,
+          "m_optionNodeIndices": 16
+        },
         "metadata": [
           {
             "name": "MGetKV3ClassDefaults",
@@ -4202,8 +4618,8 @@
       },
       "CNmIDEvent": {
         "fields": {
-          "m_ID": 32,
-          "m_secondaryID": 40
+          "m_ID": 24,
+          "m_secondaryID": 32
         },
         "metadata": [
           {
@@ -4258,8 +4674,8 @@
       "CNmIDSelectorNode__CDefinition": {
         "fields": {
           "m_conditionNodeIndices": 16,
-          "m_defaultValue": 120,
-          "m_values": 56
+          "m_defaultValue": 88,
+          "m_values": 40
         },
         "metadata": [
           {
@@ -4303,69 +4719,6 @@
       "CNmIDValueNode__CDefinition": {
         "fields": {},
         "metadata": [],
-        "parent": null
-      },
-      "CNmIKBody": {
-        "fields": {
-          "m_flMass": 0,
-          "m_flResistance": 28,
-          "m_vLocalMassCenter": 4,
-          "m_vRadius": 16
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CNmIKEffector": {
-        "fields": {
-          "m_bEnabled": 4,
-          "m_flWeight": 48,
-          "m_nBodyIndex": 0,
-          "m_qTargetOrientation": 32,
-          "m_vTargetPosition": 8
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CNmIKJoint": {
-        "fields": {
-          "m_flMaxTwistLimit": 56,
-          "m_flMinTwistLimit": 52,
-          "m_flSwingLimit": 48,
-          "m_flWeight": 60,
-          "m_nBodyIndex": 4,
-          "m_nParentIndex": 0,
-          "m_xLocalFrame": 16
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CNmIKRig": {
-        "fields": {
-          "m_skeleton": 0,
-          "m_vecBodies": 8,
-          "m_vecJoints": 32
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
         "parent": null
       },
       "CNmIsExternalGraphSlotFilledNode__CDefinition": {
@@ -4449,8 +4802,8 @@
       },
       "CNmLegacyEvent": {
         "fields": {
-          "m_KV": 40,
-          "m_animEventClassName": 32
+          "m_KV": 32,
+          "m_animEventClassName": 24
         },
         "metadata": [
           {
@@ -4464,6 +4817,7 @@
         "fields": {
           "m_attributeName": 32,
           "m_attributeNameToken": 40,
+          "m_target": 24,
           "m_w": 240,
           "m_x": 48,
           "m_y": 112,
@@ -4518,12 +4872,13 @@
       },
       "CNmOrientationWarpNode__CDefinition": {
         "fields": {
+          "m_alignmentMode": 23,
           "m_bIsOffsetNode": 20,
           "m_bIsOffsetRelativeToCharacter": 21,
           "m_bWarpTranslation": 22,
           "m_nClipReferenceNodeIdx": 16,
           "m_nTargetValueNodeIdx": 18,
-          "m_samplingMode": 23
+          "m_samplingMode": 24
         },
         "metadata": [
           {
@@ -4554,8 +4909,8 @@
       },
       "CNmParameterizedBlendNode__CDefinition": {
         "fields": {
-          "m_bAllowLooping": 58,
-          "m_nInputParameterValueNodeIdx": 56,
+          "m_bAllowLooping": 42,
+          "m_nInputParameterValueNodeIdx": 40,
           "m_sourceNodeIndices": 16
         },
         "metadata": [
@@ -4623,9 +4978,10 @@
           "m_config": 96,
           "m_effectForConfig": 104,
           "m_hParticleSystem": 40,
-          "m_relevance": 32,
+          "m_relevance": 24,
           "m_tags": 48,
-          "m_type": 36
+          "m_target": 32,
+          "m_type": 28
         },
         "metadata": [
           {
@@ -4703,7 +5059,7 @@
       },
       "CNmRootMotionEvent": {
         "fields": {
-          "m_flBlendTimeSeconds": 32
+          "m_flBlendTimeSeconds": 24
         },
         "metadata": [
           {
@@ -4718,10 +5074,11 @@
           "m_angularVelocityLimitNodeIdx": 30,
           "m_desiredFacingDirectionNodeIdx": 26,
           "m_desiredMovingVelocityNodeIdx": 24,
+          "m_enabledNodeIdx": 32,
           "m_linearVelocityLimitNodeIdx": 28,
-          "m_maxAngularVelocityRadians": 36,
-          "m_maxLinearVelocity": 32,
-          "m_overrideFlags": 40
+          "m_maxAngularVelocityRadians": 40,
+          "m_maxLinearVelocity": 36,
+          "m_overrideFlags": 44
         },
         "metadata": [
           {
@@ -4770,14 +5127,34 @@
       "CNmSkeleton": {
         "fields": {
           "m_ID": 0,
-          "m_bIsPropSkeleton": 184,
+          "m_bIsPropSkeleton": 100,
           "m_boneIDs": 8,
+          "m_contactConfigs": 200,
+          "m_floatChannelSets": 184,
+          "m_gameplayRelevantBoneIndices": 224,
           "m_maskDefinitions": 136,
           "m_modelSpaceReferencePose": 72,
+          "m_nSpecialDependencyHash": 248,
           "m_numBonesToSampleAtLowLOD": 96,
           "m_parentIndices": 24,
           "m_parentSpaceReferencePose": 48,
           "m_secondarySkeletons": 168
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CNmSkeleton__ContactConfig_t": {
+        "fields": {
+          "m_ID": 0,
+          "m_audioInfo": 32,
+          "m_flProbeMaxDist": 24,
+          "m_nBoneIdx": 8,
+          "m_vBoneLocalProbeDir": 12
         },
         "metadata": [
           {
@@ -4802,13 +5179,13 @@
       },
       "CNmSoundEvent": {
         "fields": {
-          "m_attachmentName": 56,
-          "m_bContinuePlayingSoundAtDurationEnd": 72,
-          "m_flDurationInterruptionThreshold": 76,
-          "m_name": 40,
-          "m_position": 48,
-          "m_relevance": 32,
-          "m_tags": 64
+          "m_attachmentName": 48,
+          "m_bContinuePlayingSoundAtDurationEnd": 64,
+          "m_flDurationInterruptionThreshold": 68,
+          "m_name": 32,
+          "m_position": 40,
+          "m_relevance": 24,
+          "m_tags": 56
         },
         "metadata": [
           {
@@ -5048,6 +5425,7 @@
       },
       "CNmTargetSelectorNode__CDefinition": {
         "fields": {
+          "m_alignmentBoneID": 56,
           "m_bIgnoreInvalidOptions": 50,
           "m_bIsWorldSpaceTarget": 51,
           "m_flOrientationScoreWeight": 40,
@@ -5070,8 +5448,8 @@
       },
       "CNmTargetWarpEvent": {
         "fields": {
-          "m_algorithm": 33,
-          "m_rule": 32
+          "m_algorithm": 25,
+          "m_rule": 24
         },
         "metadata": [
           {
@@ -5083,8 +5461,8 @@
       },
       "CNmTargetWarpNode__CDefinition": {
         "fields": {
+          "m_alignmentBoneID": 48,
           "m_bAlignWithTargetAtLastWarpEvent": 22,
-          "m_bAllowTargetUpdate": 21,
           "m_flLerpFallbackDistanceThreshold": 32,
           "m_flMaxTangentLength": 28,
           "m_flSamplingPositionErrorThresholdSq": 24,
@@ -5092,7 +5470,8 @@
           "m_flTargetUpdateDistanceThreshold": 36,
           "m_nClipReferenceNodeIdx": 16,
           "m_nTargetValueNodeIdx": 18,
-          "m_samplingMode": 20
+          "m_samplingMode": 20,
+          "m_targetUpdateRule": 21
         },
         "metadata": [
           {
@@ -5118,10 +5497,26 @@
         ],
         "parent": null
       },
+      "CNmTimeControlledClipNode__CDefinition": {
+        "fields": {
+          "m_bSampleRootMotion": 18,
+          "m_graphEvents": 24,
+          "m_nDataSlotIdx": 20,
+          "m_nPlayInReverseValueNodeIdx": 16,
+          "m_nTimeValueNodeIdx": 22
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CNmTransitionEvent": {
         "fields": {
-          "m_ID": 40,
-          "m_rule": 32
+          "m_ID": 32,
+          "m_rule": 24
         },
         "metadata": [
           {
@@ -5174,7 +5569,7 @@
           "m_blendMode": 40,
           "m_effectorBoneID": 24,
           "m_flBlendTimeSeconds": 36,
-          "m_flReferencePoseTwistWeight": 44,
+          "m_flChainRotationWeight": 44,
           "m_nEffectorTargetNodeIdx": 32,
           "m_nEnabledNodeIdx": 34
         },
@@ -5188,16 +5583,9 @@
       },
       "CNmTwoBoneIKTask": {
         "fields": {
-          "m_bIsRunningFromDeserializedData": 185,
-          "m_bIsTargetInWorldSpace": 184,
-          "m_blendMode": 176,
-          "m_debugEffectorBoneID": 192,
-          "m_effectorTarget": 128,
-          "m_flBlendWeight": 180,
-          "m_flReferencePoseTwistWeight": 188,
-          "m_nEffectorBoneIdx": 88,
-          "m_nEffectorTargetBoneIdx": 92,
-          "m_targetTransform": 96
+          "m_nEffectorBoneIdx": 112,
+          "m_nEffectorTargetBoneIdx": 116,
+          "m_targetTransform": 128
         },
         "metadata": [],
         "parent": null
@@ -5538,6 +5926,7 @@
           "m_bReverseOrder": 112,
           "m_bUseBoundsCenter": 244,
           "m_flBiasParameter": 296,
+          "m_flCompareValue": 368,
           "m_flInput0": 256,
           "m_flInput1": 260,
           "m_flLOD0": 152,
@@ -5627,7 +6016,12 @@
       },
       "CParticleProperty": {
         "fields": {},
-        "metadata": [],
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
         "parent": null
       },
       "CParticleRemapFloatInput": {
@@ -5691,15 +6085,15 @@
       "CParticleVecInput": {
         "fields": {
           "m_FloatComponentX": 168,
-          "m_FloatComponentY": 536,
-          "m_FloatComponentZ": 904,
-          "m_FloatInterp": 1272,
-          "m_Gradient": 1672,
+          "m_FloatComponentY": 544,
+          "m_FloatComponentZ": 920,
+          "m_FloatInterp": 1296,
+          "m_Gradient": 1704,
           "m_LiteralColor": 32,
           "m_NamedValue": 40,
           "m_bFollowNamedValue": 104,
-          "m_flInterpInput0": 1640,
-          "m_flInterpInput1": 1644,
+          "m_flInterpInput0": 1672,
+          "m_flInterpInput1": 1676,
           "m_nControlPoint": 124,
           "m_nDeltaControlPoint": 128,
           "m_nType": 16,
@@ -5707,11 +6101,11 @@
           "m_vCPRelativeDir": 156,
           "m_vCPRelativePosition": 144,
           "m_vCPValueScale": 132,
-          "m_vInterpOutput0": 1648,
-          "m_vInterpOutput1": 1660,
+          "m_vInterpOutput0": 1680,
+          "m_vInterpOutput1": 1692,
           "m_vLiteralValue": 20,
-          "m_vRandomMax": 1708,
-          "m_vRandomMin": 1696,
+          "m_vRandomMax": 1740,
+          "m_vRandomMin": 1728,
           "m_vVectorAttributeScale": 112
         },
         "metadata": [
@@ -5949,11 +6343,16 @@
         ],
         "parent": null
       },
-      "CPulseArraylib": {
-        "fields": {},
+      "CPulseBreakpointLocation": {
+        "fields": {
+          "m_NodeID": 0,
+          "m_PortName": 24,
+          "m_SequencePoint": 8,
+          "m_bDeferBreak": 40
+        },
         "metadata": [
           {
-            "name": "MPropertyDescription",
+            "name": "MGetKV3ClassDefaults",
             "type": "Unknown"
           }
         ],
@@ -5983,7 +6382,7 @@
       },
       "CPulseCell_BaseLerp": {
         "fields": {
-          "m_WakeResume": 72
+          "m_WakeResume": 216
         },
         "metadata": [
           {
@@ -6041,10 +6440,17 @@
         "parent": null
       },
       "CPulseCell_BaseYieldingInflow": {
-        "fields": {},
+        "fields": {
+          "m_BaseFlow_OnAfterCancel": 72,
+          "m_BaseFlow_WhileActive": 144
+        },
         "metadata": [
           {
             "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          },
+          {
+            "name": "MCustomFGDMetadata",
             "type": "Unknown"
           }
         ],
@@ -6052,10 +6458,9 @@
       },
       "CPulseCell_BooleanSwitchState": {
         "fields": {
-          "m_Condition": 72,
-          "m_SubGraph": 192,
-          "m_WhenFalse": 336,
-          "m_WhenTrue": 264
+          "m_Condition": 216,
+          "m_WhenFalse": 432,
+          "m_WhenTrue": 360
         },
         "metadata": [
           {
@@ -6079,7 +6484,7 @@
       },
       "CPulseCell_CursorQueue": {
         "fields": {
-          "m_nCursorsAllowedToRunParallel": 152
+          "m_nCursorsAllowedToRunParallel": 296
         },
         "metadata": [
           {
@@ -6103,10 +6508,9 @@
       },
       "CPulseCell_FireCursors": {
         "fields": {
-          "m_OnCanceled": 176,
-          "m_OnFinished": 104,
-          "m_Outflows": 72,
-          "m_bWaitForChildOutflows": 96
+          "m_OnFinished": 248,
+          "m_Outflows": 216,
+          "m_bWaitForChildOutflows": 240
         },
         "metadata": [
           {
@@ -6169,10 +6573,10 @@
       },
       "CPulseCell_Inflow_Method": {
         "fields": {
-          "m_Args": 184,
+          "m_Args": 160,
           "m_Description": 144,
           "m_MethodName": 128,
-          "m_ReturnType": 160,
+          "m_ReturnValues": 176,
           "m_bIsPublic": 152
         },
         "metadata": [
@@ -6198,7 +6602,7 @@
       },
       "CPulseCell_Inflow_Wait": {
         "fields": {
-          "m_WakeResume": 72
+          "m_WakeResume": 216
         },
         "metadata": [
           {
@@ -6226,7 +6630,7 @@
       },
       "CPulseCell_Inflow_Yield": {
         "fields": {
-          "m_UnyieldResume": 72
+          "m_UnyieldResume": 216
         },
         "metadata": [
           {
@@ -6253,8 +6657,8 @@
       },
       "CPulseCell_IntervalTimer": {
         "fields": {
-          "m_Completed": 72,
-          "m_OnInterval": 144
+          "m_Completed": 216,
+          "m_OnInterval": 288
         },
         "metadata": [
           {
@@ -6271,6 +6675,10 @@
           },
           {
             "name": "MPulseEditorHeaderIcon",
+            "type": "Unknown"
+          },
+          {
+            "name": "MPulseEditorCanvasItemSpecKV3",
             "type": "Unknown"
           }
         ],
@@ -6438,13 +6846,36 @@
         ],
         "parent": null
       },
+      "CPulseCell_RaceCursors": {
+        "fields": {
+          "m_OnFinished": 240,
+          "m_Outflows": 216
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CPulseCell_ReturnValues": {
+        "fields": {},
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CPulseCell_Step_CallExternalMethod": {
         "fields": {
-          "m_ExpectedArgs": 104,
-          "m_GameBlackboard": 88,
-          "m_MethodName": 72,
-          "m_OnFinished": 128,
-          "m_nAsyncCallMode": 120
+          "m_ExpectedArgs": 240,
+          "m_MethodName": 216,
+          "m_OnFinished": 264,
+          "m_nAsyncCallMode": 256,
+          "m_nBlackboardIndex": 232
         },
         "metadata": [
           {
@@ -6478,10 +6909,9 @@
       },
       "CPulseCell_Timeline": {
         "fields": {
-          "m_OnCanceled": 176,
-          "m_OnFinished": 104,
-          "m_TimelineEvents": 72,
-          "m_bWaitForChildOutflows": 96
+          "m_OnFinished": 248,
+          "m_TimelineEvents": 216,
+          "m_bWaitForChildOutflows": 240
         },
         "metadata": [
           {
@@ -6589,8 +7019,8 @@
       },
       "CPulseCell_WaitForCursorsWithTag": {
         "fields": {
-          "m_bTagSelfWhenComplete": 152,
-          "m_nDesiredKillPriority": 156
+          "m_bTagSelfWhenComplete": 296,
+          "m_nDesiredKillPriority": 300
         },
         "metadata": [
           {
@@ -6614,8 +7044,8 @@
       },
       "CPulseCell_WaitForCursorsWithTagBase": {
         "fields": {
-          "m_WaitComplete": 80,
-          "m_nCursorsAllowedToWait": 72
+          "m_WaitComplete": 224,
+          "m_nCursorsAllowedToWait": 216
         },
         "metadata": [
           {
@@ -6629,17 +7059,10 @@
         ],
         "parent": null
       },
-      "CPulseCell_WaitForCursorsWithTagBase__CursorState_t": {
-        "fields": {
-          "m_TagName": 0
-        },
-        "metadata": [],
-        "parent": null
-      },
       "CPulseCell_WaitForObservable": {
         "fields": {
-          "m_Condition": 72,
-          "m_OnTrue": 192
+          "m_Condition": 216,
+          "m_OnTrue": 360
         },
         "metadata": [
           {
@@ -6653,13 +7076,7 @@
           {
             "name": "MPropertyFriendlyName",
             "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CPulseCursorFuncs": {
-        "fields": {},
-        "metadata": [
+          },
           {
             "name": "MPropertyDescription",
             "type": "Unknown"
@@ -6674,19 +7091,20 @@
       },
       "CPulseGraphDef": {
         "fields": {
-          "m_BlackboardReferences": 272,
-          "m_CallInfos": 200,
+          "m_BlackboardReferences": 296,
+          "m_CallInfos": 224,
           "m_Cells": 104,
           "m_Chunks": 80,
-          "m_Constants": 224,
+          "m_Constants": 248,
           "m_DomainIdentifier": 8,
           "m_DomainSubType": 24,
-          "m_DomainValues": 248,
-          "m_InvokeBindings": 176,
-          "m_OutputConnections": 296,
+          "m_DomainValues": 272,
+          "m_InvokeBindings": 200,
+          "m_OutputConnections": 320,
           "m_ParentMapName": 48,
           "m_ParentXmlName": 64,
-          "m_PublicOutputs": 152,
+          "m_PublicOutputs": 176,
+          "m_TempVarBanks": 152,
           "m_Vars": 128
         },
         "metadata": [
@@ -6713,16 +7131,6 @@
         ],
         "parent": null
       },
-      "CPulseMathlib": {
-        "fields": {},
-        "metadata": [
-          {
-            "name": "MPropertyDescription",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
       "CPulseRuntimeMethodArg": {
         "fields": {
           "m_Description": 56,
@@ -6732,16 +7140,6 @@
         "metadata": [
           {
             "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CPulseTestScriptLib": {
-        "fields": {},
-        "metadata": [
-          {
-            "name": "MPropertyDescription",
             "type": "Unknown"
           }
         ],
@@ -6767,6 +7165,8 @@
           "m_CallMethodID": 72,
           "m_PortName": 0,
           "m_RegisterMap": 24,
+          "m_nBreakDestChunk": 84,
+          "m_nBreakDestInstruction": 88,
           "m_nEditorNodeID": 16,
           "m_nSrcChunk": 76,
           "m_nSrcInstruction": 80
@@ -6783,7 +7183,8 @@
         "fields": {
           "m_InstructionDebugInfos": 32,
           "m_Instructions": 0,
-          "m_Registers": 16
+          "m_Registers": 16,
+          "m_nTempVarBank": 48
         },
         "metadata": [
           {
@@ -6910,10 +7311,38 @@
         "metadata": [],
         "parent": null
       },
+      "CPulse_TempVarBankDefinition": {
+        "fields": {
+          "m_TempVars": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CPulse_TempVarInfo": {
+        "fields": {
+          "m_Name": 0,
+          "m_Type": 16,
+          "m_bIsObservable": 44,
+          "m_nEditorNodeID": 40
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CPulse_Variable": {
         "fields": {
           "m_DefaultValue": 48,
           "m_Description": 16,
+          "m_Metadata": 80,
           "m_Name": 0,
           "m_Type": 24,
           "m_bIsObservable": 73,
@@ -7040,7 +7469,7 @@
       },
       "CRenderGroom": {
         "fields": {
-          "m_bEnableSimulation": 156,
+          "m_bEnableSimulation": 172,
           "m_hSimParamsMat": 64,
           "m_hairPositionOffsets": 24,
           "m_hairs": 0,
@@ -7065,13 +7494,13 @@
       },
       "CRenderMesh": {
         "fields": {
-          "m_bEmbeddedMapMesh": 469,
-          "m_bUseUV2ForCharting": 468,
-          "m_constraints": 184,
-          "m_meshDeformParams": 504,
-          "m_pGroomData": 520,
+          "m_bEmbeddedMapMesh": 505,
+          "m_bUseUV2ForCharting": 504,
+          "m_constraints": 208,
+          "m_meshDeformParams": 544,
+          "m_pGroomData": 560,
           "m_sceneObjects": 16,
-          "m_skeleton": 200
+          "m_skeleton": 224
         },
         "metadata": [
           {
@@ -7086,6 +7515,20 @@
           "m_boneParents": 48,
           "m_bones": 0,
           "m_nBoneWeightCount": 72
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CRootMotion": {
+        "fields": {
+          "m_deltaTransform": 0,
+          "m_vUpOverride": 28,
+          "m_vVelocityMS": 16
         },
         "metadata": [
           {
@@ -7125,12 +7568,19 @@
       },
       "CSceneObjectData__RTProxyDrawDescriptor_t": {
         "fields": {
-          "m_drawDesc": 0,
-          "m_mWorldFromLocal": 264,
-          "m_nVertexAlbedoFormat": 312,
-          "m_nVertexAlbedoOffset": 314,
-          "m_nVertexAlbedoStride": 316,
-          "m_nVertexAlbedoVB": 313
+          "m_drawDesc": 8,
+          "m_fEmissiveFactor": 356,
+          "m_mWorldFromLocal": 296,
+          "m_materialGroupToken": 0,
+          "m_nSrcDrawIndex": 4,
+          "m_nVertexAlbedoFormat": 344,
+          "m_nVertexAlbedoOffset": 346,
+          "m_nVertexAlbedoStride": 348,
+          "m_nVertexAlbedoVB": 345,
+          "m_nVertexEmissiveFormat": 350,
+          "m_nVertexEmissiveOffset": 352,
+          "m_nVertexEmissiveStride": 354,
+          "m_nVertexEmissiveVB": 351
         },
         "metadata": [
           {
@@ -7665,6 +8115,21 @@
         ],
         "parent": null
       },
+      "CStateMachineInstanceData": {
+        "fields": {
+          "m_currentTransitionIndex": 4,
+          "m_flTimeInState": 0,
+          "m_prevStateIndex": 16,
+          "m_scheduledTransitionIndex": 20
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CStateMachineUpdateNode": {
         "fields": {
           "m_bBlockWaningTags": 252,
@@ -7673,6 +8138,21 @@
           "m_stateData": 200,
           "m_stateMachine": 112,
           "m_transitionData": 224
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "CStateNodeInstanceData": {
+        "fields": {
+          "m_currentStateStartTime": 32,
+          "m_resetCount": 60,
+          "m_stateWeights": 0,
+          "m_vTransitionVelocityDeltaWS": 8
         },
         "metadata": [
           {
@@ -7961,6 +8441,20 @@
         ],
         "parent": null
       },
+      "CTurnHelperInstanceData": {
+        "fields": {
+          "m_duration": 8,
+          "m_turnAmount": 0,
+          "m_turnStartTime": 4
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CTurnHelperUpdateNode": {
         "fields": {
           "m_bMatchChildDuration": 128,
@@ -8100,6 +8594,21 @@
         ],
         "parent": null
       },
+      "CWayPointHelperInstanceData": {
+        "fields": {
+          "m_bStopUpdatingWaypointPos": 36,
+          "m_vMovement": 0,
+          "m_vRotation": 12,
+          "m_vWaypointPosWS": 24
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "CWayPointHelperUpdateNode": {
         "fields": {
           "m_bOnlyGoals": 124,
@@ -8147,6 +8656,20 @@
         "fields": {
           "m_nConfig": 2,
           "m_nGroup": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "DampedPathMotorInstanceData_t": {
+        "fields": {
+          "m_bStopping": 36,
+          "m_vAcceleration": 12,
+          "m_vVelocity": 0
         },
         "metadata": [
           {
@@ -8475,6 +8998,18 @@
         ],
         "parent": null
       },
+      "LookData": {
+        "fields": {
+          "m_vLookTarget": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "MaterialGroup_t": {
         "fields": {
           "m_materials": 8,
@@ -8553,18 +9088,19 @@
       },
       "ModelMeshBufferData_t": {
         "fields": {
-          "m_bCompressedZSTD": 14,
-          "m_bCreateBufferSRV": 15,
-          "m_bCreateBufferUAV": 16,
-          "m_bCreatePooledBuffer": 18,
-          "m_bCreateRawBuffer": 17,
+          "m_bCompressedZSTD": 15,
+          "m_bCreateBufferSRV": 16,
+          "m_bCreateBufferUAV": 17,
+          "m_bCreatePooledBuffer": 19,
+          "m_bCreateRawBuffer": 18,
           "m_bMeshoptCompressed": 12,
           "m_bMeshoptIndexSequence": 13,
           "m_inputLayoutFields": 24,
           "m_nBlockIndex": 0,
-          "m_nBufferUsage": 19,
+          "m_nBufferUsage": 20,
           "m_nElementCount": 4,
-          "m_nElementSizeInBytes": 8
+          "m_nElementSizeInBytes": 8,
+          "m_nMeshoptMeshletEncodeVersion": 14
         },
         "metadata": [
           {
@@ -8674,9 +9210,67 @@
         ],
         "parent": null
       },
-      "MovementGaitId_t": {
+      "MotionMatchingInstanceData": {
         "fields": {
-          "m_sId": 0
+          "m_currentSelection": 44,
+          "m_previousSelection": 132
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "MotionSelection": {
+        "fields": {
+          "m_flCycleZeroTime": 48,
+          "m_flPlaybackSpeed": 60,
+          "m_flStartTime": 72,
+          "m_nConfigIndex": 36,
+          "m_nSample": 84
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "MovementData": {
+        "fields": {
+          "m_bForceFacing": 164,
+          "m_bGoalChanged": 100,
+          "m_bHasPath": 104,
+          "m_bOnGround": 188,
+          "m_flBoundaryRadius": 88,
+          "m_flCurrentMoveSpeed": 52,
+          "m_flFacingHeading": 116,
+          "m_flGoalDistance": 76,
+          "m_flTargetMoveSpeed": 64,
+          "m_goalWayPointPos": 0,
+          "m_nActiveMotorIndex": 176,
+          "m_nFacingMode": 152,
+          "m_vAcceleration": 32,
+          "m_vFacingPosition": 200,
+          "m_vManualFacingDirection": 128,
+          "m_vManualFacingTarget": 140,
+          "m_vMoveDir": 12,
+          "m_vPrevFacingPosition": 220
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "NetVarConfigIndex": {
+        "fields": {
+          "m_index": 0
         },
         "metadata": [
           {
@@ -8702,10 +9296,11 @@
       },
       "NmCompressionSettings_t": {
         "fields": {
-          "m_bIsRotationStatic": 48,
-          "m_bIsScaleStatic": 50,
-          "m_bIsTranslationStatic": 49,
-          "m_constantRotation": 32,
+          "m_bIsRotationStatic": 64,
+          "m_bIsScaleStatic": 66,
+          "m_bIsTranslationStatic": 65,
+          "m_constantRotation": 48,
+          "m_nTrackReadOffset": 32,
           "m_scaleRange": 24,
           "m_translationRangeX": 0,
           "m_translationRangeY": 8,
@@ -8723,6 +9318,20 @@
         "fields": {
           "m_flRangeLength": 4,
           "m_flRangeStart": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "NmContactAudioInfo_t": {
+        "fields": {
+          "m_audioActionID": 0,
+          "m_audioTypeID": 8,
+          "m_soundeventOverrideID": 16
         },
         "metadata": [
           {
@@ -8818,7 +9427,34 @@
           "m_nReg0": 8,
           "m_nReg1": 10,
           "m_nReg2": 12,
+          "m_nTempVarIdx": 38,
           "m_nVar": 4
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "PairedSequenceData": {
+        "fields": {
+          "m_vecPairedSequences": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "PairedSequence_t": {
+        "fields": {
+          "m_hSequence": 16,
+          "m_sRole": 0,
+          "m_sSequenceName": 8
         },
         "metadata": [
           {
@@ -8857,6 +9493,13 @@
         ],
         "parent": null
       },
+      "ParticleAttributeIndex_t": {
+        "fields": {
+          "m_Value": 0
+        },
+        "metadata": [],
+        "parent": null
+      },
       "ParticleNamedValueConfiguration_t": {
         "fields": {
           "m_BoundValuePath": 24,
@@ -8880,6 +9523,29 @@
           "m_IsPublic": 8,
           "m_Name": 0,
           "m_ValueType": 16
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "PerTickSettings_t": {
+        "fields": {
+          "m_bAwaken": 1716,
+          "m_bIsClient": 1718,
+          "m_bIsPredicted": 1719,
+          "m_bTeleported": 1717,
+          "m_finalLocalToWorld": 64,
+          "m_flLastTimeStep": 1700,
+          "m_flNextAnimTime": 1708,
+          "m_flPrevAnimTime": 1704,
+          "m_prevLocalToWorld": 32,
+          "m_rootMotion": 96,
+          "m_startingLocalToWorld": 0,
+          "m_updateID": 1692
         },
         "metadata": [
           {
@@ -9005,6 +9671,20 @@
         ],
         "parent": null
       },
+      "PlayerInputMotorInstanceData_t": {
+        "fields": {
+          "m_vAccelerationWS": 24,
+          "m_vInputVectorWS": 0,
+          "m_vVelocityWS": 12
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "PulseCursorID_t": {
         "fields": {
           "m_Value": 0
@@ -9028,6 +9708,7 @@
       },
       "PulseGraphExecutionHistoryCursorDesc_t": {
         "fields": {
+          "bWasAnObservableComputation": 40,
           "flLastReferenced": 32,
           "nLastValidEntryIdx": 36,
           "nRetiredAtNodeID": 28,
@@ -9044,11 +9725,13 @@
       },
       "PulseGraphExecutionHistoryEntry_t": {
         "fields": {
-          "flExecTime": 8,
+          "childID": 48,
+          "flExecTime": 24,
           "nCursorID": 0,
           "nEditorID": 4,
-          "tagName": 16,
-          "unFlags": 12
+          "seqPoint": 8,
+          "tagName": 32,
+          "unFlags": 28
         },
         "metadata": [
           {
@@ -9094,20 +9777,6 @@
         "fields": {
           "m_Connection": 8,
           "m_OutflowID": 0
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "PulseObservableBoolExpression_t": {
-        "fields": {
-          "m_DependentObservableBlackboardReferences": 96,
-          "m_DependentObservableVars": 72,
-          "m_EvaluateConnection": 0
         },
         "metadata": [
           {
@@ -9203,6 +9872,20 @@
         "metadata": [],
         "parent": null
       },
+      "PulseRuntimeTempVarBankIndex_t": {
+        "fields": {
+          "m_Value": 0
+        },
+        "metadata": [],
+        "parent": null
+      },
+      "PulseRuntimeTempVarIndex_t": {
+        "fields": {
+          "m_Value": 0
+        },
+        "metadata": [],
+        "parent": null
+      },
       "PulseRuntimeVarIndex_t": {
         "fields": {
           "m_Value": 0
@@ -9275,6 +9958,34 @@
           "m_paramsModified": 8,
           "m_proxyReadParams": 32,
           "m_proxyWriteParams": 56
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "SelectorInstanceData_t": {
+        "fields": {
+          "m_currentIndex": 20,
+          "m_currentIndexStartTime": 8,
+          "m_previousIndex": 24,
+          "m_weights": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "SequenceData": {
+        "fields": {
+          "m_cycle": 4,
+          "m_hSequence": 0
         },
         "metadata": [
           {
@@ -9408,6 +10119,18 @@
         ],
         "parent": null
       },
+      "SlopeData": {
+        "fields": {
+          "m_vSlopeNormal": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "SolveIKChainPoseOpFixedSettings_t": {
         "fields": {
           "m_ChainsToSolveData": 0
@@ -9438,6 +10161,32 @@
           "m_endCycle": 8,
           "m_startCycle": 4,
           "m_tagIndex": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "TagStatus": {
+        "fields": {
+          "m_TagStatus": 0,
+          "m_flTagStartAnimTime": 4
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "TargetSelectorInstanceData_t": {
+        "fields": {
+          "m_currentIndex": 0,
+          "m_vMSRootMotionAnlyzerTarget": 28
         },
         "metadata": [
           {
@@ -9488,6 +10237,7 @@
       },
       "VPhysXAggregateData_t": {
         "fields": {
+          "m_bCompoundsPacked": 4,
           "m_bindPose": 104,
           "m_boneNames": 32,
           "m_boneParents": 232,
@@ -9516,18 +10266,18 @@
       },
       "VPhysXBodyPart_t": {
         "fields": {
-          "m_bOverrideMassCenter": 152,
-          "m_flAngularDamping": 140,
-          "m_flAngularDrag": 148,
-          "m_flInertiaScale": 132,
-          "m_flLinearDamping": 136,
-          "m_flLinearDrag": 144,
+          "m_bOverrideMassCenter": 136,
+          "m_flAngularDamping": 124,
+          "m_flAngularDrag": 132,
+          "m_flInertiaScale": 116,
+          "m_flLinearDamping": 120,
+          "m_flLinearDrag": 128,
           "m_flMass": 4,
-          "m_nCollisionAttributeIndex": 128,
+          "m_nCollisionAttributeIndex": 112,
           "m_nFlags": 0,
-          "m_nReserved": 130,
+          "m_nReserved": 114,
           "m_rnShape": 8,
-          "m_vMassCenterOverride": 156
+          "m_vMassCenterOverride": 140
         },
         "metadata": [
           {
@@ -9687,10 +10437,11 @@
       },
       "VPhysics2ShapeDef_t": {
         "fields": {
-          "m_CollisionAttributeIndices": 96,
-          "m_capsules": 24,
-          "m_hulls": 48,
-          "m_meshes": 72,
+          "m_CollisionAttributeIndices": 80,
+          "m_capsules": 16,
+          "m_compounds": 64,
+          "m_hulls": 32,
+          "m_meshes": 48,
           "m_spheres": 0
         },
         "metadata": [
@@ -9885,6 +10636,15 @@
         },
         "type": "uint32"
       },
+      "AnimationType_t": {
+        "alignment": 4,
+        "members": {
+          "ANIMATION_TYPE_FIT_LIFETIME": 1,
+          "ANIMATION_TYPE_FIXED_RATE": 0,
+          "ANIMATION_TYPE_MANUAL_FRAMES": 2
+        },
+        "type": "uint32"
+      },
       "BinaryNodeChildOption": {
         "alignment": 4,
         "members": {
@@ -9951,6 +10711,14 @@
         },
         "type": "uint32"
       },
+      "CNmClothEvent__Type_t": {
+        "alignment": 4,
+        "members": {
+          "Effect": 1,
+          "Stiffen": 0
+        },
+        "type": "uint32"
+      },
       "CNmCurrentSyncEventNode__InfoType_t": {
         "alignment": 1,
         "members": {
@@ -9966,6 +10734,16 @@
           "ClientAndServer": 2,
           "ClientOnly": 0,
           "ServerOnly": 1
+        },
+        "type": "uint32"
+      },
+      "CNmEventTargetEntity_t": {
+        "alignment": 4,
+        "members": {
+          "Custom": 3,
+          "HeldItem": 2,
+          "Self": 0,
+          "Weapon": 1
         },
         "type": "uint32"
       },
@@ -10013,6 +10791,14 @@
         "members": {
           "DoesntMatch": 1,
           "Matches": 0
+        },
+        "type": "uint8"
+      },
+      "CNmOrientationWarpNode__AlignmentMode_t": {
+        "alignment": 1,
+        "members": {
+          "AnimationEndFacing": 1,
+          "MovementDirection": 0
         },
         "type": "uint8"
       },
@@ -10083,6 +10869,16 @@
           "DistanceVerticalOnly": 4
         },
         "type": "uint32"
+      },
+      "CNmTargetWarpNode__TargetUpdateRule_t": {
+        "alignment": 1,
+        "members": {
+          "None": 0,
+          "Offset": 2,
+          "Recalculate": 1,
+          "RecalculateOrOffset": 3
+        },
+        "type": "uint8"
       },
       "CNmTimeConditionNode__ComparisonType_t": {
         "alignment": 1,
@@ -10190,12 +10986,15 @@
       "EPulseGraphExecutionHistoryFlag": {
         "alignment": 4,
         "members": {
+          "CALL_TO_PULSE": 64,
           "CURSOR_ADD_TAG": 1,
+          "CURSOR_CREATE_CHILD": 8,
           "CURSOR_REMOVE_TAG": 2,
           "CURSOR_RETIRED": 4,
           "NO_FLAGS": 0,
-          "REQUIREMENT_FAIL": 16,
-          "REQUIREMENT_PASS": 8
+          "REQUIREMENT_FAIL": 32,
+          "REQUIREMENT_PASS": 16,
+          "RETURN": 128
         },
         "type": "uint32"
       },
@@ -10298,6 +11097,15 @@
           "FOOTSOUND_Left": 0,
           "FOOTSOUND_Right": 1,
           "FOOTSOUND_UseOverrideSound": 2
+        },
+        "type": "uint32"
+      },
+      "GPUParticleCollisionMode_t": {
+        "alignment": 4,
+        "members": {
+          "PARTICLE_GPU_COLLISION_MODE_DEPTH": 1,
+          "PARTICLE_GPU_COLLISION_MODE_HYBRID": 2,
+          "PARTICLE_GPU_COLLISION_MODE_RT": 0
         },
         "type": "uint32"
       },
@@ -10448,17 +11256,20 @@
         "type": "uint32"
       },
       "ModelMeshBufferUsage_t": {
-        "alignment": 1,
+        "alignment": 2,
         "members": {
           "MESH_BUFFER_USAGE_ADJACENCY": 4,
+          "MESH_BUFFER_USAGE_ALIAS_TABLE": 256,
           "MESH_BUFFER_USAGE_IB": 2,
+          "MESH_BUFFER_USAGE_MESHLETS": 128,
           "MESH_BUFFER_USAGE_MESHLET_TRIS": 8,
           "MESH_BUFFER_USAGE_NONE": 0,
           "MESH_BUFFER_USAGE_RT_PROXY": 16,
           "MESH_BUFFER_USAGE_VB": 1,
-          "MESH_BUFFER_USAGE_VERTEX_ALBEDO": 32
+          "MESH_BUFFER_USAGE_VERTEX_ALBEDO": 32,
+          "MESH_BUFFER_USAGE_VERTEX_EMISSIVE": 64
         },
-        "type": "uint8"
+        "type": "uint16"
       },
       "ModelSkeletonData_t__BoneFlags_t": {
         "alignment": 4,
@@ -10519,14 +11330,17 @@
       "MovementCapability_t": {
         "alignment": 4,
         "members": {
-          "eCount": 7,
+          "eCount": 10,
+          "eForwardStartOnly": 9,
           "eIdleTurn": 1,
           "eInstantStop": 4,
+          "eLean": 8,
           "ePlantedTurn": 6,
           "eShuffle": 5,
           "eStart": 2,
           "eStop": 3,
-          "eStrafe": 0
+          "eStrafe": 0,
+          "eUseStartAsPlantedTurn": 7
         },
         "type": "uint32"
       },
@@ -10534,9 +11348,11 @@
         "alignment": 4,
         "members": {
           "eCenteredCapsule": 2,
+          "eCenteredCylinder": 6,
           "eGenericCapsule": 3,
           "eGroundBox": 4,
           "eGroundCapsule": 1,
+          "eGroundCylinder": 5,
           "eInvalid": 0
         },
         "type": "uint32"
@@ -10646,6 +11462,14 @@
         "members": {
           "Floor": 0,
           "Round": 1
+        },
+        "type": "uint32"
+      },
+      "NmGraphDebugMode_t": {
+        "alignment": 4,
+        "members": {
+          "Off": 0,
+          "On": 1
         },
         "type": "uint32"
       },
@@ -10827,6 +11651,45 @@
         },
         "type": "uint32"
       },
+      "ParticleColorBlendMode_t": {
+        "alignment": 4,
+        "members": {
+          "PARTICLEBLEND_DARKEN": 2,
+          "PARTICLEBLEND_DEFAULT": 0,
+          "PARTICLEBLEND_LIGHTEN": 3,
+          "PARTICLEBLEND_MULTIPLY": 4,
+          "PARTICLEBLEND_OVERLAY": 1
+        },
+        "type": "uint32"
+      },
+      "ParticleColorBlendType_t": {
+        "alignment": 4,
+        "members": {
+          "PARTICLE_COLOR_BLEND_ADD": 3,
+          "PARTICLE_COLOR_BLEND_AVERAGE": 10,
+          "PARTICLE_COLOR_BLEND_DIVIDE": 2,
+          "PARTICLE_COLOR_BLEND_LUMINANCE": 12,
+          "PARTICLE_COLOR_BLEND_MAX": 7,
+          "PARTICLE_COLOR_BLEND_MIN": 8,
+          "PARTICLE_COLOR_BLEND_MOD2X": 5,
+          "PARTICLE_COLOR_BLEND_MULTIPLY": 0,
+          "PARTICLE_COLOR_BLEND_MULTIPLY2X": 1,
+          "PARTICLE_COLOR_BLEND_NEGATE": 11,
+          "PARTICLE_COLOR_BLEND_REPLACE": 9,
+          "PARTICLE_COLOR_BLEND_SCREEN": 6,
+          "PARTICLE_COLOR_BLEND_SUBTRACT": 4
+        },
+        "type": "uint32"
+      },
+      "ParticleDirectionNoiseType_t": {
+        "alignment": 4,
+        "members": {
+          "PARTICLE_DIR_NOISE_CURL": 1,
+          "PARTICLE_DIR_NOISE_PERLIN": 0,
+          "PARTICLE_DIR_NOISE_WORLEY_BASIC": 2
+        },
+        "type": "uint32"
+      },
       "ParticleFloatBiasType_t": {
         "alignment": 4,
         "members": {
@@ -10851,10 +11714,13 @@
       "ParticleFloatMapType_t": {
         "alignment": 4,
         "members": {
-          "PF_MAP_TYPE_COUNT": 7,
+          "PF_MAP_TYPE_COUNT": 10,
           "PF_MAP_TYPE_CURVE": 4,
           "PF_MAP_TYPE_DIRECT": 0,
           "PF_MAP_TYPE_INVALID": -1,
+          "PF_MAP_TYPE_MAX": 8,
+          "PF_MAP_TYPE_MIN": 7,
+          "PF_MAP_TYPE_MOD": 9,
           "PF_MAP_TYPE_MULT": 1,
           "PF_MAP_TYPE_NOTCHED": 5,
           "PF_MAP_TYPE_REMAP": 2,
@@ -10887,37 +11753,40 @@
       "ParticleFloatType_t": {
         "alignment": 4,
         "members": {
-          "PF_TYPE_CLOSEST_CAMERA_DISTANCE": 11,
+          "PF_TYPE_CLOSEST_CAMERA_DISTANCE": 12,
           "PF_TYPE_COLLECTION_AGE": 4,
-          "PF_TYPE_CONCURRENT_DEF_COUNT": 10,
+          "PF_TYPE_CONCURRENT_DEF_COUNT": 11,
           "PF_TYPE_CONTROL_POINT_CHANGE_AGE": 7,
           "PF_TYPE_CONTROL_POINT_COMPONENT": 6,
+          "PF_TYPE_CONTROL_POINT_DISTANCE": 9,
+          "PF_TYPE_CONTROL_POINT_IS_SET": 15,
           "PF_TYPE_CONTROL_POINT_SPEED": 8,
-          "PF_TYPE_COUNT": 29,
+          "PF_TYPE_COUNT": 32,
           "PF_TYPE_ENDCAP_AGE": 5,
           "PF_TYPE_INVALID": -1,
           "PF_TYPE_LITERAL": 0,
           "PF_TYPE_NAMED_VALUE": 1,
-          "PF_TYPE_PARTICLE_AGE": 16,
-          "PF_TYPE_PARTICLE_AGE_NORMALIZED": 17,
-          "PF_TYPE_PARTICLE_DETAIL_LEVEL": 9,
-          "PF_TYPE_PARTICLE_FLOAT": 18,
-          "PF_TYPE_PARTICLE_INITIAL_FLOAT": 19,
-          "PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT": 21,
-          "PF_TYPE_PARTICLE_NOISE": 15,
-          "PF_TYPE_PARTICLE_NUMBER": 23,
-          "PF_TYPE_PARTICLE_NUMBER_NORMALIZED": 24,
-          "PF_TYPE_PARTICLE_ROPE_SEGMENT": 25,
-          "PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED": 26,
-          "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE": 27,
-          "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT": 28,
-          "PF_TYPE_PARTICLE_SPEED": 22,
-          "PF_TYPE_PARTICLE_VECTOR_COMPONENT": 20,
+          "PF_TYPE_PARTICLE_AGE": 19,
+          "PF_TYPE_PARTICLE_AGE_NORMALIZED": 20,
+          "PF_TYPE_PARTICLE_DETAIL_LEVEL": 10,
+          "PF_TYPE_PARTICLE_FLOAT": 21,
+          "PF_TYPE_PARTICLE_INITIAL_FLOAT": 22,
+          "PF_TYPE_PARTICLE_INITIAL_VECTOR_COMPONENT": 24,
+          "PF_TYPE_PARTICLE_NOISE": 18,
+          "PF_TYPE_PARTICLE_NUMBER": 26,
+          "PF_TYPE_PARTICLE_NUMBER_NORMALIZED": 27,
+          "PF_TYPE_PARTICLE_ROPE_SEGMENT": 28,
+          "PF_TYPE_PARTICLE_ROPE_SEGMENT_NORMALIZED": 29,
+          "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DISTANCE": 30,
+          "PF_TYPE_PARTICLE_SCREENSPACE_CAMERA_DOT_PRODUCT": 31,
+          "PF_TYPE_PARTICLE_SPEED": 25,
+          "PF_TYPE_PARTICLE_VECTOR_COMPONENT": 23,
           "PF_TYPE_RANDOM_BIASED": 3,
           "PF_TYPE_RANDOM_UNIFORM": 2,
-          "PF_TYPE_RENDERER_CAMERA_DISTANCE": 13,
-          "PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT": 14,
-          "PF_TYPE_SNAPSHOT_COUNT": 12
+          "PF_TYPE_RENDERER_CAMERA_DISTANCE": 16,
+          "PF_TYPE_RENDERER_CAMERA_DOT_PRODUCT": 17,
+          "PF_TYPE_SNAPSHOT_CHANGED": 14,
+          "PF_TYPE_SNAPSHOT_COUNT": 13
         },
         "type": "uint32"
       },
@@ -10929,6 +11798,18 @@
           "PM_TYPE_INVALID": 0,
           "PM_TYPE_NAMED_VALUE_EHANDLE": 2,
           "PM_TYPE_NAMED_VALUE_MODEL": 1
+        },
+        "type": "uint32"
+      },
+      "ParticleSetMethod_t": {
+        "alignment": 4,
+        "members": {
+          "PARTICLE_SET_ADD_TO_CURRENT_VALUE": 5,
+          "PARTICLE_SET_ADD_TO_INITIAL_VALUE": 2,
+          "PARTICLE_SET_RAMP_CURRENT_VALUE": 3,
+          "PARTICLE_SET_REPLACE_VALUE": 0,
+          "PARTICLE_SET_SCALE_CURRENT_VALUE": 4,
+          "PARTICLE_SET_SCALE_INITIAL_VALUE": 1
         },
         "type": "uint32"
       },
@@ -10946,26 +11827,27 @@
       "ParticleVecType_t": {
         "alignment": 4,
         "members": {
-          "PVEC_TYPE_CLOSEST_CAMERA_POSITION": 17,
-          "PVEC_TYPE_COUNT": 18,
-          "PVEC_TYPE_CP_DELTA": 16,
-          "PVEC_TYPE_CP_RELATIVE_DIR": 8,
-          "PVEC_TYPE_CP_RELATIVE_POSITION": 7,
-          "PVEC_TYPE_CP_RELATIVE_RANDOM_DIR": 9,
-          "PVEC_TYPE_CP_VALUE": 6,
-          "PVEC_TYPE_FLOAT_COMPONENTS": 10,
-          "PVEC_TYPE_FLOAT_INTERP_CLAMPED": 11,
-          "PVEC_TYPE_FLOAT_INTERP_GRADIENT": 13,
-          "PVEC_TYPE_FLOAT_INTERP_OPEN": 12,
+          "PVEC_TYPE_CLOSEST_CAMERA_POSITION": 18,
+          "PVEC_TYPE_COUNT": 19,
+          "PVEC_TYPE_CP_DELTA": 17,
+          "PVEC_TYPE_CP_RELATIVE_DIR": 9,
+          "PVEC_TYPE_CP_RELATIVE_POSITION": 8,
+          "PVEC_TYPE_CP_RELATIVE_RANDOM_DIR": 10,
+          "PVEC_TYPE_CP_VALUE": 7,
+          "PVEC_TYPE_FLOAT_COMPONENTS": 11,
+          "PVEC_TYPE_FLOAT_INTERP_CLAMPED": 12,
+          "PVEC_TYPE_FLOAT_INTERP_GRADIENT": 14,
+          "PVEC_TYPE_FLOAT_INTERP_OPEN": 13,
           "PVEC_TYPE_INVALID": -1,
           "PVEC_TYPE_LITERAL": 0,
           "PVEC_TYPE_LITERAL_COLOR": 1,
           "PVEC_TYPE_NAMED_VALUE": 2,
+          "PVEC_TYPE_PARTICLE_GRAVITY": 6,
           "PVEC_TYPE_PARTICLE_INITIAL_VECTOR": 4,
           "PVEC_TYPE_PARTICLE_VECTOR": 3,
           "PVEC_TYPE_PARTICLE_VELOCITY": 5,
-          "PVEC_TYPE_RANDOM_UNIFORM": 14,
-          "PVEC_TYPE_RANDOM_UNIFORM_OFFSET": 15
+          "PVEC_TYPE_RANDOM_UNIFORM": 15,
+          "PVEC_TYPE_RANDOM_UNIFORM_OFFSET": 16
         },
         "type": "uint32"
       },
@@ -11029,13 +11911,11 @@
         },
         "type": "uint32"
       },
-      "PulseCursorExecResult_t": {
+      "PulseCursorWakePriority_t": {
         "alignment": 4,
         "members": {
-          "Canceled": 1,
-          "Failed": 2,
-          "OngoingNotify": 3,
-          "Succeeded": 0
+          "WakeElegantly": 0,
+          "WakeImmediate": 1
         },
         "type": "uint32"
       },
@@ -11049,134 +11929,146 @@
         },
         "type": "uint32"
       },
+      "PulseDurationStringFormat_t": {
+        "alignment": 4,
+        "members": {
+          "MM_SS_LEADING_ZERO": 0
+        },
+        "type": "uint32"
+      },
       "PulseInstructionCode_t": {
         "alignment": 2,
         "members": {
-          "ADD": 25,
-          "ADD_FLOAT": 50,
-          "ADD_FLOAT_GAMETIME": 58,
-          "ADD_GAMETIME_FLOAT": 57,
-          "ADD_INT": 49,
-          "ADD_STRING": 51,
-          "ADD_VEC2": 52,
-          "ADD_VEC3": 53,
-          "ADD_VEC3WS_VEC3": 54,
-          "ADD_VEC3_VEC3WS": 55,
-          "ADD_VEC4": 56,
-          "AND": 34,
-          "CELL_INVOKE": 11,
-          "CHUNK_LEAP": 7,
-          "CHUNK_LEAP_COND": 8,
-          "CONVERT_VALUE": 39,
-          "COPY": 22,
-          "DETACH_REGISTER": 16,
-          "DIV": 28,
-          "DIV_FLOAT": 70,
-          "ELEMENT_ACCESS": 38,
-          "ELEMENT_ACCESS_COLOR_RGB": 123,
-          "ELEMENT_ACCESS_VEC2": 119,
-          "ELEMENT_ACCESS_VEC3": 120,
-          "ELEMENT_ACCESS_VEC3WS": 121,
-          "ELEMENT_ACCESS_VEC4": 122,
-          "EQ": 32,
-          "EQ_ARRAY": 94,
-          "EQ_BOOL": 79,
-          "EQ_COLOR_RGB": 93,
-          "EQ_EHANDLE": 89,
-          "EQ_ENTITY_NAME": 87,
-          "EQ_FLOAT": 81,
-          "EQ_GAMETIME": 95,
-          "EQ_INT": 80,
-          "EQ_OPAQUE_HANDLE": 91,
-          "EQ_PANEL_HANDLE": 90,
-          "EQ_SCHEMA_ENUM": 88,
-          "EQ_STRING": 86,
-          "EQ_TEST_HANDLE": 92,
-          "EQ_VEC2": 82,
-          "EQ_VEC3": 83,
-          "EQ_VEC3WS": 84,
-          "EQ_VEC4": 85,
-          "GET_ARRAY_ELEMENT": 20,
-          "GET_BLACKBOARD_REFERENCE": 41,
-          "GET_CONST": 19,
-          "GET_CONST_INLINE_STORAGE": 124,
-          "GET_DOMAIN_VALUE": 21,
-          "GET_VAR": 14,
-          "GET_VAR_DETACH": 15,
+          "ADD": 27,
+          "ADD_FLOAT": 55,
+          "ADD_FLOAT_GAMETIME": 63,
+          "ADD_GAMETIME_FLOAT": 62,
+          "ADD_INT": 54,
+          "ADD_STRING": 56,
+          "ADD_VEC2": 57,
+          "ADD_VEC3": 58,
+          "ADD_VEC3WS_VEC3": 59,
+          "ADD_VEC3_VEC3WS": 60,
+          "ADD_VEC4": 61,
+          "AND": 36,
+          "CELL_INVOKE": 13,
+          "CHUNK_LEAP": 8,
+          "CHUNK_LEAP_COND": 9,
+          "CONVERT_VALUE": 41,
+          "COPY": 24,
+          "CREATE_CHILD_CURSOR_OUTFLOW": 12,
+          "DETACH_REGISTER": 18,
+          "DIV": 30,
+          "DIV_FLOAT": 75,
+          "ELEMENT_ACCESS": 40,
+          "ELEMENT_ACCESS_COLOR_RGB": 128,
+          "ELEMENT_ACCESS_VEC2": 124,
+          "ELEMENT_ACCESS_VEC3": 125,
+          "ELEMENT_ACCESS_VEC3WS": 126,
+          "ELEMENT_ACCESS_VEC4": 127,
+          "EQ": 34,
+          "EQ_ARRAY": 99,
+          "EQ_BOOL": 84,
+          "EQ_COLOR_RGB": 98,
+          "EQ_EHANDLE": 94,
+          "EQ_ENTITY_NAME": 92,
+          "EQ_FLOAT": 86,
+          "EQ_GAMETIME": 100,
+          "EQ_INT": 85,
+          "EQ_OPAQUE_HANDLE": 96,
+          "EQ_PANEL_HANDLE": 95,
+          "EQ_SCHEMA_ENUM": 93,
+          "EQ_STRING": 91,
+          "EQ_TEST_HANDLE": 97,
+          "EQ_VEC2": 87,
+          "EQ_VEC3": 88,
+          "EQ_VEC3WS": 89,
+          "EQ_VEC4": 90,
+          "GET_ARRAY_ELEMENT": 22,
+          "GET_BLACKBOARD_REFERENCE": 43,
+          "GET_CONST": 21,
+          "GET_CONST_INLINE_STORAGE": 129,
+          "GET_DOMAIN_VALUE": 23,
+          "GET_TEMPVAR": 45,
+          "GET_VAR": 16,
+          "GET_VAR_DETACH": 17,
           "IMMEDIATE_HALT": 1,
           "INVALID": 0,
-          "JUMP": 5,
-          "JUMP_COND": 6,
-          "LAST_SERIALIZED_CODE": 43,
-          "LIBRARY_INVOKE": 12,
-          "LT": 30,
-          "LTE": 31,
-          "LTE_FLOAT": 77,
-          "LTE_GAMETIME": 78,
-          "LTE_INT": 76,
-          "LT_FLOAT": 74,
-          "LT_GAMETIME": 75,
-          "LT_INT": 73,
-          "MOD": 29,
-          "MOD_FLOAT": 72,
-          "MOD_INT": 71,
-          "MUL": 27,
-          "MUL_FLOAT": 69,
-          "MUL_INT": 68,
-          "NE": 33,
-          "NEGATE": 24,
-          "NEGATE_FLOAT": 45,
-          "NEGATE_INT": 44,
-          "NEGATE_VEC2": 46,
-          "NEGATE_VEC3": 47,
-          "NEGATE_VEC4": 48,
-          "NE_ARRAY": 111,
-          "NE_BOOL": 96,
-          "NE_COLOR_RGB": 110,
-          "NE_EHANDLE": 106,
-          "NE_ENTITY_NAME": 104,
-          "NE_FLOAT": 98,
-          "NE_GAMETIME": 112,
-          "NE_INT": 97,
-          "NE_OPAQUE_HANDLE": 108,
-          "NE_PANEL_HANDLE": 107,
-          "NE_SCHEMA_ENUM": 105,
-          "NE_STRING": 103,
-          "NE_TEST_HANDLE": 109,
-          "NE_VEC2": 99,
-          "NE_VEC3": 100,
-          "NE_VEC3WS": 101,
-          "NE_VEC4": 102,
-          "NOP": 4,
-          "NOT": 23,
-          "OR": 35,
-          "PULSE_CALL_ASYNC_FIRE": 10,
-          "PULSE_CALL_SYNC": 9,
-          "REINTERPRET_INSTANCE": 40,
+          "JUMP": 6,
+          "JUMP_COND": 7,
+          "LAST_SERIALIZED_CODE": 48,
+          "LIBRARY_INVOKE": 14,
+          "LOOP_BREAK": 4,
+          "LT": 32,
+          "LTE": 33,
+          "LTE_FLOAT": 82,
+          "LTE_GAMETIME": 83,
+          "LTE_INT": 81,
+          "LT_FLOAT": 79,
+          "LT_GAMETIME": 80,
+          "LT_INT": 78,
+          "MOD": 31,
+          "MOD_FLOAT": 77,
+          "MOD_INT": 76,
+          "MUL": 29,
+          "MUL_FLOAT": 74,
+          "MUL_INT": 73,
+          "NE": 35,
+          "NEGATE": 26,
+          "NEGATE_FLOAT": 50,
+          "NEGATE_INT": 49,
+          "NEGATE_VEC2": 51,
+          "NEGATE_VEC3": 52,
+          "NEGATE_VEC4": 53,
+          "NE_ARRAY": 116,
+          "NE_BOOL": 101,
+          "NE_COLOR_RGB": 115,
+          "NE_EHANDLE": 111,
+          "NE_ENTITY_NAME": 109,
+          "NE_FLOAT": 103,
+          "NE_GAMETIME": 117,
+          "NE_INT": 102,
+          "NE_OPAQUE_HANDLE": 113,
+          "NE_PANEL_HANDLE": 112,
+          "NE_SCHEMA_ENUM": 110,
+          "NE_STRING": 108,
+          "NE_TEST_HANDLE": 114,
+          "NE_VEC2": 104,
+          "NE_VEC3": 105,
+          "NE_VEC3WS": 106,
+          "NE_VEC4": 107,
+          "NOP": 5,
+          "NOT": 25,
+          "OR": 37,
+          "PULSE_CALL_ASYNC_FIRE": 11,
+          "PULSE_CALL_SYNC": 10,
+          "REINTERPRET_INSTANCE": 42,
           "RETURN_VALUE": 3,
           "RETURN_VOID": 2,
-          "SCALE": 36,
-          "SCALE_INV": 37,
-          "SCALE_INV_VEC2": 117,
-          "SCALE_INV_VEC3": 116,
-          "SCALE_INV_VEC4": 118,
-          "SCALE_VEC2": 114,
-          "SCALE_VEC3": 113,
-          "SCALE_VEC4": 115,
-          "SET_BLACKBOARD_REFERENCE": 42,
-          "SET_VAR": 13,
-          "SET_VAR_ARRAY_ELEMENT_1D": 17,
-          "SET_VAR_OBSERVABLE": 18,
-          "SUB": 26,
-          "SUB_FLOAT": 60,
-          "SUB_GAMETIME": 67,
-          "SUB_GAMETIME_FLOAT": 66,
-          "SUB_INT": 59,
-          "SUB_VEC2": 61,
-          "SUB_VEC3": 62,
-          "SUB_VEC3WS_VEC3": 63,
-          "SUB_VEC3WS_VEC3WS": 64,
-          "SUB_VEC4": 65
+          "SCALE": 38,
+          "SCALE_INV": 39,
+          "SCALE_INV_VEC2": 122,
+          "SCALE_INV_VEC3": 121,
+          "SCALE_INV_VEC4": 123,
+          "SCALE_VEC2": 119,
+          "SCALE_VEC3": 118,
+          "SCALE_VEC4": 120,
+          "SET_BLACKBOARD_REFERENCE": 44,
+          "SET_TEMPVAR": 46,
+          "SET_TEMPVAR_OBSERVABLE": 47,
+          "SET_VAR": 15,
+          "SET_VAR_ARRAY_ELEMENT_1D": 19,
+          "SET_VAR_OBSERVABLE": 20,
+          "SUB": 28,
+          "SUB_FLOAT": 65,
+          "SUB_GAMETIME": 72,
+          "SUB_GAMETIME_FLOAT": 71,
+          "SUB_INT": 64,
+          "SUB_VEC2": 66,
+          "SUB_VEC3": 67,
+          "SUB_VEC3WS_VEC3": 68,
+          "SUB_VEC3WS_VEC3WS": 69,
+          "SUB_VEC4": 70
         },
         "type": "uint16"
       },
@@ -11191,10 +12083,11 @@
       "PulseValueType_t": {
         "alignment": 4,
         "members": {
+          "PVAL_ANIM_SEQUENCE": 31,
           "PVAL_ARRAY": 28,
           "PVAL_BOOL": 0,
           "PVAL_COLOR_RGB": 11,
-          "PVAL_COUNT": 31,
+          "PVAL_COUNT": 33,
           "PVAL_CURSOR_FLOW": 22,
           "PVAL_EHANDLE": 13,
           "PVAL_ENTITY_NAME": 18,
@@ -11219,6 +12112,7 @@
           "PVAL_TYPESAFE_INT64": 29,
           "PVAL_UNKNOWN": 24,
           "PVAL_VARIANT": 23,
+          "PVAL_VDATA_CHOICE": 32,
           "PVAL_VEC2": 4,
           "PVAL_VEC3": 5,
           "PVAL_VEC3_WORLDSPACE": 7,
@@ -11230,9 +12124,10 @@
       "PulseVariableKeysSource_t": {
         "alignment": 4,
         "members": {
-          "COUNT": 5,
+          "COUNT": 6,
           "CPP": 1,
           "PRIVATE": 0,
+          "VDATA": 5,
           "VMAP": 2,
           "VMDL": 3,
           "XML": 4
@@ -11381,6 +12276,15 @@
           "StepPhase_OnGround": 0
         },
         "type": "uint32"
+      },
+      "TagActionStatus": {
+        "alignment": 1,
+        "members": {
+          "Active": 1,
+          "Fired": 2,
+          "Inactive": 0
+        },
+        "type": "uint8"
       },
       "TargetSelectorAngleMode_t": {
         "alignment": 4,

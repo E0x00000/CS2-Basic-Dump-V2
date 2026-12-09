@@ -3,6 +3,11 @@
 CPulseCell_WaitForCursorsWithTag.m_bTagSelfWhenComplete = findOffsetByName(j, "CPulseCell_WaitForCursorsWithTag", "m_bTagSelfWhenComplete");
 CPulseCell_WaitForCursorsWithTag.m_nDesiredKillPriority = findOffsetByName(j, "CPulseCell_WaitForCursorsWithTag", "m_nDesiredKillPriority");
 
+// Atribuições para CPulseCell_RaceCursors
+// CPulseCell_RaceCursors Offsets
+CPulseCell_RaceCursors.m_Outflows = findOffsetByName(j, "CPulseCell_RaceCursors", "m_Outflows");
+CPulseCell_RaceCursors.m_OnFinished = findOffsetByName(j, "CPulseCell_RaceCursors", "m_OnFinished");
+
 // Atribuições para CPulseCell_Base
 // CPulseCell_Base Offsets
 CPulseCell_Base.m_nEditorNodeID = findOffsetByName(j, "CPulseCell_Base", "m_nEditorNodeID");
@@ -33,6 +38,7 @@ CPulseGraphDef.m_ParentXmlName = findOffsetByName(j, "CPulseGraphDef", "m_Parent
 CPulseGraphDef.m_Chunks = findOffsetByName(j, "CPulseGraphDef", "m_Chunks");
 CPulseGraphDef.m_Cells = findOffsetByName(j, "CPulseGraphDef", "m_Cells");
 CPulseGraphDef.m_Vars = findOffsetByName(j, "CPulseGraphDef", "m_Vars");
+CPulseGraphDef.m_TempVarBanks = findOffsetByName(j, "CPulseGraphDef", "m_TempVarBanks");
 CPulseGraphDef.m_PublicOutputs = findOffsetByName(j, "CPulseGraphDef", "m_PublicOutputs");
 CPulseGraphDef.m_InvokeBindings = findOffsetByName(j, "CPulseGraphDef", "m_InvokeBindings");
 CPulseGraphDef.m_CallInfos = findOffsetByName(j, "CPulseGraphDef", "m_CallInfos");
@@ -46,7 +52,6 @@ CPulseGraphDef.m_OutputConnections = findOffsetByName(j, "CPulseGraphDef", "m_Ou
 CPulseCell_FireCursors.m_Outflows = findOffsetByName(j, "CPulseCell_FireCursors", "m_Outflows");
 CPulseCell_FireCursors.m_bWaitForChildOutflows = findOffsetByName(j, "CPulseCell_FireCursors", "m_bWaitForChildOutflows");
 CPulseCell_FireCursors.m_OnFinished = findOffsetByName(j, "CPulseCell_FireCursors", "m_OnFinished");
-CPulseCell_FireCursors.m_OnCanceled = findOffsetByName(j, "CPulseCell_FireCursors", "m_OnCanceled");
 
 // Atribuições para CPulseCell_Timeline__TimelineEvent_t
 // CPulseCell_Timeline__TimelineEvent_t Offsets
@@ -126,16 +131,11 @@ CPulseCell_Outflow_CycleShuffled__InstanceState_t.m_nNextShuffle = findOffsetByN
 CPulseCell_BaseLerp__CursorState_t.m_StartTime = findOffsetByName(j, "CPulseCell_BaseLerp__CursorState_t", "m_StartTime");
 CPulseCell_BaseLerp__CursorState_t.m_EndTime = findOffsetByName(j, "CPulseCell_BaseLerp__CursorState_t", "m_EndTime");
 
-// Atribuições para CPulseCell_WaitForCursorsWithTagBase__CursorState_t
-// CPulseCell_WaitForCursorsWithTagBase__CursorState_t Offsets
-CPulseCell_WaitForCursorsWithTagBase__CursorState_t.m_TagName = findOffsetByName(j, "CPulseCell_WaitForCursorsWithTagBase__CursorState_t", "m_TagName");
-
 // Atribuições para CPulseCell_Timeline
 // CPulseCell_Timeline Offsets
 CPulseCell_Timeline.m_TimelineEvents = findOffsetByName(j, "CPulseCell_Timeline", "m_TimelineEvents");
 CPulseCell_Timeline.m_bWaitForChildOutflows = findOffsetByName(j, "CPulseCell_Timeline", "m_bWaitForChildOutflows");
 CPulseCell_Timeline.m_OnFinished = findOffsetByName(j, "CPulseCell_Timeline", "m_OnFinished");
-CPulseCell_Timeline.m_OnCanceled = findOffsetByName(j, "CPulseCell_Timeline", "m_OnCanceled");
 
 // Atribuições para CPulseCell_Inflow_EntOutputHandler
 // CPulseCell_Inflow_EntOutputHandler Offsets
@@ -150,6 +150,11 @@ CPulseCell_Outflow_CycleOrdered__InstanceState_t.m_nNextIndex = findOffsetByName
 // Atribuições para CPulseCell_LimitCount__InstanceState_t
 // CPulseCell_LimitCount__InstanceState_t Offsets
 CPulseCell_LimitCount__InstanceState_t.m_nCurrentCount = findOffsetByName(j, "CPulseCell_LimitCount__InstanceState_t", "m_nCurrentCount");
+
+// Atribuições para CPulseCell_BaseYieldingInflow
+// CPulseCell_BaseYieldingInflow Offsets
+CPulseCell_BaseYieldingInflow.m_BaseFlow_OnAfterCancel = findOffsetByName(j, "CPulseCell_BaseYieldingInflow", "m_BaseFlow_OnAfterCancel");
+CPulseCell_BaseYieldingInflow.m_BaseFlow_WhileActive = findOffsetByName(j, "CPulseCell_BaseYieldingInflow", "m_BaseFlow_WhileActive");
 
 // Atribuições para PulseNodeDynamicOutflows_t
 // PulseNodeDynamicOutflows_t Offsets
@@ -185,13 +190,12 @@ CPulseCell_Outflow_CycleShuffled.m_Outputs = findOffsetByName(j, "CPulseCell_Out
 CPulseCell_Inflow_Method.m_MethodName = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_MethodName");
 CPulseCell_Inflow_Method.m_Description = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_Description");
 CPulseCell_Inflow_Method.m_bIsPublic = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_bIsPublic");
-CPulseCell_Inflow_Method.m_ReturnType = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_ReturnType");
 CPulseCell_Inflow_Method.m_Args = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_Args");
+CPulseCell_Inflow_Method.m_ReturnValues = findOffsetByName(j, "CPulseCell_Inflow_Method", "m_ReturnValues");
 
 // Atribuições para CPulseCell_BooleanSwitchState
 // CPulseCell_BooleanSwitchState Offsets
 CPulseCell_BooleanSwitchState.m_Condition = findOffsetByName(j, "CPulseCell_BooleanSwitchState", "m_Condition");
-CPulseCell_BooleanSwitchState.m_SubGraph = findOffsetByName(j, "CPulseCell_BooleanSwitchState", "m_SubGraph");
 CPulseCell_BooleanSwitchState.m_WhenTrue = findOffsetByName(j, "CPulseCell_BooleanSwitchState", "m_WhenTrue");
 CPulseCell_BooleanSwitchState.m_WhenFalse = findOffsetByName(j, "CPulseCell_BooleanSwitchState", "m_WhenFalse");
 
@@ -218,6 +222,20 @@ CPulse_BlackboardReference.m_BlackboardResource = findOffsetByName(j, "CPulse_Bl
 CPulse_BlackboardReference.m_nNodeID = findOffsetByName(j, "CPulse_BlackboardReference", "m_nNodeID");
 CPulse_BlackboardReference.m_NodeName = findOffsetByName(j, "CPulse_BlackboardReference", "m_NodeName");
 
+// Atribuições para CAnimationLayer
+// CAnimationLayer Offsets
+CAnimationLayer.m_hSequence = findOffsetByName(j, "CAnimationLayer", "m_hSequence");
+CAnimationLayer.m_flPrevCycle = findOffsetByName(j, "CAnimationLayer", "m_flPrevCycle");
+CAnimationLayer.m_flCycle = findOffsetByName(j, "CAnimationLayer", "m_flCycle");
+CAnimationLayer.m_flWeight = findOffsetByName(j, "CAnimationLayer", "m_flWeight");
+CAnimationLayer.m_nOrder = findOffsetByName(j, "CAnimationLayer", "m_nOrder");
+CAnimationLayer.m_bLooping = findOffsetByName(j, "CAnimationLayer", "m_bLooping");
+CAnimationLayer.m_nFlags = findOffsetByName(j, "CAnimationLayer", "m_nFlags");
+CAnimationLayer.m_bSequenceFinished = findOffsetByName(j, "CAnimationLayer", "m_bSequenceFinished");
+CAnimationLayer.m_flKillRate = findOffsetByName(j, "CAnimationLayer", "m_flKillRate");
+CAnimationLayer.m_flKillDelay = findOffsetByName(j, "CAnimationLayer", "m_flKillDelay");
+CAnimationLayer.m_nPriority = findOffsetByName(j, "CAnimationLayer", "m_nPriority");
+
 // Atribuições para CPulse_CallInfo
 // CPulse_CallInfo Offsets
 CPulse_CallInfo.m_PortName = findOffsetByName(j, "CPulse_CallInfo", "m_PortName");
@@ -226,6 +244,8 @@ CPulse_CallInfo.m_RegisterMap = findOffsetByName(j, "CPulse_CallInfo", "m_Regist
 CPulse_CallInfo.m_CallMethodID = findOffsetByName(j, "CPulse_CallInfo", "m_CallMethodID");
 CPulse_CallInfo.m_nSrcChunk = findOffsetByName(j, "CPulse_CallInfo", "m_nSrcChunk");
 CPulse_CallInfo.m_nSrcInstruction = findOffsetByName(j, "CPulse_CallInfo", "m_nSrcInstruction");
+CPulse_CallInfo.m_nBreakDestChunk = findOffsetByName(j, "CPulse_CallInfo", "m_nBreakDestChunk");
+CPulse_CallInfo.m_nBreakDestInstruction = findOffsetByName(j, "CPulse_CallInfo", "m_nBreakDestInstruction");
 
 // Atribuições para CPulseCell_InlineNodeSkipSelector
 // CPulseCell_InlineNodeSkipSelector Offsets
@@ -241,16 +261,10 @@ CPulseCell_LimitCount.m_nLimitCount = findOffsetByName(j, "CPulseCell_LimitCount
 // Atribuições para CPulseCell_Step_CallExternalMethod
 // CPulseCell_Step_CallExternalMethod Offsets
 CPulseCell_Step_CallExternalMethod.m_MethodName = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_MethodName");
-CPulseCell_Step_CallExternalMethod.m_GameBlackboard = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_GameBlackboard");
+CPulseCell_Step_CallExternalMethod.m_nBlackboardIndex = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_nBlackboardIndex");
 CPulseCell_Step_CallExternalMethod.m_ExpectedArgs = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_ExpectedArgs");
 CPulseCell_Step_CallExternalMethod.m_nAsyncCallMode = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_nAsyncCallMode");
 CPulseCell_Step_CallExternalMethod.m_OnFinished = findOffsetByName(j, "CPulseCell_Step_CallExternalMethod", "m_OnFinished");
-
-// Atribuições para PulseObservableBoolExpression_t
-// PulseObservableBoolExpression_t Offsets
-PulseObservableBoolExpression_t.m_EvaluateConnection = findOffsetByName(j, "PulseObservableBoolExpression_t", "m_EvaluateConnection");
-PulseObservableBoolExpression_t.m_DependentObservableVars = findOffsetByName(j, "PulseObservableBoolExpression_t", "m_DependentObservableVars");
-PulseObservableBoolExpression_t.m_DependentObservableBlackboardReferences = findOffsetByName(j, "PulseObservableBoolExpression_t", "m_DependentObservableBlackboardReferences");
 
 // Atribuições para CPulseCell_LimitCount__Criteria_t
 // CPulseCell_LimitCount__Criteria_t Offsets
@@ -316,6 +330,21 @@ CParticleModelInput.m_nType = findOffsetByName(j, "CParticleModelInput", "m_nTyp
 CParticleModelInput.m_NamedValue = findOffsetByName(j, "CParticleModelInput", "m_NamedValue");
 CParticleModelInput.m_nControlPoint = findOffsetByName(j, "CParticleModelInput", "m_nControlPoint");
 
+// Atribuições para CNmFootIKTask
+// CNmFootIKTask Offsets
+CNmFootIKTask.m_nLeftEffectorBoneIdx = findOffsetByName(j, "CNmFootIKTask", "m_nLeftEffectorBoneIdx");
+CNmFootIKTask.m_nRightEffectorBoneIdx = findOffsetByName(j, "CNmFootIKTask", "m_nRightEffectorBoneIdx");
+CNmFootIKTask.m_leftTargetTransform = findOffsetByName(j, "CNmFootIKTask", "m_leftTargetTransform");
+CNmFootIKTask.m_rightTargetTransform = findOffsetByName(j, "CNmFootIKTask", "m_rightTargetTransform");
+CNmFootIKTask.m_nLeftTargetBoneIdx = findOffsetByName(j, "CNmFootIKTask", "m_nLeftTargetBoneIdx");
+CNmFootIKTask.m_nRightTargetBoneIdx = findOffsetByName(j, "CNmFootIKTask", "m_nRightTargetBoneIdx");
+CNmFootIKTask.m_leftTarget = findOffsetByName(j, "CNmFootIKTask", "m_leftTarget");
+CNmFootIKTask.m_rightTarget = findOffsetByName(j, "CNmFootIKTask", "m_rightTarget");
+CNmFootIKTask.m_blendMode = findOffsetByName(j, "CNmFootIKTask", "m_blendMode");
+CNmFootIKTask.m_flBlendWeight = findOffsetByName(j, "CNmFootIKTask", "m_flBlendWeight");
+CNmFootIKTask.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmFootIKTask", "m_bIsTargetInWorldSpace");
+CNmFootIKTask.m_bIsRunningFromDeserializedData = findOffsetByName(j, "CNmFootIKTask", "m_bIsRunningFromDeserializedData");
+
 // Atribuições para CIntAnimParameter
 // CIntAnimParameter Offsets
 CIntAnimParameter.m_defaultValue = findOffsetByName(j, "CIntAnimParameter", "m_defaultValue");
@@ -327,6 +356,21 @@ CIntAnimParameter.m_maxValue = findOffsetByName(j, "CIntAnimParameter", "m_maxVa
 CNmParameterizedBlendNode__CDefinition.m_sourceNodeIndices = findOffsetByName(j, "CNmParameterizedBlendNode__CDefinition", "m_sourceNodeIndices");
 CNmParameterizedBlendNode__CDefinition.m_nInputParameterValueNodeIdx = findOffsetByName(j, "CNmParameterizedBlendNode__CDefinition", "m_nInputParameterValueNodeIdx");
 CNmParameterizedBlendNode__CDefinition.m_bAllowLooping = findOffsetByName(j, "CNmParameterizedBlendNode__CDefinition", "m_bAllowLooping");
+
+// Atribuições para PerTickSettings_t
+// PerTickSettings_t Offsets
+PerTickSettings_t.m_startingLocalToWorld = findOffsetByName(j, "PerTickSettings_t", "m_startingLocalToWorld");
+PerTickSettings_t.m_prevLocalToWorld = findOffsetByName(j, "PerTickSettings_t", "m_prevLocalToWorld");
+PerTickSettings_t.m_finalLocalToWorld = findOffsetByName(j, "PerTickSettings_t", "m_finalLocalToWorld");
+PerTickSettings_t.m_rootMotion = findOffsetByName(j, "PerTickSettings_t", "m_rootMotion");
+PerTickSettings_t.m_updateID = findOffsetByName(j, "PerTickSettings_t", "m_updateID");
+PerTickSettings_t.m_flLastTimeStep = findOffsetByName(j, "PerTickSettings_t", "m_flLastTimeStep");
+PerTickSettings_t.m_flPrevAnimTime = findOffsetByName(j, "PerTickSettings_t", "m_flPrevAnimTime");
+PerTickSettings_t.m_flNextAnimTime = findOffsetByName(j, "PerTickSettings_t", "m_flNextAnimTime");
+PerTickSettings_t.m_bAwaken = findOffsetByName(j, "PerTickSettings_t", "m_bAwaken");
+PerTickSettings_t.m_bTeleported = findOffsetByName(j, "PerTickSettings_t", "m_bTeleported");
+PerTickSettings_t.m_bIsClient = findOffsetByName(j, "PerTickSettings_t", "m_bIsClient");
+PerTickSettings_t.m_bIsPredicted = findOffsetByName(j, "PerTickSettings_t", "m_bIsPredicted");
 
 // Atribuições para CNmFrameSnapEvent
 // CNmFrameSnapEvent Offsets
@@ -380,6 +424,13 @@ CNmTransitionEventConditionNode__CDefinition.m_eventConditionRules = findOffsetB
 CNmTransitionEventConditionNode__CDefinition.m_nSourceStateNodeIdx = findOffsetByName(j, "CNmTransitionEventConditionNode__CDefinition", "m_nSourceStateNodeIdx");
 CNmTransitionEventConditionNode__CDefinition.m_ruleCondition = findOffsetByName(j, "CNmTransitionEventConditionNode__CDefinition", "m_ruleCondition");
 
+// Atribuições para CStateNodeInstanceData
+// CStateNodeInstanceData Offsets
+CStateNodeInstanceData.m_stateWeights = findOffsetByName(j, "CStateNodeInstanceData", "m_stateWeights");
+CStateNodeInstanceData.m_vTransitionVelocityDeltaWS = findOffsetByName(j, "CStateNodeInstanceData", "m_vTransitionVelocityDeltaWS");
+CStateNodeInstanceData.m_currentStateStartTime = findOffsetByName(j, "CStateNodeInstanceData", "m_currentStateStartTime");
+CStateNodeInstanceData.m_resetCount = findOffsetByName(j, "CStateNodeInstanceData", "m_resetCount");
+
 // Atribuições para CMotionGraphConfig
 // CMotionGraphConfig Offsets
 CMotionGraphConfig.m_paramValues = findOffsetByName(j, "CMotionGraphConfig", "m_paramValues");
@@ -416,9 +467,9 @@ AnimationDecodeDebugDumpElement_t.m_decodeOps = findOffsetByName(j, "AnimationDe
 AnimationDecodeDebugDumpElement_t.m_internalOps = findOffsetByName(j, "AnimationDecodeDebugDumpElement_t", "m_internalOps");
 AnimationDecodeDebugDumpElement_t.m_decodedAnims = findOffsetByName(j, "AnimationDecodeDebugDumpElement_t", "m_decodedAnims");
 
-// Atribuições para MovementGaitId_t
-// MovementGaitId_t Offsets
-MovementGaitId_t.m_sId = findOffsetByName(j, "MovementGaitId_t", "m_sId");
+// Atribuições para CChoreoInstanceData
+// CChoreoInstanceData Offsets
+CChoreoInstanceData.m_AnimOverlay = findOffsetByName(j, "CChoreoInstanceData", "m_AnimOverlay");
 
 // Atribuições para PulseRuntimeVarIndex_t
 // PulseRuntimeVarIndex_t Offsets
@@ -450,6 +501,13 @@ CSequenceUpdateNode.m_duration = findOffsetByName(j, "CSequenceUpdateNode", "m_d
 CSequenceUpdateNode.m_paramSpans = findOffsetByName(j, "CSequenceUpdateNode", "m_paramSpans");
 CSequenceUpdateNode.m_tags = findOffsetByName(j, "CSequenceUpdateNode", "m_tags");
 
+// Atribuições para CStateMachineInstanceData
+// CStateMachineInstanceData Offsets
+CStateMachineInstanceData.m_flTimeInState = findOffsetByName(j, "CStateMachineInstanceData", "m_flTimeInState");
+CStateMachineInstanceData.m_currentTransitionIndex = findOffsetByName(j, "CStateMachineInstanceData", "m_currentTransitionIndex");
+CStateMachineInstanceData.m_prevStateIndex = findOffsetByName(j, "CStateMachineInstanceData", "m_prevStateIndex");
+CStateMachineInstanceData.m_scheduledTransitionIndex = findOffsetByName(j, "CStateMachineInstanceData", "m_scheduledTransitionIndex");
+
 // Atribuições para CNmPassthroughNode__CDefinition
 // CNmPassthroughNode__CDefinition Offsets
 CNmPassthroughNode__CDefinition.m_nChildNodeIdx = findOffsetByName(j, "CNmPassthroughNode__CDefinition", "m_nChildNodeIdx");
@@ -477,6 +535,10 @@ CAimCameraUpdateNode.m_opFixedSettings = findOffsetByName(j, "CAimCameraUpdateNo
 // Atribuições para PulseRuntimeDomainValueIndex_t
 // PulseRuntimeDomainValueIndex_t Offsets
 PulseRuntimeDomainValueIndex_t.m_Value = findOffsetByName(j, "PulseRuntimeDomainValueIndex_t", "m_Value");
+
+// Atribuições para LookData
+// LookData Offsets
+LookData.m_vLookTarget = findOffsetByName(j, "LookData", "m_vLookTarget");
 
 // Atribuições para CSeqSeqDescFlag
 // CSeqSeqDescFlag Offsets
@@ -519,10 +581,18 @@ IKBoneNameAndIndex_t.m_Name = findOffsetByName(j, "IKBoneNameAndIndex_t", "m_Nam
 CPulse_Chunk.m_Instructions = findOffsetByName(j, "CPulse_Chunk", "m_Instructions");
 CPulse_Chunk.m_Registers = findOffsetByName(j, "CPulse_Chunk", "m_Registers");
 CPulse_Chunk.m_InstructionDebugInfos = findOffsetByName(j, "CPulse_Chunk", "m_InstructionDebugInfos");
+CPulse_Chunk.m_nTempVarBank = findOffsetByName(j, "CPulse_Chunk", "m_nTempVarBank");
 
 // Atribuições para CStanceScaleUpdateNode
 // CStanceScaleUpdateNode Offsets
 CStanceScaleUpdateNode.m_hParam = findOffsetByName(j, "CStanceScaleUpdateNode", "m_hParam");
+
+// Atribuições para CPulseBreakpointLocation
+// CPulseBreakpointLocation Offsets
+CPulseBreakpointLocation.m_NodeID = findOffsetByName(j, "CPulseBreakpointLocation", "m_NodeID");
+CPulseBreakpointLocation.m_SequencePoint = findOffsetByName(j, "CPulseBreakpointLocation", "m_SequencePoint");
+CPulseBreakpointLocation.m_PortName = findOffsetByName(j, "CPulseBreakpointLocation", "m_PortName");
+CPulseBreakpointLocation.m_bDeferBreak = findOffsetByName(j, "CPulseBreakpointLocation", "m_bDeferBreak");
 
 // Atribuições para PulseRuntimeInvokeIndex_t
 // PulseRuntimeInvokeIndex_t Offsets
@@ -635,10 +705,31 @@ PhysShapeMarkup_t.m_nBodyInAggregate = findOffsetByName(j, "PhysShapeMarkup_t", 
 PhysShapeMarkup_t.m_nShapeInBody = findOffsetByName(j, "PhysShapeMarkup_t", "m_nShapeInBody");
 PhysShapeMarkup_t.m_sHitGroup = findOffsetByName(j, "PhysShapeMarkup_t", "m_sHitGroup");
 
+// Atribuições para CBlend2DInstanceData
+// CBlend2DInstanceData Offsets
+CBlend2DInstanceData.m_dampedValue = findOffsetByName(j, "CBlend2DInstanceData", "m_dampedValue");
+CBlend2DInstanceData.m_flCycle = findOffsetByName(j, "CBlend2DInstanceData", "m_flCycle");
+CBlend2DInstanceData.m_flPrevCycle = findOffsetByName(j, "CBlend2DInstanceData", "m_flPrevCycle");
+
 // Atribuições para LookAtBone_t
 // LookAtBone_t Offsets
 LookAtBone_t.m_index = findOffsetByName(j, "LookAtBone_t", "m_index");
 LookAtBone_t.m_weight = findOffsetByName(j, "LookAtBone_t", "m_weight");
+
+// Atribuições para CDirectPlaybackInstanceData
+// CDirectPlaybackInstanceData Offsets
+CDirectPlaybackInstanceData.m_vTargetPosition = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_vTargetPosition");
+CDirectPlaybackInstanceData.m_flTargetFacing = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_flTargetFacing");
+CDirectPlaybackInstanceData.m_flInterpEndTime = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_flInterpEndTime");
+CDirectPlaybackInstanceData.m_weights = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_weights");
+CDirectPlaybackInstanceData.m_sequences = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_sequences");
+CDirectPlaybackInstanceData.m_currentSequenceIndex = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_currentSequenceIndex");
+CDirectPlaybackInstanceData.m_currentSequenceData = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_currentSequenceData");
+CDirectPlaybackInstanceData.m_flFadeInTime = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_flFadeInTime");
+CDirectPlaybackInstanceData.m_flFadeOutTime = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_flFadeOutTime");
+CDirectPlaybackInstanceData.m_flForcedCycle = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_flForcedCycle");
+CDirectPlaybackInstanceData.m_bResetPending = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_bResetPending");
+CDirectPlaybackInstanceData.m_SequenceCycleZeroTime = findOffsetByName(j, "CDirectPlaybackInstanceData", "m_SequenceCycleZeroTime");
 
 // Atribuições para CNmTransitionNode__CDefinition
 // CNmTransitionNode__CDefinition Offsets
@@ -666,6 +757,10 @@ CNmFloatEaseNode__CDefinition.m_nInputValueNodeIdx = findOffsetByName(j, "CNmFlo
 CNmFloatEaseNode__CDefinition.m_easingOp = findOffsetByName(j, "CNmFloatEaseNode__CDefinition", "m_easingOp");
 CNmFloatEaseNode__CDefinition.m_bUseStartValue = findOffsetByName(j, "CNmFloatEaseNode__CDefinition", "m_bUseStartValue");
 
+// Atribuições para CAnimationGraphInstance
+// CAnimationGraphInstance Offsets
+CAnimationGraphInstance.m_bTagDispatchDirty = findOffsetByName(j, "CAnimationGraphInstance", "m_bTagDispatchDirty");
+
 // Atribuições para CAnimEncodeDifference
 // CAnimEncodeDifference Offsets
 CAnimEncodeDifference.m_boneArray = findOffsetByName(j, "CAnimEncodeDifference", "m_boneArray");
@@ -682,6 +777,11 @@ CNmTargetOffsetNode__CDefinition.m_nInputValueNodeIdx = findOffsetByName(j, "CNm
 CNmTargetOffsetNode__CDefinition.m_bIsBoneSpaceOffset = findOffsetByName(j, "CNmTargetOffsetNode__CDefinition", "m_bIsBoneSpaceOffset");
 CNmTargetOffsetNode__CDefinition.m_rotationOffset = findOffsetByName(j, "CNmTargetOffsetNode__CDefinition", "m_rotationOffset");
 CNmTargetOffsetNode__CDefinition.m_translationOffset = findOffsetByName(j, "CNmTargetOffsetNode__CDefinition", "m_translationOffset");
+
+// Atribuições para MotionMatchingInstanceData
+// MotionMatchingInstanceData Offsets
+MotionMatchingInstanceData.m_currentSelection = findOffsetByName(j, "MotionMatchingInstanceData", "m_currentSelection");
+MotionMatchingInstanceData.m_previousSelection = findOffsetByName(j, "MotionMatchingInstanceData", "m_previousSelection");
 
 // Atribuições para CMotionGraphUpdateNode
 // CMotionGraphUpdateNode Offsets
@@ -762,13 +862,15 @@ CSingleFrameUpdateNode.m_flCycle = findOffsetByName(j, "CSingleFrameUpdateNode",
 
 // Atribuições para CNmChainLookatNode__CDefinition
 // CNmChainLookatNode__CDefinition Offsets
-CNmChainLookatNode__CDefinition.m_chainEndBoneID = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_chainEndBoneID");
+CNmChainLookatNode__CDefinition.m_endEffectorBoneID = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_endEffectorBoneID");
+CNmChainLookatNode__CDefinition.m_endEffectorForwardAxis = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_endEffectorForwardAxis");
+CNmChainLookatNode__CDefinition.m_endEffectorOffset = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_endEffectorOffset");
 CNmChainLookatNode__CDefinition.m_nLookatTargetNodeIdx = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_nLookatTargetNodeIdx");
 CNmChainLookatNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_nEnabledNodeIdx");
 CNmChainLookatNode__CDefinition.m_flBlendTimeSeconds = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_flBlendTimeSeconds");
+CNmChainLookatNode__CDefinition.m_chainWeights = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_chainWeights");
 CNmChainLookatNode__CDefinition.m_nChainLength = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_nChainLength");
 CNmChainLookatNode__CDefinition.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_bIsTargetInWorldSpace");
-CNmChainLookatNode__CDefinition.m_chainForwardDir = findOffsetByName(j, "CNmChainLookatNode__CDefinition", "m_chainForwardDir");
 
 // Atribuições para CNmFollowBoneNode__CDefinition
 // CNmFollowBoneNode__CDefinition Offsets
@@ -776,6 +878,27 @@ CNmFollowBoneNode__CDefinition.m_bone = findOffsetByName(j, "CNmFollowBoneNode__
 CNmFollowBoneNode__CDefinition.m_followTargetBone = findOffsetByName(j, "CNmFollowBoneNode__CDefinition", "m_followTargetBone");
 CNmFollowBoneNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmFollowBoneNode__CDefinition", "m_nEnabledNodeIdx");
 CNmFollowBoneNode__CDefinition.m_mode = findOffsetByName(j, "CNmFollowBoneNode__CDefinition", "m_mode");
+
+// Atribuições para MovementData
+// MovementData Offsets
+MovementData.m_goalWayPointPos = findOffsetByName(j, "MovementData", "m_goalWayPointPos");
+MovementData.m_vMoveDir = findOffsetByName(j, "MovementData", "m_vMoveDir");
+MovementData.m_vAcceleration = findOffsetByName(j, "MovementData", "m_vAcceleration");
+MovementData.m_flCurrentMoveSpeed = findOffsetByName(j, "MovementData", "m_flCurrentMoveSpeed");
+MovementData.m_flTargetMoveSpeed = findOffsetByName(j, "MovementData", "m_flTargetMoveSpeed");
+MovementData.m_flGoalDistance = findOffsetByName(j, "MovementData", "m_flGoalDistance");
+MovementData.m_flBoundaryRadius = findOffsetByName(j, "MovementData", "m_flBoundaryRadius");
+MovementData.m_bGoalChanged = findOffsetByName(j, "MovementData", "m_bGoalChanged");
+MovementData.m_bHasPath = findOffsetByName(j, "MovementData", "m_bHasPath");
+MovementData.m_flFacingHeading = findOffsetByName(j, "MovementData", "m_flFacingHeading");
+MovementData.m_vManualFacingDirection = findOffsetByName(j, "MovementData", "m_vManualFacingDirection");
+MovementData.m_vManualFacingTarget = findOffsetByName(j, "MovementData", "m_vManualFacingTarget");
+MovementData.m_nFacingMode = findOffsetByName(j, "MovementData", "m_nFacingMode");
+MovementData.m_bForceFacing = findOffsetByName(j, "MovementData", "m_bForceFacing");
+MovementData.m_nActiveMotorIndex = findOffsetByName(j, "MovementData", "m_nActiveMotorIndex");
+MovementData.m_bOnGround = findOffsetByName(j, "MovementData", "m_bOnGround");
+MovementData.m_vFacingPosition = findOffsetByName(j, "MovementData", "m_vFacingPosition");
+MovementData.m_vPrevFacingPosition = findOffsetByName(j, "MovementData", "m_vPrevFacingPosition");
 
 // Atribuições para CRemapValueComponentUpdater
 // CRemapValueComponentUpdater Offsets
@@ -844,6 +967,7 @@ PulseGraphExecutionHistoryCursorDesc_t.nSpawnNodeID = findOffsetByName(j, "Pulse
 PulseGraphExecutionHistoryCursorDesc_t.nRetiredAtNodeID = findOffsetByName(j, "PulseGraphExecutionHistoryCursorDesc_t", "nRetiredAtNodeID");
 PulseGraphExecutionHistoryCursorDesc_t.flLastReferenced = findOffsetByName(j, "PulseGraphExecutionHistoryCursorDesc_t", "flLastReferenced");
 PulseGraphExecutionHistoryCursorDesc_t.nLastValidEntryIdx = findOffsetByName(j, "PulseGraphExecutionHistoryCursorDesc_t", "nLastValidEntryIdx");
+PulseGraphExecutionHistoryCursorDesc_t.bWasAnObservableComputation = findOffsetByName(j, "PulseGraphExecutionHistoryCursorDesc_t", "bWasAnObservableComputation");
 
 // Atribuições para CNmVirtualParameterFloatNode__CDefinition
 // CNmVirtualParameterFloatNode__CDefinition Offsets
@@ -918,6 +1042,10 @@ CTimeRemainingMetricEvaluator.m_flMaxTimeRemaining = findOffsetByName(j, "CTimeR
 CTimeRemainingMetricEvaluator.m_bFilterByTimeRemaining = findOffsetByName(j, "CTimeRemainingMetricEvaluator", "m_bFilterByTimeRemaining");
 CTimeRemainingMetricEvaluator.m_flMinTimeRemaining = findOffsetByName(j, "CTimeRemainingMetricEvaluator", "m_flMinTimeRemaining");
 
+// Atribuições para PulseRuntimeTempVarIndex_t
+// PulseRuntimeTempVarIndex_t Offsets
+PulseRuntimeTempVarIndex_t.m_Value = findOffsetByName(j, "PulseRuntimeTempVarIndex_t", "m_Value");
+
 // Atribuições para CModelConfigElement
 // CModelConfigElement Offsets
 CModelConfigElement.m_ElementName = findOffsetByName(j, "CModelConfigElement", "m_ElementName");
@@ -959,6 +1087,7 @@ AnimComponentID.m_id = findOffsetByName(j, "AnimComponentID", "m_id");
 // VPhysXAggregateData_t Offsets
 VPhysXAggregateData_t.m_nFlags = findOffsetByName(j, "VPhysXAggregateData_t", "m_nFlags");
 VPhysXAggregateData_t.m_nRefCounter = findOffsetByName(j, "VPhysXAggregateData_t", "m_nRefCounter");
+VPhysXAggregateData_t.m_bCompoundsPacked = findOffsetByName(j, "VPhysXAggregateData_t", "m_bCompoundsPacked");
 VPhysXAggregateData_t.m_bonesHash = findOffsetByName(j, "VPhysXAggregateData_t", "m_bonesHash");
 VPhysXAggregateData_t.m_boneNames = findOffsetByName(j, "VPhysXAggregateData_t", "m_boneNames");
 VPhysXAggregateData_t.m_indexNames = findOffsetByName(j, "VPhysXAggregateData_t", "m_indexNames");
@@ -979,6 +1108,7 @@ VPhysXAggregateData_t.m_embeddedKeyvalues = findOffsetByName(j, "VPhysXAggregate
 // CNmGraphDefinition Offsets
 CNmGraphDefinition.m_variationID = findOffsetByName(j, "CNmGraphDefinition", "m_variationID");
 CNmGraphDefinition.m_skeleton = findOffsetByName(j, "CNmGraphDefinition", "m_skeleton");
+CNmGraphDefinition.m_supportedSecondarySkeletons = findOffsetByName(j, "CNmGraphDefinition", "m_supportedSecondarySkeletons");
 CNmGraphDefinition.m_pUserData = findOffsetByName(j, "CNmGraphDefinition", "m_pUserData");
 CNmGraphDefinition.m_persistentNodeIndices = findOffsetByName(j, "CNmGraphDefinition", "m_persistentNodeIndices");
 CNmGraphDefinition.m_nRootNodeIdx = findOffsetByName(j, "CNmGraphDefinition", "m_nRootNodeIdx");
@@ -1073,6 +1203,16 @@ CNmCachedBoolNode__CDefinition.m_mode = findOffsetByName(j, "CNmCachedBoolNode__
 // CActionComponentUpdater Offsets
 CActionComponentUpdater.m_actions = findOffsetByName(j, "CActionComponentUpdater", "m_actions");
 
+// Atribuições para CDirectionalBlendInstanceData
+// CDirectionalBlendInstanceData Offsets
+CDirectionalBlendInstanceData.m_dampedValue = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_dampedValue");
+CDirectionalBlendInstanceData.m_flCycle = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_flCycle");
+CDirectionalBlendInstanceData.m_flPrevCycle = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_flPrevCycle");
+CDirectionalBlendInstanceData.m_flPlaybackRate = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_flPlaybackRate");
+CDirectionalBlendInstanceData.m_flCycleZeroTime = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_flCycleZeroTime");
+CDirectionalBlendInstanceData.m_resetCycleValue = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_resetCycleValue");
+CDirectionalBlendInstanceData.m_resetCount = findOffsetByName(j, "CDirectionalBlendInstanceData", "m_resetCount");
+
 // Atribuições para CDampedPathAnimMotorUpdater
 // CDampedPathAnimMotorUpdater Offsets
 CDampedPathAnimMotorUpdater.m_flAnticipationTime = findOffsetByName(j, "CDampedPathAnimMotorUpdater", "m_flAnticipationTime");
@@ -1100,13 +1240,27 @@ CNmFloatSwitchNode__CDefinition.m_flTrueValue = findOffsetByName(j, "CNmFloatSwi
 // CModelConfigElement_SetMaterialGroupOnAttachedModels Offsets
 CModelConfigElement_SetMaterialGroupOnAttachedModels.m_MaterialGroupName = findOffsetByName(j, "CModelConfigElement_SetMaterialGroupOnAttachedModels", "m_MaterialGroupName");
 
+// Atribuições para CNmFloatChannelData
+// CNmFloatChannelData Offsets
+CNmFloatChannelData.m_skeleton = findOffsetByName(j, "CNmFloatChannelData", "m_skeleton");
+CNmFloatChannelData.m_setID = findOffsetByName(j, "CNmFloatChannelData", "m_setID");
+CNmFloatChannelData.m_channelSettings = findOffsetByName(j, "CNmFloatChannelData", "m_channelSettings");
+CNmFloatChannelData.m_compressedData = findOffsetByName(j, "CNmFloatChannelData", "m_compressedData");
+CNmFloatChannelData.m_compressedOffsets = findOffsetByName(j, "CNmFloatChannelData", "m_compressedOffsets");
+
 // Atribuições para CNmEntityAttributeEventBase
 // CNmEntityAttributeEventBase Offsets
+CNmEntityAttributeEventBase.m_target = findOffsetByName(j, "CNmEntityAttributeEventBase", "m_target");
 CNmEntityAttributeEventBase.m_attributeName = findOffsetByName(j, "CNmEntityAttributeEventBase", "m_attributeName");
 
 // Atribuições para CNmVirtualParameterBoneMaskNode__CDefinition
 // CNmVirtualParameterBoneMaskNode__CDefinition Offsets
 CNmVirtualParameterBoneMaskNode__CDefinition.m_nChildNodeIdx = findOffsetByName(j, "CNmVirtualParameterBoneMaskNode__CDefinition", "m_nChildNodeIdx");
+
+// Atribuições para SequenceData
+// SequenceData Offsets
+SequenceData.m_hSequence = findOffsetByName(j, "SequenceData", "m_hSequence");
+SequenceData.m_cycle = findOffsetByName(j, "SequenceData", "m_cycle");
 
 // Atribuições para CPathHelperUpdateNode
 // CPathHelperUpdateNode Offsets
@@ -1170,9 +1324,11 @@ CMaterialDrawDescriptor.m_flAlpha = findOffsetByName(j, "CMaterialDrawDescriptor
 CMaterialDrawDescriptor.m_nNumMeshlets = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nNumMeshlets");
 CMaterialDrawDescriptor.m_nFirstMeshlet = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nFirstMeshlet");
 CMaterialDrawDescriptor.m_nAppliedIndexOffset = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nAppliedIndexOffset");
+CMaterialDrawDescriptor.m_nEmissivePrimitiveCount = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nEmissivePrimitiveCount");
 CMaterialDrawDescriptor.m_nDepthVertexBufferIndex = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nDepthVertexBufferIndex");
 CMaterialDrawDescriptor.m_nMeshletPackedIVBIndex = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nMeshletPackedIVBIndex");
 CMaterialDrawDescriptor.m_rigidMeshParts = findOffsetByName(j, "CMaterialDrawDescriptor", "m_rigidMeshParts");
+CMaterialDrawDescriptor.m_rootBvhNodes = findOffsetByName(j, "CMaterialDrawDescriptor", "m_rootBvhNodes");
 CMaterialDrawDescriptor.m_nPrimitiveType = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nPrimitiveType");
 CMaterialDrawDescriptor.m_nBaseVertex = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nBaseVertex");
 CMaterialDrawDescriptor.m_nVertexCount = findOffsetByName(j, "CMaterialDrawDescriptor", "m_nVertexCount");
@@ -1190,14 +1346,28 @@ CNmSkeleton.m_parentIndices = findOffsetByName(j, "CNmSkeleton", "m_parentIndice
 CNmSkeleton.m_parentSpaceReferencePose = findOffsetByName(j, "CNmSkeleton", "m_parentSpaceReferencePose");
 CNmSkeleton.m_modelSpaceReferencePose = findOffsetByName(j, "CNmSkeleton", "m_modelSpaceReferencePose");
 CNmSkeleton.m_numBonesToSampleAtLowLOD = findOffsetByName(j, "CNmSkeleton", "m_numBonesToSampleAtLowLOD");
+CNmSkeleton.m_bIsPropSkeleton = findOffsetByName(j, "CNmSkeleton", "m_bIsPropSkeleton");
 CNmSkeleton.m_maskDefinitions = findOffsetByName(j, "CNmSkeleton", "m_maskDefinitions");
 CNmSkeleton.m_secondarySkeletons = findOffsetByName(j, "CNmSkeleton", "m_secondarySkeletons");
-CNmSkeleton.m_bIsPropSkeleton = findOffsetByName(j, "CNmSkeleton", "m_bIsPropSkeleton");
+CNmSkeleton.m_floatChannelSets = findOffsetByName(j, "CNmSkeleton", "m_floatChannelSets");
+CNmSkeleton.m_contactConfigs = findOffsetByName(j, "CNmSkeleton", "m_contactConfigs");
+CNmSkeleton.m_gameplayRelevantBoneIndices = findOffsetByName(j, "CNmSkeleton", "m_gameplayRelevantBoneIndices");
+CNmSkeleton.m_nSpecialDependencyHash = findOffsetByName(j, "CNmSkeleton", "m_nSpecialDependencyHash");
 
 // Atribuições para CStepsRemainingMetricEvaluator
 // CStepsRemainingMetricEvaluator Offsets
 CStepsRemainingMetricEvaluator.m_footIndices = findOffsetByName(j, "CStepsRemainingMetricEvaluator", "m_footIndices");
 CStepsRemainingMetricEvaluator.m_flMinStepsRemaining = findOffsetByName(j, "CStepsRemainingMetricEvaluator", "m_flMinStepsRemaining");
+
+// Atribuições para CNmClothEvent
+// CNmClothEvent Offsets
+CNmClothEvent.m_type = findOffsetByName(j, "CNmClothEvent", "m_type");
+CNmClothEvent.m_flStiffness = findOffsetByName(j, "CNmClothEvent", "m_flStiffness");
+CNmClothEvent.m_flSpeedIn = findOffsetByName(j, "CNmClothEvent", "m_flSpeedIn");
+CNmClothEvent.m_flSpeedOut = findOffsetByName(j, "CNmClothEvent", "m_flSpeedOut");
+CNmClothEvent.m_flLengthSeconds = findOffsetByName(j, "CNmClothEvent", "m_flLengthSeconds");
+CNmClothEvent.m_vertexSetName = findOffsetByName(j, "CNmClothEvent", "m_vertexSetName");
+CNmClothEvent.m_effectName = findOffsetByName(j, "CNmClothEvent", "m_effectName");
 
 // Atribuições para CBodyGroupSetting
 // CBodyGroupSetting Offsets
@@ -1326,7 +1496,6 @@ ModelSkeletonData_t.m_boneScaleParent = findOffsetByName(j, "ModelSkeletonData_t
 CNmEvent.m_flStartTime = findOffsetByName(j, "CNmEvent", "m_flStartTime");
 CNmEvent.m_flDuration = findOffsetByName(j, "CNmEvent", "m_flDuration");
 CNmEvent.m_syncID = findOffsetByName(j, "CNmEvent", "m_syncID");
-CNmEvent.m_bClientOnly = findOffsetByName(j, "CNmEvent", "m_bClientOnly");
 
 // Atribuições para NmCompressionSettings_t__QuantizationRange_t
 // NmCompressionSettings_t__QuantizationRange_t Offsets
@@ -1361,6 +1530,10 @@ PermModelDataAnimatedMaterialAttribute_t.m_nNumChannels = findOffsetByName(j, "P
 // CMotionDataSet Offsets
 CMotionDataSet.m_groups = findOffsetByName(j, "CMotionDataSet", "m_groups");
 CMotionDataSet.m_nDimensionCount = findOffsetByName(j, "CMotionDataSet", "m_nDimensionCount");
+
+// Atribuições para ParticleAttributeIndex_t
+// ParticleAttributeIndex_t Offsets
+ParticleAttributeIndex_t.m_Value = findOffsetByName(j, "ParticleAttributeIndex_t", "m_Value");
 
 // Atribuições para CProductQuantizer
 // CProductQuantizer Offsets
@@ -1439,6 +1612,12 @@ BlendItem_t.m_vPos = findOffsetByName(j, "BlendItem_t", "m_vPos");
 BlendItem_t.m_flDuration = findOffsetByName(j, "BlendItem_t", "m_flDuration");
 BlendItem_t.m_bUseCustomDuration = findOffsetByName(j, "BlendItem_t", "m_bUseCustomDuration");
 
+// Atribuições para DampedPathMotorInstanceData_t
+// DampedPathMotorInstanceData_t Offsets
+DampedPathMotorInstanceData_t.m_vVelocity = findOffsetByName(j, "DampedPathMotorInstanceData_t", "m_vVelocity");
+DampedPathMotorInstanceData_t.m_vAcceleration = findOffsetByName(j, "DampedPathMotorInstanceData_t", "m_vAcceleration");
+DampedPathMotorInstanceData_t.m_bStopping = findOffsetByName(j, "DampedPathMotorInstanceData_t", "m_bStopping");
+
 // Atribuições para CNmIsExternalGraphSlotFilledNode__CDefinition
 // CNmIsExternalGraphSlotFilledNode__CDefinition Offsets
 CNmIsExternalGraphSlotFilledNode__CDefinition.m_nExternalGraphNodeIdx = findOffsetByName(j, "CNmIsExternalGraphSlotFilledNode__CDefinition", "m_nExternalGraphNodeIdx");
@@ -1482,22 +1661,28 @@ CNewParticleEffect.m_RefCount = findOffsetByName(j, "CNewParticleEffect", "m_Ref
 // Atribuições para CNmClipNode__CDefinition
 // CNmClipNode__CDefinition Offsets
 CNmClipNode__CDefinition.m_nPlayInReverseValueNodeIdx = findOffsetByName(j, "CNmClipNode__CDefinition", "m_nPlayInReverseValueNodeIdx");
-CNmClipNode__CDefinition.m_nResetTimeValueNodeIdx = findOffsetByName(j, "CNmClipNode__CDefinition", "m_nResetTimeValueNodeIdx");
 CNmClipNode__CDefinition.m_bSampleRootMotion = findOffsetByName(j, "CNmClipNode__CDefinition", "m_bSampleRootMotion");
 CNmClipNode__CDefinition.m_bAllowLooping = findOffsetByName(j, "CNmClipNode__CDefinition", "m_bAllowLooping");
 CNmClipNode__CDefinition.m_nDataSlotIdx = findOffsetByName(j, "CNmClipNode__CDefinition", "m_nDataSlotIdx");
+CNmClipNode__CDefinition.m_nResetTimeValueNodeIdx = findOffsetByName(j, "CNmClipNode__CDefinition", "m_nResetTimeValueNodeIdx");
 CNmClipNode__CDefinition.m_graphEvents = findOffsetByName(j, "CNmClipNode__CDefinition", "m_graphEvents");
 CNmClipNode__CDefinition.m_flSpeedMultiplier = findOffsetByName(j, "CNmClipNode__CDefinition", "m_flSpeedMultiplier");
 CNmClipNode__CDefinition.m_nStartSyncEventOffset = findOffsetByName(j, "CNmClipNode__CDefinition", "m_nStartSyncEventOffset");
 
 // Atribuições para CNmMaterialAttributeEvent
 // CNmMaterialAttributeEvent Offsets
+CNmMaterialAttributeEvent.m_target = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_target");
 CNmMaterialAttributeEvent.m_attributeName = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_attributeName");
 CNmMaterialAttributeEvent.m_attributeNameToken = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_attributeNameToken");
 CNmMaterialAttributeEvent.m_x = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_x");
 CNmMaterialAttributeEvent.m_y = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_y");
 CNmMaterialAttributeEvent.m_z = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_z");
 CNmMaterialAttributeEvent.m_w = findOffsetByName(j, "CNmMaterialAttributeEvent", "m_w");
+
+// Atribuições para TagStatus
+// TagStatus Offsets
+TagStatus.m_TagStatus = findOffsetByName(j, "TagStatus", "m_TagStatus");
+TagStatus.m_flTagStartAnimTime = findOffsetByName(j, "TagStatus", "m_flTagStartAnimTime");
 
 // Atribuições para CNmBlend1DNode__CDefinition
 // CNmBlend1DNode__CDefinition Offsets
@@ -1565,6 +1750,10 @@ SkeletonAnimCapture_t.m_Frames = findOffsetByName(j, "SkeletonAnimCapture_t", "m
 // CAnimUser Offsets
 CAnimUser.m_name = findOffsetByName(j, "CAnimUser", "m_name");
 CAnimUser.m_nType = findOffsetByName(j, "CAnimUser", "m_nType");
+
+// Atribuições para CPulse_TempVarBankDefinition
+// CPulse_TempVarBankDefinition Offsets
+CPulse_TempVarBankDefinition.m_TempVars = findOffsetByName(j, "CPulse_TempVarBankDefinition", "m_TempVars");
 
 // Atribuições para CRagdollComponentUpdater
 // CRagdollComponentUpdater Offsets
@@ -1718,6 +1907,10 @@ CTargetSelectorUpdateNode.m_bTargetFacePositionIsWorldSpace = findOffsetByName(j
 CTargetSelectorUpdateNode.m_bEnablePhaseMatching = findOffsetByName(j, "CTargetSelectorUpdateNode", "m_bEnablePhaseMatching");
 CTargetSelectorUpdateNode.m_flPhaseMatchingMaxRootMotionSkip = findOffsetByName(j, "CTargetSelectorUpdateNode", "m_flPhaseMatchingMaxRootMotionSkip");
 
+// Atribuições para SlopeData
+// SlopeData Offsets
+SlopeData.m_vSlopeNormal = findOffsetByName(j, "SlopeData", "m_vSlopeNormal");
+
 // Atribuições para CHitBoxSetList
 // CHitBoxSetList Offsets
 CHitBoxSetList.m_HitBoxSets = findOffsetByName(j, "CHitBoxSetList", "m_HitBoxSets");
@@ -1750,6 +1943,10 @@ CNmCurrentSyncEventIDNode__CDefinition.m_nSourceStateNodeIdx = findOffsetByName(
 CNmStateCompletedConditionNode__CDefinition.m_nSourceStateNodeIdx = findOffsetByName(j, "CNmStateCompletedConditionNode__CDefinition", "m_nSourceStateNodeIdx");
 CNmStateCompletedConditionNode__CDefinition.m_nTransitionDurationOverrideNodeIdx = findOffsetByName(j, "CNmStateCompletedConditionNode__CDefinition", "m_nTransitionDurationOverrideNodeIdx");
 CNmStateCompletedConditionNode__CDefinition.m_flTransitionDurationSeconds = findOffsetByName(j, "CNmStateCompletedConditionNode__CDefinition", "m_flTransitionDurationSeconds");
+
+// Atribuições para CNmCameraFOVEvent
+// CNmCameraFOVEvent Offsets
+CNmCameraFOVEvent.m_curve = findOffsetByName(j, "CNmCameraFOVEvent", "m_curve");
 
 // Atribuições para CNmTargetWarpEvent
 // CNmTargetWarpEvent Offsets
@@ -1804,6 +2001,17 @@ CPulse_PublicOutput.m_Name = findOffsetByName(j, "CPulse_PublicOutput", "m_Name"
 CPulse_PublicOutput.m_Description = findOffsetByName(j, "CPulse_PublicOutput", "m_Description");
 CPulse_PublicOutput.m_Args = findOffsetByName(j, "CPulse_PublicOutput", "m_Args");
 
+// Atribuições para CChoiceInstanceData
+// CChoiceInstanceData Offsets
+CChoiceInstanceData.m_currentChoice = findOffsetByName(j, "CChoiceInstanceData", "m_currentChoice");
+CChoiceInstanceData.m_previousChoice = findOffsetByName(j, "CChoiceInstanceData", "m_previousChoice");
+CChoiceInstanceData.m_flClipStartTime = findOffsetByName(j, "CChoiceInstanceData", "m_flClipStartTime");
+CChoiceInstanceData.m_choicePreviousCycle = findOffsetByName(j, "CChoiceInstanceData", "m_choicePreviousCycle");
+
+// Atribuições para CNmCameraDOFEvent
+// CNmCameraDOFEvent Offsets
+CNmCameraDOFEvent.m_curve = findOffsetByName(j, "CNmCameraDOFEvent", "m_curve");
+
 // Atribuições para AnimationSnapshotBase_t
 // AnimationSnapshotBase_t Offsets
 AnimationSnapshotBase_t.m_flRealTime = findOffsetByName(j, "AnimationSnapshotBase_t", "m_flRealTime");
@@ -1815,14 +2023,6 @@ AnimationSnapshotBase_t.m_flexControllers = findOffsetByName(j, "AnimationSnapsh
 AnimationSnapshotBase_t.m_SnapshotType = findOffsetByName(j, "AnimationSnapshotBase_t", "m_SnapshotType");
 AnimationSnapshotBase_t.m_bHasDecodeDump = findOffsetByName(j, "AnimationSnapshotBase_t", "m_bHasDecodeDump");
 AnimationSnapshotBase_t.m_DecodeDump = findOffsetByName(j, "AnimationSnapshotBase_t", "m_DecodeDump");
-
-// Atribuições para CNmIKEffector
-// CNmIKEffector Offsets
-CNmIKEffector.m_nBodyIndex = findOffsetByName(j, "CNmIKEffector", "m_nBodyIndex");
-CNmIKEffector.m_bEnabled = findOffsetByName(j, "CNmIKEffector", "m_bEnabled");
-CNmIKEffector.m_vTargetPosition = findOffsetByName(j, "CNmIKEffector", "m_vTargetPosition");
-CNmIKEffector.m_qTargetOrientation = findOffsetByName(j, "CNmIKEffector", "m_qTargetOrientation");
-CNmIKEffector.m_flWeight = findOffsetByName(j, "CNmIKEffector", "m_flWeight");
 
 // Atribuições para CEmitTagActionUpdater
 // CEmitTagActionUpdater Offsets
@@ -1869,25 +2069,11 @@ CNmIDToFloatNode__CDefinition.m_defaultValue = findOffsetByName(j, "CNmIDToFloat
 CNmIDToFloatNode__CDefinition.m_IDs = findOffsetByName(j, "CNmIDToFloatNode__CDefinition", "m_IDs");
 CNmIDToFloatNode__CDefinition.m_values = findOffsetByName(j, "CNmIDToFloatNode__CDefinition", "m_values");
 
-// Atribuições para CCompressorGroup
-// CCompressorGroup Offsets
-CCompressorGroup.m_nTotalElementCount = findOffsetByName(j, "CCompressorGroup", "m_nTotalElementCount");
-CCompressorGroup.m_szChannelClass = findOffsetByName(j, "CCompressorGroup", "m_szChannelClass");
-CCompressorGroup.m_szVariableName = findOffsetByName(j, "CCompressorGroup", "m_szVariableName");
-CCompressorGroup.m_nType = findOffsetByName(j, "CCompressorGroup", "m_nType");
-CCompressorGroup.m_nFlags = findOffsetByName(j, "CCompressorGroup", "m_nFlags");
-CCompressorGroup.m_szGrouping = findOffsetByName(j, "CCompressorGroup", "m_szGrouping");
-CCompressorGroup.m_nCompressorIndex = findOffsetByName(j, "CCompressorGroup", "m_nCompressorIndex");
-CCompressorGroup.m_szElementNames = findOffsetByName(j, "CCompressorGroup", "m_szElementNames");
-CCompressorGroup.m_nElementUniqueID = findOffsetByName(j, "CCompressorGroup", "m_nElementUniqueID");
-CCompressorGroup.m_nElementMask = findOffsetByName(j, "CCompressorGroup", "m_nElementMask");
-CCompressorGroup.m_vectorCompressor = findOffsetByName(j, "CCompressorGroup", "m_vectorCompressor");
-CCompressorGroup.m_quaternionCompressor = findOffsetByName(j, "CCompressorGroup", "m_quaternionCompressor");
-CCompressorGroup.m_intCompressor = findOffsetByName(j, "CCompressorGroup", "m_intCompressor");
-CCompressorGroup.m_boolCompressor = findOffsetByName(j, "CCompressorGroup", "m_boolCompressor");
-CCompressorGroup.m_colorCompressor = findOffsetByName(j, "CCompressorGroup", "m_colorCompressor");
-CCompressorGroup.m_vector2DCompressor = findOffsetByName(j, "CCompressorGroup", "m_vector2DCompressor");
-CCompressorGroup.m_vector4DCompressor = findOffsetByName(j, "CCompressorGroup", "m_vector4DCompressor");
+// Atribuições para PlayerInputMotorInstanceData_t
+// PlayerInputMotorInstanceData_t Offsets
+PlayerInputMotorInstanceData_t.m_vInputVectorWS = findOffsetByName(j, "PlayerInputMotorInstanceData_t", "m_vInputVectorWS");
+PlayerInputMotorInstanceData_t.m_vVelocityWS = findOffsetByName(j, "PlayerInputMotorInstanceData_t", "m_vVelocityWS");
+PlayerInputMotorInstanceData_t.m_vAccelerationWS = findOffsetByName(j, "PlayerInputMotorInstanceData_t", "m_vAccelerationWS");
 
 // Atribuições para CSelectorUpdateNode
 // CSelectorUpdateNode Offsets
@@ -2028,20 +2214,6 @@ CJumpHelperUpdateNode.m_eCorrectionMethod = findOffsetByName(j, "CJumpHelperUpda
 CJumpHelperUpdateNode.m_bTranslationAxis = findOffsetByName(j, "CJumpHelperUpdateNode", "m_bTranslationAxis");
 CJumpHelperUpdateNode.m_bScaleSpeed = findOffsetByName(j, "CJumpHelperUpdateNode", "m_bScaleSpeed");
 
-// Atribuições para CNmChainLookatTask
-// CNmChainLookatTask Offsets
-CNmChainLookatTask.m_nChainEndBoneIdx = findOffsetByName(j, "CNmChainLookatTask", "m_nChainEndBoneIdx");
-CNmChainLookatTask.m_nNumBonesInChain = findOffsetByName(j, "CNmChainLookatTask", "m_nNumBonesInChain");
-CNmChainLookatTask.m_chainForwardDir = findOffsetByName(j, "CNmChainLookatTask", "m_chainForwardDir");
-CNmChainLookatTask.m_flBlendWeight = findOffsetByName(j, "CNmChainLookatTask", "m_flBlendWeight");
-CNmChainLookatTask.m_flHorizontalAngleLimitDegrees = findOffsetByName(j, "CNmChainLookatTask", "m_flHorizontalAngleLimitDegrees");
-CNmChainLookatTask.m_flVerticalAngleLimitDegrees = findOffsetByName(j, "CNmChainLookatTask", "m_flVerticalAngleLimitDegrees");
-CNmChainLookatTask.m_lookatTarget = findOffsetByName(j, "CNmChainLookatTask", "m_lookatTarget");
-CNmChainLookatTask.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmChainLookatTask", "m_bIsTargetInWorldSpace");
-CNmChainLookatTask.m_bIsRunningFromDeserializedData = findOffsetByName(j, "CNmChainLookatTask", "m_bIsRunningFromDeserializedData");
-CNmChainLookatTask.m_flHorizontalAngleDegrees = findOffsetByName(j, "CNmChainLookatTask", "m_flHorizontalAngleDegrees");
-CNmChainLookatTask.m_flVerticalAngleDegrees = findOffsetByName(j, "CNmChainLookatTask", "m_flVerticalAngleDegrees");
-
 // Atribuições para FootLockPoseOpFixedSettings
 // FootLockPoseOpFixedSettings Offsets
 FootLockPoseOpFixedSettings.m_footInfo = findOffsetByName(j, "FootLockPoseOpFixedSettings", "m_footInfo");
@@ -2071,6 +2243,13 @@ CBoneVelocityMetricEvaluator.m_nBoneIndex = findOffsetByName(j, "CBoneVelocityMe
 // CWarpSectionAnimTag Offsets
 CWarpSectionAnimTag.m_bWarpPosition = findOffsetByName(j, "CWarpSectionAnimTag", "m_bWarpPosition");
 CWarpSectionAnimTag.m_bWarpOrientation = findOffsetByName(j, "CWarpSectionAnimTag", "m_bWarpOrientation");
+
+// Atribuições para SelectorInstanceData_t
+// SelectorInstanceData_t Offsets
+SelectorInstanceData_t.m_weights = findOffsetByName(j, "SelectorInstanceData_t", "m_weights");
+SelectorInstanceData_t.m_currentIndexStartTime = findOffsetByName(j, "SelectorInstanceData_t", "m_currentIndexStartTime");
+SelectorInstanceData_t.m_currentIndex = findOffsetByName(j, "SelectorInstanceData_t", "m_currentIndex");
+SelectorInstanceData_t.m_previousIndex = findOffsetByName(j, "SelectorInstanceData_t", "m_previousIndex");
 
 // Atribuições para CModelConfigElement_RandomColor
 // CModelConfigElement_RandomColor Offsets
@@ -2124,6 +2303,7 @@ CAnimDataChannelDesc.m_nElementMaskArray = findOffsetByName(j, "CAnimDataChannel
 // CNmParticleEvent Offsets
 CNmParticleEvent.m_relevance = findOffsetByName(j, "CNmParticleEvent", "m_relevance");
 CNmParticleEvent.m_type = findOffsetByName(j, "CNmParticleEvent", "m_type");
+CNmParticleEvent.m_target = findOffsetByName(j, "CNmParticleEvent", "m_target");
 CNmParticleEvent.m_hParticleSystem = findOffsetByName(j, "CNmParticleEvent", "m_hParticleSystem");
 CNmParticleEvent.m_tags = findOffsetByName(j, "CNmParticleEvent", "m_tags");
 CNmParticleEvent.m_bStopImmediately = findOffsetByName(j, "CNmParticleEvent", "m_bStopImmediately");
@@ -2135,6 +2315,14 @@ CNmParticleEvent.m_attachmentPoint1 = findOffsetByName(j, "CNmParticleEvent", "m
 CNmParticleEvent.m_attachmentType1 = findOffsetByName(j, "CNmParticleEvent", "m_attachmentType1");
 CNmParticleEvent.m_config = findOffsetByName(j, "CNmParticleEvent", "m_config");
 CNmParticleEvent.m_effectForConfig = findOffsetByName(j, "CNmParticleEvent", "m_effectForConfig");
+
+// Atribuições para MotionSelection
+// MotionSelection Offsets
+MotionSelection.m_nConfigIndex = findOffsetByName(j, "MotionSelection", "m_nConfigIndex");
+MotionSelection.m_flCycleZeroTime = findOffsetByName(j, "MotionSelection", "m_flCycleZeroTime");
+MotionSelection.m_flPlaybackSpeed = findOffsetByName(j, "MotionSelection", "m_flPlaybackSpeed");
+MotionSelection.m_flStartTime = findOffsetByName(j, "MotionSelection", "m_flStartTime");
+MotionSelection.m_nSample = findOffsetByName(j, "MotionSelection", "m_nSample");
 
 // Atribuições para CMorphRectData
 // CMorphRectData Offsets
@@ -2172,6 +2360,13 @@ CFootPositionMetricEvaluator.m_bIgnoreSlope = findOffsetByName(j, "CFootPosition
 // CParticleVariableRef Offsets
 CParticleVariableRef.m_variableName = findOffsetByName(j, "CParticleVariableRef", "m_variableName");
 CParticleVariableRef.m_variableType = findOffsetByName(j, "CParticleVariableRef", "m_variableType");
+
+// Atribuições para CMoverInstanceData
+// CMoverInstanceData Offsets
+CMoverInstanceData.m_flDampedValue = findOffsetByName(j, "CMoverInstanceData", "m_flDampedValue");
+CMoverInstanceData.m_vMovement = findOffsetByName(j, "CMoverInstanceData", "m_vMovement");
+CMoverInstanceData.m_Rotation = findOffsetByName(j, "CMoverInstanceData", "m_Rotation");
+CMoverInstanceData.m_TargetOrientation = findOffsetByName(j, "CMoverInstanceData", "m_TargetOrientation");
 
 // Atribuições para HSequence
 // HSequence Offsets
@@ -2212,9 +2407,11 @@ CBlendUpdateNode.m_bIsAngle = findOffsetByName(j, "CBlendUpdateNode", "m_bIsAngl
 // PulseGraphExecutionHistoryEntry_t Offsets
 PulseGraphExecutionHistoryEntry_t.nCursorID = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "nCursorID");
 PulseGraphExecutionHistoryEntry_t.nEditorID = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "nEditorID");
+PulseGraphExecutionHistoryEntry_t.seqPoint = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "seqPoint");
 PulseGraphExecutionHistoryEntry_t.flExecTime = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "flExecTime");
 PulseGraphExecutionHistoryEntry_t.unFlags = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "unFlags");
 PulseGraphExecutionHistoryEntry_t.tagName = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "tagName");
+PulseGraphExecutionHistoryEntry_t.childID = findOffsetByName(j, "PulseGraphExecutionHistoryEntry_t", "childID");
 
 // Atribuições para CQuaternionAnimParameter
 // CQuaternionAnimParameter Offsets
@@ -2253,6 +2450,14 @@ PermModelData_t.m_vecNmSkeletonRefs = findOffsetByName(j, "PermModelData_t", "m_
 // PulseCursorYieldToken_t Offsets
 PulseCursorYieldToken_t.m_Value = findOffsetByName(j, "PulseCursorYieldToken_t", "m_Value");
 
+// Atribuições para CFollowPathInstanceData
+// CFollowPathInstanceData Offsets
+CFollowPathInstanceData.m_xLastPredictedTransformsDeltas = findOffsetByName(j, "CFollowPathInstanceData", "m_xLastPredictedTransformsDeltas");
+CFollowPathInstanceData.m_dampedTurnValue = findOffsetByName(j, "CFollowPathInstanceData", "m_dampedTurnValue");
+CFollowPathInstanceData.m_flTurnAmount = findOffsetByName(j, "CFollowPathInstanceData", "m_flTurnAmount");
+CFollowPathInstanceData.m_flPredictionScale = findOffsetByName(j, "CFollowPathInstanceData", "m_flPredictionScale");
+CFollowPathInstanceData.m_flLastPathTime = findOffsetByName(j, "CFollowPathInstanceData", "m_flLastPathTime");
+
 // Atribuições para ModelMeshBufferData_t
 // ModelMeshBufferData_t Offsets
 ModelMeshBufferData_t.m_nBlockIndex = findOffsetByName(j, "ModelMeshBufferData_t", "m_nBlockIndex");
@@ -2260,6 +2465,7 @@ ModelMeshBufferData_t.m_nElementCount = findOffsetByName(j, "ModelMeshBufferData
 ModelMeshBufferData_t.m_nElementSizeInBytes = findOffsetByName(j, "ModelMeshBufferData_t", "m_nElementSizeInBytes");
 ModelMeshBufferData_t.m_bMeshoptCompressed = findOffsetByName(j, "ModelMeshBufferData_t", "m_bMeshoptCompressed");
 ModelMeshBufferData_t.m_bMeshoptIndexSequence = findOffsetByName(j, "ModelMeshBufferData_t", "m_bMeshoptIndexSequence");
+ModelMeshBufferData_t.m_nMeshoptMeshletEncodeVersion = findOffsetByName(j, "ModelMeshBufferData_t", "m_nMeshoptMeshletEncodeVersion");
 ModelMeshBufferData_t.m_bCompressedZSTD = findOffsetByName(j, "ModelMeshBufferData_t", "m_bCompressedZSTD");
 ModelMeshBufferData_t.m_bCreateBufferSRV = findOffsetByName(j, "ModelMeshBufferData_t", "m_bCreateBufferSRV");
 ModelMeshBufferData_t.m_bCreateBufferUAV = findOffsetByName(j, "ModelMeshBufferData_t", "m_bCreateBufferUAV");
@@ -2294,6 +2500,14 @@ CStateMachineUpdateNode.m_bBlockWaningTags = findOffsetByName(j, "CStateMachineU
 CStateMachineUpdateNode.m_bLockStateWhenWaning = findOffsetByName(j, "CStateMachineUpdateNode", "m_bLockStateWhenWaning");
 CStateMachineUpdateNode.m_bResetWhenActivated = findOffsetByName(j, "CStateMachineUpdateNode", "m_bResetWhenActivated");
 
+// Atribuições para CNmIDBasedSelectorNode__CDefinition
+// CNmIDBasedSelectorNode__CDefinition Offsets
+CNmIDBasedSelectorNode__CDefinition.m_optionNodeIndices = findOffsetByName(j, "CNmIDBasedSelectorNode__CDefinition", "m_optionNodeIndices");
+CNmIDBasedSelectorNode__CDefinition.m_optionIDs = findOffsetByName(j, "CNmIDBasedSelectorNode__CDefinition", "m_optionIDs");
+CNmIDBasedSelectorNode__CDefinition.m_nParameterNodeIdx = findOffsetByName(j, "CNmIDBasedSelectorNode__CDefinition", "m_nParameterNodeIdx");
+CNmIDBasedSelectorNode__CDefinition.m_nFallbackNodeIdx = findOffsetByName(j, "CNmIDBasedSelectorNode__CDefinition", "m_nFallbackNodeIdx");
+CNmIDBasedSelectorNode__CDefinition.m_bIgnoreInvalidOptions = findOffsetByName(j, "CNmIDBasedSelectorNode__CDefinition", "m_bIgnoreInvalidOptions");
+
 // Atribuições para CAimMatrixUpdateNode
 // CAimMatrixUpdateNode Offsets
 CAimMatrixUpdateNode.m_opFixedSettings = findOffsetByName(j, "CAimMatrixUpdateNode", "m_opFixedSettings");
@@ -2319,6 +2533,11 @@ SkeletonAnimCapture_t__Frame_t.m_FlexControllerWeights = findOffsetByName(j, "Sk
 // CModelConfigElement_Command Offsets
 CModelConfigElement_Command.m_Command = findOffsetByName(j, "CModelConfigElement_Command", "m_Command");
 CModelConfigElement_Command.m_Args = findOffsetByName(j, "CModelConfigElement_Command", "m_Args");
+
+// Atribuições para TargetSelectorInstanceData_t
+// TargetSelectorInstanceData_t Offsets
+TargetSelectorInstanceData_t.m_currentIndex = findOffsetByName(j, "TargetSelectorInstanceData_t", "m_currentIndex");
+TargetSelectorInstanceData_t.m_vMSRootMotionAnlyzerTarget = findOffsetByName(j, "TargetSelectorInstanceData_t", "m_vMSRootMotionAnlyzerTarget");
 
 // Atribuições para CAnimEventDefinition
 // CAnimEventDefinition Offsets
@@ -2404,6 +2623,10 @@ BoneDemoCaptureSettings_t.m_flErrorQuantizationRotationMax = findOffsetByName(j,
 BoneDemoCaptureSettings_t.m_flErrorQuantizationTranslationMax = findOffsetByName(j, "BoneDemoCaptureSettings_t", "m_flErrorQuantizationTranslationMax");
 BoneDemoCaptureSettings_t.m_flErrorQuantizationScaleMax = findOffsetByName(j, "BoneDemoCaptureSettings_t", "m_flErrorQuantizationScaleMax");
 
+// Atribuições para PairedSequenceData
+// PairedSequenceData Offsets
+PairedSequenceData.m_vecPairedSequences = findOffsetByName(j, "PairedSequenceData", "m_vecPairedSequences");
+
 // Atribuições para CBoneConstraintPoseSpaceMorph__Input_t
 // CBoneConstraintPoseSpaceMorph__Input_t Offsets
 CBoneConstraintPoseSpaceMorph__Input_t.m_inputValue = findOffsetByName(j, "CBoneConstraintPoseSpaceMorph__Input_t", "m_inputValue");
@@ -2451,12 +2674,6 @@ CAnimReplayFrame.m_timeStamp = findOffsetByName(j, "CAnimReplayFrame", "m_timeSt
 CNmTransitionEvent.m_rule = findOffsetByName(j, "CNmTransitionEvent", "m_rule");
 CNmTransitionEvent.m_ID = findOffsetByName(j, "CNmTransitionEvent", "m_ID");
 
-// Atribuições para CNmIKRig
-// CNmIKRig Offsets
-CNmIKRig.m_skeleton = findOffsetByName(j, "CNmIKRig", "m_skeleton");
-CNmIKRig.m_vecBodies = findOffsetByName(j, "CNmIKRig", "m_vecBodies");
-CNmIKRig.m_vecJoints = findOffsetByName(j, "CNmIKRig", "m_vecJoints");
-
 // Atribuições para CNmFloatCurveEvent
 // CNmFloatCurveEvent Offsets
 CNmFloatCurveEvent.m_ID = findOffsetByName(j, "CNmFloatCurveEvent", "m_ID");
@@ -2491,6 +2708,7 @@ PGDInstruction_t.m_nCallInfoIndex = findOffsetByName(j, "PGDInstruction_t", "m_n
 PGDInstruction_t.m_nConstIdx = findOffsetByName(j, "PGDInstruction_t", "m_nConstIdx");
 PGDInstruction_t.m_nDomainValueIdx = findOffsetByName(j, "PGDInstruction_t", "m_nDomainValueIdx");
 PGDInstruction_t.m_nBlackboardReferenceIdx = findOffsetByName(j, "PGDInstruction_t", "m_nBlackboardReferenceIdx");
+PGDInstruction_t.m_nTempVarIdx = findOffsetByName(j, "PGDInstruction_t", "m_nTempVarIdx");
 
 // Atribuições para CNmFootstepEventPercentageThroughNode__CDefinition
 // CNmFootstepEventPercentageThroughNode__CDefinition Offsets
@@ -2538,20 +2756,23 @@ CMovementComponentUpdater.m_paramHandles = findOffsetByName(j, "CMovementCompone
 // CModelConfigElement_SetMaterialGroup Offsets
 CModelConfigElement_SetMaterialGroup.m_MaterialGroupName = findOffsetByName(j, "CModelConfigElement_SetMaterialGroup", "m_MaterialGroupName");
 
-// Atribuições para CNmIKJoint
-// CNmIKJoint Offsets
-CNmIKJoint.m_nParentIndex = findOffsetByName(j, "CNmIKJoint", "m_nParentIndex");
-CNmIKJoint.m_nBodyIndex = findOffsetByName(j, "CNmIKJoint", "m_nBodyIndex");
-CNmIKJoint.m_xLocalFrame = findOffsetByName(j, "CNmIKJoint", "m_xLocalFrame");
-CNmIKJoint.m_flSwingLimit = findOffsetByName(j, "CNmIKJoint", "m_flSwingLimit");
-CNmIKJoint.m_flMinTwistLimit = findOffsetByName(j, "CNmIKJoint", "m_flMinTwistLimit");
-CNmIKJoint.m_flMaxTwistLimit = findOffsetByName(j, "CNmIKJoint", "m_flMaxTwistLimit");
-CNmIKJoint.m_flWeight = findOffsetByName(j, "CNmIKJoint", "m_flWeight");
-
 // Atribuições para CFutureFacingMetricEvaluator
 // CFutureFacingMetricEvaluator Offsets
 CFutureFacingMetricEvaluator.m_flDistance = findOffsetByName(j, "CFutureFacingMetricEvaluator", "m_flDistance");
 CFutureFacingMetricEvaluator.m_flTime = findOffsetByName(j, "CFutureFacingMetricEvaluator", "m_flTime");
+
+// Atribuições para CNmIDBasedClipSelectorNode__CDefinition
+// CNmIDBasedClipSelectorNode__CDefinition Offsets
+CNmIDBasedClipSelectorNode__CDefinition.m_optionNodeIndices = findOffsetByName(j, "CNmIDBasedClipSelectorNode__CDefinition", "m_optionNodeIndices");
+CNmIDBasedClipSelectorNode__CDefinition.m_optionIDs = findOffsetByName(j, "CNmIDBasedClipSelectorNode__CDefinition", "m_optionIDs");
+CNmIDBasedClipSelectorNode__CDefinition.m_nParameterNodeIdx = findOffsetByName(j, "CNmIDBasedClipSelectorNode__CDefinition", "m_nParameterNodeIdx");
+CNmIDBasedClipSelectorNode__CDefinition.m_nFallbackNodeIdx = findOffsetByName(j, "CNmIDBasedClipSelectorNode__CDefinition", "m_nFallbackNodeIdx");
+CNmIDBasedClipSelectorNode__CDefinition.m_bIgnoreInvalidOptions = findOffsetByName(j, "CNmIDBasedClipSelectorNode__CDefinition", "m_bIgnoreInvalidOptions");
+
+// Atribuições para CLeanMatrixInstanceData
+// CLeanMatrixInstanceData Offsets
+CLeanMatrixInstanceData.m_flValueY = findOffsetByName(j, "CLeanMatrixInstanceData", "m_flValueY");
+CLeanMatrixInstanceData.m_flValueX = findOffsetByName(j, "CLeanMatrixInstanceData", "m_flValueX");
 
 // Atribuições para NmCompressionSettings_t
 // NmCompressionSettings_t Offsets
@@ -2559,6 +2780,7 @@ NmCompressionSettings_t.m_translationRangeX = findOffsetByName(j, "NmCompression
 NmCompressionSettings_t.m_translationRangeY = findOffsetByName(j, "NmCompressionSettings_t", "m_translationRangeY");
 NmCompressionSettings_t.m_translationRangeZ = findOffsetByName(j, "NmCompressionSettings_t", "m_translationRangeZ");
 NmCompressionSettings_t.m_scaleRange = findOffsetByName(j, "NmCompressionSettings_t", "m_scaleRange");
+NmCompressionSettings_t.m_nTrackReadOffset = findOffsetByName(j, "NmCompressionSettings_t", "m_nTrackReadOffset");
 NmCompressionSettings_t.m_constantRotation = findOffsetByName(j, "NmCompressionSettings_t", "m_constantRotation");
 NmCompressionSettings_t.m_bIsRotationStatic = findOffsetByName(j, "NmCompressionSettings_t", "m_bIsRotationStatic");
 NmCompressionSettings_t.m_bIsTranslationStatic = findOffsetByName(j, "NmCompressionSettings_t", "m_bIsTranslationStatic");
@@ -2574,6 +2796,7 @@ CPulse_Variable.m_nKeysSource = findOffsetByName(j, "CPulse_Variable", "m_nKeysS
 CPulse_Variable.m_bIsPublicBlackboardVariable = findOffsetByName(j, "CPulse_Variable", "m_bIsPublicBlackboardVariable");
 CPulse_Variable.m_bIsObservable = findOffsetByName(j, "CPulse_Variable", "m_bIsObservable");
 CPulse_Variable.m_nEditorNodeID = findOffsetByName(j, "CPulse_Variable", "m_nEditorNodeID");
+CPulse_Variable.m_Metadata = findOffsetByName(j, "CPulse_Variable", "m_Metadata");
 
 // Atribuições para PARTICLE_EHANDLE__
 // PARTICLE_EHANDLE__ Offsets
@@ -2621,12 +2844,19 @@ CFootStride.m_trajectories = findOffsetByName(j, "CFootStride", "m_trajectories"
 
 // Atribuições para CSceneObjectData__RTProxyDrawDescriptor_t
 // CSceneObjectData__RTProxyDrawDescriptor_t Offsets
+CSceneObjectData__RTProxyDrawDescriptor_t.m_materialGroupToken = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_materialGroupToken");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_nSrcDrawIndex = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nSrcDrawIndex");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_drawDesc = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_drawDesc");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_mWorldFromLocal = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_mWorldFromLocal");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexAlbedoFormat = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexAlbedoFormat");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexAlbedoVB = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexAlbedoVB");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexAlbedoOffset = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexAlbedoOffset");
 CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexAlbedoStride = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexAlbedoStride");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexEmissiveFormat = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexEmissiveFormat");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexEmissiveVB = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexEmissiveVB");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexEmissiveOffset = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexEmissiveOffset");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_nVertexEmissiveStride = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_nVertexEmissiveStride");
+CSceneObjectData__RTProxyDrawDescriptor_t.m_fEmissiveFactor = findOffsetByName(j, "CSceneObjectData__RTProxyDrawDescriptor_t", "m_fEmissiveFactor");
 
 // Atribuições para CNmLegacyEvent
 // CNmLegacyEvent Offsets
@@ -2661,6 +2891,13 @@ CHandshakeAnimTagBase.m_bIsDisableTag = findOffsetByName(j, "CHandshakeAnimTagBa
 // AnimTagID Offsets
 AnimTagID.m_id = findOffsetByName(j, "AnimTagID", "m_id");
 
+// Atribuições para CWayPointHelperInstanceData
+// CWayPointHelperInstanceData Offsets
+CWayPointHelperInstanceData.m_vMovement = findOffsetByName(j, "CWayPointHelperInstanceData", "m_vMovement");
+CWayPointHelperInstanceData.m_vRotation = findOffsetByName(j, "CWayPointHelperInstanceData", "m_vRotation");
+CWayPointHelperInstanceData.m_vWaypointPosWS = findOffsetByName(j, "CWayPointHelperInstanceData", "m_vWaypointPosWS");
+CWayPointHelperInstanceData.m_bStopUpdatingWaypointPos = findOffsetByName(j, "CWayPointHelperInstanceData", "m_bStopUpdatingWaypointPos");
+
 // Atribuições para CAnimFrameSegment
 // CAnimFrameSegment Offsets
 CAnimFrameSegment.m_nUniqueFrameIndex = findOffsetByName(j, "CAnimFrameSegment", "m_nUniqueFrameIndex");
@@ -2683,13 +2920,6 @@ CSlopeComponentUpdater.m_hSlopeNormal_WorldSpace = findOffsetByName(j, "CSlopeCo
 CAnimInputDamping.m_speedFunction = findOffsetByName(j, "CAnimInputDamping", "m_speedFunction");
 CAnimInputDamping.m_fSpeedScale = findOffsetByName(j, "CAnimInputDamping", "m_fSpeedScale");
 CAnimInputDamping.m_fFallingSpeedScale = findOffsetByName(j, "CAnimInputDamping", "m_fFallingSpeedScale");
-
-// Atribuições para CNmIKBody
-// CNmIKBody Offsets
-CNmIKBody.m_flMass = findOffsetByName(j, "CNmIKBody", "m_flMass");
-CNmIKBody.m_vLocalMassCenter = findOffsetByName(j, "CNmIKBody", "m_vLocalMassCenter");
-CNmIKBody.m_vRadius = findOffsetByName(j, "CNmIKBody", "m_vRadius");
-CNmIKBody.m_flResistance = findOffsetByName(j, "CNmIKBody", "m_flResistance");
 
 // Atribuições para CHitBoxSet
 // CHitBoxSet Offsets
@@ -2817,6 +3047,7 @@ CMeshletDescriptor.m_nVertexOffset = findOffsetByName(j, "CMeshletDescriptor", "
 CMeshletDescriptor.m_nTriangleOffset = findOffsetByName(j, "CMeshletDescriptor", "m_nTriangleOffset");
 CMeshletDescriptor.m_nVertexCount = findOffsetByName(j, "CMeshletDescriptor", "m_nVertexCount");
 CMeshletDescriptor.m_nTriangleCount = findOffsetByName(j, "CMeshletDescriptor", "m_nTriangleCount");
+CMeshletDescriptor.m_nBoneIndex = findOffsetByName(j, "CMeshletDescriptor", "m_nBoneIndex");
 
 // Atribuições para CMorphSetData
 // CMorphSetData Offsets
@@ -2861,17 +3092,30 @@ CAnimDesc_Flag.m_bAnimGraphAdditive = findOffsetByName(j, "CAnimDesc_Flag", "m_b
 // Atribuições para CNmBlend2DNode__CDefinition
 // CNmBlend2DNode__CDefinition Offsets
 CNmBlend2DNode__CDefinition.m_sourceNodeIndices = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_sourceNodeIndices");
-CNmBlend2DNode__CDefinition.m_nInputParameterNodeIdx0 = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_nInputParameterNodeIdx0");
-CNmBlend2DNode__CDefinition.m_nInputParameterNodeIdx1 = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_nInputParameterNodeIdx1");
 CNmBlend2DNode__CDefinition.m_values = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_values");
 CNmBlend2DNode__CDefinition.m_indices = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_indices");
 CNmBlend2DNode__CDefinition.m_hullIndices = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_hullIndices");
+CNmBlend2DNode__CDefinition.m_nInputParameterNodeIdx0 = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_nInputParameterNodeIdx0");
+CNmBlend2DNode__CDefinition.m_nInputParameterNodeIdx1 = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_nInputParameterNodeIdx1");
 CNmBlend2DNode__CDefinition.m_bAllowLooping = findOffsetByName(j, "CNmBlend2DNode__CDefinition", "m_bAllowLooping");
+
+// Atribuições para CNmFloatChannelData__ChannelSettings_t
+// CNmFloatChannelData__ChannelSettings_t Offsets
+CNmFloatChannelData__ChannelSettings_t.m_range = findOffsetByName(j, "CNmFloatChannelData__ChannelSettings_t", "m_range");
+CNmFloatChannelData__ChannelSettings_t.m_bIsStatic = findOffsetByName(j, "CNmFloatChannelData__ChannelSettings_t", "m_bIsStatic");
 
 // Atribuições para CBlendCurve
 // CBlendCurve Offsets
 CBlendCurve.m_flControlPoint1 = findOffsetByName(j, "CBlendCurve", "m_flControlPoint1");
 CBlendCurve.m_flControlPoint2 = findOffsetByName(j, "CBlendCurve", "m_flControlPoint2");
+
+// Atribuições para CNmSkeleton__ContactConfig_t
+// CNmSkeleton__ContactConfig_t Offsets
+CNmSkeleton__ContactConfig_t.m_ID = findOffsetByName(j, "CNmSkeleton__ContactConfig_t", "m_ID");
+CNmSkeleton__ContactConfig_t.m_nBoneIdx = findOffsetByName(j, "CNmSkeleton__ContactConfig_t", "m_nBoneIdx");
+CNmSkeleton__ContactConfig_t.m_vBoneLocalProbeDir = findOffsetByName(j, "CNmSkeleton__ContactConfig_t", "m_vBoneLocalProbeDir");
+CNmSkeleton__ContactConfig_t.m_flProbeMaxDist = findOffsetByName(j, "CNmSkeleton__ContactConfig_t", "m_flProbeMaxDist");
+CNmSkeleton__ContactConfig_t.m_audioInfo = findOffsetByName(j, "CNmSkeleton__ContactConfig_t", "m_audioInfo");
 
 // Atribuições para CNmGraphNode__CDefinition
 // CNmGraphNode__CDefinition Offsets
@@ -2904,6 +3148,14 @@ CTransitionUpdateData.m_bDisabled = findOffsetByName(j, "CTransitionUpdateData",
 // Atribuições para PulseRuntimeBlackboardReferenceIndex_t
 // PulseRuntimeBlackboardReferenceIndex_t Offsets
 PulseRuntimeBlackboardReferenceIndex_t.m_Value = findOffsetByName(j, "PulseRuntimeBlackboardReferenceIndex_t", "m_Value");
+
+// Atribuições para CNmContactEvent
+// CNmContactEvent Offsets
+CNmContactEvent.m_configID = findOffsetByName(j, "CNmContactEvent", "m_configID");
+CNmContactEvent.m_probeBoneID = findOffsetByName(j, "CNmContactEvent", "m_probeBoneID");
+CNmContactEvent.m_vBoneLocalProbeDir = findOffsetByName(j, "CNmContactEvent", "m_vBoneLocalProbeDir");
+CNmContactEvent.m_flProbeMaxDist = findOffsetByName(j, "CNmContactEvent", "m_flProbeMaxDist");
+CNmContactEvent.m_audioInfo = findOffsetByName(j, "CNmContactEvent", "m_audioInfo");
 
 // Atribuições para CBoneConstraintPoseSpaceBone__Input_t
 // CBoneConstraintPoseSpaceBone__Input_t Offsets
@@ -2974,6 +3226,19 @@ CAnimationGroup.m_decodeKey = findOffsetByName(j, "CAnimationGroup", "m_decodeKe
 CAnimationGroup.m_szScripts = findOffsetByName(j, "CAnimationGroup", "m_szScripts");
 CAnimationGroup.m_AdditionalExtRefs = findOffsetByName(j, "CAnimationGroup", "m_AdditionalExtRefs");
 
+// Atribuições para CPulse_TempVarInfo
+// CPulse_TempVarInfo Offsets
+CPulse_TempVarInfo.m_Name = findOffsetByName(j, "CPulse_TempVarInfo", "m_Name");
+CPulse_TempVarInfo.m_Type = findOffsetByName(j, "CPulse_TempVarInfo", "m_Type");
+CPulse_TempVarInfo.m_nEditorNodeID = findOffsetByName(j, "CPulse_TempVarInfo", "m_nEditorNodeID");
+CPulse_TempVarInfo.m_bIsObservable = findOffsetByName(j, "CPulse_TempVarInfo", "m_bIsObservable");
+
+// Atribuições para NmContactAudioInfo_t
+// NmContactAudioInfo_t Offsets
+NmContactAudioInfo_t.m_audioActionID = findOffsetByName(j, "NmContactAudioInfo_t", "m_audioActionID");
+NmContactAudioInfo_t.m_audioTypeID = findOffsetByName(j, "NmContactAudioInfo_t", "m_audioTypeID");
+NmContactAudioInfo_t.m_soundeventOverrideID = findOffsetByName(j, "NmContactAudioInfo_t", "m_soundeventOverrideID");
+
 // Atribuições para NmSyncTrackTime_t
 // NmSyncTrackTime_t Offsets
 NmSyncTrackTime_t.m_nEventIdx = findOffsetByName(j, "NmSyncTrackTime_t", "m_nEventIdx");
@@ -2987,11 +3252,8 @@ CNmClip.m_flDuration = findOffsetByName(j, "CNmClip", "m_flDuration");
 CNmClip.m_compressedPoseData = findOffsetByName(j, "CNmClip", "m_compressedPoseData");
 CNmClip.m_trackCompressionSettings = findOffsetByName(j, "CNmClip", "m_trackCompressionSettings");
 CNmClip.m_compressedPoseOffsets = findOffsetByName(j, "CNmClip", "m_compressedPoseOffsets");
-CNmClip.m_floatCurveIDs = findOffsetByName(j, "CNmClip", "m_floatCurveIDs");
-CNmClip.m_floatCurveDefs = findOffsetByName(j, "CNmClip", "m_floatCurveDefs");
-CNmClip.m_compressedFloatCurveData = findOffsetByName(j, "CNmClip", "m_compressedFloatCurveData");
-CNmClip.m_compressedFloatCurveOffsets = findOffsetByName(j, "CNmClip", "m_compressedFloatCurveOffsets");
 CNmClip.m_secondaryAnimations = findOffsetByName(j, "CNmClip", "m_secondaryAnimations");
+CNmClip.m_floatChannelData = findOffsetByName(j, "CNmClip", "m_floatChannelData");
 CNmClip.m_syncTrack = findOffsetByName(j, "CNmClip", "m_syncTrack");
 CNmClip.m_rootMotion = findOffsetByName(j, "CNmClip", "m_rootMotion");
 CNmClip.m_bIsAdditive = findOffsetByName(j, "CNmClip", "m_bIsAdditive");
@@ -3104,7 +3366,7 @@ CNmTwoBoneIKNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmTwoBon
 CNmTwoBoneIKNode__CDefinition.m_flBlendTimeSeconds = findOffsetByName(j, "CNmTwoBoneIKNode__CDefinition", "m_flBlendTimeSeconds");
 CNmTwoBoneIKNode__CDefinition.m_blendMode = findOffsetByName(j, "CNmTwoBoneIKNode__CDefinition", "m_blendMode");
 CNmTwoBoneIKNode__CDefinition.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmTwoBoneIKNode__CDefinition", "m_bIsTargetInWorldSpace");
-CNmTwoBoneIKNode__CDefinition.m_flReferencePoseTwistWeight = findOffsetByName(j, "CNmTwoBoneIKNode__CDefinition", "m_flReferencePoseTwistWeight");
+CNmTwoBoneIKNode__CDefinition.m_flChainRotationWeight = findOffsetByName(j, "CNmTwoBoneIKNode__CDefinition", "m_flChainRotationWeight");
 
 // Atribuições para CFlexDesc
 // CFlexDesc Offsets
@@ -3135,12 +3397,32 @@ CAnimSkeleton.m_lodBoneCounts = findOffsetByName(j, "CAnimSkeleton", "m_lodBoneC
 // PulseRuntimeConstantIndex_t Offsets
 PulseRuntimeConstantIndex_t.m_Value = findOffsetByName(j, "PulseRuntimeConstantIndex_t", "m_Value");
 
+// Atribuições para CFootAdjustmentInstanceData
+// CFootAdjustmentInstanceData Offsets
+CFootAdjustmentInstanceData.m_flStartTime = findOffsetByName(j, "CFootAdjustmentInstanceData", "m_flStartTime");
+CFootAdjustmentInstanceData.m_flDuration = findOffsetByName(j, "CFootAdjustmentInstanceData", "m_flDuration");
+CFootAdjustmentInstanceData.m_flStartHeadingWS = findOffsetByName(j, "CFootAdjustmentInstanceData", "m_flStartHeadingWS");
+
+// Atribuições para CNmBodyGroupNode__CDefinition
+// CNmBodyGroupNode__CDefinition Offsets
+CNmBodyGroupNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmBodyGroupNode__CDefinition", "m_nEnabledNodeIdx");
+CNmBodyGroupNode__CDefinition.m_event = findOffsetByName(j, "CNmBodyGroupNode__CDefinition", "m_event");
+
+// Atribuições para CNmTimeControlledClipNode__CDefinition
+// CNmTimeControlledClipNode__CDefinition Offsets
+CNmTimeControlledClipNode__CDefinition.m_nPlayInReverseValueNodeIdx = findOffsetByName(j, "CNmTimeControlledClipNode__CDefinition", "m_nPlayInReverseValueNodeIdx");
+CNmTimeControlledClipNode__CDefinition.m_bSampleRootMotion = findOffsetByName(j, "CNmTimeControlledClipNode__CDefinition", "m_bSampleRootMotion");
+CNmTimeControlledClipNode__CDefinition.m_nDataSlotIdx = findOffsetByName(j, "CNmTimeControlledClipNode__CDefinition", "m_nDataSlotIdx");
+CNmTimeControlledClipNode__CDefinition.m_nTimeValueNodeIdx = findOffsetByName(j, "CNmTimeControlledClipNode__CDefinition", "m_nTimeValueNodeIdx");
+CNmTimeControlledClipNode__CDefinition.m_graphEvents = findOffsetByName(j, "CNmTimeControlledClipNode__CDefinition", "m_graphEvents");
+
 // Atribuições para VPhysics2ShapeDef_t
 // VPhysics2ShapeDef_t Offsets
 VPhysics2ShapeDef_t.m_spheres = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_spheres");
 VPhysics2ShapeDef_t.m_capsules = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_capsules");
 VPhysics2ShapeDef_t.m_hulls = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_hulls");
 VPhysics2ShapeDef_t.m_meshes = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_meshes");
+VPhysics2ShapeDef_t.m_compounds = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_compounds");
 VPhysics2ShapeDef_t.m_CollisionAttributeIndices = findOffsetByName(j, "VPhysics2ShapeDef_t", "m_CollisionAttributeIndices");
 
 // Atribuições para CNmFloatCurveNode__CDefinition
@@ -3240,6 +3522,14 @@ ScriptInfo_t.m_eScriptType = findOffsetByName(j, "ScriptInfo_t", "m_eScriptType"
 CBoneConstraintRbf.m_inputBones = findOffsetByName(j, "CBoneConstraintRbf", "m_inputBones");
 CBoneConstraintRbf.m_outputBones = findOffsetByName(j, "CBoneConstraintRbf", "m_outputBones");
 
+// Atribuições para CNetworkedCycle
+// CNetworkedCycle Offsets
+CNetworkedCycle.m_flCycleUnclamped = findOffsetByName(j, "CNetworkedCycle", "m_flCycleUnclamped");
+CNetworkedCycle.m_flPrevCycleUnclamped = findOffsetByName(j, "CNetworkedCycle", "m_flPrevCycleUnclamped");
+CNetworkedCycle.m_flCyclesPerSecond = findOffsetByName(j, "CNetworkedCycle", "m_flCyclesPerSecond");
+CNetworkedCycle.m_flCycleZeroTime = findOffsetByName(j, "CNetworkedCycle", "m_flCycleZeroTime");
+CNetworkedCycle.m_resetCount = findOffsetByName(j, "CNetworkedCycle", "m_resetCount");
+
 // Atribuições para CNmSoundEvent
 // CNmSoundEvent Offsets
 CNmSoundEvent.m_relevance = findOffsetByName(j, "CNmSoundEvent", "m_relevance");
@@ -3284,6 +3574,14 @@ CTiltTwistConstraint.m_nSlaveAxis = findOffsetByName(j, "CTiltTwistConstraint", 
 // CVPhysXSurfacePropertiesList Offsets
 CVPhysXSurfacePropertiesList.m_surfacePropertiesList = findOffsetByName(j, "CVPhysXSurfacePropertiesList", "m_surfacePropertiesList");
 
+// Atribuições para CNmFloatSpringNode__CDefinition
+// CNmFloatSpringNode__CDefinition Offsets
+CNmFloatSpringNode__CDefinition.m_flStartValue = findOffsetByName(j, "CNmFloatSpringNode__CDefinition", "m_flStartValue");
+CNmFloatSpringNode__CDefinition.m_flHertz = findOffsetByName(j, "CNmFloatSpringNode__CDefinition", "m_flHertz");
+CNmFloatSpringNode__CDefinition.m_flDampingRatio = findOffsetByName(j, "CNmFloatSpringNode__CDefinition", "m_flDampingRatio");
+CNmFloatSpringNode__CDefinition.m_nInputValueNodeIdx = findOffsetByName(j, "CNmFloatSpringNode__CDefinition", "m_nInputValueNodeIdx");
+CNmFloatSpringNode__CDefinition.m_bUseStartValue = findOffsetByName(j, "CNmFloatSpringNode__CDefinition", "m_bUseStartValue");
+
 // Atribuições para RenderHairStrandInfo_t
 // RenderHairStrandInfo_t Offsets
 RenderHairStrandInfo_t.m_nGuideHairIndices_nSurfaceTriIndex = findOffsetByName(j, "RenderHairStrandInfo_t", "m_nGuideHairIndices_nSurfaceTriIndex");
@@ -3316,6 +3614,7 @@ CNmTargetSelectorNode__CDefinition.m_flPositionScoreWeight = findOffsetByName(j,
 CNmTargetSelectorNode__CDefinition.m_parameterNodeIdx = findOffsetByName(j, "CNmTargetSelectorNode__CDefinition", "m_parameterNodeIdx");
 CNmTargetSelectorNode__CDefinition.m_bIgnoreInvalidOptions = findOffsetByName(j, "CNmTargetSelectorNode__CDefinition", "m_bIgnoreInvalidOptions");
 CNmTargetSelectorNode__CDefinition.m_bIsWorldSpaceTarget = findOffsetByName(j, "CNmTargetSelectorNode__CDefinition", "m_bIsWorldSpaceTarget");
+CNmTargetSelectorNode__CDefinition.m_alignmentBoneID = findOffsetByName(j, "CNmTargetSelectorNode__CDefinition", "m_alignmentBoneID");
 
 // Atribuições para CPulse_RegisterInfo
 // CPulse_RegisterInfo Offsets
@@ -3345,6 +3644,12 @@ LookAtOpFixedSettings_t.m_bMaintainUpDirection = findOffsetByName(j, "LookAtOpFi
 LookAtOpFixedSettings_t.m_bTargetIsPosition = findOffsetByName(j, "LookAtOpFixedSettings_t", "m_bTargetIsPosition");
 LookAtOpFixedSettings_t.m_bUseHysteresis = findOffsetByName(j, "LookAtOpFixedSettings_t", "m_bUseHysteresis");
 
+// Atribuições para CRootMotion
+// CRootMotion Offsets
+CRootMotion.m_deltaTransform = findOffsetByName(j, "CRootMotion", "m_deltaTransform");
+CRootMotion.m_vVelocityMS = findOffsetByName(j, "CRootMotion", "m_vVelocityMS");
+CRootMotion.m_vUpOverride = findOffsetByName(j, "CRootMotion", "m_vUpOverride");
+
 // Atribuições para CAnimGraphSettingsManager
 // CAnimGraphSettingsManager Offsets
 CAnimGraphSettingsManager.m_settingsGroups = findOffsetByName(j, "CAnimGraphSettingsManager", "m_settingsGroups");
@@ -3363,13 +3668,6 @@ CBoneConstraintPoseSpaceBone.m_inputList = findOffsetByName(j, "CBoneConstraintP
 CNmTwoBoneIKTask.m_nEffectorBoneIdx = findOffsetByName(j, "CNmTwoBoneIKTask", "m_nEffectorBoneIdx");
 CNmTwoBoneIKTask.m_nEffectorTargetBoneIdx = findOffsetByName(j, "CNmTwoBoneIKTask", "m_nEffectorTargetBoneIdx");
 CNmTwoBoneIKTask.m_targetTransform = findOffsetByName(j, "CNmTwoBoneIKTask", "m_targetTransform");
-CNmTwoBoneIKTask.m_effectorTarget = findOffsetByName(j, "CNmTwoBoneIKTask", "m_effectorTarget");
-CNmTwoBoneIKTask.m_blendMode = findOffsetByName(j, "CNmTwoBoneIKTask", "m_blendMode");
-CNmTwoBoneIKTask.m_flBlendWeight = findOffsetByName(j, "CNmTwoBoneIKTask", "m_flBlendWeight");
-CNmTwoBoneIKTask.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmTwoBoneIKTask", "m_bIsTargetInWorldSpace");
-CNmTwoBoneIKTask.m_bIsRunningFromDeserializedData = findOffsetByName(j, "CNmTwoBoneIKTask", "m_bIsRunningFromDeserializedData");
-CNmTwoBoneIKTask.m_flReferencePoseTwistWeight = findOffsetByName(j, "CNmTwoBoneIKTask", "m_flReferencePoseTwistWeight");
-CNmTwoBoneIKTask.m_debugEffectorBoneID = findOffsetByName(j, "CNmTwoBoneIKTask", "m_debugEffectorBoneID");
 
 // Atribuições para MotionBlendItem
 // MotionBlendItem Offsets
@@ -3459,6 +3757,7 @@ CNmRootMotionOverrideNode__CDefinition.m_desiredMovingVelocityNodeIdx = findOffs
 CNmRootMotionOverrideNode__CDefinition.m_desiredFacingDirectionNodeIdx = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_desiredFacingDirectionNodeIdx");
 CNmRootMotionOverrideNode__CDefinition.m_linearVelocityLimitNodeIdx = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_linearVelocityLimitNodeIdx");
 CNmRootMotionOverrideNode__CDefinition.m_angularVelocityLimitNodeIdx = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_angularVelocityLimitNodeIdx");
+CNmRootMotionOverrideNode__CDefinition.m_enabledNodeIdx = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_enabledNodeIdx");
 CNmRootMotionOverrideNode__CDefinition.m_maxLinearVelocity = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_maxLinearVelocity");
 CNmRootMotionOverrideNode__CDefinition.m_maxAngularVelocityRadians = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_maxAngularVelocityRadians");
 CNmRootMotionOverrideNode__CDefinition.m_overrideFlags = findOffsetByName(j, "CNmRootMotionOverrideNode__CDefinition", "m_overrideFlags");
@@ -3468,13 +3767,14 @@ CNmRootMotionOverrideNode__CDefinition.m_overrideFlags = findOffsetByName(j, "CN
 CNmTargetWarpNode__CDefinition.m_nClipReferenceNodeIdx = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_nClipReferenceNodeIdx");
 CNmTargetWarpNode__CDefinition.m_nTargetValueNodeIdx = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_nTargetValueNodeIdx");
 CNmTargetWarpNode__CDefinition.m_samplingMode = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_samplingMode");
-CNmTargetWarpNode__CDefinition.m_bAllowTargetUpdate = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_bAllowTargetUpdate");
+CNmTargetWarpNode__CDefinition.m_targetUpdateRule = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_targetUpdateRule");
 CNmTargetWarpNode__CDefinition.m_bAlignWithTargetAtLastWarpEvent = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_bAlignWithTargetAtLastWarpEvent");
 CNmTargetWarpNode__CDefinition.m_flSamplingPositionErrorThresholdSq = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_flSamplingPositionErrorThresholdSq");
 CNmTargetWarpNode__CDefinition.m_flMaxTangentLength = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_flMaxTangentLength");
 CNmTargetWarpNode__CDefinition.m_flLerpFallbackDistanceThreshold = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_flLerpFallbackDistanceThreshold");
 CNmTargetWarpNode__CDefinition.m_flTargetUpdateDistanceThreshold = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_flTargetUpdateDistanceThreshold");
 CNmTargetWarpNode__CDefinition.m_flTargetUpdateAngleThresholdRadians = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_flTargetUpdateAngleThresholdRadians");
+CNmTargetWarpNode__CDefinition.m_alignmentBoneID = findOffsetByName(j, "CNmTargetWarpNode__CDefinition", "m_alignmentBoneID");
 
 // Atribuições para CPhysSurfacePropertiesPhysics
 // CPhysSurfacePropertiesPhysics Offsets
@@ -3571,22 +3871,6 @@ CNmFloatComparisonNode__CDefinition.m_comparison = findOffsetByName(j, "CNmFloat
 CNmFloatComparisonNode__CDefinition.m_flEpsilon = findOffsetByName(j, "CNmFloatComparisonNode__CDefinition", "m_flEpsilon");
 CNmFloatComparisonNode__CDefinition.m_flComparisonValue = findOffsetByName(j, "CNmFloatComparisonNode__CDefinition", "m_flComparisonValue");
 
-// Atribuições para CNmChainSolverTask
-// CNmChainSolverTask Offsets
-CNmChainSolverTask.m_nEffectorBoneIdx = findOffsetByName(j, "CNmChainSolverTask", "m_nEffectorBoneIdx");
-CNmChainSolverTask.m_nEffectorTargetBoneIdx = findOffsetByName(j, "CNmChainSolverTask", "m_nEffectorTargetBoneIdx");
-CNmChainSolverTask.m_targetTransform = findOffsetByName(j, "CNmChainSolverTask", "m_targetTransform");
-CNmChainSolverTask.m_nNumBonesInChain = findOffsetByName(j, "CNmChainSolverTask", "m_nNumBonesInChain");
-CNmChainSolverTask.m_effectorTarget = findOffsetByName(j, "CNmChainSolverTask", "m_effectorTarget");
-CNmChainSolverTask.m_blendMode = findOffsetByName(j, "CNmChainSolverTask", "m_blendMode");
-CNmChainSolverTask.m_flBlendWeight = findOffsetByName(j, "CNmChainSolverTask", "m_flBlendWeight");
-CNmChainSolverTask.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmChainSolverTask", "m_bIsTargetInWorldSpace");
-CNmChainSolverTask.m_bIsRunningFromDeserializedData = findOffsetByName(j, "CNmChainSolverTask", "m_bIsRunningFromDeserializedData");
-CNmChainSolverTask.m_debugEffectorBoneID = findOffsetByName(j, "CNmChainSolverTask", "m_debugEffectorBoneID");
-CNmChainSolverTask.m_chainStartTransformMS = findOffsetByName(j, "CNmChainSolverTask", "m_chainStartTransformMS");
-CNmChainSolverTask.m_debugRequestedTargetTransformMS = findOffsetByName(j, "CNmChainSolverTask", "m_debugRequestedTargetTransformMS");
-CNmChainSolverTask.m_debugTotalChainLength = findOffsetByName(j, "CNmChainSolverTask", "m_debugTotalChainLength");
-
 // Atribuições para CStateUpdateData
 // CStateUpdateData Offsets
 CStateUpdateData.m_name = findOffsetByName(j, "CStateUpdateData", "m_name");
@@ -3599,6 +3883,21 @@ CStateUpdateData.m_bIsEndState = findOffsetByName(j, "CStateUpdateData", "m_bIsE
 CStateUpdateData.m_bIsPassthrough = findOffsetByName(j, "CStateUpdateData", "m_bIsPassthrough");
 CStateUpdateData.m_bIsPassthroughRootMotion = findOffsetByName(j, "CStateUpdateData", "m_bIsPassthroughRootMotion");
 CStateUpdateData.m_bPreEvaluatePassthroughTransitionPath = findOffsetByName(j, "CStateUpdateData", "m_bPreEvaluatePassthroughTransitionPath");
+
+// Atribuições para CTurnHelperInstanceData
+// CTurnHelperInstanceData Offsets
+CTurnHelperInstanceData.m_turnAmount = findOffsetByName(j, "CTurnHelperInstanceData", "m_turnAmount");
+CTurnHelperInstanceData.m_turnStartTime = findOffsetByName(j, "CTurnHelperInstanceData", "m_turnStartTime");
+CTurnHelperInstanceData.m_duration = findOffsetByName(j, "CTurnHelperInstanceData", "m_duration");
+
+// Atribuições para CCycleClipInstanceData
+// CCycleClipInstanceData Offsets
+CCycleClipInstanceData.m_flCycle = findOffsetByName(j, "CCycleClipInstanceData", "m_flCycle");
+CCycleClipInstanceData.m_flPrevCycle = findOffsetByName(j, "CCycleClipInstanceData", "m_flPrevCycle");
+
+// Atribuições para PulseRuntimeTempVarBankIndex_t
+// PulseRuntimeTempVarBankIndex_t Offsets
+PulseRuntimeTempVarBankIndex_t.m_Value = findOffsetByName(j, "PulseRuntimeTempVarBankIndex_t", "m_Value");
 
 // Atribuições para CMoverUpdateNode
 // CMoverUpdateNode Offsets
@@ -3620,6 +3919,17 @@ CMoverUpdateNode.m_bLimitOnly = findOffsetByName(j, "CMoverUpdateNode", "m_bLimi
 CNmLayerBlendNode__CDefinition.m_nBaseNodeIdx = findOffsetByName(j, "CNmLayerBlendNode__CDefinition", "m_nBaseNodeIdx");
 CNmLayerBlendNode__CDefinition.m_bOnlySampleBaseRootMotion = findOffsetByName(j, "CNmLayerBlendNode__CDefinition", "m_bOnlySampleBaseRootMotion");
 CNmLayerBlendNode__CDefinition.m_layerDefinition = findOffsetByName(j, "CNmLayerBlendNode__CDefinition", "m_layerDefinition");
+
+// Atribuições para CNmFootIKNode__CDefinition
+// CNmFootIKNode__CDefinition Offsets
+CNmFootIKNode__CDefinition.m_leftEffectorBoneID = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_leftEffectorBoneID");
+CNmFootIKNode__CDefinition.m_rightEffectorBoneID = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_rightEffectorBoneID");
+CNmFootIKNode__CDefinition.m_nLeftTargetNodeIdx = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_nLeftTargetNodeIdx");
+CNmFootIKNode__CDefinition.m_nRightTargetNodeIdx = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_nRightTargetNodeIdx");
+CNmFootIKNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_nEnabledNodeIdx");
+CNmFootIKNode__CDefinition.m_flBlendTimeSeconds = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_flBlendTimeSeconds");
+CNmFootIKNode__CDefinition.m_blendMode = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_blendMode");
+CNmFootIKNode__CDefinition.m_bIsTargetInWorldSpace = findOffsetByName(j, "CNmFootIKNode__CDefinition", "m_bIsTargetInWorldSpace");
 
 // Atribuições para CAnimMotorUpdaterBase
 // CAnimMotorUpdaterBase Offsets
@@ -3747,6 +4057,7 @@ CParticleFloatInput.m_nRoundType = findOffsetByName(j, "CParticleFloatInput", "m
 CParticleFloatInput.m_nBiasType = findOffsetByName(j, "CParticleFloatInput", "m_nBiasType");
 CParticleFloatInput.m_flBiasParameter = findOffsetByName(j, "CParticleFloatInput", "m_flBiasParameter");
 CParticleFloatInput.m_Curve = findOffsetByName(j, "CParticleFloatInput", "m_Curve");
+CParticleFloatInput.m_flCompareValue = findOffsetByName(j, "CParticleFloatInput", "m_flCompareValue");
 
 // Atribuições para SolveIKChainPoseOpFixedSettings_t
 // SolveIKChainPoseOpFixedSettings_t Offsets
@@ -3811,6 +4122,12 @@ CNmIDComparisonNode__CDefinition.m_nInputValueNodeIdx = findOffsetByName(j, "CNm
 CNmIDComparisonNode__CDefinition.m_comparison = findOffsetByName(j, "CNmIDComparisonNode__CDefinition", "m_comparison");
 CNmIDComparisonNode__CDefinition.m_comparisionIDs = findOffsetByName(j, "CNmIDComparisonNode__CDefinition", "m_comparisionIDs");
 
+// Atribuições para PairedSequence_t
+// PairedSequence_t Offsets
+PairedSequence_t.m_sRole = findOffsetByName(j, "PairedSequence_t", "m_sRole");
+PairedSequence_t.m_sSequenceName = findOffsetByName(j, "PairedSequence_t", "m_sSequenceName");
+PairedSequence_t.m_hSequence = findOffsetByName(j, "PairedSequence_t", "m_hSequence");
+
 // Atribuições para CNmConstFloatNode__CDefinition
 // CNmConstFloatNode__CDefinition Offsets
 CNmConstFloatNode__CDefinition.m_flValue = findOffsetByName(j, "CNmConstFloatNode__CDefinition", "m_flValue");
@@ -3845,6 +4162,7 @@ CNmOrientationWarpNode__CDefinition.m_nTargetValueNodeIdx = findOffsetByName(j, 
 CNmOrientationWarpNode__CDefinition.m_bIsOffsetNode = findOffsetByName(j, "CNmOrientationWarpNode__CDefinition", "m_bIsOffsetNode");
 CNmOrientationWarpNode__CDefinition.m_bIsOffsetRelativeToCharacter = findOffsetByName(j, "CNmOrientationWarpNode__CDefinition", "m_bIsOffsetRelativeToCharacter");
 CNmOrientationWarpNode__CDefinition.m_bWarpTranslation = findOffsetByName(j, "CNmOrientationWarpNode__CDefinition", "m_bWarpTranslation");
+CNmOrientationWarpNode__CDefinition.m_alignmentMode = findOffsetByName(j, "CNmOrientationWarpNode__CDefinition", "m_alignmentMode");
 CNmOrientationWarpNode__CDefinition.m_samplingMode = findOffsetByName(j, "CNmOrientationWarpNode__CDefinition", "m_samplingMode");
 
 // Atribuições para AnimParamID
@@ -4028,6 +4346,11 @@ CNmFootEventConditionNode__CDefinition.m_nSourceStateNodeIdx = findOffsetByName(
 CNmFootEventConditionNode__CDefinition.m_phaseCondition = findOffsetByName(j, "CNmFootEventConditionNode__CDefinition", "m_phaseCondition");
 CNmFootEventConditionNode__CDefinition.m_eventConditionRules = findOffsetByName(j, "CNmFootEventConditionNode__CDefinition", "m_eventConditionRules");
 
+// Atribuições para CNmFloatChannelSet_t
+// CNmFloatChannelSet_t Offsets
+CNmFloatChannelSet_t.m_ID = findOffsetByName(j, "CNmFloatChannelSet_t", "m_ID");
+CNmFloatChannelSet_t.m_channelIDs = findOffsetByName(j, "CNmFloatChannelSet_t", "m_channelIDs");
+
 // Atribuições para CNmFootEvent
 // CNmFootEvent Offsets
 CNmFootEvent.m_phase = findOffsetByName(j, "CNmFootEvent", "m_phase");
@@ -4120,6 +4443,10 @@ PulseRuntimeStateOffset_t.m_Value = findOffsetByName(j, "PulseRuntimeStateOffset
 // CCPPScriptComponentUpdater Offsets
 CCPPScriptComponentUpdater.m_scriptsToRun = findOffsetByName(j, "CCPPScriptComponentUpdater", "m_scriptsToRun");
 
+// Atribuições para NetVarConfigIndex
+// NetVarConfigIndex Offsets
+NetVarConfigIndex.m_index = findOffsetByName(j, "NetVarConfigIndex", "m_index");
+
 // Atribuições para CAnimData
 // CAnimData Offsets
 CAnimData.m_name = findOffsetByName(j, "CAnimData", "m_name");
@@ -4142,6 +4469,16 @@ CBinaryUpdateNode.m_timingBehavior = findOffsetByName(j, "CBinaryUpdateNode", "m
 CBinaryUpdateNode.m_flTimingBlend = findOffsetByName(j, "CBinaryUpdateNode", "m_flTimingBlend");
 CBinaryUpdateNode.m_bResetChild1 = findOffsetByName(j, "CBinaryUpdateNode", "m_bResetChild1");
 CBinaryUpdateNode.m_bResetChild2 = findOffsetByName(j, "CBinaryUpdateNode", "m_bResetChild2");
+
+// Atribuições para CBlendNodeInstanceData
+// CBlendNodeInstanceData Offsets
+CBlendNodeInstanceData.m_dampedValue = findOffsetByName(j, "CBlendNodeInstanceData", "m_dampedValue");
+CBlendNodeInstanceData.m_flCycle = findOffsetByName(j, "CBlendNodeInstanceData", "m_flCycle");
+CBlendNodeInstanceData.m_flCycleZeroTime = findOffsetByName(j, "CBlendNodeInstanceData", "m_flCycleZeroTime");
+CBlendNodeInstanceData.m_flPlaybackRate = findOffsetByName(j, "CBlendNodeInstanceData", "m_flPlaybackRate");
+CBlendNodeInstanceData.m_flBlendValue = findOffsetByName(j, "CBlendNodeInstanceData", "m_flBlendValue");
+CBlendNodeInstanceData.m_flDuration = findOffsetByName(j, "CBlendNodeInstanceData", "m_flDuration");
+CBlendNodeInstanceData.m_resetCount = findOffsetByName(j, "CBlendNodeInstanceData", "m_resetCount");
 
 // Atribuições para CNmParameterizedBlendNode__BlendRange_t
 // CNmParameterizedBlendNode__BlendRange_t Offsets
@@ -4215,8 +4552,9 @@ CNmTarget.m_bIsSet = findOffsetByName(j, "CNmTarget", "m_bIsSet");
 
 // Atribuições para CNmBodyGroupEvent
 // CNmBodyGroupEvent Offsets
+CNmBodyGroupEvent.m_target = findOffsetByName(j, "CNmBodyGroupEvent", "m_target");
 CNmBodyGroupEvent.m_groupName = findOffsetByName(j, "CNmBodyGroupEvent", "m_groupName");
-CNmBodyGroupEvent.m_nGroupValue = findOffsetByName(j, "CNmBodyGroupEvent", "m_nGroupValue");
+CNmBodyGroupEvent.m_choiceName = findOffsetByName(j, "CNmBodyGroupEvent", "m_choiceName");
 
 // Atribuições para CWayPointHelperUpdateNode
 // CWayPointHelperUpdateNode Offsets
@@ -4247,6 +4585,8 @@ CModelConfigElement_AttachedModel.m_bUserSpecifiedColor = findOffsetByName(j, "C
 CModelConfigElement_AttachedModel.m_bUserSpecifiedMaterialGroup = findOffsetByName(j, "CModelConfigElement_AttachedModel", "m_bUserSpecifiedMaterialGroup");
 CModelConfigElement_AttachedModel.m_BodygroupOnOtherModels = findOffsetByName(j, "CModelConfigElement_AttachedModel", "m_BodygroupOnOtherModels");
 CModelConfigElement_AttachedModel.m_MaterialGroupOnOtherModels = findOffsetByName(j, "CModelConfigElement_AttachedModel", "m_MaterialGroupOnOtherModels");
+CModelConfigElement_AttachedModel.m_bCollideWithHierarchy = findOffsetByName(j, "CModelConfigElement_AttachedModel", "m_bCollideWithHierarchy");
+CModelConfigElement_AttachedModel.m_bCollideOutsideHierarchy = findOffsetByName(j, "CModelConfigElement_AttachedModel", "m_bCollideOutsideHierarchy");
 
 // Atribuições para CAnimTagManagerUpdater
 // CAnimTagManagerUpdater Offsets
@@ -4287,13 +4627,6 @@ CEconItemAttribute.m_flValue = findOffsetByName(j, "CEconItemAttribute", "m_flVa
 CEconItemAttribute.m_flInitialValue = findOffsetByName(j, "CEconItemAttribute", "m_flInitialValue");
 CEconItemAttribute.m_nRefundableCurrency = findOffsetByName(j, "CEconItemAttribute", "m_nRefundableCurrency");
 CEconItemAttribute.m_bSetBonus = findOffsetByName(j, "CEconItemAttribute", "m_bSetBonus");
-
-// Atribuições para PredictedDamageTag_t
-// PredictedDamageTag_t Offsets
-PredictedDamageTag_t.nTagTick = findOffsetByName(j, "PredictedDamageTag_t", "nTagTick");
-PredictedDamageTag_t.flFlinchModSmall = findOffsetByName(j, "PredictedDamageTag_t", "flFlinchModSmall");
-PredictedDamageTag_t.flFlinchModLarge = findOffsetByName(j, "PredictedDamageTag_t", "flFlinchModLarge");
-PredictedDamageTag_t.flFriendlyFireDamageReductionRatio = findOffsetByName(j, "PredictedDamageTag_t", "flFriendlyFireDamageReductionRatio");
 
 // Atribuições para C_EnvWindShared
 // C_EnvWindShared Offsets
@@ -4346,17 +4679,15 @@ C_EnvCubemapFog.m_flFogMaxOpacity = findOffsetByName(j, "C_EnvCubemapFog", "m_fl
 C_EnvCubemapFog.m_nCubemapSourceType = findOffsetByName(j, "C_EnvCubemapFog", "m_nCubemapSourceType");
 C_EnvCubemapFog.m_hSkyMaterial = findOffsetByName(j, "C_EnvCubemapFog", "m_hSkyMaterial");
 C_EnvCubemapFog.m_iszSkyEntity = findOffsetByName(j, "C_EnvCubemapFog", "m_iszSkyEntity");
+C_EnvCubemapFog.m_nHeightFogType = findOffsetByName(j, "C_EnvCubemapFog", "m_nHeightFogType");
+C_EnvCubemapFog.m_nFogHeightBlendMode = findOffsetByName(j, "C_EnvCubemapFog", "m_nFogHeightBlendMode");
+C_EnvCubemapFog.m_nFogHeightCoordinateSpace = findOffsetByName(j, "C_EnvCubemapFog", "m_nFogHeightCoordinateSpace");
+C_EnvCubemapFog.m_nDistanceFogType = findOffsetByName(j, "C_EnvCubemapFog", "m_nDistanceFogType");
+C_EnvCubemapFog.m_DistanceFogCurveString = findOffsetByName(j, "C_EnvCubemapFog", "m_DistanceFogCurveString");
+C_EnvCubemapFog.m_HeightFogCurveString = findOffsetByName(j, "C_EnvCubemapFog", "m_HeightFogCurveString");
 C_EnvCubemapFog.m_hFogCubemapTexture = findOffsetByName(j, "C_EnvCubemapFog", "m_hFogCubemapTexture");
 C_EnvCubemapFog.m_bHasHeightFogEnd = findOffsetByName(j, "C_EnvCubemapFog", "m_bHasHeightFogEnd");
 C_EnvCubemapFog.m_bFirstTime = findOffsetByName(j, "C_EnvCubemapFog", "m_bFirstTime");
-
-// Atribuições para C_BaseFlex__Emphasized_Phoneme
-// C_BaseFlex__Emphasized_Phoneme Offsets
-C_BaseFlex__Emphasized_Phoneme.m_sClassName = findOffsetByName(j, "C_BaseFlex__Emphasized_Phoneme", "m_sClassName");
-C_BaseFlex__Emphasized_Phoneme.m_flAmount = findOffsetByName(j, "C_BaseFlex__Emphasized_Phoneme", "m_flAmount");
-C_BaseFlex__Emphasized_Phoneme.m_bRequired = findOffsetByName(j, "C_BaseFlex__Emphasized_Phoneme", "m_bRequired");
-C_BaseFlex__Emphasized_Phoneme.m_bBasechecked = findOffsetByName(j, "C_BaseFlex__Emphasized_Phoneme", "m_bBasechecked");
-C_BaseFlex__Emphasized_Phoneme.m_bValid = findOffsetByName(j, "C_BaseFlex__Emphasized_Phoneme", "m_bValid");
 
 // Atribuições para C_EnvParticleGlow
 // C_EnvParticleGlow Offsets
@@ -4485,7 +4816,6 @@ C_EnvVolumetricFogVolume.m_bOverrideNoiseStrength = findOffsetByName(j, "C_EnvVo
 CPulseCell_PlaySequence.m_SequenceName = findOffsetByName(j, "CPulseCell_PlaySequence", "m_SequenceName");
 CPulseCell_PlaySequence.m_PulseAnimEvents = findOffsetByName(j, "CPulseCell_PlaySequence", "m_PulseAnimEvents");
 CPulseCell_PlaySequence.m_OnFinished = findOffsetByName(j, "CPulseCell_PlaySequence", "m_OnFinished");
-CPulseCell_PlaySequence.m_OnCanceled = findOffsetByName(j, "CPulseCell_PlaySequence", "m_OnCanceled");
 
 // Atribuições para C_BarnLight
 // C_BarnLight Offsets
@@ -4519,6 +4849,7 @@ C_BarnLight.m_flRange = findOffsetByName(j, "C_BarnLight", "m_flRange");
 C_BarnLight.m_vShear = findOffsetByName(j, "C_BarnLight", "m_vShear");
 C_BarnLight.m_nBakeSpecularToCubemaps = findOffsetByName(j, "C_BarnLight", "m_nBakeSpecularToCubemaps");
 C_BarnLight.m_vBakeSpecularToCubemapsSize = findOffsetByName(j, "C_BarnLight", "m_vBakeSpecularToCubemapsSize");
+C_BarnLight.m_flBakeSpecularToCubemapsScale = findOffsetByName(j, "C_BarnLight", "m_flBakeSpecularToCubemapsScale");
 C_BarnLight.m_nCastShadows = findOffsetByName(j, "C_BarnLight", "m_nCastShadows");
 C_BarnLight.m_nShadowMapSize = findOffsetByName(j, "C_BarnLight", "m_nShadowMapSize");
 C_BarnLight.m_nShadowPriority = findOffsetByName(j, "C_BarnLight", "m_nShadowPriority");
@@ -4526,7 +4857,6 @@ C_BarnLight.m_bContactShadow = findOffsetByName(j, "C_BarnLight", "m_bContactSha
 C_BarnLight.m_bForceShadowsEnabled = findOffsetByName(j, "C_BarnLight", "m_bForceShadowsEnabled");
 C_BarnLight.m_nBounceLight = findOffsetByName(j, "C_BarnLight", "m_nBounceLight");
 C_BarnLight.m_flBounceScale = findOffsetByName(j, "C_BarnLight", "m_flBounceScale");
-C_BarnLight.m_bDynamicBounce = findOffsetByName(j, "C_BarnLight", "m_bDynamicBounce");
 C_BarnLight.m_flMinRoughness = findOffsetByName(j, "C_BarnLight", "m_flMinRoughness");
 C_BarnLight.m_vAlternateColor = findOffsetByName(j, "C_BarnLight", "m_vAlternateColor");
 C_BarnLight.m_fAlternateColorBrightness = findOffsetByName(j, "C_BarnLight", "m_fAlternateColorBrightness");
@@ -4534,7 +4864,6 @@ C_BarnLight.m_nFog = findOffsetByName(j, "C_BarnLight", "m_nFog");
 C_BarnLight.m_flFogStrength = findOffsetByName(j, "C_BarnLight", "m_flFogStrength");
 C_BarnLight.m_nFogShadows = findOffsetByName(j, "C_BarnLight", "m_nFogShadows");
 C_BarnLight.m_flFogScale = findOffsetByName(j, "C_BarnLight", "m_flFogScale");
-C_BarnLight.m_bFogMixedShadows = findOffsetByName(j, "C_BarnLight", "m_bFogMixedShadows");
 C_BarnLight.m_flFadeSizeStart = findOffsetByName(j, "C_BarnLight", "m_flFadeSizeStart");
 C_BarnLight.m_flFadeSizeEnd = findOffsetByName(j, "C_BarnLight", "m_flFadeSizeEnd");
 C_BarnLight.m_flShadowFadeSizeStart = findOffsetByName(j, "C_BarnLight", "m_flShadowFadeSizeStart");
@@ -4595,6 +4924,18 @@ C_PostProcessingVolume.m_flTonemapEVSmoothingRange = findOffsetByName(j, "C_Post
 C_PostProcessingVolume.m_bMaster = findOffsetByName(j, "C_PostProcessingVolume", "m_bMaster");
 C_PostProcessingVolume.m_bExposureControl = findOffsetByName(j, "C_PostProcessingVolume", "m_bExposureControl");
 
+// Atribuições para CCSMinimapVolume
+// CCSMinimapVolume Offsets
+CCSMinimapVolume.m_strMinimapName = findOffsetByName(j, "CCSMinimapVolume", "m_strMinimapName");
+
+// Atribuições para C_BaseModelEntity__Emphasized_Phoneme
+// C_BaseModelEntity__Emphasized_Phoneme Offsets
+C_BaseModelEntity__Emphasized_Phoneme.m_sClassName = findOffsetByName(j, "C_BaseModelEntity__Emphasized_Phoneme", "m_sClassName");
+C_BaseModelEntity__Emphasized_Phoneme.m_flAmount = findOffsetByName(j, "C_BaseModelEntity__Emphasized_Phoneme", "m_flAmount");
+C_BaseModelEntity__Emphasized_Phoneme.m_bRequired = findOffsetByName(j, "C_BaseModelEntity__Emphasized_Phoneme", "m_bRequired");
+C_BaseModelEntity__Emphasized_Phoneme.m_bBasechecked = findOffsetByName(j, "C_BaseModelEntity__Emphasized_Phoneme", "m_bBasechecked");
+C_BaseModelEntity__Emphasized_Phoneme.m_bValid = findOffsetByName(j, "C_BaseModelEntity__Emphasized_Phoneme", "m_bValid");
+
 // Atribuições para CInfoFan
 // CInfoFan Offsets
 CInfoFan.m_fFanForceMaxRadius = findOffsetByName(j, "CInfoFan", "m_fFanForceMaxRadius");
@@ -4611,6 +4952,19 @@ C_VoteController.m_nPotentialVotes = findOffsetByName(j, "C_VoteController", "m_
 C_VoteController.m_bVotesDirty = findOffsetByName(j, "C_VoteController", "m_bVotesDirty");
 C_VoteController.m_bTypeDirty = findOffsetByName(j, "C_VoteController", "m_bTypeDirty");
 C_VoteController.m_bIsYesNoVote = findOffsetByName(j, "C_VoteController", "m_bIsYesNoVote");
+
+// Atribuições para C_C4
+// C_C4 Offsets
+C_C4.m_activeLightParticleIndex = findOffsetByName(j, "C_C4", "m_activeLightParticleIndex");
+C_C4.m_eActiveLightEffect = findOffsetByName(j, "C_C4", "m_eActiveLightEffect");
+C_C4.m_bStartedArming = findOffsetByName(j, "C_C4", "m_bStartedArming");
+C_C4.m_fArmedTime = findOffsetByName(j, "C_C4", "m_fArmedTime");
+C_C4.m_bBombPlacedAnimation = findOffsetByName(j, "C_C4", "m_bBombPlacedAnimation");
+C_C4.m_bIsPlantingViaUse = findOffsetByName(j, "C_C4", "m_bIsPlantingViaUse");
+C_C4.m_entitySpottedState = findOffsetByName(j, "C_C4", "m_entitySpottedState");
+C_C4.m_nSpotRules = findOffsetByName(j, "C_C4", "m_nSpotRules");
+C_C4.m_bPlayedArmingBeeps = findOffsetByName(j, "C_C4", "m_bPlayedArmingBeeps");
+C_C4.m_bBombPlanted = findOffsetByName(j, "C_C4", "m_bBombPlanted");
 
 // Atribuições para C_CSPlayerPawnBase
 // C_CSPlayerPawnBase Offsets
@@ -4641,19 +4995,6 @@ C_CSPlayerPawnBase.m_flLastSmokeAge = findOffsetByName(j, "C_CSPlayerPawnBase", 
 C_CSPlayerPawnBase.m_vLastSmokeOverlayColor = findOffsetByName(j, "C_CSPlayerPawnBase", "m_vLastSmokeOverlayColor");
 C_CSPlayerPawnBase.m_hOriginalController = findOffsetByName(j, "C_CSPlayerPawnBase", "m_hOriginalController");
 
-// Atribuições para C_C4
-// C_C4 Offsets
-C_C4.m_activeLightParticleIndex = findOffsetByName(j, "C_C4", "m_activeLightParticleIndex");
-C_C4.m_eActiveLightEffect = findOffsetByName(j, "C_C4", "m_eActiveLightEffect");
-C_C4.m_bStartedArming = findOffsetByName(j, "C_C4", "m_bStartedArming");
-C_C4.m_fArmedTime = findOffsetByName(j, "C_C4", "m_fArmedTime");
-C_C4.m_bBombPlacedAnimation = findOffsetByName(j, "C_C4", "m_bBombPlacedAnimation");
-C_C4.m_bIsPlantingViaUse = findOffsetByName(j, "C_C4", "m_bIsPlantingViaUse");
-C_C4.m_entitySpottedState = findOffsetByName(j, "C_C4", "m_entitySpottedState");
-C_C4.m_nSpotRules = findOffsetByName(j, "C_C4", "m_nSpotRules");
-C_C4.m_bPlayedArmingBeeps = findOffsetByName(j, "C_C4", "m_bPlayedArmingBeeps");
-C_C4.m_bBombPlanted = findOffsetByName(j, "C_C4", "m_bBombPlanted");
-
 // Atribuições para C_BreakableProp
 // C_BreakableProp Offsets
 C_BreakableProp.m_CPropDataComponent = findOffsetByName(j, "C_BreakableProp", "m_CPropDataComponent");
@@ -4675,7 +5016,7 @@ C_BreakableProp.m_strBreakableContentsParticleOverride = findOffsetByName(j, "C_
 C_BreakableProp.m_bHasBreakPiecesOrCommands = findOffsetByName(j, "C_BreakableProp", "m_bHasBreakPiecesOrCommands");
 C_BreakableProp.m_explodeDamage = findOffsetByName(j, "C_BreakableProp", "m_explodeDamage");
 C_BreakableProp.m_explodeRadius = findOffsetByName(j, "C_BreakableProp", "m_explodeRadius");
-C_BreakableProp.m_nExplosionType = findOffsetByName(j, "C_BreakableProp", "m_nExplosionType");
+C_BreakableProp.m_sExplosionType = findOffsetByName(j, "C_BreakableProp", "m_sExplosionType");
 C_BreakableProp.m_explosionDelay = findOffsetByName(j, "C_BreakableProp", "m_explosionDelay");
 C_BreakableProp.m_explosionBuildupSound = findOffsetByName(j, "C_BreakableProp", "m_explosionBuildupSound");
 C_BreakableProp.m_explosionCustomEffect = findOffsetByName(j, "C_BreakableProp", "m_explosionCustomEffect");
@@ -4686,16 +5027,6 @@ C_BreakableProp.m_flLastPhysicsInfluenceTime = findOffsetByName(j, "C_BreakableP
 C_BreakableProp.m_flDefaultFadeScale = findOffsetByName(j, "C_BreakableProp", "m_flDefaultFadeScale");
 C_BreakableProp.m_hLastAttacker = findOffsetByName(j, "C_BreakableProp", "m_hLastAttacker");
 
-// Atribuições para CPrecipitationVData
-// CPrecipitationVData Offsets
-CPrecipitationVData.m_szParticlePrecipitationEffect = findOffsetByName(j, "CPrecipitationVData", "m_szParticlePrecipitationEffect");
-CPrecipitationVData.m_flInnerDistance = findOffsetByName(j, "CPrecipitationVData", "m_flInnerDistance");
-CPrecipitationVData.m_nAttachType = findOffsetByName(j, "CPrecipitationVData", "m_nAttachType");
-CPrecipitationVData.m_bBatchSameVolumeType = findOffsetByName(j, "CPrecipitationVData", "m_bBatchSameVolumeType");
-CPrecipitationVData.m_nRTEnvCP = findOffsetByName(j, "CPrecipitationVData", "m_nRTEnvCP");
-CPrecipitationVData.m_nRTEnvCPComponent = findOffsetByName(j, "CPrecipitationVData", "m_nRTEnvCPComponent");
-CPrecipitationVData.m_szModifier = findOffsetByName(j, "CPrecipitationVData", "m_szModifier");
-
 // Atribuições para C_RetakeGameRules
 // C_RetakeGameRules Offsets
 C_RetakeGameRules.m_nMatchSeed = findOffsetByName(j, "C_RetakeGameRules", "m_nMatchSeed");
@@ -4704,6 +5035,20 @@ C_RetakeGameRules.m_bRoundInProgress = findOffsetByName(j, "C_RetakeGameRules", 
 C_RetakeGameRules.m_iFirstSecondHalfRound = findOffsetByName(j, "C_RetakeGameRules", "m_iFirstSecondHalfRound");
 C_RetakeGameRules.m_iBombSite = findOffsetByName(j, "C_RetakeGameRules", "m_iBombSite");
 C_RetakeGameRules.m_hBombPlanter = findOffsetByName(j, "C_RetakeGameRules", "m_hBombPlanter");
+
+// Atribuições para CPrecipitationVData
+// CPrecipitationVData Offsets
+CPrecipitationVData.m_szParticlePrecipitationEffect = findOffsetByName(j, "CPrecipitationVData", "m_szParticlePrecipitationEffect");
+CPrecipitationVData.m_szParticlePrecipitationPuddleEffect = findOffsetByName(j, "CPrecipitationVData", "m_szParticlePrecipitationPuddleEffect");
+CPrecipitationVData.m_szParticlePrecipitationPostEffect = findOffsetByName(j, "CPrecipitationVData", "m_szParticlePrecipitationPostEffect");
+CPrecipitationVData.m_flInnerDistance = findOffsetByName(j, "CPrecipitationVData", "m_flInnerDistance");
+CPrecipitationVData.m_nAttachType = findOffsetByName(j, "CPrecipitationVData", "m_nAttachType");
+CPrecipitationVData.m_bBatchSameVolumeType = findOffsetByName(j, "CPrecipitationVData", "m_bBatchSameVolumeType");
+CPrecipitationVData.m_nRTEnvCP = findOffsetByName(j, "CPrecipitationVData", "m_nRTEnvCP");
+CPrecipitationVData.m_nRTEnvCPComponent = findOffsetByName(j, "CPrecipitationVData", "m_nRTEnvCPComponent");
+CPrecipitationVData.m_szModifier = findOffsetByName(j, "CPrecipitationVData", "m_szModifier");
+CPrecipitationVData.m_nUseSnapshotFromSurfaceGraph = findOffsetByName(j, "CPrecipitationVData", "m_nUseSnapshotFromSurfaceGraph");
+CPrecipitationVData.m_snapshotFilter = findOffsetByName(j, "CPrecipitationVData", "m_snapshotFilter");
 
 // Atribuições para C_SoundAreaEntitySphere
 // C_SoundAreaEntitySphere Offsets
@@ -4727,6 +5072,15 @@ CCSObserver_ObserverServices.m_obsInterpState = findOffsetByName(j, "CCSObserver
 // CHitboxComponent Offsets
 CHitboxComponent.m_flBoundsExpandRadius = findOffsetByName(j, "CHitboxComponent", "m_flBoundsExpandRadius");
 
+// Atribuições para C_SoundEventBoxHelper
+// C_SoundEventBoxHelper Offsets
+C_SoundEventBoxHelper.m_vMins = findOffsetByName(j, "C_SoundEventBoxHelper", "m_vMins");
+C_SoundEventBoxHelper.m_vMaxs = findOffsetByName(j, "C_SoundEventBoxHelper", "m_vMaxs");
+
+// Atribuições para C_SoundEventBoxEntity
+// C_SoundEventBoxEntity Offsets
+C_SoundEventBoxEntity.m_vecBoxHelpersNetworked = findOffsetByName(j, "C_SoundEventBoxEntity", "m_vecBoxHelpersNetworked");
+
 // Atribuições para ServerAuthoritativeWeaponSlot_t
 // ServerAuthoritativeWeaponSlot_t Offsets
 ServerAuthoritativeWeaponSlot_t.unClass = findOffsetByName(j, "ServerAuthoritativeWeaponSlot_t", "unClass");
@@ -4746,6 +5100,8 @@ C_Precipitation.m_nAvailableSheetSequencesMaxIndex = findOffsetByName(j, "C_Prec
 
 // Atribuições para CLogicRelay
 // CLogicRelay Offsets
+CLogicRelay.m_OnSpawn = findOffsetByName(j, "CLogicRelay", "m_OnSpawn");
+CLogicRelay.m_OnTrigger = findOffsetByName(j, "CLogicRelay", "m_OnTrigger");
 CLogicRelay.m_bDisabled = findOffsetByName(j, "CLogicRelay", "m_bDisabled");
 CLogicRelay.m_bWaitForRefire = findOffsetByName(j, "CLogicRelay", "m_bWaitForRefire");
 CLogicRelay.m_bTriggerOnce = findOffsetByName(j, "CLogicRelay", "m_bTriggerOnce");
@@ -4836,18 +5192,6 @@ C_EnvVolumetricFogController.m_bFirstTime = findOffsetByName(j, "C_EnvVolumetric
 C_EnvDetailController.m_flFadeStartDist = findOffsetByName(j, "C_EnvDetailController", "m_flFadeStartDist");
 C_EnvDetailController.m_flFadeEndDist = findOffsetByName(j, "C_EnvDetailController", "m_flFadeEndDist");
 
-// Atribuições para C_EnvWindVolume
-// C_EnvWindVolume Offsets
-C_EnvWindVolume.m_bActive = findOffsetByName(j, "C_EnvWindVolume", "m_bActive");
-C_EnvWindVolume.m_vBoxMins = findOffsetByName(j, "C_EnvWindVolume", "m_vBoxMins");
-C_EnvWindVolume.m_vBoxMaxs = findOffsetByName(j, "C_EnvWindVolume", "m_vBoxMaxs");
-C_EnvWindVolume.m_bStartDisabled = findOffsetByName(j, "C_EnvWindVolume", "m_bStartDisabled");
-C_EnvWindVolume.m_nShape = findOffsetByName(j, "C_EnvWindVolume", "m_nShape");
-C_EnvWindVolume.m_fWindSpeedMultiplier = findOffsetByName(j, "C_EnvWindVolume", "m_fWindSpeedMultiplier");
-C_EnvWindVolume.m_fWindTurbulenceMultiplier = findOffsetByName(j, "C_EnvWindVolume", "m_fWindTurbulenceMultiplier");
-C_EnvWindVolume.m_fWindSpeedVariationMultiplier = findOffsetByName(j, "C_EnvWindVolume", "m_fWindSpeedVariationMultiplier");
-C_EnvWindVolume.m_fWindDirectionVariationMultiplier = findOffsetByName(j, "C_EnvWindVolume", "m_fWindDirectionVariationMultiplier");
-
 // Atribuições para CCSPlayer_HostageServices
 // CCSPlayer_HostageServices Offsets
 CCSPlayer_HostageServices.m_hCarriedHostage = findOffsetByName(j, "CCSPlayer_HostageServices", "m_hCarriedHostage");
@@ -4903,6 +5247,9 @@ CPlayer_MovementServices.m_nButtonDoublePressed = findOffsetByName(j, "CPlayer_M
 CPlayer_MovementServices.m_pButtonPressedCmdNumber = findOffsetByName(j, "CPlayer_MovementServices", "m_pButtonPressedCmdNumber");
 CPlayer_MovementServices.m_nLastCommandNumberProcessed = findOffsetByName(j, "CPlayer_MovementServices", "m_nLastCommandNumberProcessed");
 CPlayer_MovementServices.m_nToggleButtonDownMask = findOffsetByName(j, "CPlayer_MovementServices", "m_nToggleButtonDownMask");
+CPlayer_MovementServices.m_flCmdForwardMove = findOffsetByName(j, "CPlayer_MovementServices", "m_flCmdForwardMove");
+CPlayer_MovementServices.m_flCmdLeftMove = findOffsetByName(j, "CPlayer_MovementServices", "m_flCmdLeftMove");
+CPlayer_MovementServices.m_flCmdUpMove = findOffsetByName(j, "CPlayer_MovementServices", "m_flCmdUpMove");
 CPlayer_MovementServices.m_flMaxspeed = findOffsetByName(j, "CPlayer_MovementServices", "m_flMaxspeed");
 CPlayer_MovementServices.m_arrForceSubtickMoveWhen = findOffsetByName(j, "CPlayer_MovementServices", "m_arrForceSubtickMoveWhen");
 CPlayer_MovementServices.m_flForwardMove = findOffsetByName(j, "CPlayer_MovementServices", "m_flForwardMove");
@@ -4919,10 +5266,8 @@ CInfoDynamicShadowHintBox.m_vBoxMaxs = findOffsetByName(j, "CInfoDynamicShadowHi
 // Atribuições para CBaseAnimGraphController
 // CBaseAnimGraphController Offsets
 CBaseAnimGraphController.m_nAnimationAlgorithm = findOffsetByName(j, "CBaseAnimGraphController", "m_nAnimationAlgorithm");
-CBaseAnimGraphController.m_animGraphNetworkedVars = findOffsetByName(j, "CBaseAnimGraphController", "m_animGraphNetworkedVars");
-CBaseAnimGraphController.m_pAnimGraphInstance = findOffsetByName(j, "CBaseAnimGraphController", "m_pAnimGraphInstance");
 CBaseAnimGraphController.m_nNextExternalGraphHandle = findOffsetByName(j, "CBaseAnimGraphController", "m_nNextExternalGraphHandle");
-CBaseAnimGraphController.m_vecSecondarySkeletonNames = findOffsetByName(j, "CBaseAnimGraphController", "m_vecSecondarySkeletonNames");
+CBaseAnimGraphController.m_vecSecondarySkeletonSlotIDs = findOffsetByName(j, "CBaseAnimGraphController", "m_vecSecondarySkeletonSlotIDs");
 CBaseAnimGraphController.m_vecSecondarySkeletons = findOffsetByName(j, "CBaseAnimGraphController", "m_vecSecondarySkeletons");
 CBaseAnimGraphController.m_nSecondarySkeletonMasterCount = findOffsetByName(j, "CBaseAnimGraphController", "m_nSecondarySkeletonMasterCount");
 CBaseAnimGraphController.m_flSoundSyncTime = findOffsetByName(j, "CBaseAnimGraphController", "m_flSoundSyncTime");
@@ -4939,8 +5284,9 @@ CBaseAnimGraphController.m_bLastUpdateSkipped = findOffsetByName(j, "CBaseAnimGr
 CBaseAnimGraphController.m_bSequenceFinished = findOffsetByName(j, "CBaseAnimGraphController", "m_bSequenceFinished");
 CBaseAnimGraphController.m_nPrevAnimUpdateTick = findOffsetByName(j, "CBaseAnimGraphController", "m_nPrevAnimUpdateTick");
 CBaseAnimGraphController.m_hGraphDefinitionAG2 = findOffsetByName(j, "CBaseAnimGraphController", "m_hGraphDefinitionAG2");
-CBaseAnimGraphController.m_serializedPoseRecipeAG2 = findOffsetByName(j, "CBaseAnimGraphController", "m_serializedPoseRecipeAG2");
-CBaseAnimGraphController.m_nSerializePoseRecipeSizeAG2 = findOffsetByName(j, "CBaseAnimGraphController", "m_nSerializePoseRecipeSizeAG2");
+CBaseAnimGraphController.m_SerializePoseRecipeAG2Slots = findOffsetByName(j, "CBaseAnimGraphController", "m_SerializePoseRecipeAG2Slots");
+CBaseAnimGraphController.m_SerializePoseRecipeAG2Dynamic = findOffsetByName(j, "CBaseAnimGraphController", "m_SerializePoseRecipeAG2Dynamic");
+CBaseAnimGraphController.m_nSerializePoseRecipeAG2ActiveSlot = findOffsetByName(j, "CBaseAnimGraphController", "m_nSerializePoseRecipeAG2ActiveSlot");
 CBaseAnimGraphController.m_nSerializePoseRecipeVersionAG2 = findOffsetByName(j, "CBaseAnimGraphController", "m_nSerializePoseRecipeVersionAG2");
 CBaseAnimGraphController.m_nServerGraphInstanceIteration = findOffsetByName(j, "CBaseAnimGraphController", "m_nServerGraphInstanceIteration");
 CBaseAnimGraphController.m_nServerSerializationContextIteration = findOffsetByName(j, "CBaseAnimGraphController", "m_nServerSerializationContextIteration");
@@ -4948,6 +5294,7 @@ CBaseAnimGraphController.m_primaryGraphId = findOffsetByName(j, "CBaseAnimGraphC
 CBaseAnimGraphController.m_vecExternalGraphIds = findOffsetByName(j, "CBaseAnimGraphController", "m_vecExternalGraphIds");
 CBaseAnimGraphController.m_vecExternalClipIds = findOffsetByName(j, "CBaseAnimGraphController", "m_vecExternalClipIds");
 CBaseAnimGraphController.m_sAnimGraph2Identifier = findOffsetByName(j, "CBaseAnimGraphController", "m_sAnimGraph2Identifier");
+CBaseAnimGraphController.m_pGraphInstanceAG2 = findOffsetByName(j, "CBaseAnimGraphController", "m_pGraphInstanceAG2");
 CBaseAnimGraphController.m_vecExternalGraphs = findOffsetByName(j, "CBaseAnimGraphController", "m_vecExternalGraphs");
 CBaseAnimGraphController.m_nPrevAnimationAlgorithm = findOffsetByName(j, "CBaseAnimGraphController", "m_nPrevAnimationAlgorithm");
 
@@ -4972,8 +5319,13 @@ C_ColorCorrection.m_flFadeStartWeight = findOffsetByName(j, "C_ColorCorrection",
 C_ColorCorrection.m_flFadeStartTime = findOffsetByName(j, "C_ColorCorrection", "m_flFadeStartTime");
 C_ColorCorrection.m_flFadeDuration = findOffsetByName(j, "C_ColorCorrection", "m_flFadeDuration");
 
+// Atribuições para AnimGraph2SerializedPoseRecipeSlot_t
+// AnimGraph2SerializedPoseRecipeSlot_t Offsets
+AnimGraph2SerializedPoseRecipeSlot_t.m_topology = findOffsetByName(j, "AnimGraph2SerializedPoseRecipeSlot_t", "m_topology");
+
 // Atribuições para CBuoyancyHelper
 // CBuoyancyHelper Offsets
+CBuoyancyHelper.m_pController = findOffsetByName(j, "CBuoyancyHelper", "m_pController");
 CBuoyancyHelper.m_nFluidType = findOffsetByName(j, "CBuoyancyHelper", "m_nFluidType");
 CBuoyancyHelper.m_flFluidDensity = findOffsetByName(j, "CBuoyancyHelper", "m_flFluidDensity");
 CBuoyancyHelper.m_flNeutrallyBuoyantGravity = findOffsetByName(j, "CBuoyancyHelper", "m_flNeutrallyBuoyantGravity");
@@ -4988,6 +5340,8 @@ CBuoyancyHelper.m_vecWheelDrag = findOffsetByName(j, "CBuoyancyHelper", "m_vecWh
 // Atribuições para CCSPlayer_CameraServices
 // CCSPlayer_CameraServices Offsets
 CCSPlayer_CameraServices.m_flDeathCamTilt = findOffsetByName(j, "CCSPlayer_CameraServices", "m_flDeathCamTilt");
+CCSPlayer_CameraServices.m_hDeathCamBounds = findOffsetByName(j, "CCSPlayer_CameraServices", "m_hDeathCamBounds");
+CCSPlayer_CameraServices.m_bDeathCamBoundsSearched = findOffsetByName(j, "CCSPlayer_CameraServices", "m_bDeathCamBoundsSearched");
 CCSPlayer_CameraServices.m_vClientScopeInaccuracy = findOffsetByName(j, "CCSPlayer_CameraServices", "m_vClientScopeInaccuracy");
 
 // Atribuições para CFilterMultiple
@@ -5020,6 +5374,20 @@ C_FogController.m_iChangedVariables = findOffsetByName(j, "C_FogController", "m_
 // CBodyComponentPoint Offsets
 CBodyComponentPoint.m_sceneNode = findOffsetByName(j, "CBodyComponentPoint", "m_sceneNode");
 
+// Atribuições para C_SkyCameraVolume
+// C_SkyCameraVolume Offsets
+C_SkyCameraVolume.m_vBoxMins = findOffsetByName(j, "C_SkyCameraVolume", "m_vBoxMins");
+C_SkyCameraVolume.m_vBoxMaxs = findOffsetByName(j, "C_SkyCameraVolume", "m_vBoxMaxs");
+C_SkyCameraVolume.m_hTarget = findOffsetByName(j, "C_SkyCameraVolume", "m_hTarget");
+C_SkyCameraVolume.m_nPriority = findOffsetByName(j, "C_SkyCameraVolume", "m_nPriority");
+C_SkyCameraVolume.m_bIsEnabled = findOffsetByName(j, "C_SkyCameraVolume", "m_bIsEnabled");
+C_SkyCameraVolume.m_bSkyboxBlurEffect = findOffsetByName(j, "C_SkyCameraVolume", "m_bSkyboxBlurEffect");
+C_SkyCameraVolume.m_vBlurOrigin = findOffsetByName(j, "C_SkyCameraVolume", "m_vBlurOrigin");
+C_SkyCameraVolume.m_bSkyboxReceivesWorldCsm = findOffsetByName(j, "C_SkyCameraVolume", "m_bSkyboxReceivesWorldCsm");
+C_SkyCameraVolume.m_bWorldReceivesSkyboxCsm = findOffsetByName(j, "C_SkyCameraVolume", "m_bWorldReceivesSkyboxCsm");
+C_SkyCameraVolume.m_bStartDisabled = findOffsetByName(j, "C_SkyCameraVolume", "m_bStartDisabled");
+C_SkyCameraVolume.m_iszTargetName = findOffsetByName(j, "C_SkyCameraVolume", "m_iszTargetName");
+
 // Atribuições para C_EconItemView
 // C_EconItemView Offsets
 C_EconItemView.m_bInventoryImageRgbaRequested = findOffsetByName(j, "C_EconItemView", "m_bInventoryImageRgbaRequested");
@@ -5050,6 +5418,8 @@ C_EconItemView.m_AttributeList = findOffsetByName(j, "C_EconItemView", "m_Attrib
 C_EconItemView.m_NetworkedDynamicAttributes = findOffsetByName(j, "C_EconItemView", "m_NetworkedDynamicAttributes");
 C_EconItemView.m_szCustomName = findOffsetByName(j, "C_EconItemView", "m_szCustomName");
 C_EconItemView.m_szCustomNameOverride = findOffsetByName(j, "C_EconItemView", "m_szCustomNameOverride");
+C_EconItemView.m_szCustomNameOverride2 = findOffsetByName(j, "C_EconItemView", "m_szCustomNameOverride2");
+C_EconItemView.m_szCustomNameOverride3 = findOffsetByName(j, "C_EconItemView", "m_szCustomNameOverride3");
 C_EconItemView.m_bInitializedTags = findOffsetByName(j, "C_EconItemView", "m_bInitializedTags");
 
 // Atribuições para C_SoundEventPathCornerEntity
@@ -5118,8 +5488,6 @@ C_CSWeaponBase.m_flWeaponGameplayAnimStateTimestamp = findOffsetByName(j, "C_CSW
 C_CSWeaponBase.m_flInspectCancelCompleteTime = findOffsetByName(j, "C_CSWeaponBase", "m_flInspectCancelCompleteTime");
 C_CSWeaponBase.m_bInspectPending = findOffsetByName(j, "C_CSWeaponBase", "m_bInspectPending");
 C_CSWeaponBase.m_bInspectShouldLoop = findOffsetByName(j, "C_CSWeaponBase", "m_bInspectShouldLoop");
-C_CSWeaponBase.m_flCrosshairDistance = findOffsetByName(j, "C_CSWeaponBase", "m_flCrosshairDistance");
-C_CSWeaponBase.m_iAmmoLastCheck = findOffsetByName(j, "C_CSWeaponBase", "m_iAmmoLastCheck");
 C_CSWeaponBase.m_nLastEmptySoundCmdNum = findOffsetByName(j, "C_CSWeaponBase", "m_nLastEmptySoundCmdNum");
 C_CSWeaponBase.m_bFireOnEmpty = findOffsetByName(j, "C_CSWeaponBase", "m_bFireOnEmpty");
 C_CSWeaponBase.m_OnPlayerPickup = findOffsetByName(j, "C_CSWeaponBase", "m_OnPlayerPickup");
@@ -5137,10 +5505,16 @@ C_CSWeaponBase.m_flLastBurstModeChangeTime = findOffsetByName(j, "C_CSWeaponBase
 C_CSWeaponBase.m_nPostponeFireReadyTicks = findOffsetByName(j, "C_CSWeaponBase", "m_nPostponeFireReadyTicks");
 C_CSWeaponBase.m_flPostponeFireReadyFrac = findOffsetByName(j, "C_CSWeaponBase", "m_flPostponeFireReadyFrac");
 C_CSWeaponBase.m_bInReload = findOffsetByName(j, "C_CSWeaponBase", "m_bInReload");
+C_CSWeaponBase.m_nDeployTick = findOffsetByName(j, "C_CSWeaponBase", "m_nDeployTick");
+C_CSWeaponBase.m_flAttackHoldStartTime = findOffsetByName(j, "C_CSWeaponBase", "m_flAttackHoldStartTime");
 C_CSWeaponBase.m_flDroppedAtTime = findOffsetByName(j, "C_CSWeaponBase", "m_flDroppedAtTime");
 C_CSWeaponBase.m_bIsHauledBack = findOffsetByName(j, "C_CSWeaponBase", "m_bIsHauledBack");
 C_CSWeaponBase.m_bSilencerOn = findOffsetByName(j, "C_CSWeaponBase", "m_bSilencerOn");
 C_CSWeaponBase.m_flTimeSilencerSwitchComplete = findOffsetByName(j, "C_CSWeaponBase", "m_flTimeSilencerSwitchComplete");
+C_CSWeaponBase.m_bIsInStealthReload = findOffsetByName(j, "C_CSWeaponBase", "m_bIsInStealthReload");
+C_CSWeaponBase.m_bInSilentReloadSection = findOffsetByName(j, "C_CSWeaponBase", "m_bInSilentReloadSection");
+C_CSWeaponBase.m_flStealthReloadHoldStartTime = findOffsetByName(j, "C_CSWeaponBase", "m_flStealthReloadHoldStartTime");
+C_CSWeaponBase.m_bReloadHeldSinceStart = findOffsetByName(j, "C_CSWeaponBase", "m_bReloadHeldSinceStart");
 C_CSWeaponBase.m_flWeaponActionPlaybackRate = findOffsetByName(j, "C_CSWeaponBase", "m_flWeaponActionPlaybackRate");
 C_CSWeaponBase.m_iOriginalTeamNumber = findOffsetByName(j, "C_CSWeaponBase", "m_iOriginalTeamNumber");
 C_CSWeaponBase.m_iMostRecentTeamNumber = findOffsetByName(j, "C_CSWeaponBase", "m_iMostRecentTeamNumber");
@@ -5150,6 +5524,7 @@ C_CSWeaponBase.m_bClearWeaponIdentifyingUGC = findOffsetByName(j, "C_CSWeaponBas
 C_CSWeaponBase.m_bVisualsDataSet = findOffsetByName(j, "C_CSWeaponBase", "m_bVisualsDataSet");
 C_CSWeaponBase.m_bUIWeapon = findOffsetByName(j, "C_CSWeaponBase", "m_bUIWeapon");
 C_CSWeaponBase.m_nCustomEconReloadEventId = findOffsetByName(j, "C_CSWeaponBase", "m_nCustomEconReloadEventId");
+C_CSWeaponBase.m_bCanBePickedUp = findOffsetByName(j, "C_CSWeaponBase", "m_bCanBePickedUp");
 C_CSWeaponBase.m_nextPrevOwnerUseTime = findOffsetByName(j, "C_CSWeaponBase", "m_nextPrevOwnerUseTime");
 C_CSWeaponBase.m_hPrevOwner = findOffsetByName(j, "C_CSWeaponBase", "m_hPrevOwner");
 C_CSWeaponBase.m_nDropTick = findOffsetByName(j, "C_CSWeaponBase", "m_nDropTick");
@@ -5190,6 +5565,10 @@ CountdownTimer.m_duration = findOffsetByName(j, "CountdownTimer", "m_duration");
 CountdownTimer.m_timestamp = findOffsetByName(j, "CountdownTimer", "m_timestamp");
 CountdownTimer.m_timescale = findOffsetByName(j, "CountdownTimer", "m_timescale");
 CountdownTimer.m_nWorldGroupId = findOffsetByName(j, "CountdownTimer", "m_nWorldGroupId");
+
+// Atribuições para CNoiseStreamData
+// CNoiseStreamData Offsets
+CNoiseStreamData.m_Stream = findOffsetByName(j, "CNoiseStreamData", "m_Stream");
 
 // Atribuições para WeaponPurchaseCount_t
 // WeaponPurchaseCount_t Offsets
@@ -5317,6 +5696,7 @@ C_CSPlayerPawn.m_pHostageServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pHo
 C_CSPlayerPawn.m_pBuyServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pBuyServices");
 C_CSPlayerPawn.m_pGlowServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pGlowServices");
 C_CSPlayerPawn.m_pActionTrackingServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pActionTrackingServices");
+C_CSPlayerPawn.m_pAimPunchServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pAimPunchServices");
 C_CSPlayerPawn.m_pDamageReactServices = findOffsetByName(j, "C_CSPlayerPawn", "m_pDamageReactServices");
 C_CSPlayerPawn.m_flHealthShotBoostExpirationTime = findOffsetByName(j, "C_CSPlayerPawn", "m_flHealthShotBoostExpirationTime");
 C_CSPlayerPawn.m_flLastFiredWeaponTime = findOffsetByName(j, "C_CSPlayerPawn", "m_flLastFiredWeaponTime");
@@ -5332,10 +5712,6 @@ C_CSPlayerPawn.m_unPreviousWeaponHash = findOffsetByName(j, "C_CSPlayerPawn", "m
 C_CSPlayerPawn.m_unWeaponHash = findOffsetByName(j, "C_CSPlayerPawn", "m_unWeaponHash");
 C_CSPlayerPawn.m_bInBuyZone = findOffsetByName(j, "C_CSPlayerPawn", "m_bInBuyZone");
 C_CSPlayerPawn.m_bPreviouslyInBuyZone = findOffsetByName(j, "C_CSPlayerPawn", "m_bPreviouslyInBuyZone");
-C_CSPlayerPawn.m_aimPunchAngle = findOffsetByName(j, "C_CSPlayerPawn", "m_aimPunchAngle");
-C_CSPlayerPawn.m_aimPunchAngleVel = findOffsetByName(j, "C_CSPlayerPawn", "m_aimPunchAngleVel");
-C_CSPlayerPawn.m_aimPunchTickBase = findOffsetByName(j, "C_CSPlayerPawn", "m_aimPunchTickBase");
-C_CSPlayerPawn.m_aimPunchTickFraction = findOffsetByName(j, "C_CSPlayerPawn", "m_aimPunchTickFraction");
 C_CSPlayerPawn.m_bInLanding = findOffsetByName(j, "C_CSPlayerPawn", "m_bInLanding");
 C_CSPlayerPawn.m_flLandingStartTime = findOffsetByName(j, "C_CSPlayerPawn", "m_flLandingStartTime");
 C_CSPlayerPawn.m_bInHostageRescueZone = findOffsetByName(j, "C_CSPlayerPawn", "m_bInHostageRescueZone");
@@ -5355,7 +5731,6 @@ C_CSPlayerPawn.m_nEconGlovesChanged = findOffsetByName(j, "C_CSPlayerPawn", "m_n
 C_CSPlayerPawn.m_bMustSyncRagdollState = findOffsetByName(j, "C_CSPlayerPawn", "m_bMustSyncRagdollState");
 C_CSPlayerPawn.m_nRagdollDamageBone = findOffsetByName(j, "C_CSPlayerPawn", "m_nRagdollDamageBone");
 C_CSPlayerPawn.m_vRagdollDamageForce = findOffsetByName(j, "C_CSPlayerPawn", "m_vRagdollDamageForce");
-C_CSPlayerPawn.m_vRagdollDamagePosition = findOffsetByName(j, "C_CSPlayerPawn", "m_vRagdollDamagePosition");
 C_CSPlayerPawn.m_szRagdollDamageWeaponName = findOffsetByName(j, "C_CSPlayerPawn", "m_szRagdollDamageWeaponName");
 C_CSPlayerPawn.m_bRagdollDamageHeadshot = findOffsetByName(j, "C_CSPlayerPawn", "m_bRagdollDamageHeadshot");
 C_CSPlayerPawn.m_vRagdollServerOrigin = findOffsetByName(j, "C_CSPlayerPawn", "m_vRagdollServerOrigin");
@@ -5363,7 +5738,6 @@ C_CSPlayerPawn.m_lastLandTime = findOffsetByName(j, "C_CSPlayerPawn", "m_lastLan
 C_CSPlayerPawn.m_bOnGroundLastTick = findOffsetByName(j, "C_CSPlayerPawn", "m_bOnGroundLastTick");
 C_CSPlayerPawn.m_hHudModelArms = findOffsetByName(j, "C_CSPlayerPawn", "m_hHudModelArms");
 C_CSPlayerPawn.m_qDeathEyeAngles = findOffsetByName(j, "C_CSPlayerPawn", "m_qDeathEyeAngles");
-C_CSPlayerPawn.m_bSkipOneHeadConstraintUpdate = findOffsetByName(j, "C_CSPlayerPawn", "m_bSkipOneHeadConstraintUpdate");
 C_CSPlayerPawn.m_bLeftHanded = findOffsetByName(j, "C_CSPlayerPawn", "m_bLeftHanded");
 C_CSPlayerPawn.m_fSwitchedHandednessTime = findOffsetByName(j, "C_CSPlayerPawn", "m_fSwitchedHandednessTime");
 C_CSPlayerPawn.m_flViewmodelOffsetX = findOffsetByName(j, "C_CSPlayerPawn", "m_flViewmodelOffsetX");
@@ -5374,10 +5748,6 @@ C_CSPlayerPawn.m_vecPlayerPatchEconIndices = findOffsetByName(j, "C_CSPlayerPawn
 C_CSPlayerPawn.m_GunGameImmunityColor = findOffsetByName(j, "C_CSPlayerPawn", "m_GunGameImmunityColor");
 C_CSPlayerPawn.m_vecBulletHitModels = findOffsetByName(j, "C_CSPlayerPawn", "m_vecBulletHitModels");
 C_CSPlayerPawn.m_bIsWalking = findOffsetByName(j, "C_CSPlayerPawn", "m_bIsWalking");
-C_CSPlayerPawn.m_thirdPersonHeading = findOffsetByName(j, "C_CSPlayerPawn", "m_thirdPersonHeading");
-C_CSPlayerPawn.m_flSlopeDropOffset = findOffsetByName(j, "C_CSPlayerPawn", "m_flSlopeDropOffset");
-C_CSPlayerPawn.m_flSlopeDropHeight = findOffsetByName(j, "C_CSPlayerPawn", "m_flSlopeDropHeight");
-C_CSPlayerPawn.m_vHeadConstraintOffset = findOffsetByName(j, "C_CSPlayerPawn", "m_vHeadConstraintOffset");
 C_CSPlayerPawn.m_entitySpottedState = findOffsetByName(j, "C_CSPlayerPawn", "m_entitySpottedState");
 C_CSPlayerPawn.m_bIsScoped = findOffsetByName(j, "C_CSPlayerPawn", "m_bIsScoped");
 C_CSPlayerPawn.m_bResumeZoom = findOffsetByName(j, "C_CSPlayerPawn", "m_bResumeZoom");
@@ -5385,13 +5755,12 @@ C_CSPlayerPawn.m_bIsDefusing = findOffsetByName(j, "C_CSPlayerPawn", "m_bIsDefus
 C_CSPlayerPawn.m_bIsGrabbingHostage = findOffsetByName(j, "C_CSPlayerPawn", "m_bIsGrabbingHostage");
 C_CSPlayerPawn.m_iBlockingUseActionInProgress = findOffsetByName(j, "C_CSPlayerPawn", "m_iBlockingUseActionInProgress");
 C_CSPlayerPawn.m_flEmitSoundTime = findOffsetByName(j, "C_CSPlayerPawn", "m_flEmitSoundTime");
+C_CSPlayerPawn.m_flEmitSoundTime_Client = findOffsetByName(j, "C_CSPlayerPawn", "m_flEmitSoundTime_Client");
 C_CSPlayerPawn.m_bInNoDefuseArea = findOffsetByName(j, "C_CSPlayerPawn", "m_bInNoDefuseArea");
 C_CSPlayerPawn.m_nWhichBombZone = findOffsetByName(j, "C_CSPlayerPawn", "m_nWhichBombZone");
 C_CSPlayerPawn.m_iShotsFired = findOffsetByName(j, "C_CSPlayerPawn", "m_iShotsFired");
 C_CSPlayerPawn.m_flFlinchStack = findOffsetByName(j, "C_CSPlayerPawn", "m_flFlinchStack");
 C_CSPlayerPawn.m_flVelocityModifier = findOffsetByName(j, "C_CSPlayerPawn", "m_flVelocityModifier");
-C_CSPlayerPawn.m_flHitHeading = findOffsetByName(j, "C_CSPlayerPawn", "m_flHitHeading");
-C_CSPlayerPawn.m_nHitBodyPart = findOffsetByName(j, "C_CSPlayerPawn", "m_nHitBodyPart");
 C_CSPlayerPawn.m_bWaitForNoAttack = findOffsetByName(j, "C_CSPlayerPawn", "m_bWaitForNoAttack");
 C_CSPlayerPawn.m_ignoreLadderJumpTime = findOffsetByName(j, "C_CSPlayerPawn", "m_ignoreLadderJumpTime");
 C_CSPlayerPawn.m_bKilledByHeadshot = findOffsetByName(j, "C_CSPlayerPawn", "m_bKilledByHeadshot");
@@ -5408,26 +5777,15 @@ C_CSPlayerPawn.m_grenadeParameterStashTime = findOffsetByName(j, "C_CSPlayerPawn
 C_CSPlayerPawn.m_bGrenadeParametersStashed = findOffsetByName(j, "C_CSPlayerPawn", "m_bGrenadeParametersStashed");
 C_CSPlayerPawn.m_angStashedShootAngles = findOffsetByName(j, "C_CSPlayerPawn", "m_angStashedShootAngles");
 C_CSPlayerPawn.m_vecStashedGrenadeThrowPosition = findOffsetByName(j, "C_CSPlayerPawn", "m_vecStashedGrenadeThrowPosition");
+C_CSPlayerPawn.m_vecStashedGrenadeThrowPawnCenter = findOffsetByName(j, "C_CSPlayerPawn", "m_vecStashedGrenadeThrowPawnCenter");
 C_CSPlayerPawn.m_vecStashedVelocity = findOffsetByName(j, "C_CSPlayerPawn", "m_vecStashedVelocity");
-C_CSPlayerPawn.m_angShootAngleHistory = findOffsetByName(j, "C_CSPlayerPawn", "m_angShootAngleHistory");
-C_CSPlayerPawn.m_vecThrowPositionHistory = findOffsetByName(j, "C_CSPlayerPawn", "m_vecThrowPositionHistory");
-C_CSPlayerPawn.m_vecVelocityHistory = findOffsetByName(j, "C_CSPlayerPawn", "m_vecVelocityHistory");
-C_CSPlayerPawn.m_PredictedDamageTags = findOffsetByName(j, "C_CSPlayerPawn", "m_PredictedDamageTags");
-C_CSPlayerPawn.m_nPrevHighestReceivedDamageTagTick = findOffsetByName(j, "C_CSPlayerPawn", "m_nPrevHighestReceivedDamageTagTick");
-C_CSPlayerPawn.m_nHighestAppliedDamageTagTick = findOffsetByName(j, "C_CSPlayerPawn", "m_nHighestAppliedDamageTagTick");
+C_CSPlayerPawn.m_flInterpolatedInaccuracy = findOffsetByName(j, "C_CSPlayerPawn", "m_flInterpolatedInaccuracy");
 C_CSPlayerPawn.m_bShouldAutobuyDMWeapons = findOffsetByName(j, "C_CSPlayerPawn", "m_bShouldAutobuyDMWeapons");
 C_CSPlayerPawn.m_fImmuneToGunGameDamageTime = findOffsetByName(j, "C_CSPlayerPawn", "m_fImmuneToGunGameDamageTime");
 C_CSPlayerPawn.m_bGunGameImmunity = findOffsetByName(j, "C_CSPlayerPawn", "m_bGunGameImmunity");
 C_CSPlayerPawn.m_fImmuneToGunGameDamageTimeLast = findOffsetByName(j, "C_CSPlayerPawn", "m_fImmuneToGunGameDamageTimeLast");
+C_CSPlayerPawn.m_flBigHeadScale = findOffsetByName(j, "C_CSPlayerPawn", "m_flBigHeadScale");
 C_CSPlayerPawn.m_fMolotovDamageTime = findOffsetByName(j, "C_CSPlayerPawn", "m_fMolotovDamageTime");
-C_CSPlayerPawn.m_vecLastAliveLocalVelocity = findOffsetByName(j, "C_CSPlayerPawn", "m_vecLastAliveLocalVelocity");
-C_CSPlayerPawn.m_fRenderingClipPlane = findOffsetByName(j, "C_CSPlayerPawn", "m_fRenderingClipPlane");
-C_CSPlayerPawn.m_nLastClipPlaneSetupFrame = findOffsetByName(j, "C_CSPlayerPawn", "m_nLastClipPlaneSetupFrame");
-C_CSPlayerPawn.m_vecLastClipCameraPos = findOffsetByName(j, "C_CSPlayerPawn", "m_vecLastClipCameraPos");
-C_CSPlayerPawn.m_vecLastClipCameraForward = findOffsetByName(j, "C_CSPlayerPawn", "m_vecLastClipCameraForward");
-C_CSPlayerPawn.m_bClipHitStaticWorld = findOffsetByName(j, "C_CSPlayerPawn", "m_bClipHitStaticWorld");
-C_CSPlayerPawn.m_bCachedPlaneIsValid = findOffsetByName(j, "C_CSPlayerPawn", "m_bCachedPlaneIsValid");
-C_CSPlayerPawn.m_pClippingWeapon = findOffsetByName(j, "C_CSPlayerPawn", "m_pClippingWeapon");
 C_CSPlayerPawn.m_nPlayerInfernoBodyFx = findOffsetByName(j, "C_CSPlayerPawn", "m_nPlayerInfernoBodyFx");
 C_CSPlayerPawn.m_angEyeAngles = findOffsetByName(j, "C_CSPlayerPawn", "m_angEyeAngles");
 C_CSPlayerPawn.m_arrOldEyeAnglesTimes = findOffsetByName(j, "C_CSPlayerPawn", "m_arrOldEyeAnglesTimes");
@@ -5455,7 +5813,6 @@ C_Hostage.m_vecGrabbedPos = findOffsetByName(j, "C_Hostage", "m_vecGrabbedPos");
 C_Hostage.m_flRescueStartTime = findOffsetByName(j, "C_Hostage", "m_flRescueStartTime");
 C_Hostage.m_flGrabSuccessTime = findOffsetByName(j, "C_Hostage", "m_flGrabSuccessTime");
 C_Hostage.m_flDropStartTime = findOffsetByName(j, "C_Hostage", "m_flDropStartTime");
-C_Hostage.m_flDeadOrRescuedTime = findOffsetByName(j, "C_Hostage", "m_flDeadOrRescuedTime");
 C_Hostage.m_blinkTimer = findOffsetByName(j, "C_Hostage", "m_blinkTimer");
 C_Hostage.m_lookAt = findOffsetByName(j, "C_Hostage", "m_lookAt");
 C_Hostage.m_lookAroundTimer = findOffsetByName(j, "C_Hostage", "m_lookAroundTimer");
@@ -5517,9 +5874,7 @@ CGameSceneNode.m_nHierarchyType = findOffsetByName(j, "CGameSceneNode", "m_nHier
 CGameSceneNode.m_nDoNotSetAnimTimeInInvalidatePhysicsCount = findOffsetByName(j, "CGameSceneNode", "m_nDoNotSetAnimTimeInInvalidatePhysicsCount");
 CGameSceneNode.m_name = findOffsetByName(j, "CGameSceneNode", "m_name");
 CGameSceneNode.m_hierarchyAttachName = findOffsetByName(j, "CGameSceneNode", "m_hierarchyAttachName");
-CGameSceneNode.m_flZOffset = findOffsetByName(j, "CGameSceneNode", "m_flZOffset");
 CGameSceneNode.m_flClientLocalScale = findOffsetByName(j, "CGameSceneNode", "m_flClientLocalScale");
-CGameSceneNode.m_vRenderOrigin = findOffsetByName(j, "CGameSceneNode", "m_vRenderOrigin");
 
 // Atribuições para CPlayer_ObserverServices
 // CPlayer_ObserverServices Offsets
@@ -5529,6 +5884,10 @@ CPlayer_ObserverServices.m_iObserverLastMode = findOffsetByName(j, "CPlayer_Obse
 CPlayer_ObserverServices.m_bForcedObserverMode = findOffsetByName(j, "CPlayer_ObserverServices", "m_bForcedObserverMode");
 CPlayer_ObserverServices.m_flObserverChaseDistance = findOffsetByName(j, "CPlayer_ObserverServices", "m_flObserverChaseDistance");
 CPlayer_ObserverServices.m_flObserverChaseDistanceCalcTime = findOffsetByName(j, "CPlayer_ObserverServices", "m_flObserverChaseDistanceCalcTime");
+
+// Atribuições para CCashStack
+// CCashStack Offsets
+CCashStack.m_nCashStackValue = findOffsetByName(j, "CCashStack", "m_nCashStackValue");
 
 // Atribuições para C_SoundAreaEntityBase
 // C_SoundAreaEntityBase Offsets
@@ -5583,20 +5942,6 @@ C_EnvSky.m_flFogMinEnd = findOffsetByName(j, "C_EnvSky", "m_flFogMinEnd");
 C_EnvSky.m_flFogMaxStart = findOffsetByName(j, "C_EnvSky", "m_flFogMaxStart");
 C_EnvSky.m_flFogMaxEnd = findOffsetByName(j, "C_EnvSky", "m_flFogMaxEnd");
 C_EnvSky.m_bEnabled = findOffsetByName(j, "C_EnvSky", "m_bEnabled");
-
-// Atribuições para C_EnvWindController
-// C_EnvWindController Offsets
-C_EnvWindController.m_EnvWindShared = findOffsetByName(j, "C_EnvWindController", "m_EnvWindShared");
-C_EnvWindController.m_fDirectionVariation = findOffsetByName(j, "C_EnvWindController", "m_fDirectionVariation");
-C_EnvWindController.m_fSpeedVariation = findOffsetByName(j, "C_EnvWindController", "m_fSpeedVariation");
-C_EnvWindController.m_fTurbulence = findOffsetByName(j, "C_EnvWindController", "m_fTurbulence");
-C_EnvWindController.m_fVolumeHalfExtentXY = findOffsetByName(j, "C_EnvWindController", "m_fVolumeHalfExtentXY");
-C_EnvWindController.m_fVolumeHalfExtentZ = findOffsetByName(j, "C_EnvWindController", "m_fVolumeHalfExtentZ");
-C_EnvWindController.m_nVolumeResolutionXY = findOffsetByName(j, "C_EnvWindController", "m_nVolumeResolutionXY");
-C_EnvWindController.m_nVolumeResolutionZ = findOffsetByName(j, "C_EnvWindController", "m_nVolumeResolutionZ");
-C_EnvWindController.m_nClipmapLevels = findOffsetByName(j, "C_EnvWindController", "m_nClipmapLevels");
-C_EnvWindController.m_bIsMaster = findOffsetByName(j, "C_EnvWindController", "m_bIsMaster");
-C_EnvWindController.m_bFirstTime = findOffsetByName(j, "C_EnvWindController", "m_bFirstTime");
 
 // Atribuições para C_GameRules
 // C_GameRules Offsets
@@ -5708,6 +6053,15 @@ CPathNode.m_strPathNodeParameter = findOffsetByName(j, "CPathNode", "m_strPathNo
 CPathNode.m_xWSPrevParent = findOffsetByName(j, "CPathNode", "m_xWSPrevParent");
 CPathNode.m_hPath = findOffsetByName(j, "CPathNode", "m_hPath");
 
+// Atribuições para C_EnvShakeVolume
+// C_EnvShakeVolume Offsets
+C_EnvShakeVolume.m_vBoxMins = findOffsetByName(j, "C_EnvShakeVolume", "m_vBoxMins");
+C_EnvShakeVolume.m_vBoxMaxs = findOffsetByName(j, "C_EnvShakeVolume", "m_vBoxMaxs");
+C_EnvShakeVolume.m_flAmplitude = findOffsetByName(j, "C_EnvShakeVolume", "m_flAmplitude");
+C_EnvShakeVolume.m_flFrequency = findOffsetByName(j, "C_EnvShakeVolume", "m_flFrequency");
+C_EnvShakeVolume.m_flFalloffDistance = findOffsetByName(j, "C_EnvShakeVolume", "m_flFalloffDistance");
+C_EnvShakeVolume.m_flRollScale = findOffsetByName(j, "C_EnvShakeVolume", "m_flRollScale");
+
 // Atribuições para C_SoundEventOBBEntity
 // C_SoundEventOBBEntity Offsets
 C_SoundEventOBBEntity.m_vMins = findOffsetByName(j, "C_SoundEventOBBEntity", "m_vMins");
@@ -5735,6 +6089,16 @@ CNetworkedSequenceOperation.m_bDiscontinuity = findOffsetByName(j, "CNetworkedSe
 CNetworkedSequenceOperation.m_flPrevCycleFromDiscontinuity = findOffsetByName(j, "CNetworkedSequenceOperation", "m_flPrevCycleFromDiscontinuity");
 CNetworkedSequenceOperation.m_flPrevCycleForAnimEventDetection = findOffsetByName(j, "CNetworkedSequenceOperation", "m_flPrevCycleForAnimEventDetection");
 
+// Atribuições para CCSCustomHudLayout
+// CCSCustomHudLayout Offsets
+CCSCustomHudLayout.m_strLayout = findOffsetByName(j, "CCSCustomHudLayout", "m_strLayout");
+CCSCustomHudLayout.m_bObservable = findOffsetByName(j, "CCSCustomHudLayout", "m_bObservable");
+CCSCustomHudLayout.m_vecPlayerLayoutStates = findOffsetByName(j, "CCSCustomHudLayout", "m_vecPlayerLayoutStates");
+CCSCustomHudLayout.m_globalLayoutState = findOffsetByName(j, "CCSCustomHudLayout", "m_globalLayoutState");
+CCSCustomHudLayout.m_vecPanelIds = findOffsetByName(j, "CCSCustomHudLayout", "m_vecPanelIds");
+CCSCustomHudLayout.m_vecClassNames = findOffsetByName(j, "CCSCustomHudLayout", "m_vecClassNames");
+CCSCustomHudLayout.m_vecDialogVariableNames = findOffsetByName(j, "CCSCustomHudLayout", "m_vecDialogVariableNames");
+
 // Atribuições para CEntityInstance
 // CEntityInstance Offsets
 CEntityInstance.m_iszPrivateVScripts = findOffsetByName(j, "CEntityInstance", "m_iszPrivateVScripts");
@@ -5745,6 +6109,7 @@ CEntityInstance.m_CScriptComponent = findOffsetByName(j, "CEntityInstance", "m_C
 // C_BaseModelEntity Offsets
 C_BaseModelEntity.m_CRenderComponent = findOffsetByName(j, "C_BaseModelEntity", "m_CRenderComponent");
 C_BaseModelEntity.m_CHitboxComponent = findOffsetByName(j, "C_BaseModelEntity", "m_CHitboxComponent");
+C_BaseModelEntity.m_pChoreoComponent = findOffsetByName(j, "C_BaseModelEntity", "m_pChoreoComponent");
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed0 = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed0");
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed1 = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed1");
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed2 = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed2");
@@ -5755,10 +6120,14 @@ C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed1_PartIndex = findOff
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed2_PartIndex = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed2_PartIndex");
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed3_PartIndex = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed3_PartIndex");
 C_BaseModelEntity.m_nDestructiblePartInitialStateDestructed4_PartIndex = findOffsetByName(j, "C_BaseModelEntity", "m_nDestructiblePartInitialStateDestructed4_PartIndex");
+C_BaseModelEntity.m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces = findOffsetByName(j, "C_BaseModelEntity", "m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces");
+C_BaseModelEntity.m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces = findOffsetByName(j, "C_BaseModelEntity", "m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces");
+C_BaseModelEntity.m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces = findOffsetByName(j, "C_BaseModelEntity", "m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces");
+C_BaseModelEntity.m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces = findOffsetByName(j, "C_BaseModelEntity", "m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces");
+C_BaseModelEntity.m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces = findOffsetByName(j, "C_BaseModelEntity", "m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces");
 C_BaseModelEntity.m_pDestructiblePartsSystemComponent = findOffsetByName(j, "C_BaseModelEntity", "m_pDestructiblePartsSystemComponent");
 C_BaseModelEntity.m_bInitModelEffects = findOffsetByName(j, "C_BaseModelEntity", "m_bInitModelEffects");
 C_BaseModelEntity.m_bDoingModelEffects = findOffsetByName(j, "C_BaseModelEntity", "m_bDoingModelEffects");
-C_BaseModelEntity.m_bIsStaticProp = findOffsetByName(j, "C_BaseModelEntity", "m_bIsStaticProp");
 C_BaseModelEntity.m_iOldHealth = findOffsetByName(j, "C_BaseModelEntity", "m_iOldHealth");
 C_BaseModelEntity.m_nRenderMode = findOffsetByName(j, "C_BaseModelEntity", "m_nRenderMode");
 C_BaseModelEntity.m_nRenderFX = findOffsetByName(j, "C_BaseModelEntity", "m_nRenderFX");
@@ -5766,6 +6135,7 @@ C_BaseModelEntity.m_bAllowFadeInView = findOffsetByName(j, "C_BaseModelEntity", 
 C_BaseModelEntity.m_clrRender = findOffsetByName(j, "C_BaseModelEntity", "m_clrRender");
 C_BaseModelEntity.m_vecRenderAttributes = findOffsetByName(j, "C_BaseModelEntity", "m_vecRenderAttributes");
 C_BaseModelEntity.m_bRenderToCubemaps = findOffsetByName(j, "C_BaseModelEntity", "m_bRenderToCubemaps");
+C_BaseModelEntity.m_bExpandRenderBoundsToIncludeCloth = findOffsetByName(j, "C_BaseModelEntity", "m_bExpandRenderBoundsToIncludeCloth");
 C_BaseModelEntity.m_bNoInterpolate = findOffsetByName(j, "C_BaseModelEntity", "m_bNoInterpolate");
 C_BaseModelEntity.m_Collision = findOffsetByName(j, "C_BaseModelEntity", "m_Collision");
 C_BaseModelEntity.m_Glow = findOffsetByName(j, "C_BaseModelEntity", "m_Glow");
@@ -5776,6 +6146,9 @@ C_BaseModelEntity.m_flFadeScale = findOffsetByName(j, "C_BaseModelEntity", "m_fl
 C_BaseModelEntity.m_flShadowStrength = findOffsetByName(j, "C_BaseModelEntity", "m_flShadowStrength");
 C_BaseModelEntity.m_nObjectCulling = findOffsetByName(j, "C_BaseModelEntity", "m_nObjectCulling");
 C_BaseModelEntity.m_nRequiredDecalRtEncoding = findOffsetByName(j, "C_BaseModelEntity", "m_nRequiredDecalRtEncoding");
+C_BaseModelEntity.m_bodyGroupTotalRequestCount = findOffsetByName(j, "C_BaseModelEntity", "m_bodyGroupTotalRequestCount");
+C_BaseModelEntity.m_bodyGroupRequests = findOffsetByName(j, "C_BaseModelEntity", "m_bodyGroupRequests");
+C_BaseModelEntity.m_bodyGroupChoices = findOffsetByName(j, "C_BaseModelEntity", "m_bodyGroupChoices");
 C_BaseModelEntity.m_vecViewOffset = findOffsetByName(j, "C_BaseModelEntity", "m_vecViewOffset");
 C_BaseModelEntity.m_pClientAlphaProperty = findOffsetByName(j, "C_BaseModelEntity", "m_pClientAlphaProperty");
 C_BaseModelEntity.m_ClientOverrideTint = findOffsetByName(j, "C_BaseModelEntity", "m_ClientOverrideTint");
@@ -5795,9 +6168,7 @@ C_EnvCombinedLightProbeVolume.m_Entity_bCustomCubemapTexture = findOffsetByName(
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_AmbientCube = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_AmbientCube");
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SDF = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SDF");
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_DC = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_DC");
-C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_R = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_R");
-C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_G = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_G");
-C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_B = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_B");
+C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_L1 = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_L1");
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightIndicesTexture = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightIndicesTexture");
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightScalarsTexture = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightScalarsTexture");
 C_EnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightShadowsTexture = findOffsetByName(j, "C_EnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightShadowsTexture");
@@ -5858,7 +6229,6 @@ C_BaseEntity.m_bRenderEvenWhenNotSuccessfullyInterpolated = findOffsetByName(j, 
 C_BaseEntity.m_nInterpolationLatchDirtyFlags = findOffsetByName(j, "C_BaseEntity", "m_nInterpolationLatchDirtyFlags");
 C_BaseEntity.m_ListEntry = findOffsetByName(j, "C_BaseEntity", "m_ListEntry");
 C_BaseEntity.m_flCreateTime = findOffsetByName(j, "C_BaseEntity", "m_flCreateTime");
-C_BaseEntity.m_flSpeed = findOffsetByName(j, "C_BaseEntity", "m_flSpeed");
 C_BaseEntity.m_EntClientFlags = findOffsetByName(j, "C_BaseEntity", "m_EntClientFlags");
 C_BaseEntity.m_bClientSideRagdoll = findOffsetByName(j, "C_BaseEntity", "m_bClientSideRagdoll");
 C_BaseEntity.m_iTeamNum = findOffsetByName(j, "C_BaseEntity", "m_iTeamNum");
@@ -5910,6 +6280,18 @@ ActiveModelConfig_t.m_Handle = findOffsetByName(j, "ActiveModelConfig_t", "m_Han
 ActiveModelConfig_t.m_Name = findOffsetByName(j, "ActiveModelConfig_t", "m_Name");
 ActiveModelConfig_t.m_AssociatedEntities = findOffsetByName(j, "ActiveModelConfig_t", "m_AssociatedEntities");
 ActiveModelConfig_t.m_AssociatedEntityNames = findOffsetByName(j, "ActiveModelConfig_t", "m_AssociatedEntityNames");
+ActiveModelConfig_t.m_vecAssociatedEntityCollidesWithHierarchy = findOffsetByName(j, "ActiveModelConfig_t", "m_vecAssociatedEntityCollidesWithHierarchy");
+ActiveModelConfig_t.m_vecAssociatedEntityCollidesOutsideHierarchy = findOffsetByName(j, "ActiveModelConfig_t", "m_vecAssociatedEntityCollidesOutsideHierarchy");
+
+// Atribuições para C_Chicken
+// C_Chicken Offsets
+C_Chicken.m_leader = findOffsetByName(j, "C_Chicken", "m_leader");
+C_Chicken.m_owner = findOffsetByName(j, "C_Chicken", "m_owner");
+C_Chicken.m_AttributeManager = findOffsetByName(j, "C_Chicken", "m_AttributeManager");
+C_Chicken.m_bAttributesInitialized = findOffsetByName(j, "C_Chicken", "m_bAttributesInitialized");
+C_Chicken.m_hWaterWakeParticles = findOffsetByName(j, "C_Chicken", "m_hWaterWakeParticles");
+C_Chicken.m_bIsPreviewModel = findOffsetByName(j, "C_Chicken", "m_bIsPreviewModel");
+C_Chicken.m_bSpawnDyingParticles = findOffsetByName(j, "C_Chicken", "m_bSpawnDyingParticles");
 
 // Atribuições para C_BasePlayerPawn
 // C_BasePlayerPawn Offsets
@@ -5942,19 +6324,13 @@ C_BasePlayerPawn.m_hController = findOffsetByName(j, "C_BasePlayerPawn", "m_hCon
 C_BasePlayerPawn.m_hDefaultController = findOffsetByName(j, "C_BasePlayerPawn", "m_hDefaultController");
 C_BasePlayerPawn.m_bIsSwappingToPredictableController = findOffsetByName(j, "C_BasePlayerPawn", "m_bIsSwappingToPredictableController");
 
-// Atribuições para C_Chicken
-// C_Chicken Offsets
-C_Chicken.m_hHolidayHatAddon = findOffsetByName(j, "C_Chicken", "m_hHolidayHatAddon");
-C_Chicken.m_jumpedThisFrame = findOffsetByName(j, "C_Chicken", "m_jumpedThisFrame");
-C_Chicken.m_leader = findOffsetByName(j, "C_Chicken", "m_leader");
-C_Chicken.m_AttributeManager = findOffsetByName(j, "C_Chicken", "m_AttributeManager");
-C_Chicken.m_bAttributesInitialized = findOffsetByName(j, "C_Chicken", "m_bAttributesInitialized");
-C_Chicken.m_hWaterWakeParticles = findOffsetByName(j, "C_Chicken", "m_hWaterWakeParticles");
-C_Chicken.m_bIsPreviewModel = findOffsetByName(j, "C_Chicken", "m_bIsPreviewModel");
-
 // Atribuições para C_StattrakModule
 // C_StattrakModule Offsets
 C_StattrakModule.m_bKnife = findOffsetByName(j, "C_StattrakModule", "m_bKnife");
+
+// Atribuições para CCSObserver_CameraServices
+// CCSObserver_CameraServices Offsets
+CCSObserver_CameraServices.m_hPrevPostProcessingVolume = findOffsetByName(j, "CCSObserver_CameraServices", "m_hPrevPostProcessingVolume");
 
 // Atribuições para CEnvSoundscapeProxy
 // CEnvSoundscapeProxy Offsets
@@ -5997,7 +6373,6 @@ C_Knife.m_bFirstAttack = findOffsetByName(j, "C_Knife", "m_bFirstAttack");
 // Atribuições para CSkeletonInstance
 // CSkeletonInstance Offsets
 CSkeletonInstance.m_modelState = findOffsetByName(j, "CSkeletonInstance", "m_modelState");
-CSkeletonInstance.m_bIsAnimationEnabled = findOffsetByName(j, "CSkeletonInstance", "m_bIsAnimationEnabled");
 CSkeletonInstance.m_bUseParentRenderBounds = findOffsetByName(j, "CSkeletonInstance", "m_bUseParentRenderBounds");
 CSkeletonInstance.m_bDisableSolidCollisionsForHierarchy = findOffsetByName(j, "CSkeletonInstance", "m_bDisableSolidCollisionsForHierarchy");
 CSkeletonInstance.m_bDirtyMotionType = findOffsetByName(j, "CSkeletonInstance", "m_bDirtyMotionType");
@@ -6032,6 +6407,7 @@ CBaseProp.m_mPreferredCatchTransform = findOffsetByName(j, "CBaseProp", "m_mPref
 // Atribuições para CInfoOffscreenPanoramaTexture
 // CInfoOffscreenPanoramaTexture Offsets
 CInfoOffscreenPanoramaTexture.m_bDisabled = findOffsetByName(j, "CInfoOffscreenPanoramaTexture", "m_bDisabled");
+CInfoOffscreenPanoramaTexture.m_bEnableMipGen = findOffsetByName(j, "CInfoOffscreenPanoramaTexture", "m_bEnableMipGen");
 CInfoOffscreenPanoramaTexture.m_nResolutionX = findOffsetByName(j, "CInfoOffscreenPanoramaTexture", "m_nResolutionX");
 CInfoOffscreenPanoramaTexture.m_nResolutionY = findOffsetByName(j, "CInfoOffscreenPanoramaTexture", "m_nResolutionY");
 CInfoOffscreenPanoramaTexture.m_szPanelType = findOffsetByName(j, "CInfoOffscreenPanoramaTexture", "m_szPanelType");
@@ -6065,12 +6441,13 @@ CCSWeaponBaseVData.m_bIsRevolver = findOffsetByName(j, "CCSWeaponBaseVData", "m_
 CCSWeaponBaseVData.m_bCannotShootUnderwater = findOffsetByName(j, "CCSWeaponBaseVData", "m_bCannotShootUnderwater");
 CCSWeaponBaseVData.m_szName = findOffsetByName(j, "CCSWeaponBaseVData", "m_szName");
 CCSWeaponBaseVData.m_eSilencerType = findOffsetByName(j, "CCSWeaponBaseVData", "m_eSilencerType");
-CCSWeaponBaseVData.m_nCrosshairMinDistance = findOffsetByName(j, "CCSWeaponBaseVData", "m_nCrosshairMinDistance");
-CCSWeaponBaseVData.m_nCrosshairDeltaDistance = findOffsetByName(j, "CCSWeaponBaseVData", "m_nCrosshairDeltaDistance");
+CCSWeaponBaseVData.m_bShowCrosshair = findOffsetByName(j, "CCSWeaponBaseVData", "m_bShowCrosshair");
 CCSWeaponBaseVData.m_bIsFullAuto = findOffsetByName(j, "CCSWeaponBaseVData", "m_bIsFullAuto");
 CCSWeaponBaseVData.m_nNumBullets = findOffsetByName(j, "CCSWeaponBaseVData", "m_nNumBullets");
 CCSWeaponBaseVData.m_bReloadsSingleShells = findOffsetByName(j, "CCSWeaponBaseVData", "m_bReloadsSingleShells");
 CCSWeaponBaseVData.m_flCycleTime = findOffsetByName(j, "CCSWeaponBaseVData", "m_flCycleTime");
+CCSWeaponBaseVData.m_flCycleTimeWhenInBurstMode = findOffsetByName(j, "CCSWeaponBaseVData", "m_flCycleTimeWhenInBurstMode");
+CCSWeaponBaseVData.m_flTimeBetweenBurstShots = findOffsetByName(j, "CCSWeaponBaseVData", "m_flTimeBetweenBurstShots");
 CCSWeaponBaseVData.m_flMaxSpeed = findOffsetByName(j, "CCSWeaponBaseVData", "m_flMaxSpeed");
 CCSWeaponBaseVData.m_flSpread = findOffsetByName(j, "CCSWeaponBaseVData", "m_flSpread");
 CCSWeaponBaseVData.m_flInaccuracyCrouch = findOffsetByName(j, "CCSWeaponBaseVData", "m_flInaccuracyCrouch");
@@ -6196,6 +6573,7 @@ CPointTemplate.m_createdSpawnGroupHandles = findOffsetByName(j, "CPointTemplate"
 CPointTemplate.m_SpawnedEntityHandles = findOffsetByName(j, "CPointTemplate", "m_SpawnedEntityHandles");
 CPointTemplate.m_ScriptSpawnCallback = findOffsetByName(j, "CPointTemplate", "m_ScriptSpawnCallback");
 CPointTemplate.m_ScriptCallbackScope = findOffsetByName(j, "CPointTemplate", "m_ScriptCallbackScope");
+CPointTemplate.m_OnEntitySpawned = findOffsetByName(j, "CPointTemplate", "m_OnEntitySpawned");
 
 // Atribuições para CCSPlayerController
 // CCSPlayerController Offsets
@@ -6213,7 +6591,9 @@ CCSPlayerController.m_iCompTeammateColor = findOffsetByName(j, "CCSPlayerControl
 CCSPlayerController.m_bEverPlayedOnTeam = findOffsetByName(j, "CCSPlayerController", "m_bEverPlayedOnTeam");
 CCSPlayerController.m_flPreviousForceJoinTeamTime = findOffsetByName(j, "CCSPlayerController", "m_flPreviousForceJoinTeamTime");
 CCSPlayerController.m_szClan = findOffsetByName(j, "CCSPlayerController", "m_szClan");
+CCSPlayerController.m_unClanId32bit = findOffsetByName(j, "CCSPlayerController", "m_unClanId32bit");
 CCSPlayerController.m_sSanitizedPlayerName = findOffsetByName(j, "CCSPlayerController", "m_sSanitizedPlayerName");
+CCSPlayerController.m_sSanitizedClanTag = findOffsetByName(j, "CCSPlayerController", "m_sSanitizedClanTag");
 CCSPlayerController.m_iCoachingTeam = findOffsetByName(j, "CCSPlayerController", "m_iCoachingTeam");
 CCSPlayerController.m_nPlayerDominated = findOffsetByName(j, "CCSPlayerController", "m_nPlayerDominated");
 CCSPlayerController.m_nPlayerDominatingMe = findOffsetByName(j, "CCSPlayerController", "m_nPlayerDominatingMe");
@@ -6302,6 +6682,13 @@ C_CSGO_PreviewModel.m_nDefaultAnimLoopMode = findOffsetByName(j, "C_CSGO_Preview
 C_CSGO_PreviewModel.m_flInitialModelScale = findOffsetByName(j, "C_CSGO_PreviewModel", "m_flInitialModelScale");
 C_CSGO_PreviewModel.m_sInitialWeaponState = findOffsetByName(j, "C_CSGO_PreviewModel", "m_sInitialWeaponState");
 
+// Atribuições para CCSObservableElement
+// CCSObservableElement Offsets
+CCSObservableElement.m_iszObservableModelEntity = findOffsetByName(j, "CCSObservableElement", "m_iszObservableModelEntity");
+CCSObservableElement.m_hObservableModelEntity = findOffsetByName(j, "CCSObservableElement", "m_hObservableModelEntity");
+CCSObservableElement.m_hObservableModelEntity2 = findOffsetByName(j, "CCSObservableElement", "m_hObservableModelEntity2");
+CCSObservableElement.m_nTeamFilter = findOffsetByName(j, "CCSObservableElement", "m_nTeamFilter");
+
 // Atribuições para C_SoundEventAABBEntity
 // C_SoundEventAABBEntity Offsets
 C_SoundEventAABBEntity.m_vMins = findOffsetByName(j, "C_SoundEventAABBEntity", "m_vMins");
@@ -6309,6 +6696,9 @@ C_SoundEventAABBEntity.m_vMaxs = findOffsetByName(j, "C_SoundEventAABBEntity", "
 
 // Atribuições para CCSPlayer_MovementServices
 // CCSPlayer_MovementServices Offsets
+CCSPlayer_MovementServices.m_AnimationState = findOffsetByName(j, "CCSPlayer_MovementServices", "m_AnimationState");
+CCSPlayer_MovementServices.m_bUsingGroundTopologyOffset = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bUsingGroundTopologyOffset");
+CCSPlayer_MovementServices.m_flUsingGroundTopologyOffsetTransitionSmoothing = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flUsingGroundTopologyOffsetTransitionSmoothing");
 CCSPlayer_MovementServices.m_vecLadderNormal = findOffsetByName(j, "CCSPlayer_MovementServices", "m_vecLadderNormal");
 CCSPlayer_MovementServices.m_nLadderSurfacePropIndex = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nLadderSurfacePropIndex");
 CCSPlayer_MovementServices.m_bDucked = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bDucked");
@@ -6317,11 +6707,10 @@ CCSPlayer_MovementServices.m_flDuckSpeed = findOffsetByName(j, "CCSPlayer_Moveme
 CCSPlayer_MovementServices.m_bDuckOverride = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bDuckOverride");
 CCSPlayer_MovementServices.m_bDesiresDuck = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bDesiresDuck");
 CCSPlayer_MovementServices.m_bDucking = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bDucking");
-CCSPlayer_MovementServices.m_flDuckOffset = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flDuckOffset");
-CCSPlayer_MovementServices.m_nDuckTimeMsecs = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nDuckTimeMsecs");
-CCSPlayer_MovementServices.m_nDuckJumpTimeMsecs = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nDuckJumpTimeMsecs");
-CCSPlayer_MovementServices.m_nJumpTimeMsecs = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nJumpTimeMsecs");
+CCSPlayer_MovementServices.m_flDuckRootOffset = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flDuckRootOffset");
+CCSPlayer_MovementServices.m_flDuckViewOffset = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flDuckViewOffset");
 CCSPlayer_MovementServices.m_flLastDuckTime = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flLastDuckTime");
+CCSPlayer_MovementServices.m_flBombPlantViewOffset = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flBombPlantViewOffset");
 CCSPlayer_MovementServices.m_vecLastPositionAtFullCrouchSpeed = findOffsetByName(j, "CCSPlayer_MovementServices", "m_vecLastPositionAtFullCrouchSpeed");
 CCSPlayer_MovementServices.m_duckUntilOnGround = findOffsetByName(j, "CCSPlayer_MovementServices", "m_duckUntilOnGround");
 CCSPlayer_MovementServices.m_bHasWalkMovedSinceLastJump = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bHasWalkMovedSinceLastJump");
@@ -6336,9 +6725,9 @@ CCSPlayer_MovementServices.m_vecLeft = findOffsetByName(j, "CCSPlayer_MovementSe
 CCSPlayer_MovementServices.m_vecUp = findOffsetByName(j, "CCSPlayer_MovementServices", "m_vecUp");
 CCSPlayer_MovementServices.m_nGameCodeHasMovedPlayerAfterCommand = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nGameCodeHasMovedPlayerAfterCommand");
 CCSPlayer_MovementServices.m_fStashGrenadeParameterWhen = findOffsetByName(j, "CCSPlayer_MovementServices", "m_fStashGrenadeParameterWhen");
-CCSPlayer_MovementServices.m_nButtonDownMaskPrev = findOffsetByName(j, "CCSPlayer_MovementServices", "m_nButtonDownMaskPrev");
-CCSPlayer_MovementServices.m_flOffsetTickCompleteTime = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flOffsetTickCompleteTime");
-CCSPlayer_MovementServices.m_flOffsetTickStashedSpeed = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flOffsetTickStashedSpeed");
+CCSPlayer_MovementServices.m_bUseFrictionStashedSpeed = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bUseFrictionStashedSpeed");
+CCSPlayer_MovementServices.m_flUseFrictionStashedSpeedUntilFrac = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flUseFrictionStashedSpeedUntilFrac");
+CCSPlayer_MovementServices.m_flFrictionStashedSpeed = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flFrictionStashedSpeed");
 CCSPlayer_MovementServices.m_flStamina = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flStamina");
 CCSPlayer_MovementServices.m_flHeightAtJumpStart = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flHeightAtJumpStart");
 CCSPlayer_MovementServices.m_flMaxJumpHeightThisJump = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flMaxJumpHeightThisJump");
@@ -6354,7 +6743,8 @@ CCSPlayer_MovementServices.m_flLastJumpVelocityZ = findOffsetByName(j, "CCSPlaye
 CCSPlayer_MovementServices.m_bJumpApexPending = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bJumpApexPending");
 CCSPlayer_MovementServices.m_flTicksSinceLastSurfingDetected = findOffsetByName(j, "CCSPlayer_MovementServices", "m_flTicksSinceLastSurfingDetected");
 CCSPlayer_MovementServices.m_bWasSurfing = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bWasSurfing");
-CCSPlayer_MovementServices.m_vecInputRotated = findOffsetByName(j, "CCSPlayer_MovementServices", "m_vecInputRotated");
+CCSPlayer_MovementServices.m_vecWalkWishVel = findOffsetByName(j, "CCSPlayer_MovementServices", "m_vecWalkWishVel");
+CCSPlayer_MovementServices.m_bHasEverProcessedCommand = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bHasEverProcessedCommand");
 CCSPlayer_MovementServices.m_bMadeFootstepNoise = findOffsetByName(j, "CCSPlayer_MovementServices", "m_bMadeFootstepNoise");
 CCSPlayer_MovementServices.m_iFootsteps = findOffsetByName(j, "CCSPlayer_MovementServices", "m_iFootsteps");
 
@@ -6373,7 +6763,7 @@ C_WeaponBaseItem.m_bRedraw = findOffsetByName(j, "C_WeaponBaseItem", "m_bRedraw"
 
 // Atribuições para PhysicsRagdollPose_t
 // PhysicsRagdollPose_t Offsets
-PhysicsRagdollPose_t.m_Transforms = findOffsetByName(j, "PhysicsRagdollPose_t", "m_Transforms");
+PhysicsRagdollPose_t.m_RelativeTransforms = findOffsetByName(j, "PhysicsRagdollPose_t", "m_RelativeTransforms");
 PhysicsRagdollPose_t.m_hOwner = findOffsetByName(j, "PhysicsRagdollPose_t", "m_hOwner");
 PhysicsRagdollPose_t.m_bSetFromDebugHistory = findOffsetByName(j, "PhysicsRagdollPose_t", "m_bSetFromDebugHistory");
 
@@ -6403,6 +6793,37 @@ C_DynamicLight.m_Exponent = findOffsetByName(j, "C_DynamicLight", "m_Exponent");
 C_DynamicLight.m_InnerAngle = findOffsetByName(j, "C_DynamicLight", "m_InnerAngle");
 C_DynamicLight.m_OuterAngle = findOffsetByName(j, "C_DynamicLight", "m_OuterAngle");
 C_DynamicLight.m_SpotRadius = findOffsetByName(j, "C_DynamicLight", "m_SpotRadius");
+
+// Atribuições para CCS2PawnGraphController
+// CCS2PawnGraphController Offsets
+CCS2PawnGraphController.m_bIsDefusing = findOffsetByName(j, "CCS2PawnGraphController", "m_bIsDefusing");
+CCS2PawnGraphController.m_moveType = findOffsetByName(j, "CCS2PawnGraphController", "m_moveType");
+CCS2PawnGraphController.m_moveDirectionID = findOffsetByName(j, "CCS2PawnGraphController", "m_moveDirectionID");
+CCS2PawnGraphController.m_flMoveSpeedX = findOffsetByName(j, "CCS2PawnGraphController", "m_flMoveSpeedX");
+CCS2PawnGraphController.m_flMoveSpeedY = findOffsetByName(j, "CCS2PawnGraphController", "m_flMoveSpeedY");
+CCS2PawnGraphController.m_flMoveSpeedHorizontal = findOffsetByName(j, "CCS2PawnGraphController", "m_flMoveSpeedHorizontal");
+CCS2PawnGraphController.m_flPreviousMoveSpeedHorizontal = findOffsetByName(j, "CCS2PawnGraphController", "m_flPreviousMoveSpeedHorizontal");
+CCS2PawnGraphController.m_flCrouchAmount = findOffsetByName(j, "CCS2PawnGraphController", "m_flCrouchAmount");
+CCS2PawnGraphController.m_bIsWalking = findOffsetByName(j, "CCS2PawnGraphController", "m_bIsWalking");
+CCS2PawnGraphController.m_flWeaponDropAmount = findOffsetByName(j, "CCS2PawnGraphController", "m_flWeaponDropAmount");
+CCS2PawnGraphController.m_groundAction = findOffsetByName(j, "CCS2PawnGraphController", "m_groundAction");
+CCS2PawnGraphController.m_groundActionDirectionID = findOffsetByName(j, "CCS2PawnGraphController", "m_groundActionDirectionID");
+CCS2PawnGraphController.m_flGroundTurnAngleOrVelocity = findOffsetByName(j, "CCS2PawnGraphController", "m_flGroundTurnAngleOrVelocity");
+CCS2PawnGraphController.m_flLadderCycle = findOffsetByName(j, "CCS2PawnGraphController", "m_flLadderCycle");
+CCS2PawnGraphController.m_flLadderYaw = findOffsetByName(j, "CCS2PawnGraphController", "m_flLadderYaw");
+CCS2PawnGraphController.m_flLadderYawBackwards = findOffsetByName(j, "CCS2PawnGraphController", "m_flLadderYawBackwards");
+CCS2PawnGraphController.m_airAction = findOffsetByName(j, "CCS2PawnGraphController", "m_airAction");
+CCS2PawnGraphController.m_flAirHeightAboveGround = findOffsetByName(j, "CCS2PawnGraphController", "m_flAirHeightAboveGround");
+CCS2PawnGraphController.m_leftFootTarget = findOffsetByName(j, "CCS2PawnGraphController", "m_leftFootTarget");
+CCS2PawnGraphController.m_rightFootTarget = findOffsetByName(j, "CCS2PawnGraphController", "m_rightFootTarget");
+CCS2PawnGraphController.m_flFlashedAmount = findOffsetByName(j, "CCS2PawnGraphController", "m_flFlashedAmount");
+CCS2PawnGraphController.m_flAimPitchAngle = findOffsetByName(j, "CCS2PawnGraphController", "m_flAimPitchAngle");
+CCS2PawnGraphController.m_flAimYawAngle = findOffsetByName(j, "CCS2PawnGraphController", "m_flAimYawAngle");
+CCS2PawnGraphController.m_flinchHead = findOffsetByName(j, "CCS2PawnGraphController", "m_flinchHead");
+CCS2PawnGraphController.m_flinchHeadRestart = findOffsetByName(j, "CCS2PawnGraphController", "m_flinchHeadRestart");
+CCS2PawnGraphController.m_flinchBody = findOffsetByName(j, "CCS2PawnGraphController", "m_flinchBody");
+CCS2PawnGraphController.m_flinchBodyRestart = findOffsetByName(j, "CCS2PawnGraphController", "m_flinchBodyRestart");
+CCS2PawnGraphController.m_flinchIsOnFire = findOffsetByName(j, "CCS2PawnGraphController", "m_flinchIsOnFire");
 
 // Atribuições para EngineCountdownTimer
 // EngineCountdownTimer Offsets
@@ -6486,10 +6907,17 @@ C_SoundEventConeEntity.m_iszParameterName = findOffsetByName(j, "C_SoundEventCon
 CDestructiblePartsComponent.__m_pChainEntity = findOffsetByName(j, "CDestructiblePartsComponent", "__m_pChainEntity");
 CDestructiblePartsComponent.m_vecDamageTakenByHitGroup = findOffsetByName(j, "CDestructiblePartsComponent", "m_vecDamageTakenByHitGroup");
 CDestructiblePartsComponent.m_hOwner = findOffsetByName(j, "CDestructiblePartsComponent", "m_hOwner");
+CDestructiblePartsComponent.m_pAnimGraphDestructibleGraphController = findOffsetByName(j, "CDestructiblePartsComponent", "m_pAnimGraphDestructibleGraphController");
 
 // Atribuições para C_EnvWind
 // C_EnvWind Offsets
 C_EnvWind.m_EnvWindShared = findOffsetByName(j, "C_EnvWind", "m_EnvWindShared");
+
+// Atribuições para C_PointDeathcamBounds
+// C_PointDeathcamBounds Offsets
+C_PointDeathcamBounds.m_vBoxMins = findOffsetByName(j, "C_PointDeathcamBounds", "m_vBoxMins");
+C_PointDeathcamBounds.m_vBoxMaxs = findOffsetByName(j, "C_PointDeathcamBounds", "m_vBoxMaxs");
+C_PointDeathcamBounds.m_flLerpDistance = findOffsetByName(j, "C_PointDeathcamBounds", "m_flLerpDistance");
 
 // Atribuições para CCSPlayerController_ActionTrackingServices
 // CCSPlayerController_ActionTrackingServices Offsets
@@ -6563,7 +6991,13 @@ EntityRenderAttribute_t.m_Values = findOffsetByName(j, "EntityRenderAttribute_t"
 // CModelState Offsets
 CModelState.m_hModel = findOffsetByName(j, "CModelState", "m_hModel");
 CModelState.m_ModelName = findOffsetByName(j, "CModelState", "m_ModelName");
+CModelState.m_pVPhysicsAggregate = findOffsetByName(j, "CModelState", "m_pVPhysicsAggregate");
+CModelState.m_flRootBoneOffset_x = findOffsetByName(j, "CModelState", "m_flRootBoneOffset_x");
+CModelState.m_flRootBoneOffset_y = findOffsetByName(j, "CModelState", "m_flRootBoneOffset_y");
+CModelState.m_flRootBoneOffset_z = findOffsetByName(j, "CModelState", "m_flRootBoneOffset_z");
+CModelState.m_nRootBoneOffsetResetSerialNumber = findOffsetByName(j, "CModelState", "m_nRootBoneOffsetResetSerialNumber");
 CModelState.m_bClientClothCreationSuppressed = findOffsetByName(j, "CModelState", "m_bClientClothCreationSuppressed");
+CModelState.m_nAnimStateNoInterpSerialNumber = findOffsetByName(j, "CModelState", "m_nAnimStateNoInterpSerialNumber");
 CModelState.m_MeshGroupMask = findOffsetByName(j, "CModelState", "m_MeshGroupMask");
 CModelState.m_nBodyGroupChoices = findOffsetByName(j, "CModelState", "m_nBodyGroupChoices");
 CModelState.m_nIdealMotionType = findOffsetByName(j, "CModelState", "m_nIdealMotionType");
@@ -6610,13 +7044,13 @@ CCollisionProperty.m_vCapsuleCenter1 = findOffsetByName(j, "CCollisionProperty",
 CCollisionProperty.m_vCapsuleCenter2 = findOffsetByName(j, "CCollisionProperty", "m_vCapsuleCenter2");
 CCollisionProperty.m_flCapsuleRadius = findOffsetByName(j, "CCollisionProperty", "m_flCapsuleRadius");
 
-// Atribuições para C_ShatterGlassShardPhysics
-// C_ShatterGlassShardPhysics Offsets
-C_ShatterGlassShardPhysics.m_ShardDesc = findOffsetByName(j, "C_ShatterGlassShardPhysics", "m_ShardDesc");
-
 // Atribuições para CFilterMassGreater
 // CFilterMassGreater Offsets
 CFilterMassGreater.m_fFilterMass = findOffsetByName(j, "CFilterMassGreater", "m_fFilterMass");
+
+// Atribuições para C_ShatterGlassShardPhysics
+// C_ShatterGlassShardPhysics Offsets
+C_ShatterGlassShardPhysics.m_ShardDesc = findOffsetByName(j, "C_ShatterGlassShardPhysics", "m_ShardDesc");
 
 // Atribuições para C_EntityDissolve
 // C_EntityDissolve Offsets
@@ -6627,12 +7061,23 @@ C_EntityDissolve.m_flFadeOutModelStart = findOffsetByName(j, "C_EntityDissolve",
 C_EntityDissolve.m_flFadeOutModelLength = findOffsetByName(j, "C_EntityDissolve", "m_flFadeOutModelLength");
 C_EntityDissolve.m_flFadeOutStart = findOffsetByName(j, "C_EntityDissolve", "m_flFadeOutStart");
 C_EntityDissolve.m_flFadeOutLength = findOffsetByName(j, "C_EntityDissolve", "m_flFadeOutLength");
-C_EntityDissolve.m_flNextSparkTime = findOffsetByName(j, "C_EntityDissolve", "m_flNextSparkTime");
 C_EntityDissolve.m_nDissolveType = findOffsetByName(j, "C_EntityDissolve", "m_nDissolveType");
-C_EntityDissolve.m_vDissolverOrigin = findOffsetByName(j, "C_EntityDissolve", "m_vDissolverOrigin");
 C_EntityDissolve.m_nMagnitude = findOffsetByName(j, "C_EntityDissolve", "m_nMagnitude");
+C_EntityDissolve.m_vDissolverOrigin = findOffsetByName(j, "C_EntityDissolve", "m_vDissolverOrigin");
+C_EntityDissolve.m_flNextSparkTime = findOffsetByName(j, "C_EntityDissolve", "m_flNextSparkTime");
 C_EntityDissolve.m_bCoreExplode = findOffsetByName(j, "C_EntityDissolve", "m_bCoreExplode");
 C_EntityDissolve.m_bLinkedToServerEnt = findOffsetByName(j, "C_EntityDissolve", "m_bLinkedToServerEnt");
+
+// Atribuições para CCSCustomPlayerCamera
+// CCSCustomPlayerCamera Offsets
+CCSCustomPlayerCamera.m_hPawn = findOffsetByName(j, "CCSCustomPlayerCamera", "m_hPawn");
+CCSCustomPlayerCamera.m_nCameraMode = findOffsetByName(j, "CCSCustomPlayerCamera", "m_nCameraMode");
+CCSCustomPlayerCamera.m_hFollowEntity = findOffsetByName(j, "CCSCustomPlayerCamera", "m_hFollowEntity");
+CCSCustomPlayerCamera.m_bFollowEyes = findOffsetByName(j, "CCSCustomPlayerCamera", "m_bFollowEyes");
+CCSCustomPlayerCamera.m_vecFollowOffset = findOffsetByName(j, "CCSCustomPlayerCamera", "m_vecFollowOffset");
+CCSCustomPlayerCamera.m_vecCameraOffset = findOffsetByName(j, "CCSCustomPlayerCamera", "m_vecCameraOffset");
+CCSCustomPlayerCamera.m_bClipCameraOffset = findOffsetByName(j, "CCSCustomPlayerCamera", "m_bClipCameraOffset");
+CCSCustomPlayerCamera.m_flCameraOffsetReturnStrength = findOffsetByName(j, "CCSCustomPlayerCamera", "m_flCameraOffsetReturnStrength");
 
 // Atribuições para CCSGameModeRules_ArmsRace
 // CCSGameModeRules_ArmsRace Offsets
@@ -6666,6 +7111,15 @@ C_ClientRagdoll.m_flScaleEnd = findOffsetByName(j, "C_ClientRagdoll", "m_flScale
 C_ClientRagdoll.m_flScaleTimeStart = findOffsetByName(j, "C_ClientRagdoll", "m_flScaleTimeStart");
 C_ClientRagdoll.m_flScaleTimeEnd = findOffsetByName(j, "C_ClientRagdoll", "m_flScaleTimeEnd");
 
+// Atribuições para C_BaseModelEntity__BodyGroupRequest_t
+// C_BaseModelEntity__BodyGroupRequest_t Offsets
+C_BaseModelEntity__BodyGroupRequest_t.m_uRequestID = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_uRequestID");
+C_BaseModelEntity__BodyGroupRequest_t.m_nGroupName = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_nGroupName");
+C_BaseModelEntity__BodyGroupRequest_t.m_sChoiceName = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_sChoiceName");
+C_BaseModelEntity__BodyGroupRequest_t.m_nGroup = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_nGroup");
+C_BaseModelEntity__BodyGroupRequest_t.m_uChoice = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_uChoice");
+C_BaseModelEntity__BodyGroupRequest_t.m_uRefCount = findOffsetByName(j, "C_BaseModelEntity__BodyGroupRequest_t", "m_uRefCount");
+
 // Atribuições para CPulseCell_PlaySequence__CursorState_t
 // CPulseCell_PlaySequence__CursorState_t Offsets
 CPulseCell_PlaySequence__CursorState_t.m_hTarget = findOffsetByName(j, "CPulseCell_PlaySequence__CursorState_t", "m_hTarget");
@@ -6684,6 +7138,7 @@ C_CSGO_TeamPreviewCharacterPosition.m_xuid = findOffsetByName(j, "C_CSGO_TeamPre
 C_CSGO_TeamPreviewCharacterPosition.m_agentItem = findOffsetByName(j, "C_CSGO_TeamPreviewCharacterPosition", "m_agentItem");
 C_CSGO_TeamPreviewCharacterPosition.m_glovesItem = findOffsetByName(j, "C_CSGO_TeamPreviewCharacterPosition", "m_glovesItem");
 C_CSGO_TeamPreviewCharacterPosition.m_weaponItem = findOffsetByName(j, "C_CSGO_TeamPreviewCharacterPosition", "m_weaponItem");
+C_CSGO_TeamPreviewCharacterPosition.m_petItem = findOffsetByName(j, "C_CSGO_TeamPreviewCharacterPosition", "m_petItem");
 
 // Atribuições para C_SmokeGrenadeProjectile
 // C_SmokeGrenadeProjectile Offsets
@@ -6695,6 +7150,7 @@ C_SmokeGrenadeProjectile.m_vSmokeDetonationPos = findOffsetByName(j, "C_SmokeGre
 C_SmokeGrenadeProjectile.m_VoxelFrameData = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_VoxelFrameData");
 C_SmokeGrenadeProjectile.m_nVoxelFrameDataSize = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_nVoxelFrameDataSize");
 C_SmokeGrenadeProjectile.m_nVoxelUpdate = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_nVoxelUpdate");
+C_SmokeGrenadeProjectile.m_nSmokeLightProbeRegen = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_nSmokeLightProbeRegen");
 C_SmokeGrenadeProjectile.m_bSmokeVolumeDataReceived = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_bSmokeVolumeDataReceived");
 C_SmokeGrenadeProjectile.m_bSmokeEffectSpawned = findOffsetByName(j, "C_SmokeGrenadeProjectile", "m_bSmokeEffectSpawned");
 
@@ -6706,8 +7162,14 @@ CScriptComponent.m_scriptClassName = findOffsetByName(j, "CScriptComponent", "m_
 // CCSPlayer_BuyServices Offsets
 CCSPlayer_BuyServices.m_vecSellbackPurchaseEntries = findOffsetByName(j, "CCSPlayer_BuyServices", "m_vecSellbackPurchaseEntries");
 
+// Atribuições para C_SkyCameraVolumeTarget
+// C_SkyCameraVolumeTarget Offsets
+C_SkyCameraVolumeTarget.m_nSkyboxScale = findOffsetByName(j, "C_SkyCameraVolumeTarget", "m_nSkyboxScale");
+C_SkyCameraVolumeTarget.m_hSkyMaterial = findOffsetByName(j, "C_SkyCameraVolumeTarget", "m_hSkyMaterial");
+
 // Atribuições para C_DynamicProp
 // C_DynamicProp Offsets
+C_DynamicProp.m_bGraphControllerEnabled = findOffsetByName(j, "C_DynamicProp", "m_bGraphControllerEnabled");
 C_DynamicProp.m_bUseHitboxesForRenderBox = findOffsetByName(j, "C_DynamicProp", "m_bUseHitboxesForRenderBox");
 C_DynamicProp.m_bUseAnimGraph = findOffsetByName(j, "C_DynamicProp", "m_bUseAnimGraph");
 C_DynamicProp.m_pOutputAnimBegun = findOffsetByName(j, "C_DynamicProp", "m_pOutputAnimBegun");
@@ -6721,6 +7183,7 @@ C_DynamicProp.m_bRandomizeCycle = findOffsetByName(j, "C_DynamicProp", "m_bRando
 C_DynamicProp.m_bStartDisabled = findOffsetByName(j, "C_DynamicProp", "m_bStartDisabled");
 C_DynamicProp.m_bFiredStartEndOutput = findOffsetByName(j, "C_DynamicProp", "m_bFiredStartEndOutput");
 C_DynamicProp.m_bForceNpcExclude = findOffsetByName(j, "C_DynamicProp", "m_bForceNpcExclude");
+C_DynamicProp.m_bCreateMovableSurfaceGraph = findOffsetByName(j, "C_DynamicProp", "m_bCreateMovableSurfaceGraph");
 C_DynamicProp.m_bCreateNonSolid = findOffsetByName(j, "C_DynamicProp", "m_bCreateNonSolid");
 C_DynamicProp.m_bIsOverrideProp = findOffsetByName(j, "C_DynamicProp", "m_bIsOverrideProp");
 C_DynamicProp.m_iInitialGlowState = findOffsetByName(j, "C_DynamicProp", "m_iInitialGlowState");
@@ -6770,6 +7233,7 @@ C_TriggerPhysics.m_vecLinearForcePointAt = findOffsetByName(j, "C_TriggerPhysics
 C_TriggerPhysics.m_bCollapseToForcePoint = findOffsetByName(j, "C_TriggerPhysics", "m_bCollapseToForcePoint");
 C_TriggerPhysics.m_vecLinearForcePointAtWorld = findOffsetByName(j, "C_TriggerPhysics", "m_vecLinearForcePointAtWorld");
 C_TriggerPhysics.m_vecLinearForceDirection = findOffsetByName(j, "C_TriggerPhysics", "m_vecLinearForceDirection");
+C_TriggerPhysics.m_bForceDirectionIsInLocalSpace = findOffsetByName(j, "C_TriggerPhysics", "m_bForceDirectionIsInLocalSpace");
 C_TriggerPhysics.m_bConvertToDebrisWhenPossible = findOffsetByName(j, "C_TriggerPhysics", "m_bConvertToDebrisWhenPossible");
 
 // Atribuições para C_HandleTest
@@ -6801,6 +7265,7 @@ C_BaseTrigger.m_OnEndTouchAll = findOffsetByName(j, "C_BaseTrigger", "m_OnEndTou
 C_BaseTrigger.m_OnTouching = findOffsetByName(j, "C_BaseTrigger", "m_OnTouching");
 C_BaseTrigger.m_OnTouchingEachEntity = findOffsetByName(j, "C_BaseTrigger", "m_OnTouchingEachEntity");
 C_BaseTrigger.m_OnNotTouching = findOffsetByName(j, "C_BaseTrigger", "m_OnNotTouching");
+C_BaseTrigger.m_OnTouchingChanged = findOffsetByName(j, "C_BaseTrigger", "m_OnTouchingChanged");
 C_BaseTrigger.m_hTouchingEntities = findOffsetByName(j, "C_BaseTrigger", "m_hTouchingEntities");
 C_BaseTrigger.m_iFilterName = findOffsetByName(j, "C_BaseTrigger", "m_iFilterName");
 C_BaseTrigger.m_hFilter = findOffsetByName(j, "C_BaseTrigger", "m_hFilter");
@@ -6864,7 +7329,6 @@ CEffectData.m_fFlags = findOffsetByName(j, "CEffectData", "m_fFlags");
 CEffectData.m_nAttachmentIndex = findOffsetByName(j, "CEffectData", "m_nAttachmentIndex");
 CEffectData.m_nAttachmentName = findOffsetByName(j, "CEffectData", "m_nAttachmentName");
 CEffectData.m_iEffectName = findOffsetByName(j, "CEffectData", "m_iEffectName");
-CEffectData.m_nExplosionType = findOffsetByName(j, "CEffectData", "m_nExplosionType");
 
 // Atribuições para C_ParticleSystem
 // C_ParticleSystem Offsets
@@ -6880,6 +7344,8 @@ C_ParticleSystem.m_flPreSimTime = findOffsetByName(j, "C_ParticleSystem", "m_flP
 C_ParticleSystem.m_vServerControlPoints = findOffsetByName(j, "C_ParticleSystem", "m_vServerControlPoints");
 C_ParticleSystem.m_iServerControlPointAssignments = findOffsetByName(j, "C_ParticleSystem", "m_iServerControlPointAssignments");
 C_ParticleSystem.m_hControlPointEnts = findOffsetByName(j, "C_ParticleSystem", "m_hControlPointEnts");
+C_ParticleSystem.m_bDataStringLocalized = findOffsetByName(j, "C_ParticleSystem", "m_bDataStringLocalized");
+C_ParticleSystem.m_strDataString = findOffsetByName(j, "C_ParticleSystem", "m_strDataString");
 C_ParticleSystem.m_bNoSave = findOffsetByName(j, "C_ParticleSystem", "m_bNoSave");
 C_ParticleSystem.m_bNoFreeze = findOffsetByName(j, "C_ParticleSystem", "m_bNoFreeze");
 C_ParticleSystem.m_bNoRamp = findOffsetByName(j, "C_ParticleSystem", "m_bNoRamp");
@@ -6892,21 +7358,6 @@ C_ParticleSystem.m_nTintCP = findOffsetByName(j, "C_ParticleSystem", "m_nTintCP"
 C_ParticleSystem.m_clrTint = findOffsetByName(j, "C_ParticleSystem", "m_clrTint");
 C_ParticleSystem.m_bOldActive = findOffsetByName(j, "C_ParticleSystem", "m_bOldActive");
 C_ParticleSystem.m_bOldFrozen = findOffsetByName(j, "C_ParticleSystem", "m_bOldFrozen");
-
-// Atribuições para C_BaseFlex
-// C_BaseFlex Offsets
-C_BaseFlex.m_flexWeight = findOffsetByName(j, "C_BaseFlex", "m_flexWeight");
-C_BaseFlex.m_vLookTargetPosition = findOffsetByName(j, "C_BaseFlex", "m_vLookTargetPosition");
-C_BaseFlex.m_nLastFlexUpdateFrameCount = findOffsetByName(j, "C_BaseFlex", "m_nLastFlexUpdateFrameCount");
-C_BaseFlex.m_CachedViewTarget = findOffsetByName(j, "C_BaseFlex", "m_CachedViewTarget");
-C_BaseFlex.m_nNextSceneEventId = findOffsetByName(j, "C_BaseFlex", "m_nNextSceneEventId");
-C_BaseFlex.m_iMouthAttachment = findOffsetByName(j, "C_BaseFlex", "m_iMouthAttachment");
-C_BaseFlex.m_iEyeAttachment = findOffsetByName(j, "C_BaseFlex", "m_iEyeAttachment");
-C_BaseFlex.m_bResetFlexWeightsOnModelChange = findOffsetByName(j, "C_BaseFlex", "m_bResetFlexWeightsOnModelChange");
-C_BaseFlex.m_nEyeOcclusionRendererBone = findOffsetByName(j, "C_BaseFlex", "m_nEyeOcclusionRendererBone");
-C_BaseFlex.m_mEyeOcclusionRendererCameraToBoneTransform = findOffsetByName(j, "C_BaseFlex", "m_mEyeOcclusionRendererCameraToBoneTransform");
-C_BaseFlex.m_vEyeOcclusionRendererHalfExtent = findOffsetByName(j, "C_BaseFlex", "m_vEyeOcclusionRendererHalfExtent");
-C_BaseFlex.m_PhonemeClasses = findOffsetByName(j, "C_BaseFlex", "m_PhonemeClasses");
 
 // Atribuições para CCSPlayerController_InventoryServices__NetworkedLoadoutSlot_t
 // CCSPlayerController_InventoryServices__NetworkedLoadoutSlot_t Offsets
@@ -6960,8 +7411,8 @@ CLightComponent.m_nLightMapUniqueId = findOffsetByName(j, "CLightComponent", "m_
 CLightComponent.m_bRenderToCubemaps = findOffsetByName(j, "CLightComponent", "m_bRenderToCubemaps");
 CLightComponent.m_bAllowSSTGeneration = findOffsetByName(j, "CLightComponent", "m_bAllowSSTGeneration");
 CLightComponent.m_nDirectLight = findOffsetByName(j, "CLightComponent", "m_nDirectLight");
-CLightComponent.m_nIndirectLight = findOffsetByName(j, "CLightComponent", "m_nIndirectLight");
-CLightComponent.m_bDynamicBounce = findOffsetByName(j, "CLightComponent", "m_bDynamicBounce");
+CLightComponent.m_nBounceLight = findOffsetByName(j, "CLightComponent", "m_nBounceLight");
+CLightComponent.m_flBounceScale = findOffsetByName(j, "CLightComponent", "m_flBounceScale");
 CLightComponent.m_flFadeMinDist = findOffsetByName(j, "CLightComponent", "m_flFadeMinDist");
 CLightComponent.m_flFadeMaxDist = findOffsetByName(j, "CLightComponent", "m_flFadeMaxDist");
 CLightComponent.m_flShadowFadeMinDist = findOffsetByName(j, "CLightComponent", "m_flShadowFadeMinDist");
@@ -6986,6 +7437,20 @@ CLightComponent.m_bMixedShadows = findOffsetByName(j, "CLightComponent", "m_bMix
 CLightComponent.m_flLightStyleStartTime = findOffsetByName(j, "CLightComponent", "m_flLightStyleStartTime");
 CLightComponent.m_flCapsuleLength = findOffsetByName(j, "CLightComponent", "m_flCapsuleLength");
 CLightComponent.m_flMinRoughness = findOffsetByName(j, "CLightComponent", "m_flMinRoughness");
+CLightComponent.m_bAmbientOcclusionProxyOverride = findOffsetByName(j, "CLightComponent", "m_bAmbientOcclusionProxyOverride");
+CLightComponent.m_hAmbientOcclusionProxyPosition0 = findOffsetByName(j, "CLightComponent", "m_hAmbientOcclusionProxyPosition0");
+CLightComponent.m_hAmbientOcclusionProxyPosition1 = findOffsetByName(j, "CLightComponent", "m_hAmbientOcclusionProxyPosition1");
+CLightComponent.m_hAmbientOcclusionProxyPosition2 = findOffsetByName(j, "CLightComponent", "m_hAmbientOcclusionProxyPosition2");
+CLightComponent.m_hAmbientOcclusionProxyPosition3 = findOffsetByName(j, "CLightComponent", "m_hAmbientOcclusionProxyPosition3");
+CLightComponent.m_flAmbientOcclusionProxyStrength0 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyStrength0");
+CLightComponent.m_flAmbientOcclusionProxyStrength1 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyStrength1");
+CLightComponent.m_flAmbientOcclusionProxyStrength2 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyStrength2");
+CLightComponent.m_flAmbientOcclusionProxyStrength3 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyStrength3");
+CLightComponent.m_flAmbientOcclusionProxyAmbientStrength = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyAmbientStrength");
+CLightComponent.m_flAmbientOcclusionProxyConeAngle0 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyConeAngle0");
+CLightComponent.m_flAmbientOcclusionProxyConeAngle1 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyConeAngle1");
+CLightComponent.m_flAmbientOcclusionProxyConeAngle2 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyConeAngle2");
+CLightComponent.m_flAmbientOcclusionProxyConeAngle3 = findOffsetByName(j, "CLightComponent", "m_flAmbientOcclusionProxyConeAngle3");
 CLightComponent.m_bPvsModifyEntity = findOffsetByName(j, "CLightComponent", "m_bPvsModifyEntity");
 
 // Atribuições para CCSPlayer_ActionTrackingServices
@@ -6994,6 +7459,7 @@ CCSPlayer_ActionTrackingServices.m_hLastWeaponBeforeC4AutoSwitch = findOffsetByN
 CCSPlayer_ActionTrackingServices.m_bIsRescuing = findOffsetByName(j, "CCSPlayer_ActionTrackingServices", "m_bIsRescuing");
 CCSPlayer_ActionTrackingServices.m_weaponPurchasesThisMatch = findOffsetByName(j, "CCSPlayer_ActionTrackingServices", "m_weaponPurchasesThisMatch");
 CCSPlayer_ActionTrackingServices.m_weaponPurchasesThisRound = findOffsetByName(j, "CCSPlayer_ActionTrackingServices", "m_weaponPurchasesThisRound");
+CCSPlayer_ActionTrackingServices.m_weaponCarryOverIntoThisRound = findOffsetByName(j, "CCSPlayer_ActionTrackingServices", "m_weaponCarryOverIntoThisRound");
 
 // Atribuições para C_EnvCubemap
 // C_EnvCubemap Offsets
@@ -7109,6 +7575,7 @@ C_SceneEntity.m_bIsPlayingBack = findOffsetByName(j, "C_SceneEntity", "m_bIsPlay
 C_SceneEntity.m_bPaused = findOffsetByName(j, "C_SceneEntity", "m_bPaused");
 C_SceneEntity.m_bMultiplayer = findOffsetByName(j, "C_SceneEntity", "m_bMultiplayer");
 C_SceneEntity.m_bAutogenerated = findOffsetByName(j, "C_SceneEntity", "m_bAutogenerated");
+C_SceneEntity.m_bAllRequirementsComplete = findOffsetByName(j, "C_SceneEntity", "m_bAllRequirementsComplete");
 C_SceneEntity.m_flForceClientTime = findOffsetByName(j, "C_SceneEntity", "m_flForceClientTime");
 C_SceneEntity.m_nSceneStringIndex = findOffsetByName(j, "C_SceneEntity", "m_nSceneStringIndex");
 C_SceneEntity.m_bClientOnly = findOffsetByName(j, "C_SceneEntity", "m_bClientOnly");
@@ -7258,6 +7725,7 @@ C_CSGameRules.m_iMatchStats_RoundResults = findOffsetByName(j, "C_CSGameRules", 
 C_CSGameRules.m_iMatchStats_PlayersAlive_CT = findOffsetByName(j, "C_CSGameRules", "m_iMatchStats_PlayersAlive_CT");
 C_CSGameRules.m_iMatchStats_PlayersAlive_T = findOffsetByName(j, "C_CSGameRules", "m_iMatchStats_PlayersAlive_T");
 C_CSGameRules.m_TeamRespawnWaveTimes = findOffsetByName(j, "C_CSGameRules", "m_TeamRespawnWaveTimes");
+C_CSGameRules.m_nActiveMutators = findOffsetByName(j, "C_CSGameRules", "m_nActiveMutators");
 C_CSGameRules.m_flNextRespawnWave = findOffsetByName(j, "C_CSGameRules", "m_flNextRespawnWave");
 C_CSGameRules.m_vMinimapMins = findOffsetByName(j, "C_CSGameRules", "m_vMinimapMins");
 C_CSGameRules.m_vMinimapMaxs = findOffsetByName(j, "C_CSGameRules", "m_vMinimapMaxs");
@@ -7347,32 +7815,14 @@ CCSPlayerController_InGameMoneyServices.m_iCashSpentThisRound = findOffsetByName
 CCSPlayerController_InGameMoneyServices.m_bReceivesMoneyNextRound = findOffsetByName(j, "CCSPlayerController_InGameMoneyServices", "m_bReceivesMoneyNextRound");
 CCSPlayerController_InGameMoneyServices.m_iMoneyEarnedForNextRound = findOffsetByName(j, "CCSPlayerController_InGameMoneyServices", "m_iMoneyEarnedForNextRound");
 
-// Atribuições para CAnimGraphNetworkedVariables
-// CAnimGraphNetworkedVariables Offsets
-CAnimGraphNetworkedVariables.m_PredNetBoolVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetBoolVariables");
-CAnimGraphNetworkedVariables.m_PredNetByteVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetByteVariables");
-CAnimGraphNetworkedVariables.m_PredNetUInt16Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetUInt16Variables");
-CAnimGraphNetworkedVariables.m_PredNetIntVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetIntVariables");
-CAnimGraphNetworkedVariables.m_PredNetUInt32Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetUInt32Variables");
-CAnimGraphNetworkedVariables.m_PredNetUInt64Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetUInt64Variables");
-CAnimGraphNetworkedVariables.m_PredNetFloatVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetFloatVariables");
-CAnimGraphNetworkedVariables.m_PredNetVectorVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetVectorVariables");
-CAnimGraphNetworkedVariables.m_PredNetQuaternionVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetQuaternionVariables");
-CAnimGraphNetworkedVariables.m_PredNetGlobalSymbolVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_PredNetGlobalSymbolVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetBoolVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetBoolVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetByteVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetByteVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetUInt16Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetUInt16Variables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetIntVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetIntVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetUInt32Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetUInt32Variables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetUInt64Variables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetUInt64Variables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetFloatVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetFloatVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetVectorVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetVectorVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetQuaternionVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetQuaternionVariables");
-CAnimGraphNetworkedVariables.m_OwnerOnlyPredNetGlobalSymbolVariables = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_OwnerOnlyPredNetGlobalSymbolVariables");
-CAnimGraphNetworkedVariables.m_nBoolVariablesCount = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_nBoolVariablesCount");
-CAnimGraphNetworkedVariables.m_nOwnerOnlyBoolVariablesCount = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_nOwnerOnlyBoolVariablesCount");
-CAnimGraphNetworkedVariables.m_nRandomSeedOffset = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_nRandomSeedOffset");
-CAnimGraphNetworkedVariables.m_flLastTeleportTime = findOffsetByName(j, "CAnimGraphNetworkedVariables", "m_flLastTeleportTime");
+// Atribuições para CCSPlayer_AimPunchServices
+// CCSPlayer_AimPunchServices Offsets
+CCSPlayer_AimPunchServices.m_predictableBaseTick = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_predictableBaseTick");
+CCSPlayer_AimPunchServices.m_predictableBaseTickInterpAmount = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_predictableBaseTickInterpAmount");
+CCSPlayer_AimPunchServices.m_predictableBaseAngle = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_predictableBaseAngle");
+CCSPlayer_AimPunchServices.m_predictableBaseAngleVel = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_predictableBaseAngleVel");
+CCSPlayer_AimPunchServices.m_unpredictableBaseTick = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_unpredictableBaseTick");
+CCSPlayer_AimPunchServices.m_unpredictableBaseAngle = findOffsetByName(j, "CCSPlayer_AimPunchServices", "m_unpredictableBaseAngle");
 
 // Atribuições para CFilterModel
 // CFilterModel Offsets
@@ -7387,6 +7837,15 @@ C_SoundAreaEntityOrientedBox.m_vMax = findOffsetByName(j, "C_SoundAreaEntityOrie
 // CPulseGameBlackboard Offsets
 CPulseGameBlackboard.m_strGraphName = findOffsetByName(j, "CPulseGameBlackboard", "m_strGraphName");
 CPulseGameBlackboard.m_strStateBlob = findOffsetByName(j, "CPulseGameBlackboard", "m_strStateBlob");
+
+// Atribuições para CChoreoComponent
+// CChoreoComponent Offsets
+CChoreoComponent.__m_pChainEntity = findOffsetByName(j, "CChoreoComponent", "__m_pChainEntity");
+CChoreoComponent.m_hOwner = findOffsetByName(j, "CChoreoComponent", "m_hOwner");
+CChoreoComponent.m_nExernalChoreoGraphCount = findOffsetByName(j, "CChoreoComponent", "m_nExernalChoreoGraphCount");
+CChoreoComponent.m_sActiveExternalChoreoGraphSlotID = findOffsetByName(j, "CChoreoComponent", "m_sActiveExternalChoreoGraphSlotID");
+CChoreoComponent.m_nNextSceneEventId = findOffsetByName(j, "CChoreoComponent", "m_nNextSceneEventId");
+CChoreoComponent.m_flAllowResponsesEndTime = findOffsetByName(j, "CChoreoComponent", "m_flAllowResponsesEndTime");
 
 // Atribuições para C_RagdollPropAttached
 // C_RagdollPropAttached Offsets
@@ -7406,6 +7865,12 @@ C_CSGO_PreviewPlayer.m_flInitialModelScale = findOffsetByName(j, "C_CSGO_Preview
 // Atribuições para C_RectLight
 // C_RectLight Offsets
 C_RectLight.m_bShowLight = findOffsetByName(j, "C_RectLight", "m_bShowLight");
+
+// Atribuições para CCSRadarElement
+// CCSRadarElement Offsets
+CCSRadarElement.m_nElementType = findOffsetByName(j, "CCSRadarElement", "m_nElementType");
+CCSRadarElement.m_nElementColor = findOffsetByName(j, "CCSRadarElement", "m_nElementColor");
+CCSRadarElement.m_nTeamFilter = findOffsetByName(j, "CCSRadarElement", "m_nTeamFilter");
 
 // Atribuições para CPathSimple
 // CPathSimple Offsets
@@ -7495,7 +7960,6 @@ C_Beam.m_fAmplitude = findOffsetByName(j, "C_Beam", "m_fAmplitude");
 C_Beam.m_fStartFrame = findOffsetByName(j, "C_Beam", "m_fStartFrame");
 C_Beam.m_fSpeed = findOffsetByName(j, "C_Beam", "m_fSpeed");
 C_Beam.m_flFrame = findOffsetByName(j, "C_Beam", "m_flFrame");
-C_Beam.m_nClipStyle = findOffsetByName(j, "C_Beam", "m_nClipStyle");
 C_Beam.m_bTurnedOff = findOffsetByName(j, "C_Beam", "m_bTurnedOff");
 C_Beam.m_vecEndPos = findOffsetByName(j, "C_Beam", "m_vecEndPos");
 C_Beam.m_hEndEntity = findOffsetByName(j, "C_Beam", "m_hEndEntity");
@@ -7505,9 +7969,7 @@ C_Beam.m_hEndEntity = findOffsetByName(j, "C_Beam", "m_hEndEntity");
 C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_AmbientCube = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_AmbientCube");
 C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SDF = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SDF");
 C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_DC = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_DC");
-C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_R = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_R");
-C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_G = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_G");
-C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_B = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_B");
+C_EnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_L1 = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_L1");
 C_EnvLightProbeVolume.m_Entity_hLightProbeDirectLightIndicesTexture = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeDirectLightIndicesTexture");
 C_EnvLightProbeVolume.m_Entity_hLightProbeDirectLightScalarsTexture = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeDirectLightScalarsTexture");
 C_EnvLightProbeVolume.m_Entity_hLightProbeDirectLightShadowsTexture = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_hLightProbeDirectLightShadowsTexture");
@@ -7525,6 +7987,14 @@ C_EnvLightProbeVolume.m_Entity_nLightProbeAtlasY = findOffsetByName(j, "C_EnvLig
 C_EnvLightProbeVolume.m_Entity_nLightProbeAtlasZ = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_nLightProbeAtlasZ");
 C_EnvLightProbeVolume.m_Entity_bEnabled = findOffsetByName(j, "C_EnvLightProbeVolume", "m_Entity_bEnabled");
 
+// Atribuições para CExplosionTypeData
+// CExplosionTypeData Offsets
+CExplosionTypeData.m_SoundName = findOffsetByName(j, "CExplosionTypeData", "m_SoundName");
+CExplosionTypeData.m_ParticleEffect = findOffsetByName(j, "CExplosionTypeData", "m_ParticleEffect");
+CExplosionTypeData.m_bIsIncindiary = findOffsetByName(j, "CExplosionTypeData", "m_bIsIncindiary");
+CExplosionTypeData.m_bHasForces = findOffsetByName(j, "CExplosionTypeData", "m_bHasForces");
+CExplosionTypeData.m_DecalType = findOffsetByName(j, "CExplosionTypeData", "m_DecalType");
+
 // Atribuições para C_FuncConveyor
 // C_FuncConveyor Offsets
 C_FuncConveyor.m_vecMoveDirEntitySpace = findOffsetByName(j, "C_FuncConveyor", "m_vecMoveDirEntitySpace");
@@ -7532,6 +8002,7 @@ C_FuncConveyor.m_flTargetSpeed = findOffsetByName(j, "C_FuncConveyor", "m_flTarg
 C_FuncConveyor.m_nTransitionStartTick = findOffsetByName(j, "C_FuncConveyor", "m_nTransitionStartTick");
 C_FuncConveyor.m_nTransitionDurationTicks = findOffsetByName(j, "C_FuncConveyor", "m_nTransitionDurationTicks");
 C_FuncConveyor.m_flTransitionStartSpeed = findOffsetByName(j, "C_FuncConveyor", "m_flTransitionStartSpeed");
+C_FuncConveyor.m_flFrictionScale = findOffsetByName(j, "C_FuncConveyor", "m_flFrictionScale");
 C_FuncConveyor.m_hConveyorModels = findOffsetByName(j, "C_FuncConveyor", "m_hConveyorModels");
 C_FuncConveyor.m_flCurrentConveyorOffset = findOffsetByName(j, "C_FuncConveyor", "m_flCurrentConveyorOffset");
 C_FuncConveyor.m_flCurrentConveyorSpeed = findOffsetByName(j, "C_FuncConveyor", "m_flCurrentConveyorSpeed");
@@ -7539,8 +8010,6 @@ C_FuncConveyor.m_flCurrentConveyorSpeed = findOffsetByName(j, "C_FuncConveyor", 
 // Atribuições para CCSPlayer_WeaponServices
 // CCSPlayer_WeaponServices Offsets
 CCSPlayer_WeaponServices.m_flNextAttack = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_flNextAttack");
-CCSPlayer_WeaponServices.m_bIsLookingAtWeapon = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_bIsLookingAtWeapon");
-CCSPlayer_WeaponServices.m_bIsHoldingLookAtWeapon = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_bIsHoldingLookAtWeapon");
 CCSPlayer_WeaponServices.m_nOldTotalShootPositionHistoryCount = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_nOldTotalShootPositionHistoryCount");
 CCSPlayer_WeaponServices.m_nOldTotalInputHistoryCount = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_nOldTotalInputHistoryCount");
 CCSPlayer_WeaponServices.m_networkAnimTiming = findOffsetByName(j, "CCSPlayer_WeaponServices", "m_networkAnimTiming");
@@ -7593,6 +8062,13 @@ C_PlantedC4.m_vecC4ExplodeSpectatePos = findOffsetByName(j, "C_PlantedC4", "m_ve
 C_PlantedC4.m_vecC4ExplodeSpectateAng = findOffsetByName(j, "C_PlantedC4", "m_vecC4ExplodeSpectateAng");
 C_PlantedC4.m_flC4ExplodeSpectateDuration = findOffsetByName(j, "C_PlantedC4", "m_flC4ExplodeSpectateDuration");
 
+// Atribuições para CCSCustomHudLayoutState
+// CCSCustomHudLayoutState Offsets
+CCSCustomHudLayoutState.m_playerSlot = findOffsetByName(j, "CCSCustomHudLayoutState", "m_playerSlot");
+CCSCustomHudLayoutState.m_bInputCaptureEnabled = findOffsetByName(j, "CCSCustomHudLayoutState", "m_bInputCaptureEnabled");
+CCSCustomHudLayoutState.m_vecHasClasses = findOffsetByName(j, "CCSCustomHudLayoutState", "m_vecHasClasses");
+CCSCustomHudLayoutState.m_vecDialogVariableStrings = findOffsetByName(j, "CCSCustomHudLayoutState", "m_vecDialogVariableStrings");
+
 // Atribuições para CFilterName
 // CFilterName Offsets
 CFilterName.m_iFilterName = findOffsetByName(j, "CFilterName", "m_iFilterName");
@@ -7615,18 +8091,19 @@ CBaseAnimGraph.m_graphControllerManager = findOffsetByName(j, "CBaseAnimGraph", 
 CBaseAnimGraph.m_pMainGraphController = findOffsetByName(j, "CBaseAnimGraph", "m_pMainGraphController");
 CBaseAnimGraph.m_bInitiallyPopulateInterpHistory = findOffsetByName(j, "CBaseAnimGraph", "m_bInitiallyPopulateInterpHistory");
 CBaseAnimGraph.m_bSuppressAnimEventSounds = findOffsetByName(j, "CBaseAnimGraph", "m_bSuppressAnimEventSounds");
+CBaseAnimGraph.m_OnLayerCycleUpdated = findOffsetByName(j, "CBaseAnimGraph", "m_OnLayerCycleUpdated");
+CBaseAnimGraph.m_OnExternalChoreoGraphChanged = findOffsetByName(j, "CBaseAnimGraph", "m_OnExternalChoreoGraphChanged");
 CBaseAnimGraph.m_bAnimGraphUpdateEnabled = findOffsetByName(j, "CBaseAnimGraph", "m_bAnimGraphUpdateEnabled");
-CBaseAnimGraph.m_flMaxSlopeDistance = findOffsetByName(j, "CBaseAnimGraph", "m_flMaxSlopeDistance");
-CBaseAnimGraph.m_vLastSlopeCheckPos = findOffsetByName(j, "CBaseAnimGraph", "m_vLastSlopeCheckPos");
-CBaseAnimGraph.m_nAnimGraphUpdateId = findOffsetByName(j, "CBaseAnimGraph", "m_nAnimGraphUpdateId");
 CBaseAnimGraph.m_bAnimationUpdateScheduled = findOffsetByName(j, "CBaseAnimGraph", "m_bAnimationUpdateScheduled");
 CBaseAnimGraph.m_vecForce = findOffsetByName(j, "CBaseAnimGraph", "m_vecForce");
 CBaseAnimGraph.m_nForceBone = findOffsetByName(j, "CBaseAnimGraph", "m_nForceBone");
 CBaseAnimGraph.m_pClientsideRagdoll = findOffsetByName(j, "CBaseAnimGraph", "m_pClientsideRagdoll");
 CBaseAnimGraph.m_bBuiltRagdoll = findOffsetByName(j, "CBaseAnimGraph", "m_bBuiltRagdoll");
+CBaseAnimGraph.m_pRagdollControl = findOffsetByName(j, "CBaseAnimGraph", "m_pRagdollControl");
 CBaseAnimGraph.m_RagdollPose = findOffsetByName(j, "CBaseAnimGraph", "m_RagdollPose");
 CBaseAnimGraph.m_bRagdollEnabled = findOffsetByName(j, "CBaseAnimGraph", "m_bRagdollEnabled");
 CBaseAnimGraph.m_bRagdollClientSide = findOffsetByName(j, "CBaseAnimGraph", "m_bRagdollClientSide");
+CBaseAnimGraph.m_bShouldUpdateTransformations = findOffsetByName(j, "CBaseAnimGraph", "m_bShouldUpdateTransformations");
 CBaseAnimGraph.m_bHasAnimatedMaterialAttributes = findOffsetByName(j, "CBaseAnimGraph", "m_bHasAnimatedMaterialAttributes");
 CBaseAnimGraph.m_pChoreoServices = findOffsetByName(j, "CBaseAnimGraph", "m_pChoreoServices");
 CBaseAnimGraph.m_xParentedRagdollRootInEntitySpace = findOffsetByName(j, "CBaseAnimGraph", "m_xParentedRagdollRootInEntitySpace");
@@ -7756,6 +8233,8 @@ C_PointCamera.m_pNext = findOffsetByName(j, "C_PointCamera", "m_pNext");
 // CPathWithDynamicNodes Offsets
 CPathWithDynamicNodes.m_vecPathNodes = findOffsetByName(j, "CPathWithDynamicNodes", "m_vecPathNodes");
 CPathWithDynamicNodes.m_xInitialPathWorldToLocal = findOffsetByName(j, "CPathWithDynamicNodes", "m_xInitialPathWorldToLocal");
+CPathWithDynamicNodes.m_eDesiredDirection = findOffsetByName(j, "CPathWithDynamicNodes", "m_eDesiredDirection");
+CPathWithDynamicNodes.m_bIgnoreParentRotation = findOffsetByName(j, "CPathWithDynamicNodes", "m_bIgnoreParentRotation");
 
 // Atribuições para CBaseFilter
 // CBaseFilter Offsets
@@ -7778,11 +8257,13 @@ CMapInfo.m_flBotMaxVisionDistance = findOffsetByName(j, "CMapInfo", "m_flBotMaxV
 CMapInfo.m_iHostageCount = findOffsetByName(j, "CMapInfo", "m_iHostageCount");
 CMapInfo.m_bFadePlayerVisibilityFarZ = findOffsetByName(j, "CMapInfo", "m_bFadePlayerVisibilityFarZ");
 CMapInfo.m_bRainTraceToSkyEnabled = findOffsetByName(j, "CMapInfo", "m_bRainTraceToSkyEnabled");
+CMapInfo.m_bGPUCullSkybox = findOffsetByName(j, "CMapInfo", "m_bGPUCullSkybox");
 CMapInfo.m_flEnvRainStrength = findOffsetByName(j, "CMapInfo", "m_flEnvRainStrength");
 CMapInfo.m_flEnvPuddleRippleStrength = findOffsetByName(j, "CMapInfo", "m_flEnvPuddleRippleStrength");
 CMapInfo.m_flEnvPuddleRippleDirection = findOffsetByName(j, "CMapInfo", "m_flEnvPuddleRippleDirection");
 CMapInfo.m_flEnvWetnessCoverage = findOffsetByName(j, "CMapInfo", "m_flEnvWetnessCoverage");
 CMapInfo.m_flEnvWetnessDryingAmount = findOffsetByName(j, "CMapInfo", "m_flEnvWetnessDryingAmount");
+CMapInfo.m_bFrostEnabled = findOffsetByName(j, "CMapInfo", "m_bFrostEnabled");
 
 // Atribuições para C_BaseGrenade
 // C_BaseGrenade Offsets
@@ -7820,7 +8301,7 @@ C_PlayerSprayDecal.m_SprayRenderHelper = findOffsetByName(j, "C_PlayerSprayDecal
 
 // Atribuições para CEntityIdentity
 // CEntityIdentity Offsets
-CEntityIdentity.m_nameStringableIndex = findOffsetByName(j, "CEntityIdentity", "m_nameStringableIndex");
+CEntityIdentity.m_nameStringTableIndex = findOffsetByName(j, "CEntityIdentity", "m_nameStringTableIndex");
 CEntityIdentity.m_name = findOffsetByName(j, "CEntityIdentity", "m_name");
 CEntityIdentity.m_designerName = findOffsetByName(j, "CEntityIdentity", "m_designerName");
 CEntityIdentity.m_flags = findOffsetByName(j, "CEntityIdentity", "m_flags");
@@ -7836,6 +8317,7 @@ CEntityIdentity.m_pNextByClass = findOffsetByName(j, "CEntityIdentity", "m_pNext
 // Atribuições para CBasePlayerVData
 // CBasePlayerVData Offsets
 CBasePlayerVData.m_sModelName = findOffsetByName(j, "CBasePlayerVData", "m_sModelName");
+CBasePlayerVData.m_sModelNameAg2Override = findOffsetByName(j, "CBasePlayerVData", "m_sModelNameAg2Override");
 CBasePlayerVData.m_flHeadDamageMultiplier = findOffsetByName(j, "CBasePlayerVData", "m_flHeadDamageMultiplier");
 CBasePlayerVData.m_flChestDamageMultiplier = findOffsetByName(j, "CBasePlayerVData", "m_flChestDamageMultiplier");
 CBasePlayerVData.m_flStomachDamageMultiplier = findOffsetByName(j, "CBasePlayerVData", "m_flStomachDamageMultiplier");
@@ -7881,6 +8363,7 @@ C_Sprite.m_nDestBrightness = findOffsetByName(j, "C_Sprite", "m_nDestBrightness"
 C_Sprite.m_flBrightnessTimeStart = findOffsetByName(j, "C_Sprite", "m_flBrightnessTimeStart");
 C_Sprite.m_nSpriteWidth = findOffsetByName(j, "C_Sprite", "m_nSpriteWidth");
 C_Sprite.m_nSpriteHeight = findOffsetByName(j, "C_Sprite", "m_nSpriteHeight");
+C_Sprite.m_flSpeed = findOffsetByName(j, "C_Sprite", "m_flSpeed");
 
 // Atribuições para C_CsmFovOverride
 // C_CsmFovOverride Offsets
@@ -7895,15 +8378,10 @@ C_PhysicsProp.m_bAwake = findOffsetByName(j, "C_PhysicsProp", "m_bAwake");
 // CFilterTeam Offsets
 CFilterTeam.m_iFilterTeam = findOffsetByName(j, "CFilterTeam", "m_iFilterTeam");
 
-// Atribuições para CInfoInteraction
-// CInfoInteraction Offsets
-CInfoInteraction.m_strSlotEntityName = findOffsetByName(j, "CInfoInteraction", "m_strSlotEntityName");
-CInfoInteraction.m_strInteractVData = findOffsetByName(j, "CInfoInteraction", "m_strInteractVData");
-CInfoInteraction.m_flInteractRadius = findOffsetByName(j, "CInfoInteraction", "m_flInteractRadius");
-
 // Atribuições para CBasePlayerWeaponVData
 // CBasePlayerWeaponVData Offsets
 CBasePlayerWeaponVData.m_szWorldModel = findOffsetByName(j, "CBasePlayerWeaponVData", "m_szWorldModel");
+CBasePlayerWeaponVData.m_szWorldModelAg2Override = findOffsetByName(j, "CBasePlayerWeaponVData", "m_szWorldModelAg2Override");
 CBasePlayerWeaponVData.m_sToolsOnlyOwnerModelName = findOffsetByName(j, "CBasePlayerWeaponVData", "m_sToolsOnlyOwnerModelName");
 CBasePlayerWeaponVData.m_bBuiltRightHanded = findOffsetByName(j, "CBasePlayerWeaponVData", "m_bBuiltRightHanded");
 CBasePlayerWeaponVData.m_bAllowFlipping = findOffsetByName(j, "CBasePlayerWeaponVData", "m_bAllowFlipping");
@@ -7915,6 +8393,7 @@ CBasePlayerWeaponVData.m_nMuzzleSmokeShotThreshold = findOffsetByName(j, "CBaseP
 CBasePlayerWeaponVData.m_flMuzzleSmokeTimeout = findOffsetByName(j, "CBasePlayerWeaponVData", "m_flMuzzleSmokeTimeout");
 CBasePlayerWeaponVData.m_flMuzzleSmokeDecrementRate = findOffsetByName(j, "CBasePlayerWeaponVData", "m_flMuzzleSmokeDecrementRate");
 CBasePlayerWeaponVData.m_bGenerateMuzzleLight = findOffsetByName(j, "CBasePlayerWeaponVData", "m_bGenerateMuzzleLight");
+CBasePlayerWeaponVData.m_bShouldAnimateInWorld = findOffsetByName(j, "CBasePlayerWeaponVData", "m_bShouldAnimateInWorld");
 CBasePlayerWeaponVData.m_bLinkedCooldowns = findOffsetByName(j, "CBasePlayerWeaponVData", "m_bLinkedCooldowns");
 CBasePlayerWeaponVData.m_iFlags = findOffsetByName(j, "CBasePlayerWeaponVData", "m_iFlags");
 CBasePlayerWeaponVData.m_iWeight = findOffsetByName(j, "CBasePlayerWeaponVData", "m_iWeight");
@@ -7948,6 +8427,7 @@ C_PointClientUIWorldPanel.m_bFollowPlayerAcrossTeleport = findOffsetByName(j, "C
 C_PointClientUIWorldPanel.m_flWidth = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flWidth");
 C_PointClientUIWorldPanel.m_flHeight = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flHeight");
 C_PointClientUIWorldPanel.m_flDPI = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flDPI");
+C_PointClientUIWorldPanel.m_flWindowUIScale = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flWindowUIScale");
 C_PointClientUIWorldPanel.m_flInteractDistance = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flInteractDistance");
 C_PointClientUIWorldPanel.m_flDepthOffset = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_flDepthOffset");
 C_PointClientUIWorldPanel.m_unOwnerContext = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_unOwnerContext");
@@ -7966,6 +8446,7 @@ C_PointClientUIWorldPanel.m_bGrabbable = findOffsetByName(j, "C_PointClientUIWor
 C_PointClientUIWorldPanel.m_bOnlyRenderToTexture = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_bOnlyRenderToTexture");
 C_PointClientUIWorldPanel.m_bDisableMipGen = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_bDisableMipGen");
 C_PointClientUIWorldPanel.m_nExplicitImageLayout = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_nExplicitImageLayout");
+C_PointClientUIWorldPanel.m_bIgnoreParentOrientation = findOffsetByName(j, "C_PointClientUIWorldPanel", "m_bIgnoreParentOrientation");
 
 // Atribuições para C_EntityFlame
 // C_EntityFlame Offsets
@@ -7986,6 +8467,7 @@ CBasePlayerController.m_hSplitOwner = findOffsetByName(j, "CBasePlayerController
 CBasePlayerController.m_hSplitScreenPlayers = findOffsetByName(j, "CBasePlayerController", "m_hSplitScreenPlayers");
 CBasePlayerController.m_bIsHLTV = findOffsetByName(j, "CBasePlayerController", "m_bIsHLTV");
 CBasePlayerController.m_iConnected = findOffsetByName(j, "CBasePlayerController", "m_iConnected");
+CBasePlayerController.m_iMostConnected = findOffsetByName(j, "CBasePlayerController", "m_iMostConnected");
 CBasePlayerController.m_iszPlayerName = findOffsetByName(j, "CBasePlayerController", "m_iszPlayerName");
 CBasePlayerController.m_steamID = findOffsetByName(j, "CBasePlayerController", "m_steamID");
 CBasePlayerController.m_bIsLocalPlayerController = findOffsetByName(j, "CBasePlayerController", "m_bIsLocalPlayerController");
@@ -8065,6 +8547,37 @@ CompositeMaterialInputLooseVariable_t.m_strString = findOffsetByName(j, "Composi
 CompositeMaterialInputLooseVariable_t.m_strPanoramaPanelPath = findOffsetByName(j, "CompositeMaterialInputLooseVariable_t", "m_strPanoramaPanelPath");
 CompositeMaterialInputLooseVariable_t.m_nPanoramaRenderRes = findOffsetByName(j, "CompositeMaterialInputLooseVariable_t", "m_nPanoramaRenderRes");
 
+// Atribuições para screenshake_t
+// screenshake_t Offsets
+screenshake_t.endtime = findOffsetByName(j, "screenshake_t", "endtime");
+screenshake_t.duration = findOffsetByName(j, "screenshake_t", "duration");
+screenshake_t.amplitude = findOffsetByName(j, "screenshake_t", "amplitude");
+screenshake_t.frequency = findOffsetByName(j, "screenshake_t", "frequency");
+screenshake_t.nextShake = findOffsetByName(j, "screenshake_t", "nextShake");
+screenshake_t.offset = findOffsetByName(j, "screenshake_t", "offset");
+screenshake_t.angle = findOffsetByName(j, "screenshake_t", "angle");
+screenshake_t.direction = findOffsetByName(j, "screenshake_t", "direction");
+screenshake_t.nShakeType = findOffsetByName(j, "screenshake_t", "nShakeType");
+
+// Atribuições para CCS2UIPawnGraphController
+// CCS2UIPawnGraphController Offsets
+CCS2UIPawnGraphController.m_nAnimationSeed = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nAnimationSeed");
+CCS2UIPawnGraphController.m_characterMode = findOffsetByName(j, "CCS2UIPawnGraphController", "m_characterMode");
+CCS2UIPawnGraphController.m_bCharacterModeReset = findOffsetByName(j, "CCS2UIPawnGraphController", "m_bCharacterModeReset");
+CCS2UIPawnGraphController.m_nTeamPreviewVariant = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nTeamPreviewVariant");
+CCS2UIPawnGraphController.m_nTeamPreviewRandom = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nTeamPreviewRandom");
+CCS2UIPawnGraphController.m_nTeamPreviewPosition = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nTeamPreviewPosition");
+CCS2UIPawnGraphController.m_endOfMatchCelebration = findOffsetByName(j, "CCS2UIPawnGraphController", "m_endOfMatchCelebration");
+CCS2UIPawnGraphController.m_action = findOffsetByName(j, "CCS2UIPawnGraphController", "m_action");
+CCS2UIPawnGraphController.m_bannerAnimation = findOffsetByName(j, "CCS2UIPawnGraphController", "m_bannerAnimation");
+CCS2UIPawnGraphController.m_weaponCategory = findOffsetByName(j, "CCS2UIPawnGraphController", "m_weaponCategory");
+CCS2UIPawnGraphController.m_weaponType = findOffsetByName(j, "CCS2UIPawnGraphController", "m_weaponType");
+CCS2UIPawnGraphController.m_weaponState = findOffsetByName(j, "CCS2UIPawnGraphController", "m_weaponState");
+CCS2UIPawnGraphController.m_inspectTurnAngle = findOffsetByName(j, "CCS2UIPawnGraphController", "m_inspectTurnAngle");
+CCS2UIPawnGraphController.m_nChickSnapshotVariant = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nChickSnapshotVariant");
+CCS2UIPawnGraphController.m_nChickLifeStage = findOffsetByName(j, "CCS2UIPawnGraphController", "m_nChickLifeStage");
+CCS2UIPawnGraphController.m_bCT = findOffsetByName(j, "CCS2UIPawnGraphController", "m_bCT");
+
 // Atribuições para inv_image_light_barn_t
 // inv_image_light_barn_t Offsets
 inv_image_light_barn_t.color = findOffsetByName(j, "inv_image_light_barn_t", "color");
@@ -8121,7 +8634,8 @@ CFlashlightEffect.m_textureName = findOffsetByName(j, "CFlashlightEffect", "m_te
 // Atribuições para inv_image_camera_t
 // inv_image_camera_t Offsets
 inv_image_camera_t.angle = findOffsetByName(j, "inv_image_camera_t", "angle");
-inv_image_camera_t.fov = findOffsetByName(j, "inv_image_camera_t", "fov");
+inv_image_camera_t.fov_h = findOffsetByName(j, "inv_image_camera_t", "fov_h");
+inv_image_camera_t.fov_v = findOffsetByName(j, "inv_image_camera_t", "fov_v");
 inv_image_camera_t.znear = findOffsetByName(j, "inv_image_camera_t", "znear");
 inv_image_camera_t.zfar = findOffsetByName(j, "inv_image_camera_t", "zfar");
 inv_image_camera_t.target = findOffsetByName(j, "inv_image_camera_t", "target");
@@ -8133,17 +8647,6 @@ inv_image_camera_t.orbit_distance = findOffsetByName(j, "inv_image_camera_t", "o
 CInventoryImageData.m_nNodeType = findOffsetByName(j, "CInventoryImageData", "m_nNodeType");
 CInventoryImageData.name = findOffsetByName(j, "CInventoryImageData", "name");
 CInventoryImageData.inventory_image_data = findOffsetByName(j, "CInventoryImageData", "inventory_image_data");
-
-// Atribuições para C_CSGO_PreviewPlayer_GraphController
-// C_CSGO_PreviewPlayer_GraphController Offsets
-C_CSGO_PreviewPlayer_GraphController.m_pszCharacterMode = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszCharacterMode");
-C_CSGO_PreviewPlayer_GraphController.m_pszTeamPreviewVariant = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszTeamPreviewVariant");
-C_CSGO_PreviewPlayer_GraphController.m_pszTeamPreviewPosition = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszTeamPreviewPosition");
-C_CSGO_PreviewPlayer_GraphController.m_pszEndOfMatchCelebration = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszEndOfMatchCelebration");
-C_CSGO_PreviewPlayer_GraphController.m_nTeamPreviewRandom = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_nTeamPreviewRandom");
-C_CSGO_PreviewPlayer_GraphController.m_pszWeaponState = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszWeaponState");
-C_CSGO_PreviewPlayer_GraphController.m_pszWeaponType = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_pszWeaponType");
-C_CSGO_PreviewPlayer_GraphController.m_bCT = findOffsetByName(j, "C_CSGO_PreviewPlayer_GraphController", "m_bCT");
 
 // Atribuições para inv_image_clearcolor_t
 // inv_image_clearcolor_t Offsets
@@ -8252,6 +8755,14 @@ CClientAlphaProperty.m_flFadeScale = findOffsetByName(j, "CClientAlphaProperty",
 CClientAlphaProperty.m_flRenderFxStartTime = findOffsetByName(j, "CClientAlphaProperty", "m_flRenderFxStartTime");
 CClientAlphaProperty.m_flRenderFxDuration = findOffsetByName(j, "CClientAlphaProperty", "m_flRenderFxDuration");
 
+// Atribuições para screenfade_t
+// screenfade_t Offsets
+screenfade_t.Speed = findOffsetByName(j, "screenfade_t", "Speed");
+screenfade_t.End = findOffsetByName(j, "screenfade_t", "End");
+screenfade_t.Reset = findOffsetByName(j, "screenfade_t", "Reset");
+screenfade_t.m_Color = findOffsetByName(j, "screenfade_t", "m_Color");
+screenfade_t.Flags = findOffsetByName(j, "screenfade_t", "Flags");
+
 // Atribuições para CGlobalLightBase
 // CGlobalLightBase Offsets
 CGlobalLightBase.m_bSpotLight = findOffsetByName(j, "CGlobalLightBase", "m_bSpotLight");
@@ -8358,6 +8869,19 @@ CEntityComponentHelper.m_pNext = findOffsetByName(j, "CEntityComponentHelper", "
 // GameTime_t Offsets
 GameTime_t.m_Value = findOffsetByName(j, "GameTime_t", "m_Value");
 
+// Atribuições para EntityIOQueuePrioritizedEvent_t
+// EntityIOQueuePrioritizedEvent_t Offsets
+EntityIOQueuePrioritizedEvent_t.m_flFireTime = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_flFireTime");
+EntityIOQueuePrioritizedEvent_t.m_targetType = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_targetType");
+EntityIOQueuePrioritizedEvent_t.m_pTarget = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_pTarget");
+EntityIOQueuePrioritizedEvent_t.m_pTargetInput = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_pTargetInput");
+EntityIOQueuePrioritizedEvent_t.m_hActivator = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_hActivator");
+EntityIOQueuePrioritizedEvent_t.m_hCaller = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_hCaller");
+EntityIOQueuePrioritizedEvent_t.m_hEntTarget = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_hEntTarget");
+EntityIOQueuePrioritizedEvent_t.m_variantValue = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_variantValue");
+EntityIOQueuePrioritizedEvent_t.m_PulseArguments = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_PulseArguments");
+EntityIOQueuePrioritizedEvent_t.m_paramMap = findOffsetByName(j, "EntityIOQueuePrioritizedEvent_t", "m_paramMap");
+
 // Atribuições para CNetworkVarChainer
 // CNetworkVarChainer Offsets
 CNetworkVarChainer.m_PathIndex = findOffsetByName(j, "CNetworkVarChainer", "m_PathIndex");
@@ -8425,6 +8949,10 @@ EventAdvanceTick_t.m_nCurrentTickThisFrame = findOffsetByName(j, "EventAdvanceTi
 EventAdvanceTick_t.m_nTotalTicksThisFrame = findOffsetByName(j, "EventAdvanceTick_t", "m_nTotalTicksThisFrame");
 EventAdvanceTick_t.m_nTotalTicks = findOffsetByName(j, "EventAdvanceTick_t", "m_nTotalTicks");
 
+// Atribuições para EventBugBugComplete_t
+// EventBugBugComplete_t Offsets
+EventBugBugComplete_t.m_pPayload = findOffsetByName(j, "EventBugBugComplete_t", "m_pPayload");
+
 // Atribuições para EventClientPreOutput_t
 // EventClientPreOutput_t Offsets
 EventClientPreOutput_t.m_LoopState = findOffsetByName(j, "EventClientPreOutput_t", "m_LoopState");
@@ -8478,6 +9006,7 @@ EngineLoopState_t.m_nRenderHeight = findOffsetByName(j, "EngineLoopState_t", "m_
 // Atribuições para EventClientPollNetworking_t
 // EventClientPollNetworking_t Offsets
 EventClientPollNetworking_t.m_nTickCount = findOffsetByName(j, "EventClientPollNetworking_t", "m_nTickCount");
+EventClientPollNetworking_t.m_nTotalTicks = findOffsetByName(j, "EventClientPollNetworking_t", "m_nTotalTicks");
 
 // Atribuições para EventServerBeginAsyncPostTickWork_t
 // EventServerBeginAsyncPostTickWork_t Offsets
@@ -8509,6 +9038,7 @@ animationsystem_dll.AnimationSystem_001 = findOffsetByName(j, "animationsystem_d
 
 // Atribuições para client_dll
 // client_dll Offsets
+client_dll.ClientBugBugServic001_Client = findOffsetByName(j, "client_dll", "ClientBugBugServic001_Client");
 client_dll.ClientToolsInfo_001 = findOffsetByName(j, "client_dll", "ClientToolsInfo_001");
 client_dll.EmptyWorldService001_Client = findOffsetByName(j, "client_dll", "EmptyWorldService001_Client");
 client_dll.GameClientExports001 = findOffsetByName(j, "client_dll", "GameClientExports001");
@@ -8530,6 +9060,7 @@ client_dll.dwPlantedC4 = findOffsetByName(j, "client_dll", "dwPlantedC4");
 client_dll.dwPrediction = findOffsetByName(j, "client_dll", "dwPrediction");
 client_dll.dwSensitivity = findOffsetByName(j, "client_dll", "dwSensitivity");
 client_dll.dwSensitivity_sensitivity = findOffsetByName(j, "client_dll", "dwSensitivity_sensitivity");
+client_dll.dwServerConfirmedReservation = findOffsetByName(j, "client_dll", "dwServerConfirmedReservation");
 client_dll.dwViewAngles = findOffsetByName(j, "client_dll", "dwViewAngles");
 client_dll.dwViewMatrix = findOffsetByName(j, "client_dll", "dwViewMatrix");
 client_dll.dwViewRender = findOffsetByName(j, "client_dll", "dwViewRender");
@@ -8538,8 +9069,10 @@ client_dll.dwWeaponC4 = findOffsetByName(j, "client_dll", "dwWeaponC4");
 // Atribuições para engine2_dll
 // engine2_dll Offsets
 engine2_dll.BenchmarkService001 = findOffsetByName(j, "engine2_dll", "BenchmarkService001");
+engine2_dll.BugBugService001 = findOffsetByName(j, "engine2_dll", "BugBugService001");
 engine2_dll.BugService001 = findOffsetByName(j, "engine2_dll", "BugService001");
 engine2_dll.ClientServerEngineLoopService_001 = findOffsetByName(j, "engine2_dll", "ClientServerEngineLoopService_001");
+engine2_dll.ClientServerSharedHandleSystem001 = findOffsetByName(j, "engine2_dll", "ClientServerSharedHandleSystem001");
 engine2_dll.EngineGameUI001 = findOffsetByName(j, "engine2_dll", "EngineGameUI001");
 engine2_dll.EngineServiceMgr001 = findOffsetByName(j, "engine2_dll", "EngineServiceMgr001");
 engine2_dll.GameEventSystemClientV001 = findOffsetByName(j, "engine2_dll", "GameEventSystemClientV001");
@@ -8700,6 +9233,7 @@ server_dll.customnavsystem001 = findOffsetByName(j, "server_dll", "customnavsyst
 
 // Atribuições para soundsystem_dll
 // soundsystem_dll Offsets
+soundsystem_dll.SoundBugBugService001_Client = findOffsetByName(j, "soundsystem_dll", "SoundBugBugService001_Client");
 soundsystem_dll.SoundOpSystem001 = findOffsetByName(j, "soundsystem_dll", "SoundOpSystem001");
 soundsystem_dll.SoundOpSystemEdit001 = findOffsetByName(j, "soundsystem_dll", "SoundOpSystemEdit001");
 soundsystem_dll.SoundSystem001 = findOffsetByName(j, "soundsystem_dll", "SoundSystem001");
@@ -8710,30 +9244,6 @@ soundsystem_dll.dwSoundSystem_engineViewData = findOffsetByName(j, "soundsystem_
 // Atribuições para steamaudio_dll
 // steamaudio_dll Offsets
 steamaudio_dll.SteamAudio001 = findOffsetByName(j, "steamaudio_dll", "SteamAudio001");
-
-// Atribuições para steamclient64_dll
-// steamclient64_dll Offsets
-steamclient64_dll.IVALIDATE001 = findOffsetByName(j, "steamclient64_dll", "IVALIDATE001");
-steamclient64_dll.SteamClient006 = findOffsetByName(j, "steamclient64_dll", "SteamClient006");
-steamclient64_dll.SteamClient007 = findOffsetByName(j, "steamclient64_dll", "SteamClient007");
-steamclient64_dll.SteamClient008 = findOffsetByName(j, "steamclient64_dll", "SteamClient008");
-steamclient64_dll.SteamClient009 = findOffsetByName(j, "steamclient64_dll", "SteamClient009");
-steamclient64_dll.SteamClient010 = findOffsetByName(j, "steamclient64_dll", "SteamClient010");
-steamclient64_dll.SteamClient011 = findOffsetByName(j, "steamclient64_dll", "SteamClient011");
-steamclient64_dll.SteamClient012 = findOffsetByName(j, "steamclient64_dll", "SteamClient012");
-steamclient64_dll.SteamClient013 = findOffsetByName(j, "steamclient64_dll", "SteamClient013");
-steamclient64_dll.SteamClient014 = findOffsetByName(j, "steamclient64_dll", "SteamClient014");
-steamclient64_dll.SteamClient015 = findOffsetByName(j, "steamclient64_dll", "SteamClient015");
-steamclient64_dll.SteamClient016 = findOffsetByName(j, "steamclient64_dll", "SteamClient016");
-steamclient64_dll.SteamClient017 = findOffsetByName(j, "steamclient64_dll", "SteamClient017");
-steamclient64_dll.SteamClient018 = findOffsetByName(j, "steamclient64_dll", "SteamClient018");
-steamclient64_dll.SteamClient019 = findOffsetByName(j, "steamclient64_dll", "SteamClient019");
-steamclient64_dll.SteamClient020 = findOffsetByName(j, "steamclient64_dll", "SteamClient020");
-steamclient64_dll.SteamClient021 = findOffsetByName(j, "steamclient64_dll", "SteamClient021");
-steamclient64_dll.SteamClient022 = findOffsetByName(j, "steamclient64_dll", "SteamClient022");
-steamclient64_dll.SteamClient023 = findOffsetByName(j, "steamclient64_dll", "SteamClient023");
-steamclient64_dll.p2pvoice002 = findOffsetByName(j, "steamclient64_dll", "p2pvoice002");
-steamclient64_dll.p2pvoicesingleton002 = findOffsetByName(j, "steamclient64_dll", "p2pvoicesingleton002");
 
 // Atribuições para tier0_dll
 // tier0_dll Offsets
@@ -8746,23 +9256,13 @@ tier0_dll.VStringTokenSystem001 = findOffsetByName(j, "tier0_dll", "VStringToken
 // v8system_dll Offsets
 v8system_dll.Source2V8System001 = findOffsetByName(j, "v8system_dll", "Source2V8System001");
 
-// Atribuições para vconcomm_dll
-// vconcomm_dll Offsets
-vconcomm_dll.VConComm001 = findOffsetByName(j, "vconcomm_dll", "VConComm001");
-
 // Atribuições para vphysics2_dll
 // vphysics2_dll Offsets
-vphysics2_dll.VPhysics2_Handle_Interface_001 = findOffsetByName(j, "vphysics2_dll", "VPhysics2_Handle_Interface_001");
 vphysics2_dll.VPhysics2_Interface_001 = findOffsetByName(j, "vphysics2_dll", "VPhysics2_Interface_001");
 
 // Atribuições para vscript_dll
 // vscript_dll Offsets
 vscript_dll.VScriptManager010 = findOffsetByName(j, "vscript_dll", "VScriptManager010");
-
-// Atribuições para vstdlib_s64_dll
-// vstdlib_s64_dll Offsets
-vstdlib_s64_dll.IVALIDATE001 = findOffsetByName(j, "vstdlib_s64_dll", "IVALIDATE001");
-vstdlib_s64_dll.VEngineCvar002 = findOffsetByName(j, "vstdlib_s64_dll", "VEngineCvar002");
 
 // Atribuições para worldrenderer_dll
 // worldrenderer_dll Offsets
@@ -8795,6 +9295,8 @@ PostProcessingResource_t.m_colorCorrectionVolumeData = findOffsetByName(j, "Post
 PostProcessingResource_t.m_bHasColorCorrection = findOffsetByName(j, "PostProcessingResource_t", "m_bHasColorCorrection");
 PostProcessingResource_t.m_bHasFogScatteringParams = findOffsetByName(j, "PostProcessingResource_t", "m_bHasFogScatteringParams");
 PostProcessingResource_t.m_fogScatteringParams = findOffsetByName(j, "PostProcessingResource_t", "m_fogScatteringParams");
+PostProcessingResource_t.m_bHasLocalExposureParams = findOffsetByName(j, "PostProcessingResource_t", "m_bHasLocalExposureParams");
+PostProcessingResource_t.m_localExposureParams = findOffsetByName(j, "PostProcessingResource_t", "m_localExposureParams");
 
 // Atribuições para MaterialParamInt_t
 // MaterialParamInt_t Offsets
@@ -8842,6 +9344,9 @@ PostProcessingFogScatteringParameters_t.m_fScale = findOffsetByName(j, "PostProc
 PostProcessingFogScatteringParameters_t.m_fCubemapScale = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fCubemapScale");
 PostProcessingFogScatteringParameters_t.m_fVolumetricScale = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fVolumetricScale");
 PostProcessingFogScatteringParameters_t.m_fGradientScale = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fGradientScale");
+PostProcessingFogScatteringParameters_t.m_fWaterScale = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fWaterScale");
+PostProcessingFogScatteringParameters_t.m_fWaterDensity = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fWaterDensity");
+PostProcessingFogScatteringParameters_t.m_fWaterDepthBlurRadius = findOffsetByName(j, "PostProcessingFogScatteringParameters_t", "m_fWaterDepthBlurRadius");
 
 // Atribuições para MaterialParamBuffer_t
 // MaterialParamBuffer_t Offsets
@@ -8887,6 +9392,13 @@ PostProcessingBloomParameters_t.m_vBlurTint = findOffsetByName(j, "PostProcessin
 // MaterialParamFloat_t Offsets
 MaterialParamFloat_t.m_flValue = findOffsetByName(j, "MaterialParamFloat_t", "m_flValue");
 
+// Atribuições para PostProcessingLocalExposureParameters_t
+// PostProcessingLocalExposureParameters_t Offsets
+PostProcessingLocalExposureParameters_t.m_fShadowOffsetEV = findOffsetByName(j, "PostProcessingLocalExposureParameters_t", "m_fShadowOffsetEV");
+PostProcessingLocalExposureParameters_t.m_fHighlightOffsetEV = findOffsetByName(j, "PostProcessingLocalExposureParameters_t", "m_fHighlightOffsetEV");
+PostProcessingLocalExposureParameters_t.m_fSigma = findOffsetByName(j, "PostProcessingLocalExposureParameters_t", "m_fSigma");
+PostProcessingLocalExposureParameters_t.m_fBoostLocalContrast = findOffsetByName(j, "PostProcessingLocalExposureParameters_t", "m_fBoostLocalContrast");
+
 // Atribuições para MaterialParamTexture_t
 // MaterialParamTexture_t Offsets
 MaterialParamTexture_t.m_pValue = findOffsetByName(j, "MaterialParamTexture_t", "m_pValue");
@@ -8894,10 +9406,6 @@ MaterialParamTexture_t.m_pValue = findOffsetByName(j, "MaterialParamTexture_t", 
 // Atribuições para ChangeAccessorFieldPathIndex_t
 // ChangeAccessorFieldPathIndex_t Offsets
 ChangeAccessorFieldPathIndex_t.m_Value = findOffsetByName(j, "ChangeAccessorFieldPathIndex_t", "m_Value");
-
-// Atribuições para ParticleAttributeIndex_t
-// ParticleAttributeIndex_t Offsets
-ParticleAttributeIndex_t.m_Value = findOffsetByName(j, "ParticleAttributeIndex_t", "m_Value");
 
 // Atribuições para C_OP_RemapGravityToVector
 // C_OP_RemapGravityToVector Offsets
@@ -8913,21 +9421,21 @@ C_OP_Decay.m_bForcePreserveParticleOrder = findOffsetByName(j, "C_OP_Decay", "m_
 
 // Atribuições para C_OP_RenderDeferredLight
 // C_OP_RenderDeferredLight Offsets
-C_OP_RenderDeferredLight.m_bUseAlphaTestWindow = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_bUseAlphaTestWindow");
-C_OP_RenderDeferredLight.m_bUseTexture = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_bUseTexture");
 C_OP_RenderDeferredLight.m_flRadiusScale = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flRadiusScale");
 C_OP_RenderDeferredLight.m_flAlphaScale = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flAlphaScale");
 C_OP_RenderDeferredLight.m_nAlpha2Field = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlpha2Field");
 C_OP_RenderDeferredLight.m_vecColorScale = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_vecColorScale");
 C_OP_RenderDeferredLight.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nColorBlendType");
+C_OP_RenderDeferredLight.m_bUseTexture = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_bUseTexture");
+C_OP_RenderDeferredLight.m_bUseAlphaTestWindow = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_bUseAlphaTestWindow");
+C_OP_RenderDeferredLight.m_hTexture = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_hTexture");
+C_OP_RenderDeferredLight.m_nAlphaTestPointField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestPointField");
+C_OP_RenderDeferredLight.m_nAlphaTestRangeField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestRangeField");
+C_OP_RenderDeferredLight.m_nAlphaTestSharpnessField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestSharpnessField");
 C_OP_RenderDeferredLight.m_flLightDistance = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flLightDistance");
 C_OP_RenderDeferredLight.m_flStartFalloff = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flStartFalloff");
 C_OP_RenderDeferredLight.m_flDistanceFalloff = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flDistanceFalloff");
 C_OP_RenderDeferredLight.m_flSpotFoV = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_flSpotFoV");
-C_OP_RenderDeferredLight.m_nAlphaTestPointField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestPointField");
-C_OP_RenderDeferredLight.m_nAlphaTestRangeField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestRangeField");
-C_OP_RenderDeferredLight.m_nAlphaTestSharpnessField = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nAlphaTestSharpnessField");
-C_OP_RenderDeferredLight.m_hTexture = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_hTexture");
 C_OP_RenderDeferredLight.m_nHSVShiftControlPoint = findOffsetByName(j, "C_OP_RenderDeferredLight", "m_nHSVShiftControlPoint");
 
 // Atribuições para C_OP_RemapSpeedtoCP
@@ -8975,6 +9483,7 @@ C_OP_RenderRopes.m_flStartFadeSize = findOffsetByName(j, "C_OP_RenderRopes", "m_
 C_OP_RenderRopes.m_flEndFadeSize = findOffsetByName(j, "C_OP_RenderRopes", "m_flEndFadeSize");
 C_OP_RenderRopes.m_flStartFadeDot = findOffsetByName(j, "C_OP_RenderRopes", "m_flStartFadeDot");
 C_OP_RenderRopes.m_flEndFadeDot = findOffsetByName(j, "C_OP_RenderRopes", "m_flEndFadeDot");
+C_OP_RenderRopes.m_flSubPixelAAScale = findOffsetByName(j, "C_OP_RenderRopes", "m_flSubPixelAAScale");
 C_OP_RenderRopes.m_flRadiusTaper = findOffsetByName(j, "C_OP_RenderRopes", "m_flRadiusTaper");
 C_OP_RenderRopes.m_nMinTesselation = findOffsetByName(j, "C_OP_RenderRopes", "m_nMinTesselation");
 C_OP_RenderRopes.m_nMaxTesselation = findOffsetByName(j, "C_OP_RenderRopes", "m_nMaxTesselation");
@@ -9082,6 +9591,7 @@ C_OP_RemapCPVelocityToVector.m_bNormalize = findOffsetByName(j, "C_OP_RemapCPVel
 // C_OP_PointVectorAtNextParticle Offsets
 C_OP_PointVectorAtNextParticle.m_nFieldOutput = findOffsetByName(j, "C_OP_PointVectorAtNextParticle", "m_nFieldOutput");
 C_OP_PointVectorAtNextParticle.m_flInterpolation = findOffsetByName(j, "C_OP_PointVectorAtNextParticle", "m_flInterpolation");
+C_OP_PointVectorAtNextParticle.m_bPrevious = findOffsetByName(j, "C_OP_PointVectorAtNextParticle", "m_bPrevious");
 
 // Atribuições para ParticlePreviewBodyGroup_t
 // ParticlePreviewBodyGroup_t Offsets
@@ -9274,6 +9784,7 @@ CBaseRendererSource2.m_flSourceAlphaValueToMapToZero = findOffsetByName(j, "CBas
 CBaseRendererSource2.m_flSourceAlphaValueToMapToOne = findOffsetByName(j, "CBaseRendererSource2", "m_flSourceAlphaValueToMapToOne");
 CBaseRendererSource2.m_bRefract = findOffsetByName(j, "CBaseRendererSource2", "m_bRefract");
 CBaseRendererSource2.m_bRefractSolid = findOffsetByName(j, "CBaseRendererSource2", "m_bRefractSolid");
+CBaseRendererSource2.m_bRefract2Passes = findOffsetByName(j, "CBaseRendererSource2", "m_bRefract2Passes");
 CBaseRendererSource2.m_flRefractAmount = findOffsetByName(j, "CBaseRendererSource2", "m_flRefractAmount");
 CBaseRendererSource2.m_nRefractBlurRadius = findOffsetByName(j, "CBaseRendererSource2", "m_nRefractBlurRadius");
 CBaseRendererSource2.m_nRefractBlurType = findOffsetByName(j, "CBaseRendererSource2", "m_nRefractBlurType");
@@ -9300,6 +9811,7 @@ CBaseRendererSource2.m_bMaxLuminanceBlendingSequence0 = findOffsetByName(j, "CBa
 
 // Atribuições para C_OP_OrientTo2dDirection
 // C_OP_OrientTo2dDirection Offsets
+C_OP_OrientTo2dDirection.m_vecInput = findOffsetByName(j, "C_OP_OrientTo2dDirection", "m_vecInput");
 C_OP_OrientTo2dDirection.m_flRotOffset = findOffsetByName(j, "C_OP_OrientTo2dDirection", "m_flRotOffset");
 C_OP_OrientTo2dDirection.m_flSpinStrength = findOffsetByName(j, "C_OP_OrientTo2dDirection", "m_flSpinStrength");
 C_OP_OrientTo2dDirection.m_nFieldOutput = findOffsetByName(j, "C_OP_OrientTo2dDirection", "m_nFieldOutput");
@@ -9541,6 +10053,29 @@ C_INIT_MoveBetweenPoints.m_flEndOffset = findOffsetByName(j, "C_INIT_MoveBetween
 C_INIT_MoveBetweenPoints.m_nEndControlPointNumber = findOffsetByName(j, "C_INIT_MoveBetweenPoints", "m_nEndControlPointNumber");
 C_INIT_MoveBetweenPoints.m_bTrailBias = findOffsetByName(j, "C_INIT_MoveBetweenPoints", "m_bTrailBias");
 
+// Atribuições para C_INIT_StatusEffectTf
+// C_INIT_StatusEffectTf Offsets
+C_INIT_StatusEffectTf.m_flSFXColorWarpAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXColorWarpAmount");
+C_INIT_StatusEffectTf.m_flSFXNormalAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXNormalAmount");
+C_INIT_StatusEffectTf.m_flSFXMetalnessAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXMetalnessAmount");
+C_INIT_StatusEffectTf.m_flSFXRoughnessAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXRoughnessAmount");
+C_INIT_StatusEffectTf.m_flSFXSelfIllumAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSelfIllumAmount");
+C_INIT_StatusEffectTf.m_flSFXSScale = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSScale");
+C_INIT_StatusEffectTf.m_flSFXSScrollX = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSScrollX");
+C_INIT_StatusEffectTf.m_flSFXSScrollY = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSScrollY");
+C_INIT_StatusEffectTf.m_flSFXSScrollZ = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSScrollZ");
+C_INIT_StatusEffectTf.m_flSFXSOffsetX = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSOffsetX");
+C_INIT_StatusEffectTf.m_flSFXSOffsetY = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSOffsetY");
+C_INIT_StatusEffectTf.m_flSFXSOffsetZ = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSOffsetZ");
+C_INIT_StatusEffectTf.m_nDetailCombo = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_nDetailCombo");
+C_INIT_StatusEffectTf.m_flSFXSDetailAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSDetailAmount");
+C_INIT_StatusEffectTf.m_flSFXSDetailScale = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSDetailScale");
+C_INIT_StatusEffectTf.m_flSFXSDetailScrollX = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSDetailScrollX");
+C_INIT_StatusEffectTf.m_flSFXSDetailScrollY = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSDetailScrollY");
+C_INIT_StatusEffectTf.m_flSFXSDetailScrollZ = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSDetailScrollZ");
+C_INIT_StatusEffectTf.m_flSFXSUseModelUVs = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXSUseModelUVs");
+C_INIT_StatusEffectTf.m_flSFXEnvMapAmount = findOffsetByName(j, "C_INIT_StatusEffectTf", "m_flSFXEnvMapAmount");
+
 // Atribuições para C_OP_SetUserEvent
 // C_OP_SetUserEvent Offsets
 C_OP_SetUserEvent.m_flInput = findOffsetByName(j, "C_OP_SetUserEvent", "m_flInput");
@@ -9580,6 +10115,7 @@ C_INIT_InitFromParentKilled.m_nEventType = findOffsetByName(j, "C_INIT_InitFromP
 // CParticleFunction Offsets
 CParticleFunction.m_flOpStrength = findOffsetByName(j, "CParticleFunction", "m_flOpStrength");
 CParticleFunction.m_nOpEndCapState = findOffsetByName(j, "CParticleFunction", "m_nOpEndCapState");
+CParticleFunction.m_nToolsState = findOffsetByName(j, "CParticleFunction", "m_nToolsState");
 CParticleFunction.m_flOpStartFadeInTime = findOffsetByName(j, "CParticleFunction", "m_flOpStartFadeInTime");
 CParticleFunction.m_flOpEndFadeInTime = findOffsetByName(j, "CParticleFunction", "m_flOpEndFadeInTime");
 CParticleFunction.m_flOpStartFadeOutTime = findOffsetByName(j, "CParticleFunction", "m_flOpStartFadeOutTime");
@@ -9657,6 +10193,7 @@ C_INIT_CreatePhyllotaxis.m_bUseOrigRadius = findOffsetByName(j, "C_INIT_CreatePh
 // C_OP_AttractToControlPoint Offsets
 C_OP_AttractToControlPoint.m_vecComponentScale = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_vecComponentScale");
 C_OP_AttractToControlPoint.m_fForceAmount = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_fForceAmount");
+C_OP_AttractToControlPoint.m_fMinimumDistance = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_fMinimumDistance");
 C_OP_AttractToControlPoint.m_fFalloffPower = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_fFalloffPower");
 C_OP_AttractToControlPoint.m_TransformInput = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_TransformInput");
 C_OP_AttractToControlPoint.m_fForceAmountMin = findOffsetByName(j, "C_OP_AttractToControlPoint", "m_fForceAmountMin");
@@ -9738,6 +10275,11 @@ C_OP_LightningSnapshotGenerator.m_flRecalcRate = findOffsetByName(j, "C_OP_Light
 C_OP_LightningSnapshotGenerator.m_flUVScale = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flUVScale");
 C_OP_LightningSnapshotGenerator.m_flUVOffset = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flUVOffset");
 C_OP_LightningSnapshotGenerator.m_flSplitRate = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flSplitRate");
+C_OP_LightningSnapshotGenerator.m_flRecursionSplitScale = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flRecursionSplitScale");
+C_OP_LightningSnapshotGenerator.m_bScaleBranchDistance = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_bScaleBranchDistance");
+C_OP_LightningSnapshotGenerator.m_flBranchDistanceScale = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flBranchDistanceScale");
+C_OP_LightningSnapshotGenerator.m_bScaleBranchOffset = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_bScaleBranchOffset");
+C_OP_LightningSnapshotGenerator.m_flBranchOffsetScale = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flBranchOffsetScale");
 C_OP_LightningSnapshotGenerator.m_flBranchTwist = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flBranchTwist");
 C_OP_LightningSnapshotGenerator.m_nBranchBehavior = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_nBranchBehavior");
 C_OP_LightningSnapshotGenerator.m_flRadiusStart = findOffsetByName(j, "C_OP_LightningSnapshotGenerator", "m_flRadiusStart");
@@ -9859,6 +10401,7 @@ C_INIT_InitFloatCollection.m_nOutputField = findOffsetByName(j, "C_INIT_InitFloa
 // Atribuições para CPathParameters
 // CPathParameters Offsets
 CPathParameters.m_nStartControlPointNumber = findOffsetByName(j, "CPathParameters", "m_nStartControlPointNumber");
+CPathParameters.m_nMidControlPointNumber = findOffsetByName(j, "CPathParameters", "m_nMidControlPointNumber");
 CPathParameters.m_nEndControlPointNumber = findOffsetByName(j, "CPathParameters", "m_nEndControlPointNumber");
 CPathParameters.m_nBulgeControl = findOffsetByName(j, "CPathParameters", "m_nBulgeControl");
 CPathParameters.m_flBulge = findOffsetByName(j, "CPathParameters", "m_flBulge");
@@ -9938,6 +10481,8 @@ C_INIT_CreationNoise.m_flWorldTimeScale = findOffsetByName(j, "C_INIT_CreationNo
 // C_OP_GameLiquidSpill Offsets
 C_OP_GameLiquidSpill.m_flLiquidContentsField = findOffsetByName(j, "C_OP_GameLiquidSpill", "m_flLiquidContentsField");
 C_OP_GameLiquidSpill.m_flExpirationTime = findOffsetByName(j, "C_OP_GameLiquidSpill", "m_flExpirationTime");
+C_OP_GameLiquidSpill.m_flRadius = findOffsetByName(j, "C_OP_GameLiquidSpill", "m_flRadius");
+C_OP_GameLiquidSpill.m_bCheckExposedToSky = findOffsetByName(j, "C_OP_GameLiquidSpill", "m_bCheckExposedToSky");
 C_OP_GameLiquidSpill.m_nAmountAttribute = findOffsetByName(j, "C_OP_GameLiquidSpill", "m_nAmountAttribute");
 
 // Atribuições para C_OP_InstantaneousEmitter
@@ -9975,6 +10520,7 @@ CBaseTrailRenderer.m_flMinSize = findOffsetByName(j, "CBaseTrailRenderer", "m_fl
 CBaseTrailRenderer.m_flMaxSize = findOffsetByName(j, "CBaseTrailRenderer", "m_flMaxSize");
 CBaseTrailRenderer.m_flStartFadeSize = findOffsetByName(j, "CBaseTrailRenderer", "m_flStartFadeSize");
 CBaseTrailRenderer.m_flEndFadeSize = findOffsetByName(j, "CBaseTrailRenderer", "m_flEndFadeSize");
+CBaseTrailRenderer.m_flSubPixelAAScale = findOffsetByName(j, "CBaseTrailRenderer", "m_flSubPixelAAScale");
 CBaseTrailRenderer.m_bClampV = findOffsetByName(j, "CBaseTrailRenderer", "m_bClampV");
 
 // Atribuições para C_INIT_VelocityFromCP
@@ -10009,6 +10555,24 @@ C_OP_MovementSkinnedPositionFromCPSnapshot.m_flIncrement = findOffsetByName(j, "
 C_OP_MovementSkinnedPositionFromCPSnapshot.m_nFullLoopIncrement = findOffsetByName(j, "C_OP_MovementSkinnedPositionFromCPSnapshot", "m_nFullLoopIncrement");
 C_OP_MovementSkinnedPositionFromCPSnapshot.m_nSnapShotStartPoint = findOffsetByName(j, "C_OP_MovementSkinnedPositionFromCPSnapshot", "m_nSnapShotStartPoint");
 C_OP_MovementSkinnedPositionFromCPSnapshot.m_flInterpolation = findOffsetByName(j, "C_OP_MovementSkinnedPositionFromCPSnapshot", "m_flInterpolation");
+
+// Atribuições para C_OP_MultiSegmentDisplaySnapshotGenerator
+// C_OP_MultiSegmentDisplaySnapshotGenerator Offsets
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_nCPSnapshot = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_nCPSnapshot");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_nSegCount = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_nSegCount");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_nInputType = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_nInputType");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_strDefaultString = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_strDefaultString");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flValue = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flValue");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flScollOffset = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flScollOffset");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_SpecialCharList = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_SpecialCharList");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_vecColorUnlit = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_vecColorUnlit");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_vecColorLit = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_vecColorLit");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flRadius = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flRadius");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flSpacing = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flSpacing");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flMinCount = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flMinCount");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flMaxCount = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flMaxCount");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_bPrependEmpty = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_bPrependEmpty");
+C_OP_MultiSegmentDisplaySnapshotGenerator.m_flDigitsAfterDecimal = findOffsetByName(j, "C_OP_MultiSegmentDisplaySnapshotGenerator", "m_flDigitsAfterDecimal");
 
 // Atribuições para C_OP_OscillateVector
 // C_OP_OscillateVector Offsets
@@ -10112,6 +10676,8 @@ C_OP_SetControlPointToPlayer.m_nCP1 = findOffsetByName(j, "C_OP_SetControlPointT
 C_OP_SetControlPointToPlayer.m_vecCP1Pos = findOffsetByName(j, "C_OP_SetControlPointToPlayer", "m_vecCP1Pos");
 C_OP_SetControlPointToPlayer.m_bOrientToEyes = findOffsetByName(j, "C_OP_SetControlPointToPlayer", "m_bOrientToEyes");
 C_OP_SetControlPointToPlayer.m_nPosition = findOffsetByName(j, "C_OP_SetControlPointToPlayer", "m_nPosition");
+C_OP_SetControlPointToPlayer.m_nRadiusCP = findOffsetByName(j, "C_OP_SetControlPointToPlayer", "m_nRadiusCP");
+C_OP_SetControlPointToPlayer.m_nRadiusCPField = findOffsetByName(j, "C_OP_SetControlPointToPlayer", "m_nRadiusCPField");
 
 // Atribuições para C_OP_EndCapTimedFreeze
 // C_OP_EndCapTimedFreeze Offsets
@@ -10138,6 +10704,24 @@ C_OP_SetRandomControlPointPosition.m_flReRandomRate = findOffsetByName(j, "C_OP_
 C_OP_SetRandomControlPointPosition.m_vecCPMinPos = findOffsetByName(j, "C_OP_SetRandomControlPointPosition", "m_vecCPMinPos");
 C_OP_SetRandomControlPointPosition.m_vecCPMaxPos = findOffsetByName(j, "C_OP_SetRandomControlPointPosition", "m_vecCPMaxPos");
 C_OP_SetRandomControlPointPosition.m_flInterpolation = findOffsetByName(j, "C_OP_SetRandomControlPointPosition", "m_flInterpolation");
+
+// Atribuições para C_OP_RenderVolumetricEmitter
+// C_OP_RenderVolumetricEmitter Offsets
+C_OP_RenderVolumetricEmitter.m_strChannelType = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_strChannelType");
+C_OP_RenderVolumetricEmitter.m_nType = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_nType");
+C_OP_RenderVolumetricEmitter.m_nCreationType = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_nCreationType");
+C_OP_RenderVolumetricEmitter.m_nEventType = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_nEventType");
+C_OP_RenderVolumetricEmitter.m_vecPos = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_vecPos");
+C_OP_RenderVolumetricEmitter.m_vecVelocity = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_vecVelocity");
+C_OP_RenderVolumetricEmitter.m_vPrevPosition = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_vPrevPosition");
+C_OP_RenderVolumetricEmitter.m_flSpeed = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flSpeed");
+C_OP_RenderVolumetricEmitter.m_flRadius = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flRadius");
+C_OP_RenderVolumetricEmitter.m_flDensity = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flDensity");
+C_OP_RenderVolumetricEmitter.m_flTemperature = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flTemperature");
+C_OP_RenderVolumetricEmitter.m_flMagnitude = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flMagnitude");
+C_OP_RenderVolumetricEmitter.m_flKillRadius = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flKillRadius");
+C_OP_RenderVolumetricEmitter.m_flKillDensityScale = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flKillDensityScale");
+C_OP_RenderVolumetricEmitter.m_flFalloff = findOffsetByName(j, "C_OP_RenderVolumetricEmitter", "m_flFalloff");
 
 // Atribuições para C_OP_RemapTransformVisibilityToScalar
 // C_OP_RemapTransformVisibilityToScalar Offsets
@@ -10218,7 +10802,6 @@ C_OP_RemapCPtoScalar.m_nSetMethod = findOffsetByName(j, "C_OP_RemapCPtoScalar", 
 // CParticleFunctionRenderer Offsets
 CParticleFunctionRenderer.VisibilityInputs = findOffsetByName(j, "CParticleFunctionRenderer", "VisibilityInputs");
 CParticleFunctionRenderer.m_bCannotBeRefracted = findOffsetByName(j, "CParticleFunctionRenderer", "m_bCannotBeRefracted");
-CParticleFunctionRenderer.m_bSkipRenderingOnMobile = findOffsetByName(j, "CParticleFunctionRenderer", "m_bSkipRenderingOnMobile");
 
 // Atribuições para CParticleSystemDefinition
 // CParticleSystemDefinition Offsets
@@ -10268,6 +10851,7 @@ CParticleSystemDefinition.m_flMaximumSimTime = findOffsetByName(j, "CParticleSys
 CParticleSystemDefinition.m_flMinimumSimTime = findOffsetByName(j, "CParticleSystemDefinition", "m_flMinimumSimTime");
 CParticleSystemDefinition.m_flMinimumTimeStep = findOffsetByName(j, "CParticleSystemDefinition", "m_flMinimumTimeStep");
 CParticleSystemDefinition.m_nMinimumFrames = findOffsetByName(j, "CParticleSystemDefinition", "m_nMinimumFrames");
+CParticleSystemDefinition.m_bIsGPUParticleSystem = findOffsetByName(j, "CParticleSystemDefinition", "m_bIsGPUParticleSystem");
 CParticleSystemDefinition.m_nMinCPULevel = findOffsetByName(j, "CParticleSystemDefinition", "m_nMinCPULevel");
 CParticleSystemDefinition.m_nMinGPULevel = findOffsetByName(j, "CParticleSystemDefinition", "m_nMinGPULevel");
 CParticleSystemDefinition.m_flNoDrawTimeToGoToSleep = findOffsetByName(j, "CParticleSystemDefinition", "m_flNoDrawTimeToGoToSleep");
@@ -10395,15 +10979,15 @@ C_OP_CylindricalDistanceToTransform.m_bCapsule = findOffsetByName(j, "C_OP_Cylin
 // C_INIT_PositionPlaceOnGround Offsets
 C_INIT_PositionPlaceOnGround.m_flOffset = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_flOffset");
 C_INIT_PositionPlaceOnGround.m_flMaxTraceLength = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_flMaxTraceLength");
+C_INIT_PositionPlaceOnGround.m_vecTraceDir = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_vecTraceDir");
 C_INIT_PositionPlaceOnGround.m_CollisionGroupName = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_CollisionGroupName");
 C_INIT_PositionPlaceOnGround.m_nTraceSet = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nTraceSet");
 C_INIT_PositionPlaceOnGround.m_nTraceMissBehavior = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nTraceMissBehavior");
 C_INIT_PositionPlaceOnGround.m_bIncludeWater = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bIncludeWater");
-C_INIT_PositionPlaceOnGround.m_bSetNormal = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bSetNormal");
 C_INIT_PositionPlaceOnGround.m_nAttribute = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nAttribute");
 C_INIT_PositionPlaceOnGround.m_bSetPXYZOnly = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bSetPXYZOnly");
-C_INIT_PositionPlaceOnGround.m_bTraceAlongNormal = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bTraceAlongNormal");
-C_INIT_PositionPlaceOnGround.m_nTraceDirectionAttribute = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nTraceDirectionAttribute");
+C_INIT_PositionPlaceOnGround.m_bSetNormal = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bSetNormal");
+C_INIT_PositionPlaceOnGround.m_nGroundNormalAttribute = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nGroundNormalAttribute");
 C_INIT_PositionPlaceOnGround.m_bOffsetonColOnly = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_bOffsetonColOnly");
 C_INIT_PositionPlaceOnGround.m_flOffsetByRadiusFactor = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_flOffsetByRadiusFactor");
 C_INIT_PositionPlaceOnGround.m_nPreserveOffsetCP = findOffsetByName(j, "C_INIT_PositionPlaceOnGround", "m_nPreserveOffsetCP");
@@ -10446,6 +11030,7 @@ C_OP_WorldTraceConstraint.m_flRandomDirScale = findOffsetByName(j, "C_OP_WorldTr
 C_OP_WorldTraceConstraint.m_bDecayBounce = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_bDecayBounce");
 C_OP_WorldTraceConstraint.m_bKillonContact = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_bKillonContact");
 C_OP_WorldTraceConstraint.m_flMinSpeed = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_flMinSpeed");
+C_OP_WorldTraceConstraint.m_bKillonContactBounce = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_bKillonContactBounce");
 C_OP_WorldTraceConstraint.m_bSetNormal = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_bSetNormal");
 C_OP_WorldTraceConstraint.m_nStickOnCollisionField = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_nStickOnCollisionField");
 C_OP_WorldTraceConstraint.m_flStopSpeed = findOffsetByName(j, "C_OP_WorldTraceConstraint", "m_flStopSpeed");
@@ -10612,6 +11197,7 @@ ParticlePreviewState_t.m_bShouldDrawControlPointAxes = findOffsetByName(j, "Part
 ParticlePreviewState_t.m_bAnimationNonLooping = findOffsetByName(j, "ParticlePreviewState_t", "m_bAnimationNonLooping");
 ParticlePreviewState_t.m_bSequenceNameIsAnimClipPath = findOffsetByName(j, "ParticlePreviewState_t", "m_bSequenceNameIsAnimClipPath");
 ParticlePreviewState_t.m_vecPreviewGravity = findOffsetByName(j, "ParticlePreviewState_t", "m_vecPreviewGravity");
+ParticlePreviewState_t.m_vecPreviewWind = findOffsetByName(j, "ParticlePreviewState_t", "m_vecPreviewWind");
 
 // Atribuições para C_OP_LocalAccelerationForce
 // C_OP_LocalAccelerationForce Offsets
@@ -10656,6 +11242,16 @@ C_OP_ScreenSpaceDistanceToEdge.m_nFieldOutput = findOffsetByName(j, "C_OP_Screen
 C_OP_ScreenSpaceDistanceToEdge.m_flMaxDistFromEdge = findOffsetByName(j, "C_OP_ScreenSpaceDistanceToEdge", "m_flMaxDistFromEdge");
 C_OP_ScreenSpaceDistanceToEdge.m_flOutputRemap = findOffsetByName(j, "C_OP_ScreenSpaceDistanceToEdge", "m_flOutputRemap");
 C_OP_ScreenSpaceDistanceToEdge.m_nSetMethod = findOffsetByName(j, "C_OP_ScreenSpaceDistanceToEdge", "m_nSetMethod");
+
+// Atribuições para C_OP_RenderStatusEffectTf
+// C_OP_RenderStatusEffectTf Offsets
+C_OP_RenderStatusEffectTf.m_pTextureColorWarp = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureColorWarp");
+C_OP_RenderStatusEffectTf.m_pTextureNormal = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureNormal");
+C_OP_RenderStatusEffectTf.m_pTextureMetalness = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureMetalness");
+C_OP_RenderStatusEffectTf.m_pTextureRoughness = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureRoughness");
+C_OP_RenderStatusEffectTf.m_pTextureSelfIllum = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureSelfIllum");
+C_OP_RenderStatusEffectTf.m_pTextureDetail = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureDetail");
+C_OP_RenderStatusEffectTf.m_pTextureEnvMap = findOffsetByName(j, "C_OP_RenderStatusEffectTf", "m_pTextureEnvMap");
 
 // Atribuições para C_OP_RemapDistanceToLineSegmentToScalar
 // C_OP_RemapDistanceToLineSegmentToScalar Offsets
@@ -10732,6 +11328,7 @@ C_OP_DistanceCull.m_nAttribute = findOffsetByName(j, "C_OP_DistanceCull", "m_nAt
 // Atribuições para C_INIT_CreateAlongPath
 // C_INIT_CreateAlongPath Offsets
 C_INIT_CreateAlongPath.m_fMaxDistance = findOffsetByName(j, "C_INIT_CreateAlongPath", "m_fMaxDistance");
+C_INIT_CreateAlongPath.m_fT = findOffsetByName(j, "C_INIT_CreateAlongPath", "m_fT");
 C_INIT_CreateAlongPath.m_PathParams = findOffsetByName(j, "C_INIT_CreateAlongPath", "m_PathParams");
 C_INIT_CreateAlongPath.m_bUseRandomCPs = findOffsetByName(j, "C_INIT_CreateAlongPath", "m_bUseRandomCPs");
 C_INIT_CreateAlongPath.m_vEndOffset = findOffsetByName(j, "C_INIT_CreateAlongPath", "m_vEndOffset");
@@ -11005,11 +11602,22 @@ C_OP_LockToPointList.m_bPlaceAlongPath = findOffsetByName(j, "C_OP_LockToPointLi
 C_OP_LockToPointList.m_bClosedLoop = findOffsetByName(j, "C_OP_LockToPointList", "m_bClosedLoop");
 C_OP_LockToPointList.m_nNumPointsAlongPath = findOffsetByName(j, "C_OP_LockToPointList", "m_nNumPointsAlongPath");
 
+// Atribuições para C_INIT_CreateWithinCone
+// C_INIT_CreateWithinCone Offsets
+C_INIT_CreateWithinCone.m_TransformInput = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_TransformInput");
+C_INIT_CreateWithinCone.m_flInnerAngle = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_flInnerAngle");
+C_INIT_CreateWithinCone.m_flOuterAngle = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_flOuterAngle");
+C_INIT_CreateWithinCone.m_flSpeed = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_flSpeed");
+C_INIT_CreateWithinCone.m_flOffset = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_flOffset");
+C_INIT_CreateWithinCone.m_bCollapseOffset = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_bCollapseOffset");
+C_INIT_CreateWithinCone.m_randomnessParameters = findOffsetByName(j, "C_INIT_CreateWithinCone", "m_randomnessParameters");
+
 // Atribuições para C_OP_MovementPlaceOnGround
 // C_OP_MovementPlaceOnGround Offsets
 C_OP_MovementPlaceOnGround.m_flOffset = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_flOffset");
 C_OP_MovementPlaceOnGround.m_flMaxTraceLength = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_flMaxTraceLength");
 C_OP_MovementPlaceOnGround.m_flTolerance = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_flTolerance");
+C_OP_MovementPlaceOnGround.m_vecTraceDir = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_vecTraceDir");
 C_OP_MovementPlaceOnGround.m_flTraceOffset = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_flTraceOffset");
 C_OP_MovementPlaceOnGround.m_flLerpRate = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_flLerpRate");
 C_OP_MovementPlaceOnGround.m_CollisionGroupName = findOffsetByName(j, "C_OP_MovementPlaceOnGround", "m_CollisionGroupName");
@@ -11049,6 +11657,7 @@ C_OP_RemapTransformOrientationToRotations.m_bWriteNormal = findOffsetByName(j, "
 C_OP_InheritFromParentParticlesV2.m_flScale = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_flScale");
 C_OP_InheritFromParentParticlesV2.m_nFieldOutput = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_nFieldOutput");
 C_OP_InheritFromParentParticlesV2.m_nIncrement = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_nIncrement");
+C_OP_InheritFromParentParticlesV2.m_bSubSample = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_bSubSample");
 C_OP_InheritFromParentParticlesV2.m_bRandomDistribution = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_bRandomDistribution");
 C_OP_InheritFromParentParticlesV2.m_bReverse = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_bReverse");
 C_OP_InheritFromParentParticlesV2.m_nMissingParentBehavior = findOffsetByName(j, "C_OP_InheritFromParentParticlesV2", "m_nMissingParentBehavior");
@@ -11215,15 +11824,29 @@ C_INIT_CheckParticleForWater.m_nSetMethod = findOffsetByName(j, "C_INIT_CheckPar
 // Atribuições para C_OP_RenderOmni2Light
 // C_OP_RenderOmni2Light Offsets
 C_OP_RenderOmni2Light.m_nLightType = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_nLightType");
+C_OP_RenderOmni2Light.m_nMaxAllowed = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_nMaxAllowed");
 C_OP_RenderOmni2Light.m_vColorBlend = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_vColorBlend");
 C_OP_RenderOmni2Light.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_nColorBlendType");
+C_OP_RenderOmni2Light.m_strLightStyle = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_strLightStyle");
+C_OP_RenderOmni2Light.m_flLightStyleTime = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flLightStyleTime");
 C_OP_RenderOmni2Light.m_nBrightnessUnit = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_nBrightnessUnit");
 C_OP_RenderOmni2Light.m_flBrightnessLumens = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBrightnessLumens");
 C_OP_RenderOmni2Light.m_flBrightnessCandelas = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBrightnessCandelas");
 C_OP_RenderOmni2Light.m_bCastShadows = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_bCastShadows");
+C_OP_RenderOmni2Light.m_bDynamicBounce = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_bDynamicBounce");
+C_OP_RenderOmni2Light.m_flBounceScale = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBounceScale");
 C_OP_RenderOmni2Light.m_bFog = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_bFog");
 C_OP_RenderOmni2Light.m_flFogScale = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flFogScale");
 C_OP_RenderOmni2Light.m_flLuminaireRadius = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flLuminaireRadius");
+C_OP_RenderOmni2Light.m_nOrientationType = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_nOrientationType");
+C_OP_RenderOmni2Light.m_vNormal = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_vNormal");
+C_OP_RenderOmni2Light.m_vTarget = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_vTarget");
+C_OP_RenderOmni2Light.m_flFOVAngle = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flFOVAngle");
+C_OP_RenderOmni2Light.m_flBarnShape = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBarnShape");
+C_OP_RenderOmni2Light.m_flBarnNearSizeX = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBarnNearSizeX");
+C_OP_RenderOmni2Light.m_flBarnNearSizeY = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBarnNearSizeY");
+C_OP_RenderOmni2Light.m_flBarnSoftX = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBarnSoftX");
+C_OP_RenderOmni2Light.m_flBarnSoftY = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flBarnSoftY");
 C_OP_RenderOmni2Light.m_flSkirt = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flSkirt");
 C_OP_RenderOmni2Light.m_flRange = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flRange");
 C_OP_RenderOmni2Light.m_flInnerConeAngle = findOffsetByName(j, "C_OP_RenderOmni2Light", "m_flInnerConeAngle");
@@ -11472,6 +12095,7 @@ C_OP_RenderCables.m_nMinTesselation = findOffsetByName(j, "C_OP_RenderCables", "
 C_OP_RenderCables.m_nMaxTesselation = findOffsetByName(j, "C_OP_RenderCables", "m_nMaxTesselation");
 C_OP_RenderCables.m_nRoundness = findOffsetByName(j, "C_OP_RenderCables", "m_nRoundness");
 C_OP_RenderCables.m_nForceRoundnessFixed = findOffsetByName(j, "C_OP_RenderCables", "m_nForceRoundnessFixed");
+C_OP_RenderCables.m_bOnlyRenderInEffectsBloomPass = findOffsetByName(j, "C_OP_RenderCables", "m_bOnlyRenderInEffectsBloomPass");
 C_OP_RenderCables.m_LightingTransform = findOffsetByName(j, "C_OP_RenderCables", "m_LightingTransform");
 C_OP_RenderCables.m_MaterialFloatVars = findOffsetByName(j, "C_OP_RenderCables", "m_MaterialFloatVars");
 C_OP_RenderCables.m_MaterialVecVars = findOffsetByName(j, "C_OP_RenderCables", "m_MaterialVecVars");
@@ -11744,8 +12368,6 @@ C_OP_RenderProjected.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderProject
 // C_OP_MaxVelocity Offsets
 C_OP_MaxVelocity.m_flMaxVelocity = findOffsetByName(j, "C_OP_MaxVelocity", "m_flMaxVelocity");
 C_OP_MaxVelocity.m_flMinVelocity = findOffsetByName(j, "C_OP_MaxVelocity", "m_flMinVelocity");
-C_OP_MaxVelocity.m_nOverrideCP = findOffsetByName(j, "C_OP_MaxVelocity", "m_nOverrideCP");
-C_OP_MaxVelocity.m_nOverrideCPField = findOffsetByName(j, "C_OP_MaxVelocity", "m_nOverrideCPField");
 
 // Atribuições para C_INIT_VelocityFromNormal
 // C_INIT_VelocityFromNormal Offsets
@@ -11884,10 +12506,15 @@ C_OP_SetVariable.m_floatInput = findOffsetByName(j, "C_OP_SetVariable", "m_float
 // Atribuições para C_OP_RenderStandardLight
 // C_OP_RenderStandardLight Offsets
 C_OP_RenderStandardLight.m_nLightType = findOffsetByName(j, "C_OP_RenderStandardLight", "m_nLightType");
+C_OP_RenderStandardLight.m_nMaxAllowed = findOffsetByName(j, "C_OP_RenderStandardLight", "m_nMaxAllowed");
 C_OP_RenderStandardLight.m_vecColorScale = findOffsetByName(j, "C_OP_RenderStandardLight", "m_vecColorScale");
 C_OP_RenderStandardLight.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderStandardLight", "m_nColorBlendType");
+C_OP_RenderStandardLight.m_strLightStyle = findOffsetByName(j, "C_OP_RenderStandardLight", "m_strLightStyle");
+C_OP_RenderStandardLight.m_flLightStyleTime = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flLightStyleTime");
 C_OP_RenderStandardLight.m_flIntensity = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flIntensity");
 C_OP_RenderStandardLight.m_bCastShadows = findOffsetByName(j, "C_OP_RenderStandardLight", "m_bCastShadows");
+C_OP_RenderStandardLight.m_bDynamicBounce = findOffsetByName(j, "C_OP_RenderStandardLight", "m_bDynamicBounce");
+C_OP_RenderStandardLight.m_flBounceScale = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flBounceScale");
 C_OP_RenderStandardLight.m_flTheta = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flTheta");
 C_OP_RenderStandardLight.m_flPhi = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flPhi");
 C_OP_RenderStandardLight.m_flRadiusMultiplier = findOffsetByName(j, "C_OP_RenderStandardLight", "m_flRadiusMultiplier");
@@ -12041,6 +12668,11 @@ C_OP_HSVShiftToCP.m_nColorCP = findOffsetByName(j, "C_OP_HSVShiftToCP", "m_nColo
 C_OP_HSVShiftToCP.m_nColorGemEnableCP = findOffsetByName(j, "C_OP_HSVShiftToCP", "m_nColorGemEnableCP");
 C_OP_HSVShiftToCP.m_nOutputCP = findOffsetByName(j, "C_OP_HSVShiftToCP", "m_nOutputCP");
 C_OP_HSVShiftToCP.m_DefaultHSVColor = findOffsetByName(j, "C_OP_HSVShiftToCP", "m_DefaultHSVColor");
+
+// Atribuições para C_OP_RemapVectorToRotations
+// C_OP_RemapVectorToRotations Offsets
+C_OP_RemapVectorToRotations.m_vecInput = findOffsetByName(j, "C_OP_RemapVectorToRotations", "m_vecInput");
+C_OP_RemapVectorToRotations.m_vecRotation = findOffsetByName(j, "C_OP_RemapVectorToRotations", "m_vecRotation");
 
 // Atribuições para C_INIT_GlobalScale
 // C_INIT_GlobalScale Offsets
@@ -12228,9 +12860,8 @@ C_OP_LockPoints.m_flBlendValue = findOffsetByName(j, "C_OP_LockPoints", "m_flBle
 
 // Atribuições para C_INIT_CreateSpiralSphere
 // C_INIT_CreateSpiralSphere Offsets
-C_INIT_CreateSpiralSphere.m_nControlPointNumber = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_nControlPointNumber");
-C_INIT_CreateSpiralSphere.m_nOverrideCP = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_nOverrideCP");
-C_INIT_CreateSpiralSphere.m_nDensity = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_nDensity");
+C_INIT_CreateSpiralSphere.m_TransformInput = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_TransformInput");
+C_INIT_CreateSpiralSphere.m_flDensity = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_flDensity");
 C_INIT_CreateSpiralSphere.m_flInitialRadius = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_flInitialRadius");
 C_INIT_CreateSpiralSphere.m_flInitialSpeedMin = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_flInitialSpeedMin");
 C_INIT_CreateSpiralSphere.m_flInitialSpeedMax = findOffsetByName(j, "C_INIT_CreateSpiralSphere", "m_flInitialSpeedMax");
@@ -12306,6 +12937,7 @@ C_INIT_RandomColor.m_flLightAmplification = findOffsetByName(j, "C_INIT_RandomCo
 C_OP_SetGravityToCP.m_nCPInput = findOffsetByName(j, "C_OP_SetGravityToCP", "m_nCPInput");
 C_OP_SetGravityToCP.m_nCPOutput = findOffsetByName(j, "C_OP_SetGravityToCP", "m_nCPOutput");
 C_OP_SetGravityToCP.m_flScale = findOffsetByName(j, "C_OP_SetGravityToCP", "m_flScale");
+C_OP_SetGravityToCP.m_bSetPosition = findOffsetByName(j, "C_OP_SetGravityToCP", "m_bSetPosition");
 C_OP_SetGravityToCP.m_bSetOrientation = findOffsetByName(j, "C_OP_SetGravityToCP", "m_bSetOrientation");
 C_OP_SetGravityToCP.m_bSetZDown = findOffsetByName(j, "C_OP_SetGravityToCP", "m_bSetZDown");
 
@@ -12368,13 +13000,32 @@ C_OP_RenderFlattenGrass.m_flRadiusScale = findOffsetByName(j, "C_OP_RenderFlatte
 
 // Atribuições para C_OP_RenderLightBeam
 // C_OP_RenderLightBeam Offsets
+C_OP_RenderLightBeam.m_nMaxAllowed = findOffsetByName(j, "C_OP_RenderLightBeam", "m_nMaxAllowed");
 C_OP_RenderLightBeam.m_vColorBlend = findOffsetByName(j, "C_OP_RenderLightBeam", "m_vColorBlend");
 C_OP_RenderLightBeam.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderLightBeam", "m_nColorBlendType");
+C_OP_RenderLightBeam.m_strLightStyle = findOffsetByName(j, "C_OP_RenderLightBeam", "m_strLightStyle");
+C_OP_RenderLightBeam.m_flLightStyleTime = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flLightStyleTime");
 C_OP_RenderLightBeam.m_flBrightnessLumensPerMeter = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flBrightnessLumensPerMeter");
+C_OP_RenderLightBeam.m_flNumberOfLightsToCreate = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flNumberOfLightsToCreate");
 C_OP_RenderLightBeam.m_bCastShadows = findOffsetByName(j, "C_OP_RenderLightBeam", "m_bCastShadows");
+C_OP_RenderLightBeam.m_bDynamicBounce = findOffsetByName(j, "C_OP_RenderLightBeam", "m_bDynamicBounce");
+C_OP_RenderLightBeam.m_flBounceScale = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flBounceScale");
 C_OP_RenderLightBeam.m_flSkirt = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flSkirt");
 C_OP_RenderLightBeam.m_flRange = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flRange");
 C_OP_RenderLightBeam.m_flThickness = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flThickness");
+C_OP_RenderLightBeam.m_flInnerConeAngle = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flInnerConeAngle");
+C_OP_RenderLightBeam.m_flOuterConeAngle = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flOuterConeAngle");
+C_OP_RenderLightBeam.m_vecConeRotationOffset = findOffsetByName(j, "C_OP_RenderLightBeam", "m_vecConeRotationOffset");
+C_OP_RenderLightBeam.m_nFogLightingMode = findOffsetByName(j, "C_OP_RenderLightBeam", "m_nFogLightingMode");
+C_OP_RenderLightBeam.m_flFogContribution = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flFogContribution");
+C_OP_RenderLightBeam.m_flRenderFilter = findOffsetByName(j, "C_OP_RenderLightBeam", "m_flRenderFilter");
+C_OP_RenderLightBeam.m_bDebugOrientation = findOffsetByName(j, "C_OP_RenderLightBeam", "m_bDebugOrientation");
+
+// Atribuições para C_INIT_SkyVisCull
+// C_INIT_SkyVisCull Offsets
+C_INIT_SkyVisCull.m_vecTestDir = findOffsetByName(j, "C_INIT_SkyVisCull", "m_vecTestDir");
+C_INIT_SkyVisCull.m_nTraceSet = findOffsetByName(j, "C_INIT_SkyVisCull", "m_nTraceSet");
+C_INIT_SkyVisCull.m_bCullOnSky = findOffsetByName(j, "C_INIT_SkyVisCull", "m_bCullOnSky");
 
 // Atribuições para C_OP_EnableChildrenFromParentParticleCount
 // C_OP_EnableChildrenFromParentParticleCount Offsets
@@ -12402,16 +13053,6 @@ C_INIT_DistanceToCPInit.m_nSetMethod = findOffsetByName(j, "C_INIT_DistanceToCPI
 C_INIT_DistanceToCPInit.m_bActiveRange = findOffsetByName(j, "C_INIT_DistanceToCPInit", "m_bActiveRange");
 C_INIT_DistanceToCPInit.m_vecDistanceScale = findOffsetByName(j, "C_INIT_DistanceToCPInit", "m_vecDistanceScale");
 C_INIT_DistanceToCPInit.m_flRemapBias = findOffsetByName(j, "C_INIT_DistanceToCPInit", "m_flRemapBias");
-
-// Atribuições para CReplicationParameters
-// CReplicationParameters Offsets
-CReplicationParameters.m_nReplicationMode = findOffsetByName(j, "CReplicationParameters", "m_nReplicationMode");
-CReplicationParameters.m_bScaleChildParticleRadii = findOffsetByName(j, "CReplicationParameters", "m_bScaleChildParticleRadii");
-CReplicationParameters.m_flMinRandomRadiusScale = findOffsetByName(j, "CReplicationParameters", "m_flMinRandomRadiusScale");
-CReplicationParameters.m_flMaxRandomRadiusScale = findOffsetByName(j, "CReplicationParameters", "m_flMaxRandomRadiusScale");
-CReplicationParameters.m_vMinRandomDisplacement = findOffsetByName(j, "CReplicationParameters", "m_vMinRandomDisplacement");
-CReplicationParameters.m_vMaxRandomDisplacement = findOffsetByName(j, "CReplicationParameters", "m_vMaxRandomDisplacement");
-CReplicationParameters.m_flModellingScale = findOffsetByName(j, "CReplicationParameters", "m_flModellingScale");
 
 // Atribuições para C_OP_ForceBasedOnDistanceToPlane
 // C_OP_ForceBasedOnDistanceToPlane Offsets
@@ -12494,6 +13135,7 @@ C_OP_RenderModels.m_nManualFrameField = findOffsetByName(j, "C_OP_RenderModels",
 C_OP_RenderModels.m_ActivityName = findOffsetByName(j, "C_OP_RenderModels", "m_ActivityName");
 C_OP_RenderModels.m_SequenceName = findOffsetByName(j, "C_OP_RenderModels", "m_SequenceName");
 C_OP_RenderModels.m_bEnableClothSimulation = findOffsetByName(j, "C_OP_RenderModels", "m_bEnableClothSimulation");
+C_OP_RenderModels.m_bDisableClothGroundCollision = findOffsetByName(j, "C_OP_RenderModels", "m_bDisableClothGroundCollision");
 C_OP_RenderModels.m_ClothEffectName = findOffsetByName(j, "C_OP_RenderModels", "m_ClothEffectName");
 C_OP_RenderModels.m_hOverrideMaterial = findOffsetByName(j, "C_OP_RenderModels", "m_hOverrideMaterial");
 C_OP_RenderModels.m_bOverrideTranslucentMaterials = findOffsetByName(j, "C_OP_RenderModels", "m_bOverrideTranslucentMaterials");
@@ -12520,6 +13162,8 @@ C_OP_RenderModels.m_flRollScale = findOffsetByName(j, "C_OP_RenderModels", "m_fl
 C_OP_RenderModels.m_nAlpha2Field = findOffsetByName(j, "C_OP_RenderModels", "m_nAlpha2Field");
 C_OP_RenderModels.m_vecColorScale = findOffsetByName(j, "C_OP_RenderModels", "m_vecColorScale");
 C_OP_RenderModels.m_nColorBlendType = findOffsetByName(j, "C_OP_RenderModels", "m_nColorBlendType");
+C_OP_RenderModels.m_strLightStyle = findOffsetByName(j, "C_OP_RenderModels", "m_strLightStyle");
+C_OP_RenderModels.m_flLightStyleTime = findOffsetByName(j, "C_OP_RenderModels", "m_flLightStyleTime");
 
 // Atribuições para C_OP_RenderClientPhysicsImpulse
 // C_OP_RenderClientPhysicsImpulse Offsets
@@ -12641,6 +13285,8 @@ C_OP_ClientPhysics.m_nControlPoint = findOffsetByName(j, "C_OP_ClientPhysics", "
 C_OP_ClientPhysics.m_nForcedSimId = findOffsetByName(j, "C_OP_ClientPhysics", "m_nForcedSimId");
 C_OP_ClientPhysics.m_nColorBlendType = findOffsetByName(j, "C_OP_ClientPhysics", "m_nColorBlendType");
 C_OP_ClientPhysics.m_nForcedStatusEffects = findOffsetByName(j, "C_OP_ClientPhysics", "m_nForcedStatusEffects");
+C_OP_ClientPhysics.m_nNoCollisionAttribute = findOffsetByName(j, "C_OP_ClientPhysics", "m_nNoCollisionAttribute");
+C_OP_ClientPhysics.m_nZeroGravityAttribute = findOffsetByName(j, "C_OP_ClientPhysics", "m_nZeroGravityAttribute");
 
 // Atribuições para PointDefinitionWithTimeValues_t
 // PointDefinitionWithTimeValues_t Offsets
@@ -12690,7 +13336,7 @@ C_OP_RenderSprites.m_nOrientationControlPoint = findOffsetByName(j, "C_OP_Render
 C_OP_RenderSprites.m_bUseYawWithNormalAligned = findOffsetByName(j, "C_OP_RenderSprites", "m_bUseYawWithNormalAligned");
 C_OP_RenderSprites.m_flMinSize = findOffsetByName(j, "C_OP_RenderSprites", "m_flMinSize");
 C_OP_RenderSprites.m_flMaxSize = findOffsetByName(j, "C_OP_RenderSprites", "m_flMaxSize");
-C_OP_RenderSprites.m_flAlphaAdjustWithSizeAdjust = findOffsetByName(j, "C_OP_RenderSprites", "m_flAlphaAdjustWithSizeAdjust");
+C_OP_RenderSprites.m_flSubPixelAAScale = findOffsetByName(j, "C_OP_RenderSprites", "m_flSubPixelAAScale");
 C_OP_RenderSprites.m_flStartFadeSize = findOffsetByName(j, "C_OP_RenderSprites", "m_flStartFadeSize");
 C_OP_RenderSprites.m_flEndFadeSize = findOffsetByName(j, "C_OP_RenderSprites", "m_flEndFadeSize");
 C_OP_RenderSprites.m_flStartFadeDot = findOffsetByName(j, "C_OP_RenderSprites", "m_flStartFadeDot");
@@ -12712,7 +13358,6 @@ C_OP_RenderSprites.m_flLightingTessellation = findOffsetByName(j, "C_OP_RenderSp
 C_OP_RenderSprites.m_flLightingDirectionality = findOffsetByName(j, "C_OP_RenderSprites", "m_flLightingDirectionality");
 C_OP_RenderSprites.m_bParticleShadows = findOffsetByName(j, "C_OP_RenderSprites", "m_bParticleShadows");
 C_OP_RenderSprites.m_flShadowDensity = findOffsetByName(j, "C_OP_RenderSprites", "m_flShadowDensity");
-C_OP_RenderSprites.m_replicationParameters = findOffsetByName(j, "C_OP_RenderSprites", "m_replicationParameters");
 
 // Atribuições para C_OP_PercentageBetweenTransformLerpCPs
 // C_OP_PercentageBetweenTransformLerpCPs Offsets
@@ -12849,6 +13494,15 @@ C_OP_LerpEndCapScalar.m_flLerpTime = findOffsetByName(j, "C_OP_LerpEndCapScalar"
 CTestDomainDerived_Cursor.m_nCursorValueA = findOffsetByName(j, "CTestDomainDerived_Cursor", "m_nCursorValueA");
 CTestDomainDerived_Cursor.m_nCursorValueB = findOffsetByName(j, "CTestDomainDerived_Cursor", "m_nCursorValueB");
 
+// Atribuições para CPulseCell_TestWaitWithCursorState__InstanceState_t
+// CPulseCell_TestWaitWithCursorState__InstanceState_t Offsets
+CPulseCell_TestWaitWithCursorState__InstanceState_t.m_nDummy = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__InstanceState_t", "m_nDummy");
+
+// Atribuições para CPulseCell_TestWaitWithAutoTracepoints
+// CPulseCell_TestWaitWithAutoTracepoints Offsets
+CPulseCell_TestWaitWithAutoTracepoints.m_TracePrefix = findOffsetByName(j, "CPulseCell_TestWaitWithAutoTracepoints", "m_TracePrefix");
+CPulseCell_TestWaitWithAutoTracepoints.m_WakeResume = findOffsetByName(j, "CPulseCell_TestWaitWithAutoTracepoints", "m_WakeResume");
+
 // Atribuições para CPulseCell_Test_MultiOutflow_WithParams
 // CPulseCell_Test_MultiOutflow_WithParams Offsets
 CPulseCell_Test_MultiOutflow_WithParams.m_Out1 = findOffsetByName(j, "CPulseCell_Test_MultiOutflow_WithParams", "m_Out1");
@@ -12868,7 +13522,10 @@ CPulseTurtleGraphicsCursor.m_bPenUp = findOffsetByName(j, "CPulseTurtleGraphicsC
 // Atribuições para CPulseCell_TestWaitWithCursorState__CursorState_t
 // CPulseCell_TestWaitWithCursorState__CursorState_t Offsets
 CPulseCell_TestWaitWithCursorState__CursorState_t.flWaitValue = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "flWaitValue");
-CPulseCell_TestWaitWithCursorState__CursorState_t.bFailOnCancel = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "bFailOnCancel");
+CPulseCell_TestWaitWithCursorState__CursorState_t.bFail = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "bFail");
+CPulseCell_TestWaitWithCursorState__CursorState_t.m_hSelfCursor = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "m_hSelfCursor");
+CPulseCell_TestWaitWithCursorState__CursorState_t.m_hSelfCellInstanceUntyped = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "m_hSelfCellInstanceUntyped");
+CPulseCell_TestWaitWithCursorState__CursorState_t.m_hSelfCellInstance = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState__CursorState_t", "m_hSelfCellInstance");
 
 // Atribuições para CPulseCell_Test_MultiOutflow_WithParams_Yielding
 // CPulseCell_Test_MultiOutflow_WithParams_Yielding Offsets
@@ -12907,8 +13564,12 @@ CPulseCell_Outflow_TestRandomYesNo.m_No = findOffsetByName(j, "CPulseCell_Outflo
 // Atribuições para CPulseCell_TestWaitWithCursorState
 // CPulseCell_TestWaitWithCursorState Offsets
 CPulseCell_TestWaitWithCursorState.m_WakeResume = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState", "m_WakeResume");
-CPulseCell_TestWaitWithCursorState.m_WakeCancel = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState", "m_WakeCancel");
 CPulseCell_TestWaitWithCursorState.m_WakeFail = findOffsetByName(j, "CPulseCell_TestWaitWithCursorState", "m_WakeFail");
+
+// Atribuições para CPulseCell_TestEnums
+// CPulseCell_TestEnums Offsets
+CPulseCell_TestEnums.m_nReferenceColor = findOffsetByName(j, "CPulseCell_TestEnums", "m_nReferenceColor");
+CPulseCell_TestEnums.m_nReferenceFlags = findOffsetByName(j, "CPulseCell_TestEnums", "m_nReferenceFlags");
 
 // Atribuições para CPulseCell_Step_TestDomainEntFire
 // CPulseCell_Step_TestDomainEntFire Offsets
@@ -12923,6 +13584,18 @@ CPulseCell_ExampleSelector.m_OutflowList = findOffsetByName(j, "CPulseCell_Examp
 CPulseCell_ExampleCriteria__Criteria_t.m_flFloatValue1 = findOffsetByName(j, "CPulseCell_ExampleCriteria__Criteria_t", "m_flFloatValue1");
 CPulseCell_ExampleCriteria__Criteria_t.m_flFloatValue2 = findOffsetByName(j, "CPulseCell_ExampleCriteria__Criteria_t", "m_flFloatValue2");
 CPulseCell_ExampleCriteria__Criteria_t.m_bMyBool = findOffsetByName(j, "CPulseCell_ExampleCriteria__Criteria_t", "m_bMyBool");
+
+// Atribuições para CPulseCell_TestYieldWithObservables
+// CPulseCell_TestYieldWithObservables Offsets
+CPulseCell_TestYieldWithObservables.m_flWatchForFloatValue = findOffsetByName(j, "CPulseCell_TestYieldWithObservables", "m_flWatchForFloatValue");
+CPulseCell_TestYieldWithObservables.m_LiveFloatValue = findOffsetByName(j, "CPulseCell_TestYieldWithObservables", "m_LiveFloatValue");
+CPulseCell_TestYieldWithObservables.m_WatchForStringValue = findOffsetByName(j, "CPulseCell_TestYieldWithObservables", "m_WatchForStringValue");
+CPulseCell_TestYieldWithObservables.m_LiveStringValue = findOffsetByName(j, "CPulseCell_TestYieldWithObservables", "m_LiveStringValue");
+CPulseCell_TestYieldWithObservables.m_WakeResume = findOffsetByName(j, "CPulseCell_TestYieldWithObservables", "m_WakeResume");
+
+// Atribuições para TestComponent_t
+// TestComponent_t Offsets
+TestComponent_t.m_ComponentData = findOffsetByName(j, "TestComponent_t", "m_ComponentData");
 
 // Atribuições para RsDepthStencilStateDesc_t
 // RsDepthStencilStateDesc_t Offsets
@@ -12968,15 +13641,15 @@ RsRasterizerStateDesc_t.m_flSlopeScaledDepthBias = findOffsetByName(j, "RsRaster
 
 // Atribuições para RsStencilStateDesc_t
 // RsStencilStateDesc_t Offsets
+RsStencilStateDesc_t.m_frontStencilFunc = findOffsetByName(j, "RsStencilStateDesc_t", "m_frontStencilFunc");
+RsStencilStateDesc_t.m_backStencilFunc = findOffsetByName(j, "RsStencilStateDesc_t", "m_backStencilFunc");
 RsStencilStateDesc_t.m_bStencilEnable = findOffsetByName(j, "RsStencilStateDesc_t", "m_bStencilEnable");
 RsStencilStateDesc_t.m_frontStencilFailOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_frontStencilFailOp");
 RsStencilStateDesc_t.m_frontStencilDepthFailOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_frontStencilDepthFailOp");
 RsStencilStateDesc_t.m_frontStencilPassOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_frontStencilPassOp");
-RsStencilStateDesc_t.m_frontStencilFunc = findOffsetByName(j, "RsStencilStateDesc_t", "m_frontStencilFunc");
 RsStencilStateDesc_t.m_backStencilFailOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_backStencilFailOp");
 RsStencilStateDesc_t.m_backStencilDepthFailOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_backStencilDepthFailOp");
 RsStencilStateDesc_t.m_backStencilPassOp = findOffsetByName(j, "RsStencilStateDesc_t", "m_backStencilPassOp");
-RsStencilStateDesc_t.m_backStencilFunc = findOffsetByName(j, "RsStencilStateDesc_t", "m_backStencilFunc");
 RsStencilStateDesc_t.m_nStencilReadMask = findOffsetByName(j, "RsStencilStateDesc_t", "m_nStencilReadMask");
 RsStencilStateDesc_t.m_nStencilWriteMask = findOffsetByName(j, "RsStencilStateDesc_t", "m_nStencilWriteMask");
 
@@ -12993,6 +13666,11 @@ RenderInputLayoutField_t.m_nOffset = findOffsetByName(j, "RenderInputLayoutField
 RenderInputLayoutField_t.m_nSlot = findOffsetByName(j, "RenderInputLayoutField_t", "m_nSlot");
 RenderInputLayoutField_t.m_nSlotType = findOffsetByName(j, "RenderInputLayoutField_t", "m_nSlotType");
 RenderInputLayoutField_t.m_szShaderSemantic = findOffsetByName(j, "RenderInputLayoutField_t", "m_szShaderSemantic");
+
+// Atribuições para AABBWS_t
+// AABBWS_t Offsets
+AABBWS_t.m_vMinBounds = findOffsetByName(j, "AABBWS_t", "m_vMinBounds");
+AABBWS_t.m_vMaxBounds = findOffsetByName(j, "AABBWS_t", "m_vMaxBounds");
 
 // Atribuições para PackedAABB_t
 // PackedAABB_t Offsets
@@ -13053,6 +13731,27 @@ FunctionInfo_t.m_nameToken = findOffsetByName(j, "FunctionInfo_t", "m_nameToken"
 FunctionInfo_t.m_nParamCount = findOffsetByName(j, "FunctionInfo_t", "m_nParamCount");
 FunctionInfo_t.m_nIndex = findOffsetByName(j, "FunctionInfo_t", "m_nIndex");
 FunctionInfo_t.m_bIsPure = findOffsetByName(j, "FunctionInfo_t", "m_bIsPure");
+
+// Atribuições para NoiseOscillatorDef_t
+// NoiseOscillatorDef_t Offsets
+NoiseOscillatorDef_t.m_flPhase = findOffsetByName(j, "NoiseOscillatorDef_t", "m_flPhase");
+NoiseOscillatorDef_t.m_flFrequency = findOffsetByName(j, "NoiseOscillatorDef_t", "m_flFrequency");
+NoiseOscillatorDef_t.m_flAmplitude = findOffsetByName(j, "NoiseOscillatorDef_t", "m_flAmplitude");
+
+// Atribuições para NoiseStreamDef_t
+// NoiseStreamDef_t Offsets
+NoiseStreamDef_t.m_nType = findOffsetByName(j, "NoiseStreamDef_t", "m_nType");
+NoiseStreamDef_t.m_nModifier = findOffsetByName(j, "NoiseStreamDef_t", "m_nModifier");
+NoiseStreamDef_t.m_nTurbulence = findOffsetByName(j, "NoiseStreamDef_t", "m_nTurbulence");
+NoiseStreamDef_t.m_flOutputMin = findOffsetByName(j, "NoiseStreamDef_t", "m_flOutputMin");
+NoiseStreamDef_t.m_flOutputMax = findOffsetByName(j, "NoiseStreamDef_t", "m_flOutputMax");
+NoiseStreamDef_t.m_flScale = findOffsetByName(j, "NoiseStreamDef_t", "m_flScale");
+NoiseStreamDef_t.m_vOffsetRate = findOffsetByName(j, "NoiseStreamDef_t", "m_vOffsetRate");
+NoiseStreamDef_t.m_flOffset = findOffsetByName(j, "NoiseStreamDef_t", "m_flOffset");
+NoiseStreamDef_t.m_nOctaves = findOffsetByName(j, "NoiseStreamDef_t", "m_nOctaves");
+NoiseStreamDef_t.m_flTurbulenceScale = findOffsetByName(j, "NoiseStreamDef_t", "m_flTurbulenceScale");
+NoiseStreamDef_t.m_flTurbulenceMix = findOffsetByName(j, "NoiseStreamDef_t", "m_flTurbulenceMix");
+NoiseStreamDef_t.m_Oscillators = findOffsetByName(j, "NoiseStreamDef_t", "m_Oscillators");
 
 // Atribuições para FuseVariableIndex_t
 // FuseVariableIndex_t Offsets
@@ -13297,6 +13996,7 @@ CFogTrigger.m_fog = findOffsetByName(j, "CFogTrigger", "m_fog");
 
 // Atribuições para CPhysicsSpring
 // CPhysicsSpring Offsets
+CPhysicsSpring.m_pSpringJoint = findOffsetByName(j, "CPhysicsSpring", "m_pSpringJoint");
 CPhysicsSpring.m_flFrequency = findOffsetByName(j, "CPhysicsSpring", "m_flFrequency");
 CPhysicsSpring.m_flDampingRatio = findOffsetByName(j, "CPhysicsSpring", "m_flDampingRatio");
 CPhysicsSpring.m_flRestLength = findOffsetByName(j, "CPhysicsSpring", "m_flRestLength");
@@ -13328,6 +14028,7 @@ CTriggerBuoyancy.m_flFluidDensity = findOffsetByName(j, "CTriggerBuoyancy", "m_f
 CPathTrack.m_pnext = findOffsetByName(j, "CPathTrack", "m_pnext");
 CPathTrack.m_pprevious = findOffsetByName(j, "CPathTrack", "m_pprevious");
 CPathTrack.m_paltpath = findOffsetByName(j, "CPathTrack", "m_paltpath");
+CPathTrack.m_flSpeed = findOffsetByName(j, "CPathTrack", "m_flSpeed");
 CPathTrack.m_flRadius = findOffsetByName(j, "CPathTrack", "m_flRadius");
 CPathTrack.m_length = findOffsetByName(j, "CPathTrack", "m_length");
 CPathTrack.m_altName = findOffsetByName(j, "CPathTrack", "m_altName");
@@ -13358,15 +14059,6 @@ CTankTrainAI.m_targetEntityName = findOffsetByName(j, "CTankTrainAI", "m_targetE
 CGameText.m_iszMessage = findOffsetByName(j, "CGameText", "m_iszMessage");
 CGameText.m_textParms = findOffsetByName(j, "CGameText", "m_textParms");
 
-// Atribuições para CBaseFlex
-// CBaseFlex Offsets
-CBaseFlex.m_flexWeight = findOffsetByName(j, "CBaseFlex", "m_flexWeight");
-CBaseFlex.m_vLookTargetPosition = findOffsetByName(j, "CBaseFlex", "m_vLookTargetPosition");
-CBaseFlex.m_flAllowResponsesEndTime = findOffsetByName(j, "CBaseFlex", "m_flAllowResponsesEndTime");
-CBaseFlex.m_flLastFlexAnimationTime = findOffsetByName(j, "CBaseFlex", "m_flLastFlexAnimationTime");
-CBaseFlex.m_nNextSceneEventId = findOffsetByName(j, "CBaseFlex", "m_nNextSceneEventId");
-CBaseFlex.m_bUpdateLayerPriorities = findOffsetByName(j, "CBaseFlex", "m_bUpdateLayerPriorities");
-
 // Atribuições para CLogicCase
 // CLogicCase Offsets
 CLogicCase.m_nCase = findOffsetByName(j, "CLogicCase", "m_nCase");
@@ -13375,6 +14067,10 @@ CLogicCase.m_nLastShuffleCase = findOffsetByName(j, "CLogicCase", "m_nLastShuffl
 CLogicCase.m_uchShuffleCaseMap = findOffsetByName(j, "CLogicCase", "m_uchShuffleCaseMap");
 CLogicCase.m_OnCase = findOffsetByName(j, "CLogicCase", "m_OnCase");
 CLogicCase.m_OnDefault = findOffsetByName(j, "CLogicCase", "m_OnDefault");
+
+// Atribuições para CPulseCell_Outflow_PlayVOLine
+// CPulseCell_Outflow_PlayVOLine Offsets
+CPulseCell_Outflow_PlayVOLine.m_OnFinished = findOffsetByName(j, "CPulseCell_Outflow_PlayVOLine", "m_OnFinished");
 
 // Atribuições para CInfoGameEventProxy
 // CInfoGameEventProxy Offsets
@@ -13442,7 +14138,6 @@ CInferno.m_nSourceItemDefIndex = findOffsetByName(j, "CInferno", "m_nSourceItemD
 // Atribuições para CPulseCell_Outflow_PlaySceneBase
 // CPulseCell_Outflow_PlaySceneBase Offsets
 CPulseCell_Outflow_PlaySceneBase.m_OnFinished = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase", "m_OnFinished");
-CPulseCell_Outflow_PlaySceneBase.m_OnCanceled = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase", "m_OnCanceled");
 CPulseCell_Outflow_PlaySceneBase.m_Triggers = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase", "m_Triggers");
 
 // Atribuições para CFuncInteractionLayerClip
@@ -13739,6 +14434,7 @@ CFuncMoveLinear.m_flBlockDamage = findOffsetByName(j, "CFuncMoveLinear", "m_flBl
 CFuncMoveLinear.m_flStartPosition = findOffsetByName(j, "CFuncMoveLinear", "m_flStartPosition");
 CFuncMoveLinear.m_OnFullyOpen = findOffsetByName(j, "CFuncMoveLinear", "m_OnFullyOpen");
 CFuncMoveLinear.m_OnFullyClosed = findOffsetByName(j, "CFuncMoveLinear", "m_OnFullyClosed");
+CFuncMoveLinear.m_flSpeed = findOffsetByName(j, "CFuncMoveLinear", "m_flSpeed");
 CFuncMoveLinear.m_bCreateMovableNavMesh = findOffsetByName(j, "CFuncMoveLinear", "m_bCreateMovableNavMesh");
 CFuncMoveLinear.m_bAllowMovableNavMeshDockingOnEntireEntity = findOffsetByName(j, "CFuncMoveLinear", "m_bAllowMovableNavMeshDockingOnEntireEntity");
 CFuncMoveLinear.m_bCreateNavObstacle = findOffsetByName(j, "CFuncMoveLinear", "m_bCreateNavObstacle");
@@ -13756,6 +14452,7 @@ CBaseTrigger.m_OnEndTouchAll = findOffsetByName(j, "CBaseTrigger", "m_OnEndTouch
 CBaseTrigger.m_OnTouching = findOffsetByName(j, "CBaseTrigger", "m_OnTouching");
 CBaseTrigger.m_OnTouchingEachEntity = findOffsetByName(j, "CBaseTrigger", "m_OnTouchingEachEntity");
 CBaseTrigger.m_OnNotTouching = findOffsetByName(j, "CBaseTrigger", "m_OnNotTouching");
+CBaseTrigger.m_OnTouchingChanged = findOffsetByName(j, "CBaseTrigger", "m_OnTouchingChanged");
 CBaseTrigger.m_hTouchingEntities = findOffsetByName(j, "CBaseTrigger", "m_hTouchingEntities");
 CBaseTrigger.m_iFilterName = findOffsetByName(j, "CBaseTrigger", "m_iFilterName");
 CBaseTrigger.m_hFilter = findOffsetByName(j, "CBaseTrigger", "m_hFilter");
@@ -13811,11 +14508,15 @@ CBaseCombatCharacter.m_hMyWearables = findOffsetByName(j, "CBaseCombatCharacter"
 CBaseCombatCharacter.m_impactEnergyScale = findOffsetByName(j, "CBaseCombatCharacter", "m_impactEnergyScale");
 CBaseCombatCharacter.m_bApplyStressDamage = findOffsetByName(j, "CBaseCombatCharacter", "m_bApplyStressDamage");
 CBaseCombatCharacter.m_bDeathEventsDispatched = findOffsetByName(j, "CBaseCombatCharacter", "m_bDeathEventsDispatched");
-CBaseCombatCharacter.m_pVecRelationships = findOffsetByName(j, "CBaseCombatCharacter", "m_pVecRelationships");
+CBaseCombatCharacter.m_vecRelationships = findOffsetByName(j, "CBaseCombatCharacter", "m_vecRelationships");
 CBaseCombatCharacter.m_strRelationships = findOffsetByName(j, "CBaseCombatCharacter", "m_strRelationships");
 CBaseCombatCharacter.m_eHull = findOffsetByName(j, "CBaseCombatCharacter", "m_eHull");
 CBaseCombatCharacter.m_nNavHullIdx = findOffsetByName(j, "CBaseCombatCharacter", "m_nNavHullIdx");
 CBaseCombatCharacter.m_movementStats = findOffsetByName(j, "CBaseCombatCharacter", "m_movementStats");
+
+// Atribuições para CLogicGameStateReport
+// CLogicGameStateReport Offsets
+CLogicGameStateReport.m_bDisabled = findOffsetByName(j, "CLogicGameStateReport", "m_bDisabled");
 
 // Atribuições para CTestPulseIO
 // CTestPulseIO Offsets
@@ -13827,6 +14528,21 @@ CTestPulseIO.m_OnVariantString = findOffsetByName(j, "CTestPulseIO", "m_OnVarian
 CTestPulseIO.m_OnVariantColor = findOffsetByName(j, "CTestPulseIO", "m_OnVariantColor");
 CTestPulseIO.m_OnVariantVector = findOffsetByName(j, "CTestPulseIO", "m_OnVariantVector");
 CTestPulseIO.m_bAllowEmptyInputs = findOffsetByName(j, "CTestPulseIO", "m_bAllowEmptyInputs");
+CTestPulseIO.m_TestComponent = findOffsetByName(j, "CTestPulseIO", "m_TestComponent");
+CTestPulseIO.m_OnInternalTestVoid = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestVoid");
+CTestPulseIO.m_OnInternalTestBool = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestBool");
+CTestPulseIO.m_OnInternalTestInt = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestInt");
+CTestPulseIO.m_OnInternalTestFloat = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestFloat");
+CTestPulseIO.m_OnInternalTestString = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestString");
+CTestPulseIO.m_OnInternalTestColor = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestColor");
+CTestPulseIO.m_OnInternalTestVector = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestVector");
+CTestPulseIO.m_OnInternalTestEntityName = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestEntityName");
+CTestPulseIO.m_OnInternalTestEntityHandle = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestEntityHandle");
+CTestPulseIO.m_OnInternalTestSchemaEnum = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestSchemaEnum");
+CTestPulseIO.m_OnInternalTestFloatString = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestFloatString");
+CTestPulseIO.m_OnInternalTestEntityNameString = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestEntityNameString");
+CTestPulseIO.m_OnInternalTestEntityHandleInt = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestEntityHandleInt");
+CTestPulseIO.m_OnInternalTestStringStringString = findOffsetByName(j, "CTestPulseIO", "m_OnInternalTestStringStringString");
 
 // Atribuições para CPointEntityFinder
 // CPointEntityFinder Offsets
@@ -13842,19 +14558,15 @@ CPointEntityFinder.m_OnFoundEntity = findOffsetByName(j, "CPointEntityFinder", "
 // CKnife Offsets
 CKnife.m_bFirstAttack = findOffsetByName(j, "CKnife", "m_bFirstAttack");
 
-// Atribuições para CLogicPlayerProxy
-// CLogicPlayerProxy Offsets
-CLogicPlayerProxy.m_PlayerHasAmmo = findOffsetByName(j, "CLogicPlayerProxy", "m_PlayerHasAmmo");
-CLogicPlayerProxy.m_PlayerHasNoAmmo = findOffsetByName(j, "CLogicPlayerProxy", "m_PlayerHasNoAmmo");
-CLogicPlayerProxy.m_PlayerDied = findOffsetByName(j, "CLogicPlayerProxy", "m_PlayerDied");
-CLogicPlayerProxy.m_RequestedPlayerHealth = findOffsetByName(j, "CLogicPlayerProxy", "m_RequestedPlayerHealth");
-CLogicPlayerProxy.m_hPlayer = findOffsetByName(j, "CLogicPlayerProxy", "m_hPlayer");
-
 // Atribuições para CTriggerSoundscape
 // CTriggerSoundscape Offsets
 CTriggerSoundscape.m_hSoundscape = findOffsetByName(j, "CTriggerSoundscape", "m_hSoundscape");
 CTriggerSoundscape.m_SoundscapeName = findOffsetByName(j, "CTriggerSoundscape", "m_SoundscapeName");
 CTriggerSoundscape.m_spectators = findOffsetByName(j, "CTriggerSoundscape", "m_spectators");
+
+// Atribuições para CPulseCell_Outflow_PlayVOLine__CursorState_t
+// CPulseCell_Outflow_PlayVOLine__CursorState_t Offsets
+CPulseCell_Outflow_PlayVOLine__CursorState_t.m_sceneInstance = findOffsetByName(j, "CPulseCell_Outflow_PlayVOLine__CursorState_t", "m_sceneInstance");
 
 // Atribuições para CHostageExpresserShim
 // CHostageExpresserShim Offsets
@@ -13862,9 +14574,10 @@ CHostageExpresserShim.m_pExpresser = findOffsetByName(j, "CHostageExpresserShim"
 
 // Atribuições para CShatterGlassShardPhysics
 // CShatterGlassShardPhysics Offsets
-CShatterGlassShardPhysics.m_bDebris = findOffsetByName(j, "CShatterGlassShardPhysics", "m_bDebris");
 CShatterGlassShardPhysics.m_hParentShard = findOffsetByName(j, "CShatterGlassShardPhysics", "m_hParentShard");
 CShatterGlassShardPhysics.m_ShardDesc = findOffsetByName(j, "CShatterGlassShardPhysics", "m_ShardDesc");
+CShatterGlassShardPhysics.m_nPoolState = findOffsetByName(j, "CShatterGlassShardPhysics", "m_nPoolState");
+CShatterGlassShardPhysics.m_bTouchedByPlayer = findOffsetByName(j, "CShatterGlassShardPhysics", "m_bTouchedByPlayer");
 
 // Atribuições para CPathParticleRope
 // CPathParticleRope Offsets
@@ -13923,7 +14636,7 @@ CBreakableProp.m_strBreakableContentsParticleOverride = findOffsetByName(j, "CBr
 CBreakableProp.m_bHasBreakPiecesOrCommands = findOffsetByName(j, "CBreakableProp", "m_bHasBreakPiecesOrCommands");
 CBreakableProp.m_explodeDamage = findOffsetByName(j, "CBreakableProp", "m_explodeDamage");
 CBreakableProp.m_explodeRadius = findOffsetByName(j, "CBreakableProp", "m_explodeRadius");
-CBreakableProp.m_nExplosionType = findOffsetByName(j, "CBreakableProp", "m_nExplosionType");
+CBreakableProp.m_sExplosionType = findOffsetByName(j, "CBreakableProp", "m_sExplosionType");
 CBreakableProp.m_explosionDelay = findOffsetByName(j, "CBreakableProp", "m_explosionDelay");
 CBreakableProp.m_explosionBuildupSound = findOffsetByName(j, "CBreakableProp", "m_explosionBuildupSound");
 CBreakableProp.m_explosionCustomEffect = findOffsetByName(j, "CBreakableProp", "m_explosionCustomEffect");
@@ -13995,12 +14708,15 @@ CPhysBox.m_bNotSolidToWorld = findOffsetByName(j, "CPhysBox", "m_bNotSolidToWorl
 CPhysBox.m_bEnableUseOutput = findOffsetByName(j, "CPhysBox", "m_bEnableUseOutput");
 CPhysBox.m_nHoverPoseFlags = findOffsetByName(j, "CPhysBox", "m_nHoverPoseFlags");
 CPhysBox.m_flTouchOutputPerEntityDelay = findOffsetByName(j, "CPhysBox", "m_flTouchOutputPerEntityDelay");
+CPhysBox.m_iszCollisionGroup = findOffsetByName(j, "CPhysBox", "m_iszCollisionGroup");
+CPhysBox.m_iszInteractsAs = findOffsetByName(j, "CPhysBox", "m_iszInteractsAs");
+CPhysBox.m_iszInteractsWith = findOffsetByName(j, "CPhysBox", "m_iszInteractsWith");
+CPhysBox.m_iszInteractsExclude = findOffsetByName(j, "CPhysBox", "m_iszInteractsExclude");
 CPhysBox.m_OnDamaged = findOffsetByName(j, "CPhysBox", "m_OnDamaged");
 CPhysBox.m_OnAwakened = findOffsetByName(j, "CPhysBox", "m_OnAwakened");
 CPhysBox.m_OnMotionEnabled = findOffsetByName(j, "CPhysBox", "m_OnMotionEnabled");
 CPhysBox.m_OnPlayerUse = findOffsetByName(j, "CPhysBox", "m_OnPlayerUse");
 CPhysBox.m_OnStartTouch = findOffsetByName(j, "CPhysBox", "m_OnStartTouch");
-CPhysBox.m_hCarryingPlayer = findOffsetByName(j, "CPhysBox", "m_hCarryingPlayer");
 
 // Atribuições para CSoundEventAABBEntity
 // CSoundEventAABBEntity Offsets
@@ -14031,6 +14747,7 @@ CEnvExplosion.m_flInnerRadius = findOffsetByName(j, "CEnvExplosion", "m_flInnerR
 CEnvExplosion.m_flDamageForce = findOffsetByName(j, "CEnvExplosion", "m_flDamageForce");
 CEnvExplosion.m_hInflictor = findOffsetByName(j, "CEnvExplosion", "m_hInflictor");
 CEnvExplosion.m_iCustomDamageType = findOffsetByName(j, "CEnvExplosion", "m_iCustomDamageType");
+CEnvExplosion.m_bHasCustomDamageType = findOffsetByName(j, "CEnvExplosion", "m_bHasCustomDamageType");
 CEnvExplosion.m_bCreateDebris = findOffsetByName(j, "CEnvExplosion", "m_bCreateDebris");
 CEnvExplosion.m_iszCustomEffectName = findOffsetByName(j, "CEnvExplosion", "m_iszCustomEffectName");
 CEnvExplosion.m_iszCustomSoundName = findOffsetByName(j, "CEnvExplosion", "m_iszCustomSoundName");
@@ -14039,6 +14756,12 @@ CEnvExplosion.m_iClassIgnore = findOffsetByName(j, "CEnvExplosion", "m_iClassIgn
 CEnvExplosion.m_iClassIgnore2 = findOffsetByName(j, "CEnvExplosion", "m_iClassIgnore2");
 CEnvExplosion.m_iszEntityIgnoreName = findOffsetByName(j, "CEnvExplosion", "m_iszEntityIgnoreName");
 CEnvExplosion.m_hEntityIgnore = findOffsetByName(j, "CEnvExplosion", "m_hEntityIgnore");
+
+// Atribuições para CTestPulseIO__ThreeStringArgs_t
+// CTestPulseIO__ThreeStringArgs_t Offsets
+CTestPulseIO__ThreeStringArgs_t.strArg1 = findOffsetByName(j, "CTestPulseIO__ThreeStringArgs_t", "strArg1");
+CTestPulseIO__ThreeStringArgs_t.strArg2 = findOffsetByName(j, "CTestPulseIO__ThreeStringArgs_t", "strArg2");
+CTestPulseIO__ThreeStringArgs_t.strArg3 = findOffsetByName(j, "CTestPulseIO__ThreeStringArgs_t", "strArg3");
 
 // Atribuições para CFootstepControl
 // CFootstepControl Offsets
@@ -14059,6 +14782,8 @@ CParticleSystem.m_flPreSimTime = findOffsetByName(j, "CParticleSystem", "m_flPre
 CParticleSystem.m_vServerControlPoints = findOffsetByName(j, "CParticleSystem", "m_vServerControlPoints");
 CParticleSystem.m_iServerControlPointAssignments = findOffsetByName(j, "CParticleSystem", "m_iServerControlPointAssignments");
 CParticleSystem.m_hControlPointEnts = findOffsetByName(j, "CParticleSystem", "m_hControlPointEnts");
+CParticleSystem.m_bDataStringLocalized = findOffsetByName(j, "CParticleSystem", "m_bDataStringLocalized");
+CParticleSystem.m_strDataString = findOffsetByName(j, "CParticleSystem", "m_strDataString");
 CParticleSystem.m_bNoSave = findOffsetByName(j, "CParticleSystem", "m_bNoSave");
 CParticleSystem.m_bNoFreeze = findOffsetByName(j, "CParticleSystem", "m_bNoFreeze");
 CParticleSystem.m_bNoRamp = findOffsetByName(j, "CParticleSystem", "m_bNoRamp");
@@ -14078,11 +14803,24 @@ CTriggerBrush.m_OnUse = findOffsetByName(j, "CTriggerBrush", "m_OnUse");
 CTriggerBrush.m_iInputFilter = findOffsetByName(j, "CTriggerBrush", "m_iInputFilter");
 CTriggerBrush.m_iDontMessageParent = findOffsetByName(j, "CTriggerBrush", "m_iDontMessageParent");
 
+// Atribuições para CSoundEventMultiPointEntity
+// CSoundEventMultiPointEntity Offsets
+CSoundEventMultiPointEntity.m_iCountMax = findOffsetByName(j, "CSoundEventMultiPointEntity", "m_iCountMax");
+CSoundEventMultiPointEntity.m_flDistanceMax = findOffsetByName(j, "CSoundEventMultiPointEntity", "m_flDistanceMax");
+CSoundEventMultiPointEntity.m_flDistMaxSqr = findOffsetByName(j, "CSoundEventMultiPointEntity", "m_flDistMaxSqr");
+CSoundEventMultiPointEntity.m_flDotProductMax = findOffsetByName(j, "CSoundEventMultiPointEntity", "m_flDotProductMax");
+CSoundEventMultiPointEntity.m_bPlaying = findOffsetByName(j, "CSoundEventMultiPointEntity", "m_bPlaying");
+
 // Atribuições para CSoundAreaEntityBase
 // CSoundAreaEntityBase Offsets
 CSoundAreaEntityBase.m_bDisabled = findOffsetByName(j, "CSoundAreaEntityBase", "m_bDisabled");
 CSoundAreaEntityBase.m_iszSoundAreaType = findOffsetByName(j, "CSoundAreaEntityBase", "m_iszSoundAreaType");
 CSoundAreaEntityBase.m_vPos = findOffsetByName(j, "CSoundAreaEntityBase", "m_vPos");
+
+// Atribuições para CTestPulseIO__FloatStringArgs_t
+// CTestPulseIO__FloatStringArgs_t Offsets
+CTestPulseIO__FloatStringArgs_t.flOutFloat = findOffsetByName(j, "CTestPulseIO__FloatStringArgs_t", "flOutFloat");
+CTestPulseIO__FloatStringArgs_t.strOutString = findOffsetByName(j, "CTestPulseIO__FloatStringArgs_t", "strOutString");
 
 // Atribuições para CBeam
 // CBeam Offsets
@@ -14105,7 +14843,6 @@ CBeam.m_fAmplitude = findOffsetByName(j, "CBeam", "m_fAmplitude");
 CBeam.m_fStartFrame = findOffsetByName(j, "CBeam", "m_fStartFrame");
 CBeam.m_fSpeed = findOffsetByName(j, "CBeam", "m_fSpeed");
 CBeam.m_flFrame = findOffsetByName(j, "CBeam", "m_flFrame");
-CBeam.m_nClipStyle = findOffsetByName(j, "CBeam", "m_nClipStyle");
 CBeam.m_bTurnedOff = findOffsetByName(j, "CBeam", "m_bTurnedOff");
 CBeam.m_vecEndPos = findOffsetByName(j, "CBeam", "m_vecEndPos");
 CBeam.m_hEndEntity = findOffsetByName(j, "CBeam", "m_hEndEntity");
@@ -14154,9 +14891,47 @@ CMathColorBlend.m_OutColor1 = findOffsetByName(j, "CMathColorBlend", "m_OutColor
 CMathColorBlend.m_OutColor2 = findOffsetByName(j, "CMathColorBlend", "m_OutColor2");
 CMathColorBlend.m_OutValue = findOffsetByName(j, "CMathColorBlend", "m_OutValue");
 
+// Atribuições para CShower
+// CShower Offsets
+CShower.m_flSpeed = findOffsetByName(j, "CShower", "m_flSpeed");
+
 // Atribuições para CScriptNavBlocker
 // CScriptNavBlocker Offsets
 CScriptNavBlocker.m_vExtent = findOffsetByName(j, "CScriptNavBlocker", "m_vExtent");
+
+// Atribuições para CSoundOpvarSetDomeEntity
+// CSoundOpvarSetDomeEntity Offsets
+CSoundOpvarSetDomeEntity.m_arDirections = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arDirections");
+CSoundOpvarSetDomeEntity.m_arOpenness = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arOpenness");
+CSoundOpvarSetDomeEntity.m_arNeighbors = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arNeighbors");
+CSoundOpvarSetDomeEntity.m_nCurrentIndex = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nCurrentIndex");
+CSoundOpvarSetDomeEntity.m_arClusterParent = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arClusterParent");
+CSoundOpvarSetDomeEntity.m_arClusterSize = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arClusterSize");
+CSoundOpvarSetDomeEntity.m_arClusterWeight = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arClusterWeight");
+CSoundOpvarSetDomeEntity.m_arClusterDirSum = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_arClusterDirSum");
+CSoundOpvarSetDomeEntity.m_nClusterIndex = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nClusterIndex");
+CSoundOpvarSetDomeEntity.m_flClusteredOpenness = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flClusteredOpenness");
+CSoundOpvarSetDomeEntity.m_vClusterDirection = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_vClusterDirection");
+CSoundOpvarSetDomeEntity.m_vSmoothedOpenDir = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_vSmoothedOpenDir");
+CSoundOpvarSetDomeEntity.m_nDirWarmupThinksRemaining = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nDirWarmupThinksRemaining");
+CSoundOpvarSetDomeEntity.m_vLastTraceOrigin = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_vLastTraceOrigin");
+CSoundOpvarSetDomeEntity.m_bTraceOriginValid = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_bTraceOriginValid");
+CSoundOpvarSetDomeEntity.m_nCatchUpThinksRemaining = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nCatchUpThinksRemaining");
+CSoundOpvarSetDomeEntity.m_bDiscontinuityPending = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_bDiscontinuityPending");
+CSoundOpvarSetDomeEntity.m_flSmoothedOpenness = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flSmoothedOpenness");
+CSoundOpvarSetDomeEntity.m_flLastSmoothTime = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flLastSmoothTime");
+CSoundOpvarSetDomeEntity.m_flSize = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flSize");
+CSoundOpvarSetDomeEntity.m_nTotalDirections = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nTotalDirections");
+CSoundOpvarSetDomeEntity.m_nTracesPerFrame = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nTracesPerFrame");
+CSoundOpvarSetDomeEntity.m_bDomeMode = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_bDomeMode");
+CSoundOpvarSetDomeEntity.m_bMultiWall = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_bMultiWall");
+CSoundOpvarSetDomeEntity.m_flWallTransmission = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flWallTransmission");
+CSoundOpvarSetDomeEntity.m_nClusterK = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_nClusterK");
+CSoundOpvarSetDomeEntity.m_flClusterP = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flClusterP");
+CSoundOpvarSetDomeEntity.m_flClusterBlend = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flClusterBlend");
+CSoundOpvarSetDomeEntity.m_flOpennessExponent = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flOpennessExponent");
+CSoundOpvarSetDomeEntity.m_flShoulderExponent = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flShoulderExponent");
+CSoundOpvarSetDomeEntity.m_flSmoothHalfLife = findOffsetByName(j, "CSoundOpvarSetDomeEntity", "m_flSmoothHalfLife");
 
 // Atribuições para CTriggerActiveWeaponDetect
 // CTriggerActiveWeaponDetect Offsets
@@ -14180,6 +14955,11 @@ CPlayerSprayDecal.m_flCreationTime = findOffsetByName(j, "CPlayerSprayDecal", "m
 CPlayerSprayDecal.m_nTintID = findOffsetByName(j, "CPlayerSprayDecal", "m_nTintID");
 CPlayerSprayDecal.m_nVersion = findOffsetByName(j, "CPlayerSprayDecal", "m_nVersion");
 CPlayerSprayDecal.m_ubSignature = findOffsetByName(j, "CPlayerSprayDecal", "m_ubSignature");
+
+// Atribuições para CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t
+// CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t Offsets
+CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t.m_nEventID = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t", "m_nEventID");
+CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t.m_Outflow = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t", "m_Outflow");
 
 // Atribuições para CEconEntity
 // CEconEntity Offsets
@@ -14217,9 +14997,7 @@ CEnvCombinedLightProbeVolume.m_Entity_bCustomCubemapTexture = findOffsetByName(j
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_AmbientCube = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_AmbientCube");
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SDF = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SDF");
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_DC = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_DC");
-CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_R = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_R");
-CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_G = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_G");
-CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_B = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_B");
+CEnvCombinedLightProbeVolume.m_Entity_hLightProbeTexture_SH2_L1 = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_L1");
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightIndicesTexture = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightIndicesTexture");
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightScalarsTexture = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightScalarsTexture");
 CEnvCombinedLightProbeVolume.m_Entity_hLightProbeDirectLightShadowsTexture = findOffsetByName(j, "CEnvCombinedLightProbeVolume", "m_Entity_hLightProbeDirectLightShadowsTexture");
@@ -14266,7 +15044,6 @@ CPulseCell_Outflow_ScriptedSequence.m_bDisallowInterrupts = findOffsetByName(j, 
 CPulseCell_Outflow_ScriptedSequence.m_scriptedSequenceDataMain = findOffsetByName(j, "CPulseCell_Outflow_ScriptedSequence", "m_scriptedSequenceDataMain");
 CPulseCell_Outflow_ScriptedSequence.m_vecAdditionalActors = findOffsetByName(j, "CPulseCell_Outflow_ScriptedSequence", "m_vecAdditionalActors");
 CPulseCell_Outflow_ScriptedSequence.m_OnFinished = findOffsetByName(j, "CPulseCell_Outflow_ScriptedSequence", "m_OnFinished");
-CPulseCell_Outflow_ScriptedSequence.m_OnCanceled = findOffsetByName(j, "CPulseCell_Outflow_ScriptedSequence", "m_OnCanceled");
 CPulseCell_Outflow_ScriptedSequence.m_Triggers = findOffsetByName(j, "CPulseCell_Outflow_ScriptedSequence", "m_Triggers");
 
 // Atribuições para CFuncTrackChange
@@ -14287,6 +15064,7 @@ CFuncTrackTrain.m_ppath = findOffsetByName(j, "CFuncTrackTrain", "m_ppath");
 CFuncTrackTrain.m_length = findOffsetByName(j, "CFuncTrackTrain", "m_length");
 CFuncTrackTrain.m_vPosPrev = findOffsetByName(j, "CFuncTrackTrain", "m_vPosPrev");
 CFuncTrackTrain.m_angPrev = findOffsetByName(j, "CFuncTrackTrain", "m_angPrev");
+CFuncTrackTrain.m_flSpeed = findOffsetByName(j, "CFuncTrackTrain", "m_flSpeed");
 CFuncTrackTrain.m_controlMins = findOffsetByName(j, "CFuncTrackTrain", "m_controlMins");
 CFuncTrackTrain.m_controlMaxs = findOffsetByName(j, "CFuncTrackTrain", "m_controlMaxs");
 CFuncTrackTrain.m_lastBlockPos = findOffsetByName(j, "CFuncTrackTrain", "m_lastBlockPos");
@@ -14355,12 +15133,13 @@ CEnvWind.m_EnvWindShared = findOffsetByName(j, "CEnvWind", "m_EnvWindShared");
 // Atribuições para CSoundEventPathCornerEntity
 // CSoundEventPathCornerEntity Offsets
 CSoundEventPathCornerEntity.m_iszPathCorner = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_iszPathCorner");
-CSoundEventPathCornerEntity.m_iCountMax = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_iCountMax");
-CSoundEventPathCornerEntity.m_flDistanceMax = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_flDistanceMax");
-CSoundEventPathCornerEntity.m_flDistMaxSqr = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_flDistMaxSqr");
-CSoundEventPathCornerEntity.m_flDotProductMax = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_flDotProductMax");
-CSoundEventPathCornerEntity.m_bPlaying = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_bPlaying");
 CSoundEventPathCornerEntity.m_vecCornerPairsNetworked = findOffsetByName(j, "CSoundEventPathCornerEntity", "m_vecCornerPairsNetworked");
+
+// Atribuições para CPulseCell_ApplyAnimGraphParam__CursorState_t
+// CPulseCell_ApplyAnimGraphParam__CursorState_t Offsets
+CPulseCell_ApplyAnimGraphParam__CursorState_t.hEntity = findOffsetByName(j, "CPulseCell_ApplyAnimGraphParam__CursorState_t", "hEntity");
+CPulseCell_ApplyAnimGraphParam__CursorState_t.sParamName = findOffsetByName(j, "CPulseCell_ApplyAnimGraphParam__CursorState_t", "sParamName");
+CPulseCell_ApplyAnimGraphParam__CursorState_t.bApplyToExternalGraphs = findOffsetByName(j, "CPulseCell_ApplyAnimGraphParam__CursorState_t", "bApplyToExternalGraphs");
 
 // Atribuições para CDynamicNavConnectionsVolume
 // CDynamicNavConnectionsVolume Offsets
@@ -14382,6 +15161,7 @@ CCSPlayerPawn.m_pBulletServices = findOffsetByName(j, "CCSPlayerPawn", "m_pBulle
 CCSPlayerPawn.m_pHostageServices = findOffsetByName(j, "CCSPlayerPawn", "m_pHostageServices");
 CCSPlayerPawn.m_pBuyServices = findOffsetByName(j, "CCSPlayerPawn", "m_pBuyServices");
 CCSPlayerPawn.m_pActionTrackingServices = findOffsetByName(j, "CCSPlayerPawn", "m_pActionTrackingServices");
+CCSPlayerPawn.m_pAimPunchServices = findOffsetByName(j, "CCSPlayerPawn", "m_pAimPunchServices");
 CCSPlayerPawn.m_pRadioServices = findOffsetByName(j, "CCSPlayerPawn", "m_pRadioServices");
 CCSPlayerPawn.m_pDamageReactServices = findOffsetByName(j, "CCSPlayerPawn", "m_pDamageReactServices");
 CCSPlayerPawn.m_nCharacterDefIndex = findOffsetByName(j, "CCSPlayerPawn", "m_nCharacterDefIndex");
@@ -14403,11 +15183,6 @@ CCSPlayerPawn.m_iRetakesMVPBoostItem = findOffsetByName(j, "CCSPlayerPawn", "m_i
 CCSPlayerPawn.m_RetakesMVPBoostExtraUtility = findOffsetByName(j, "CCSPlayerPawn", "m_RetakesMVPBoostExtraUtility");
 CCSPlayerPawn.m_flHealthShotBoostExpirationTime = findOffsetByName(j, "CCSPlayerPawn", "m_flHealthShotBoostExpirationTime");
 CCSPlayerPawn.m_flLandingTimeSeconds = findOffsetByName(j, "CCSPlayerPawn", "m_flLandingTimeSeconds");
-CCSPlayerPawn.m_aimPunchAngle = findOffsetByName(j, "CCSPlayerPawn", "m_aimPunchAngle");
-CCSPlayerPawn.m_aimPunchAngleVel = findOffsetByName(j, "CCSPlayerPawn", "m_aimPunchAngleVel");
-CCSPlayerPawn.m_aimPunchTickBase = findOffsetByName(j, "CCSPlayerPawn", "m_aimPunchTickBase");
-CCSPlayerPawn.m_aimPunchTickFraction = findOffsetByName(j, "CCSPlayerPawn", "m_aimPunchTickFraction");
-CCSPlayerPawn.m_aimPunchCache = findOffsetByName(j, "CCSPlayerPawn", "m_aimPunchCache");
 CCSPlayerPawn.m_bIsBuyMenuOpen = findOffsetByName(j, "CCSPlayerPawn", "m_bIsBuyMenuOpen");
 CCSPlayerPawn.m_lastLandTime = findOffsetByName(j, "CCSPlayerPawn", "m_lastLandTime");
 CCSPlayerPawn.m_bOnGroundLastTick = findOffsetByName(j, "CCSPlayerPawn", "m_bOnGroundLastTick");
@@ -14417,14 +15192,12 @@ CCSPlayerPawn.m_flNextSprayDecalTime = findOffsetByName(j, "CCSPlayerPawn", "m_f
 CCSPlayerPawn.m_bNextSprayDecalTimeExpedited = findOffsetByName(j, "CCSPlayerPawn", "m_bNextSprayDecalTimeExpedited");
 CCSPlayerPawn.m_nRagdollDamageBone = findOffsetByName(j, "CCSPlayerPawn", "m_nRagdollDamageBone");
 CCSPlayerPawn.m_vRagdollDamageForce = findOffsetByName(j, "CCSPlayerPawn", "m_vRagdollDamageForce");
-CCSPlayerPawn.m_vRagdollDamagePosition = findOffsetByName(j, "CCSPlayerPawn", "m_vRagdollDamagePosition");
 CCSPlayerPawn.m_szRagdollDamageWeaponName = findOffsetByName(j, "CCSPlayerPawn", "m_szRagdollDamageWeaponName");
 CCSPlayerPawn.m_bRagdollDamageHeadshot = findOffsetByName(j, "CCSPlayerPawn", "m_bRagdollDamageHeadshot");
 CCSPlayerPawn.m_vRagdollServerOrigin = findOffsetByName(j, "CCSPlayerPawn", "m_vRagdollServerOrigin");
 CCSPlayerPawn.m_EconGloves = findOffsetByName(j, "CCSPlayerPawn", "m_EconGloves");
 CCSPlayerPawn.m_nEconGlovesChanged = findOffsetByName(j, "CCSPlayerPawn", "m_nEconGlovesChanged");
 CCSPlayerPawn.m_qDeathEyeAngles = findOffsetByName(j, "CCSPlayerPawn", "m_qDeathEyeAngles");
-CCSPlayerPawn.m_bSkipOneHeadConstraintUpdate = findOffsetByName(j, "CCSPlayerPawn", "m_bSkipOneHeadConstraintUpdate");
 CCSPlayerPawn.m_bLeftHanded = findOffsetByName(j, "CCSPlayerPawn", "m_bLeftHanded");
 CCSPlayerPawn.m_fSwitchedHandednessTime = findOffsetByName(j, "CCSPlayerPawn", "m_fSwitchedHandednessTime");
 CCSPlayerPawn.m_flViewmodelOffsetX = findOffsetByName(j, "CCSPlayerPawn", "m_flViewmodelOffsetX");
@@ -14456,8 +15229,6 @@ CCSPlayerPawn.m_bWasInBombZoneTrigger = findOffsetByName(j, "CCSPlayerPawn", "m_
 CCSPlayerPawn.m_iShotsFired = findOffsetByName(j, "CCSPlayerPawn", "m_iShotsFired");
 CCSPlayerPawn.m_flFlinchStack = findOffsetByName(j, "CCSPlayerPawn", "m_flFlinchStack");
 CCSPlayerPawn.m_flVelocityModifier = findOffsetByName(j, "CCSPlayerPawn", "m_flVelocityModifier");
-CCSPlayerPawn.m_flHitHeading = findOffsetByName(j, "CCSPlayerPawn", "m_flHitHeading");
-CCSPlayerPawn.m_nHitBodyPart = findOffsetByName(j, "CCSPlayerPawn", "m_nHitBodyPart");
 CCSPlayerPawn.m_vecTotalBulletForce = findOffsetByName(j, "CCSPlayerPawn", "m_vecTotalBulletForce");
 CCSPlayerPawn.m_bWaitForNoAttack = findOffsetByName(j, "CCSPlayerPawn", "m_bWaitForNoAttack");
 CCSPlayerPawn.m_ignoreLadderJumpTime = findOffsetByName(j, "CCSPlayerPawn", "m_ignoreLadderJumpTime");
@@ -14465,10 +15236,6 @@ CCSPlayerPawn.m_bKilledByHeadshot = findOffsetByName(j, "CCSPlayerPawn", "m_bKil
 CCSPlayerPawn.m_LastHitBox = findOffsetByName(j, "CCSPlayerPawn", "m_LastHitBox");
 CCSPlayerPawn.m_pBot = findOffsetByName(j, "CCSPlayerPawn", "m_pBot");
 CCSPlayerPawn.m_bBotAllowActive = findOffsetByName(j, "CCSPlayerPawn", "m_bBotAllowActive");
-CCSPlayerPawn.m_thirdPersonHeading = findOffsetByName(j, "CCSPlayerPawn", "m_thirdPersonHeading");
-CCSPlayerPawn.m_flSlopeDropOffset = findOffsetByName(j, "CCSPlayerPawn", "m_flSlopeDropOffset");
-CCSPlayerPawn.m_flSlopeDropHeight = findOffsetByName(j, "CCSPlayerPawn", "m_flSlopeDropHeight");
-CCSPlayerPawn.m_vHeadConstraintOffset = findOffsetByName(j, "CCSPlayerPawn", "m_vHeadConstraintOffset");
 CCSPlayerPawn.m_nLastPickupPriority = findOffsetByName(j, "CCSPlayerPawn", "m_nLastPickupPriority");
 CCSPlayerPawn.m_flLastPickupPriorityTime = findOffsetByName(j, "CCSPlayerPawn", "m_flLastPickupPriorityTime");
 CCSPlayerPawn.m_ArmorValue = findOffsetByName(j, "CCSPlayerPawn", "m_ArmorValue");
@@ -14487,16 +15254,13 @@ CCSPlayerPawn.m_grenadeParameterStashTime = findOffsetByName(j, "CCSPlayerPawn",
 CCSPlayerPawn.m_bGrenadeParametersStashed = findOffsetByName(j, "CCSPlayerPawn", "m_bGrenadeParametersStashed");
 CCSPlayerPawn.m_angStashedShootAngles = findOffsetByName(j, "CCSPlayerPawn", "m_angStashedShootAngles");
 CCSPlayerPawn.m_vecStashedGrenadeThrowPosition = findOffsetByName(j, "CCSPlayerPawn", "m_vecStashedGrenadeThrowPosition");
+CCSPlayerPawn.m_vecStashedGrenadeThrowPawnCenter = findOffsetByName(j, "CCSPlayerPawn", "m_vecStashedGrenadeThrowPawnCenter");
 CCSPlayerPawn.m_vecStashedVelocity = findOffsetByName(j, "CCSPlayerPawn", "m_vecStashedVelocity");
-CCSPlayerPawn.m_angShootAngleHistory = findOffsetByName(j, "CCSPlayerPawn", "m_angShootAngleHistory");
-CCSPlayerPawn.m_vecThrowPositionHistory = findOffsetByName(j, "CCSPlayerPawn", "m_vecThrowPositionHistory");
-CCSPlayerPawn.m_vecVelocityHistory = findOffsetByName(j, "CCSPlayerPawn", "m_vecVelocityHistory");
-CCSPlayerPawn.m_PredictedDamageTags = findOffsetByName(j, "CCSPlayerPawn", "m_PredictedDamageTags");
-CCSPlayerPawn.m_nHighestAppliedDamageTagTick = findOffsetByName(j, "CCSPlayerPawn", "m_nHighestAppliedDamageTagTick");
 CCSPlayerPawn.m_bCommittingSuicideOnTeamChange = findOffsetByName(j, "CCSPlayerPawn", "m_bCommittingSuicideOnTeamChange");
 CCSPlayerPawn.m_wasNotKilledNaturally = findOffsetByName(j, "CCSPlayerPawn", "m_wasNotKilledNaturally");
 CCSPlayerPawn.m_fImmuneToGunGameDamageTime = findOffsetByName(j, "CCSPlayerPawn", "m_fImmuneToGunGameDamageTime");
 CCSPlayerPawn.m_bGunGameImmunity = findOffsetByName(j, "CCSPlayerPawn", "m_bGunGameImmunity");
+CCSPlayerPawn.m_flBigHeadScale = findOffsetByName(j, "CCSPlayerPawn", "m_flBigHeadScale");
 CCSPlayerPawn.m_fMolotovDamageTime = findOffsetByName(j, "CCSPlayerPawn", "m_fMolotovDamageTime");
 CCSPlayerPawn.m_angEyeAngles = findOffsetByName(j, "CCSPlayerPawn", "m_angEyeAngles");
 
@@ -14505,9 +15269,7 @@ CCSPlayerPawn.m_angEyeAngles = findOffsetByName(j, "CCSPlayerPawn", "m_angEyeAng
 CEnvLightProbeVolume.m_Entity_hLightProbeTexture_AmbientCube = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_AmbientCube");
 CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SDF = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SDF");
 CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_DC = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_DC");
-CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_R = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_R");
-CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_G = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_G");
-CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_B = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_B");
+CEnvLightProbeVolume.m_Entity_hLightProbeTexture_SH2_L1 = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeTexture_SH2_L1");
 CEnvLightProbeVolume.m_Entity_hLightProbeDirectLightIndicesTexture = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeDirectLightIndicesTexture");
 CEnvLightProbeVolume.m_Entity_hLightProbeDirectLightScalarsTexture = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeDirectLightScalarsTexture");
 CEnvLightProbeVolume.m_Entity_hLightProbeDirectLightShadowsTexture = findOffsetByName(j, "CEnvLightProbeVolume", "m_Entity_hLightProbeDirectLightShadowsTexture");
@@ -14539,6 +15301,18 @@ CPulseGraphInstance_ServerEntity.m_sNameFixupStaticPrefix = findOffsetByName(j, 
 CPulseGraphInstance_ServerEntity.m_sNameFixupParent = findOffsetByName(j, "CPulseGraphInstance_ServerEntity", "m_sNameFixupParent");
 CPulseGraphInstance_ServerEntity.m_sNameFixupLocal = findOffsetByName(j, "CPulseGraphInstance_ServerEntity", "m_sNameFixupLocal");
 CPulseGraphInstance_ServerEntity.m_sProceduralWorldNameForRelays = findOffsetByName(j, "CPulseGraphInstance_ServerEntity", "m_sProceduralWorldNameForRelays");
+
+// Atribuições para CSoundOpvarSetBoxEntity
+// CSoundOpvarSetBoxEntity Offsets
+CSoundOpvarSetBoxEntity.m_vDistanceInnerMins = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vDistanceInnerMins");
+CSoundOpvarSetBoxEntity.m_vDistanceInnerMaxs = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vDistanceInnerMaxs");
+CSoundOpvarSetBoxEntity.m_vDistanceOuterMins = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vDistanceOuterMins");
+CSoundOpvarSetBoxEntity.m_vDistanceOuterMaxs = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vDistanceOuterMaxs");
+CSoundOpvarSetBoxEntity.m_nBoxDirection = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_nBoxDirection");
+CSoundOpvarSetBoxEntity.m_vInnerMins = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vInnerMins");
+CSoundOpvarSetBoxEntity.m_vInnerMaxs = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vInnerMaxs");
+CSoundOpvarSetBoxEntity.m_vOuterMins = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vOuterMins");
+CSoundOpvarSetBoxEntity.m_vOuterMaxs = findOffsetByName(j, "CSoundOpvarSetBoxEntity", "m_vOuterMaxs");
 
 // Atribuições para CPostProcessingVolume
 // CPostProcessingVolume Offsets
@@ -14584,6 +15358,7 @@ CTriggerLook.m_OnEndLook = findOffsetByName(j, "CTriggerLook", "m_OnEndLook");
 CPulseCell_Outflow_PlayVCD.m_hChoreoScene = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD", "m_hChoreoScene");
 CPulseCell_Outflow_PlayVCD.m_OnPaused = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD", "m_OnPaused");
 CPulseCell_Outflow_PlayVCD.m_OnResumed = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD", "m_OnResumed");
+CPulseCell_Outflow_PlayVCD.m_OutRequirements = findOffsetByName(j, "CPulseCell_Outflow_PlayVCD", "m_OutRequirements");
 
 // Atribuições para CPhysTorque
 // CPhysTorque Offsets
@@ -14689,6 +15464,7 @@ CPointPrefab.m_associatedRelayTargetName = findOffsetByName(j, "CPointPrefab", "
 CPointPrefab.m_fixupNames = findOffsetByName(j, "CPointPrefab", "m_fixupNames");
 CPointPrefab.m_bLoadDynamic = findOffsetByName(j, "CPointPrefab", "m_bLoadDynamic");
 CPointPrefab.m_associatedRelayEntity = findOffsetByName(j, "CPointPrefab", "m_associatedRelayEntity");
+CPointPrefab.m_ProceduralRelaySources = findOffsetByName(j, "CPointPrefab", "m_ProceduralRelaySources");
 
 // Atribuições para CEnvInstructorVRHint
 // CEnvInstructorVRHint Offsets
@@ -14737,6 +15513,7 @@ CSceneEntity.m_hTarget5 = findOffsetByName(j, "CSceneEntity", "m_hTarget5");
 CSceneEntity.m_hTarget6 = findOffsetByName(j, "CSceneEntity", "m_hTarget6");
 CSceneEntity.m_hTarget7 = findOffsetByName(j, "CSceneEntity", "m_hTarget7");
 CSceneEntity.m_hTarget8 = findOffsetByName(j, "CSceneEntity", "m_hTarget8");
+CSceneEntity.m_hLocatorOrigin = findOffsetByName(j, "CSceneEntity", "m_hLocatorOrigin");
 CSceneEntity.m_sTargetAttachment = findOffsetByName(j, "CSceneEntity", "m_sTargetAttachment");
 CSceneEntity.m_bIsPlayingBack = findOffsetByName(j, "CSceneEntity", "m_bIsPlayingBack");
 CSceneEntity.m_bPaused = findOffsetByName(j, "CSceneEntity", "m_bPaused");
@@ -14746,6 +15523,7 @@ CSceneEntity.m_flForceClientTime = findOffsetByName(j, "CSceneEntity", "m_flForc
 CSceneEntity.m_flCurrentTime = findOffsetByName(j, "CSceneEntity", "m_flCurrentTime");
 CSceneEntity.m_flFrameTime = findOffsetByName(j, "CSceneEntity", "m_flFrameTime");
 CSceneEntity.m_bCancelAtNextInterrupt = findOffsetByName(j, "CSceneEntity", "m_bCancelAtNextInterrupt");
+CSceneEntity.m_bRemoveOnCompletion = findOffsetByName(j, "CSceneEntity", "m_bRemoveOnCompletion");
 CSceneEntity.m_fPitch = findOffsetByName(j, "CSceneEntity", "m_fPitch");
 CSceneEntity.m_bAutomated = findOffsetByName(j, "CSceneEntity", "m_bAutomated");
 CSceneEntity.m_nAutomatedAction = findOffsetByName(j, "CSceneEntity", "m_nAutomatedAction");
@@ -14767,8 +15545,16 @@ CSceneEntity.m_OnCompletion = findOffsetByName(j, "CSceneEntity", "m_OnCompletio
 CSceneEntity.m_OnCanceled = findOffsetByName(j, "CSceneEntity", "m_OnCanceled");
 CSceneEntity.m_OnPaused = findOffsetByName(j, "CSceneEntity", "m_OnPaused");
 CSceneEntity.m_OnResumed = findOffsetByName(j, "CSceneEntity", "m_OnResumed");
+CSceneEntity.m_OnPulseRequirement = findOffsetByName(j, "CSceneEntity", "m_OnPulseRequirement");
+CSceneEntity.m_TargetNameMap = findOffsetByName(j, "CSceneEntity", "m_TargetNameMap");
+CSceneEntity.m_AnchorNameMap = findOffsetByName(j, "CSceneEntity", "m_AnchorNameMap");
+CSceneEntity.m_ActorGraphMap = findOffsetByName(j, "CSceneEntity", "m_ActorGraphMap");
+CSceneEntity.m_ActorClipMap = findOffsetByName(j, "CSceneEntity", "m_ActorClipMap");
+CSceneEntity.m_ActorMap = findOffsetByName(j, "CSceneEntity", "m_ActorMap");
 CSceneEntity.m_hInterruptScene = findOffsetByName(j, "CSceneEntity", "m_hInterruptScene");
 CSceneEntity.m_nInterruptCount = findOffsetByName(j, "CSceneEntity", "m_nInterruptCount");
+CSceneEntity.m_responseConcept = findOffsetByName(j, "CSceneEntity", "m_responseConcept");
+CSceneEntity.m_responseCriteria = findOffsetByName(j, "CSceneEntity", "m_responseCriteria");
 CSceneEntity.m_bSceneMissing = findOffsetByName(j, "CSceneEntity", "m_bSceneMissing");
 CSceneEntity.m_bInterrupted = findOffsetByName(j, "CSceneEntity", "m_bInterrupted");
 CSceneEntity.m_bCompletedEarly = findOffsetByName(j, "CSceneEntity", "m_bCompletedEarly");
@@ -14861,6 +15647,13 @@ CLogicMeasureMovement.m_hTarget = findOffsetByName(j, "CLogicMeasureMovement", "
 CLogicMeasureMovement.m_hTargetReference = findOffsetByName(j, "CLogicMeasureMovement", "m_hTargetReference");
 CLogicMeasureMovement.m_flScale = findOffsetByName(j, "CLogicMeasureMovement", "m_flScale");
 CLogicMeasureMovement.m_nMeasureType = findOffsetByName(j, "CLogicMeasureMovement", "m_nMeasureType");
+
+// Atribuições para CLogicActivityEvent
+// CLogicActivityEvent Offsets
+CLogicActivityEvent.m_nEventType = findOffsetByName(j, "CLogicActivityEvent", "m_nEventType");
+CLogicActivityEvent.m_flDuration = findOffsetByName(j, "CLogicActivityEvent", "m_flDuration");
+CLogicActivityEvent.m_iszSourceEntityName = findOffsetByName(j, "CLogicActivityEvent", "m_iszSourceEntityName");
+CLogicActivityEvent.m_hSource = findOffsetByName(j, "CLogicActivityEvent", "m_hSource");
 
 // Atribuições para CC4
 // CC4 Offsets
@@ -15022,6 +15815,7 @@ CTriggerPush.m_bUsePathSimple = findOffsetByName(j, "CTriggerPush", "m_bUsePathS
 CTriggerPush.m_iszPathSimpleName = findOffsetByName(j, "CTriggerPush", "m_iszPathSimpleName");
 CTriggerPush.m_PathSimple = findOffsetByName(j, "CTriggerPush", "m_PathSimple");
 CTriggerPush.m_splinePushType = findOffsetByName(j, "CTriggerPush", "m_splinePushType");
+CTriggerPush.m_flSpeed = findOffsetByName(j, "CTriggerPush", "m_flSpeed");
 
 // Atribuições para CPointAngularVelocitySensor
 // CPointAngularVelocitySensor Offsets
@@ -15069,6 +15863,7 @@ CBasePlayerWeapon.m_OnPlayerUse = findOffsetByName(j, "CBasePlayerWeapon", "m_On
 
 // Atribuições para CPhysForce
 // CPhysForce Offsets
+CPhysForce.m_pController = findOffsetByName(j, "CPhysForce", "m_pController");
 CPhysForce.m_nameAttach = findOffsetByName(j, "CPhysForce", "m_nameAttach");
 CPhysForce.m_force = findOffsetByName(j, "CPhysForce", "m_force");
 CPhysForce.m_forceTime = findOffsetByName(j, "CPhysForce", "m_forceTime");
@@ -15076,14 +15871,11 @@ CPhysForce.m_attachedObject = findOffsetByName(j, "CPhysForce", "m_attachedObjec
 CPhysForce.m_wasRestored = findOffsetByName(j, "CPhysForce", "m_wasRestored");
 CPhysForce.m_integrator = findOffsetByName(j, "CPhysForce", "m_integrator");
 
-// Atribuições para CScenePayloadVData
-// CScenePayloadVData Offsets
-CScenePayloadVData.m_sSceneFile = findOffsetByName(j, "CScenePayloadVData", "m_sSceneFile");
-
 // Atribuições para CKeepUpright
 // CKeepUpright Offsets
 CKeepUpright.m_worldGoalAxis = findOffsetByName(j, "CKeepUpright", "m_worldGoalAxis");
 CKeepUpright.m_localTestAxis = findOffsetByName(j, "CKeepUpright", "m_localTestAxis");
+CKeepUpright.m_pController = findOffsetByName(j, "CKeepUpright", "m_pController");
 CKeepUpright.m_nameAttach = findOffsetByName(j, "CKeepUpright", "m_nameAttach");
 CKeepUpright.m_attachedObject = findOffsetByName(j, "CKeepUpright", "m_attachedObject");
 CKeepUpright.m_angularLimit = findOffsetByName(j, "CKeepUpright", "m_angularLimit");
@@ -15176,7 +15968,6 @@ CLogicNPCCounterAABB.m_vOuterMaxs = findOffsetByName(j, "CLogicNPCCounterAABB", 
 CChicken.m_AttributeManager = findOffsetByName(j, "CChicken", "m_AttributeManager");
 CChicken.m_updateTimer = findOffsetByName(j, "CChicken", "m_updateTimer");
 CChicken.m_stuckAnchor = findOffsetByName(j, "CChicken", "m_stuckAnchor");
-CChicken.m_stuckTimer = findOffsetByName(j, "CChicken", "m_stuckTimer");
 CChicken.m_collisionStuckTimer = findOffsetByName(j, "CChicken", "m_collisionStuckTimer");
 CChicken.m_isOnGround = findOffsetByName(j, "CChicken", "m_isOnGround");
 CChicken.m_vFallVelocity = findOffsetByName(j, "CChicken", "m_vFallVelocity");
@@ -15188,19 +15979,17 @@ CChicken.m_fleeFrom = findOffsetByName(j, "CChicken", "m_fleeFrom");
 CChicken.m_moveRateThrottleTimer = findOffsetByName(j, "CChicken", "m_moveRateThrottleTimer");
 CChicken.m_startleTimer = findOffsetByName(j, "CChicken", "m_startleTimer");
 CChicken.m_vocalizeTimer = findOffsetByName(j, "CChicken", "m_vocalizeTimer");
-CChicken.m_flWhenZombified = findOffsetByName(j, "CChicken", "m_flWhenZombified");
-CChicken.m_jumpedThisFrame = findOffsetByName(j, "CChicken", "m_jumpedThisFrame");
 CChicken.m_leader = findOffsetByName(j, "CChicken", "m_leader");
+CChicken.m_owner = findOffsetByName(j, "CChicken", "m_owner");
 CChicken.m_reuseTimer = findOffsetByName(j, "CChicken", "m_reuseTimer");
-CChicken.m_hasBeenUsed = findOffsetByName(j, "CChicken", "m_hasBeenUsed");
 CChicken.m_jumpTimer = findOffsetByName(j, "CChicken", "m_jumpTimer");
 CChicken.m_flLastJumpTime = findOffsetByName(j, "CChicken", "m_flLastJumpTime");
-CChicken.m_bInJump = findOffsetByName(j, "CChicken", "m_bInJump");
 CChicken.m_repathTimer = findOffsetByName(j, "CChicken", "m_repathTimer");
 CChicken.m_vecPathGoal = findOffsetByName(j, "CChicken", "m_vecPathGoal");
 CChicken.m_flActiveFollowStartTime = findOffsetByName(j, "CChicken", "m_flActiveFollowStartTime");
 CChicken.m_followMinuteTimer = findOffsetByName(j, "CChicken", "m_followMinuteTimer");
 CChicken.m_BlockDirectionTimer = findOffsetByName(j, "CChicken", "m_BlockDirectionTimer");
+CChicken.m_bSpawnDyingParticles = findOffsetByName(j, "CChicken", "m_bSpawnDyingParticles");
 
 // Atribuições para CPhysicsPropRespawnable
 // CPhysicsPropRespawnable Offsets
@@ -15248,7 +16037,20 @@ CEnvShake.m_stopTime = findOffsetByName(j, "CEnvShake", "m_stopTime");
 CEnvShake.m_nextShake = findOffsetByName(j, "CEnvShake", "m_nextShake");
 CEnvShake.m_currentAmp = findOffsetByName(j, "CEnvShake", "m_currentAmp");
 CEnvShake.m_maxForce = findOffsetByName(j, "CEnvShake", "m_maxForce");
+CEnvShake.m_pShakeController = findOffsetByName(j, "CEnvShake", "m_pShakeController");
 CEnvShake.m_shakeCallback = findOffsetByName(j, "CEnvShake", "m_shakeCallback");
+
+// Atribuições para CTestPulseIO__EntityNameStringArgs_t
+// CTestPulseIO__EntityNameStringArgs_t Offsets
+CTestPulseIO__EntityNameStringArgs_t.nameA = findOffsetByName(j, "CTestPulseIO__EntityNameStringArgs_t", "nameA");
+CTestPulseIO__EntityNameStringArgs_t.strValueB = findOffsetByName(j, "CTestPulseIO__EntityNameStringArgs_t", "strValueB");
+
+// Atribuições para CFuncMoverRouter
+// CFuncMoverRouter Offsets
+CFuncMoverRouter.m_nMoverIndex = findOffsetByName(j, "CFuncMoverRouter", "m_nMoverIndex");
+CFuncMoverRouter.m_bRouteToAllMovers = findOffsetByName(j, "CFuncMoverRouter", "m_bRouteToAllMovers");
+CFuncMoverRouter.m_hPathMover = findOffsetByName(j, "CFuncMoverRouter", "m_hPathMover");
+CFuncMoverRouter.m_iszPathMoverName = findOffsetByName(j, "CFuncMoverRouter", "m_iszPathMoverName");
 
 // Atribuições para CSoundOpvarSetAutoRoomEntity
 // CSoundOpvarSetAutoRoomEntity Offsets
@@ -15261,15 +16063,8 @@ CSoundOpvarSetAutoRoomEntity.m_flSizeSqr = findOffsetByName(j, "CSoundOpvarSetAu
 // Atribuições para CPulseCell_Outflow_ListenForEntityOutput
 // CPulseCell_Outflow_ListenForEntityOutput Offsets
 CPulseCell_Outflow_ListenForEntityOutput.m_OnFired = findOffsetByName(j, "CPulseCell_Outflow_ListenForEntityOutput", "m_OnFired");
-CPulseCell_Outflow_ListenForEntityOutput.m_OnCanceled = findOffsetByName(j, "CPulseCell_Outflow_ListenForEntityOutput", "m_OnCanceled");
 CPulseCell_Outflow_ListenForEntityOutput.m_strEntityOutput = findOffsetByName(j, "CPulseCell_Outflow_ListenForEntityOutput", "m_strEntityOutput");
-CPulseCell_Outflow_ListenForEntityOutput.m_strEntityOutputParam = findOffsetByName(j, "CPulseCell_Outflow_ListenForEntityOutput", "m_strEntityOutputParam");
 CPulseCell_Outflow_ListenForEntityOutput.m_bListenUntilCanceled = findOffsetByName(j, "CPulseCell_Outflow_ListenForEntityOutput", "m_bListenUntilCanceled");
-
-// Atribuições para CRotatorTarget
-// CRotatorTarget Offsets
-CRotatorTarget.m_OnArrivedAt = findOffsetByName(j, "CRotatorTarget", "m_OnArrivedAt");
-CRotatorTarget.m_eSpace = findOffsetByName(j, "CRotatorTarget", "m_eSpace");
 
 // Atribuições para CPhysicsEntitySolver
 // CPhysicsEntitySolver Offsets
@@ -15286,6 +16081,7 @@ CLogicCollisionPair.m_includeHierarchy = findOffsetByName(j, "CLogicCollisionPai
 CLogicCollisionPair.m_supportMultipleEntitiesWithSameName = findOffsetByName(j, "CLogicCollisionPair", "m_supportMultipleEntitiesWithSameName");
 CLogicCollisionPair.m_disabled = findOffsetByName(j, "CLogicCollisionPair", "m_disabled");
 CLogicCollisionPair.m_succeeded = findOffsetByName(j, "CLogicCollisionPair", "m_succeeded");
+CLogicCollisionPair.m_allowMissing = findOffsetByName(j, "CLogicCollisionPair", "m_allowMissing");
 
 // Atribuições para CTestEffect
 // CTestEffect Offsets
@@ -15342,6 +16138,11 @@ CMathRemap.m_OnRoseAboveMax = findOffsetByName(j, "CMathRemap", "m_OnRoseAboveMa
 CMathRemap.m_OnFellBelowMin = findOffsetByName(j, "CMathRemap", "m_OnFellBelowMin");
 CMathRemap.m_OnFellBelowMax = findOffsetByName(j, "CMathRemap", "m_OnFellBelowMax");
 
+// Atribuições para CSkyCameraVolumeTarget
+// CSkyCameraVolumeTarget Offsets
+CSkyCameraVolumeTarget.m_nSkyboxScale = findOffsetByName(j, "CSkyCameraVolumeTarget", "m_nSkyboxScale");
+CSkyCameraVolumeTarget.m_hSkyMaterial = findOffsetByName(j, "CSkyCameraVolumeTarget", "m_hSkyMaterial");
+
 // Atribuições para CSoundOpvarSetOBBWindEntity
 // CSoundOpvarSetOBBWindEntity Offsets
 CSoundOpvarSetOBBWindEntity.m_vMins = findOffsetByName(j, "CSoundOpvarSetOBBWindEntity", "m_vMins");
@@ -15352,6 +16153,11 @@ CSoundOpvarSetOBBWindEntity.m_flWindMin = findOffsetByName(j, "CSoundOpvarSetOBB
 CSoundOpvarSetOBBWindEntity.m_flWindMax = findOffsetByName(j, "CSoundOpvarSetOBBWindEntity", "m_flWindMax");
 CSoundOpvarSetOBBWindEntity.m_flWindMapMin = findOffsetByName(j, "CSoundOpvarSetOBBWindEntity", "m_flWindMapMin");
 CSoundOpvarSetOBBWindEntity.m_flWindMapMax = findOffsetByName(j, "CSoundOpvarSetOBBWindEntity", "m_flWindMapMax");
+
+// Atribuições para CPulseCell_ApplyDynamicAttributeBase__CursorState_t
+// CPulseCell_ApplyDynamicAttributeBase__CursorState_t Offsets
+CPulseCell_ApplyDynamicAttributeBase__CursorState_t.m_hEntity = findOffsetByName(j, "CPulseCell_ApplyDynamicAttributeBase__CursorState_t", "m_hEntity");
+CPulseCell_ApplyDynamicAttributeBase__CursorState_t.m_szAttributeKey = findOffsetByName(j, "CPulseCell_ApplyDynamicAttributeBase__CursorState_t", "m_szAttributeKey");
 
 // Atribuições para CScriptTriggerOnce
 // CScriptTriggerOnce Offsets
@@ -15393,6 +16199,7 @@ CCSGO_TeamPreviewCharacterPosition.m_xuid = findOffsetByName(j, "CCSGO_TeamPrevi
 CCSGO_TeamPreviewCharacterPosition.m_agentItem = findOffsetByName(j, "CCSGO_TeamPreviewCharacterPosition", "m_agentItem");
 CCSGO_TeamPreviewCharacterPosition.m_glovesItem = findOffsetByName(j, "CCSGO_TeamPreviewCharacterPosition", "m_glovesItem");
 CCSGO_TeamPreviewCharacterPosition.m_weaponItem = findOffsetByName(j, "CCSGO_TeamPreviewCharacterPosition", "m_weaponItem");
+CCSGO_TeamPreviewCharacterPosition.m_petItem = findOffsetByName(j, "CCSGO_TeamPreviewCharacterPosition", "m_petItem");
 
 // Atribuições para CMessage
 // CMessage Offsets
@@ -15411,6 +16218,10 @@ CPointVelocitySensor.m_bEnabled = findOffsetByName(j, "CPointVelocitySensor", "m
 CPointVelocitySensor.m_fPrevVelocity = findOffsetByName(j, "CPointVelocitySensor", "m_fPrevVelocity");
 CPointVelocitySensor.m_flAvgInterval = findOffsetByName(j, "CPointVelocitySensor", "m_flAvgInterval");
 CPointVelocitySensor.m_Velocity = findOffsetByName(j, "CPointVelocitySensor", "m_Velocity");
+
+// Atribuições para CScriptTriggerMultiple
+// CScriptTriggerMultiple Offsets
+CScriptTriggerMultiple.m_vExtent = findOffsetByName(j, "CScriptTriggerMultiple", "m_vExtent");
 
 // Atribuições para CHostage
 // CHostage Offsets
@@ -15444,6 +16255,7 @@ CHostage.m_isAdjusted = findOffsetByName(j, "CHostage", "m_isAdjusted");
 CHostage.m_bHandsHaveBeenCut = findOffsetByName(j, "CHostage", "m_bHandsHaveBeenCut");
 CHostage.m_hHostageGrabber = findOffsetByName(j, "CHostage", "m_hHostageGrabber");
 CHostage.m_fLastGrabTime = findOffsetByName(j, "CHostage", "m_fLastGrabTime");
+CHostage.m_flGrabStartTime = findOffsetByName(j, "CHostage", "m_flGrabStartTime");
 CHostage.m_vecPositionWhenStartedDroppingToGround = findOffsetByName(j, "CHostage", "m_vecPositionWhenStartedDroppingToGround");
 CHostage.m_vecGrabbedPos = findOffsetByName(j, "CHostage", "m_vecGrabbedPos");
 CHostage.m_flRescueStartTime = findOffsetByName(j, "CHostage", "m_flRescueStartTime");
@@ -15454,10 +16266,6 @@ CHostage.m_nPickupEventCount = findOffsetByName(j, "CHostage", "m_nPickupEventCo
 CHostage.m_vecSpawnGroundPos = findOffsetByName(j, "CHostage", "m_vecSpawnGroundPos");
 CHostage.m_vecHostageResetPosition = findOffsetByName(j, "CHostage", "m_vecHostageResetPosition");
 
-// Atribuições para CScriptTriggerMultiple
-// CScriptTriggerMultiple Offsets
-CScriptTriggerMultiple.m_vExtent = findOffsetByName(j, "CScriptTriggerMultiple", "m_vExtent");
-
 // Atribuições para CEnvSpark
 // CEnvSpark Offsets
 CEnvSpark.m_flDelay = findOffsetByName(j, "CEnvSpark", "m_flDelay");
@@ -15465,6 +16273,13 @@ CEnvSpark.m_nMagnitude = findOffsetByName(j, "CEnvSpark", "m_nMagnitude");
 CEnvSpark.m_nTrailLength = findOffsetByName(j, "CEnvSpark", "m_nTrailLength");
 CEnvSpark.m_nType = findOffsetByName(j, "CEnvSpark", "m_nType");
 CEnvSpark.m_OnSpark = findOffsetByName(j, "CEnvSpark", "m_OnSpark");
+
+// Atribuições para CBaseModelEntity__OnDamageLevelChangedArgs_t
+// CBaseModelEntity__OnDamageLevelChangedArgs_t Offsets
+CBaseModelEntity__OnDamageLevelChangedArgs_t.nHitGroup = findOffsetByName(j, "CBaseModelEntity__OnDamageLevelChangedArgs_t", "nHitGroup");
+CBaseModelEntity__OnDamageLevelChangedArgs_t.nDamageLevel = findOffsetByName(j, "CBaseModelEntity__OnDamageLevelChangedArgs_t", "nDamageLevel");
+CBaseModelEntity__OnDamageLevelChangedArgs_t.nDamageLevelsRemaining = findOffsetByName(j, "CBaseModelEntity__OnDamageLevelChangedArgs_t", "nDamageLevelsRemaining");
+CBaseModelEntity__OnDamageLevelChangedArgs_t.nPrevDamageLevel = findOffsetByName(j, "CBaseModelEntity__OnDamageLevelChangedArgs_t", "nPrevDamageLevel");
 
 // Atribuições para CChangeLevel
 // CChangeLevel Offsets
@@ -15488,6 +16303,7 @@ CBaseButton.m_sUnlockedSound = findOffsetByName(j, "CBaseButton", "m_sUnlockedSo
 CBaseButton.m_sOverrideAnticipationName = findOffsetByName(j, "CBaseButton", "m_sOverrideAnticipationName");
 CBaseButton.m_bLocked = findOffsetByName(j, "CBaseButton", "m_bLocked");
 CBaseButton.m_bDisabled = findOffsetByName(j, "CBaseButton", "m_bDisabled");
+CBaseButton.m_flSpeed = findOffsetByName(j, "CBaseButton", "m_flSpeed");
 CBaseButton.m_flUseLockedTime = findOffsetByName(j, "CBaseButton", "m_flUseLockedTime");
 CBaseButton.m_bSolidBsp = findOffsetByName(j, "CBaseButton", "m_bSolidBsp");
 CBaseButton.m_OnDamaged = findOffsetByName(j, "CBaseButton", "m_OnDamaged");
@@ -15510,6 +16326,7 @@ CPulseCell_SoundEventStart.m_Type = findOffsetByName(j, "CPulseCell_SoundEventSt
 
 // Atribuições para CBaseGrenade
 // CBaseGrenade Offsets
+CBaseGrenade.m_bDamageDetonating = findOffsetByName(j, "CBaseGrenade", "m_bDamageDetonating");
 CBaseGrenade.m_OnPlayerPickup = findOffsetByName(j, "CBaseGrenade", "m_OnPlayerPickup");
 CBaseGrenade.m_OnExplode = findOffsetByName(j, "CBaseGrenade", "m_OnExplode");
 CBaseGrenade.m_bHasWarnedAI = findOffsetByName(j, "CBaseGrenade", "m_bHasWarnedAI");
@@ -15550,6 +16367,7 @@ CFuncRotating.m_OnStopped = findOffsetByName(j, "CFuncRotating", "m_OnStopped");
 CFuncRotating.m_OnStarted = findOffsetByName(j, "CFuncRotating", "m_OnStarted");
 CFuncRotating.m_OnReachedStart = findOffsetByName(j, "CFuncRotating", "m_OnReachedStart");
 CFuncRotating.m_localRotationVector = findOffsetByName(j, "CFuncRotating", "m_localRotationVector");
+CFuncRotating.m_flSpeed = findOffsetByName(j, "CFuncRotating", "m_flSpeed");
 CFuncRotating.m_flFanFriction = findOffsetByName(j, "CFuncRotating", "m_flFanFriction");
 CFuncRotating.m_flAttenuation = findOffsetByName(j, "CFuncRotating", "m_flAttenuation");
 CFuncRotating.m_flVolume = findOffsetByName(j, "CFuncRotating", "m_flVolume");
@@ -15618,6 +16436,7 @@ CInfoVisibilityBox.m_bEnabled = findOffsetByName(j, "CInfoVisibilityBox", "m_bEn
 
 // Atribuições para CGunTarget
 // CGunTarget Offsets
+CGunTarget.m_flSpeed = findOffsetByName(j, "CGunTarget", "m_flSpeed");
 CGunTarget.m_on = findOffsetByName(j, "CGunTarget", "m_on");
 CGunTarget.m_hTargetEnt = findOffsetByName(j, "CGunTarget", "m_hTargetEnt");
 CGunTarget.m_OnDeath = findOffsetByName(j, "CGunTarget", "m_OnDeath");
@@ -15644,17 +16463,44 @@ CSoundOpvarSetPathCornerEntity.m_flDistMinSqr = findOffsetByName(j, "CSoundOpvar
 CSoundOpvarSetPathCornerEntity.m_flDistMaxSqr = findOffsetByName(j, "CSoundOpvarSetPathCornerEntity", "m_flDistMaxSqr");
 CSoundOpvarSetPathCornerEntity.m_iszPathCornerEntityName = findOffsetByName(j, "CSoundOpvarSetPathCornerEntity", "m_iszPathCornerEntityName");
 
+// Atribuições para CPulseCell_ApplyParent__CursorState_t
+// CPulseCell_ApplyParent__CursorState_t Offsets
+CPulseCell_ApplyParent__CursorState_t.m_hParentEntity = findOffsetByName(j, "CPulseCell_ApplyParent__CursorState_t", "m_hParentEntity");
+CPulseCell_ApplyParent__CursorState_t.m_hChildEntity = findOffsetByName(j, "CPulseCell_ApplyParent__CursorState_t", "m_hChildEntity");
+
 // Atribuições para CPathMoverEntitySpawner
 // CPathMoverEntitySpawner Offsets
+CPathMoverEntitySpawner.m_eTemplateChoiceStrategy = findOffsetByName(j, "CPathMoverEntitySpawner", "m_eTemplateChoiceStrategy");
 CPathMoverEntitySpawner.m_szSpawnTemplates = findOffsetByName(j, "CPathMoverEntitySpawner", "m_szSpawnTemplates");
+CPathMoverEntitySpawner.m_szSpawnTemplateParams = findOffsetByName(j, "CPathMoverEntitySpawner", "m_szSpawnTemplateParams");
+CPathMoverEntitySpawner.m_szSpawnTemplateCount = findOffsetByName(j, "CPathMoverEntitySpawner", "m_szSpawnTemplateCount");
 CPathMoverEntitySpawner.m_nSpawnIndex = findOffsetByName(j, "CPathMoverEntitySpawner", "m_nSpawnIndex");
 CPathMoverEntitySpawner.m_hPathMover = findOffsetByName(j, "CPathMoverEntitySpawner", "m_hPathMover");
 CPathMoverEntitySpawner.m_flSpawnFrequencySeconds = findOffsetByName(j, "CPathMoverEntitySpawner", "m_flSpawnFrequencySeconds");
 CPathMoverEntitySpawner.m_flSpawnFrequencyDistToNearestMover = findOffsetByName(j, "CPathMoverEntitySpawner", "m_flSpawnFrequencyDistToNearestMover");
 CPathMoverEntitySpawner.m_mapSpawnedMoverTemplates = findOffsetByName(j, "CPathMoverEntitySpawner", "m_mapSpawnedMoverTemplates");
 CPathMoverEntitySpawner.m_nMaxActive = findOffsetByName(j, "CPathMoverEntitySpawner", "m_nMaxActive");
+CPathMoverEntitySpawner.m_nSpawnNum = findOffsetByName(j, "CPathMoverEntitySpawner", "m_nSpawnNum");
 CPathMoverEntitySpawner.m_flLastSpawnTime = findOffsetByName(j, "CPathMoverEntitySpawner", "m_flLastSpawnTime");
 CPathMoverEntitySpawner.m_bEnabled = findOffsetByName(j, "CPathMoverEntitySpawner", "m_bEnabled");
+CPathMoverEntitySpawner.m_bDestroyMoverOnArrivedAtEnd = findOffsetByName(j, "CPathMoverEntitySpawner", "m_bDestroyMoverOnArrivedAtEnd");
+CPathMoverEntitySpawner.m_vecQueuedRemovals = findOffsetByName(j, "CPathMoverEntitySpawner", "m_vecQueuedRemovals");
+CPathMoverEntitySpawner.m_OnTemplateSpawned = findOffsetByName(j, "CPathMoverEntitySpawner", "m_OnTemplateSpawned");
+CPathMoverEntitySpawner.m_OnTemplateGroupSpawned = findOffsetByName(j, "CPathMoverEntitySpawner", "m_OnTemplateGroupSpawned");
+CPathMoverEntitySpawner.m_iszPathMoverName = findOffsetByName(j, "CPathMoverEntitySpawner", "m_iszPathMoverName");
+CPathMoverEntitySpawner.m_bPrepopulateOnSpawn = findOffsetByName(j, "CPathMoverEntitySpawner", "m_bPrepopulateOnSpawn");
+CPathMoverEntitySpawner.m_iszPathNodeStartName = findOffsetByName(j, "CPathMoverEntitySpawner", "m_iszPathNodeStartName");
+CPathMoverEntitySpawner.m_vMoverSpawnPos = findOffsetByName(j, "CPathMoverEntitySpawner", "m_vMoverSpawnPos");
+CPathMoverEntitySpawner.m_bRunningDebugThink = findOffsetByName(j, "CPathMoverEntitySpawner", "m_bRunningDebugThink");
+
+// Atribuições para CBaseModelEntity__BodyGroupRequest_t
+// CBaseModelEntity__BodyGroupRequest_t Offsets
+CBaseModelEntity__BodyGroupRequest_t.m_uRequestID = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_uRequestID");
+CBaseModelEntity__BodyGroupRequest_t.m_nGroupName = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_nGroupName");
+CBaseModelEntity__BodyGroupRequest_t.m_sChoiceName = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_sChoiceName");
+CBaseModelEntity__BodyGroupRequest_t.m_nGroup = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_nGroup");
+CBaseModelEntity__BodyGroupRequest_t.m_uChoice = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_uChoice");
+CBaseModelEntity__BodyGroupRequest_t.m_uRefCount = findOffsetByName(j, "CBaseModelEntity__BodyGroupRequest_t", "m_uRefCount");
 
 // Atribuições para CCSWeaponBaseGun
 // CCSWeaponBaseGun Offsets
@@ -15689,6 +16535,14 @@ CMathCounter.m_OnHitMin = findOffsetByName(j, "CMathCounter", "m_OnHitMin");
 CMathCounter.m_OnHitMax = findOffsetByName(j, "CMathCounter", "m_OnHitMax");
 CMathCounter.m_OnChangedFromMin = findOffsetByName(j, "CMathCounter", "m_OnChangedFromMin");
 CMathCounter.m_OnChangedFromMax = findOffsetByName(j, "CMathCounter", "m_OnChangedFromMax");
+
+// Atribuições para CLogicPlayerProxyBase
+// CLogicPlayerProxyBase Offsets
+CLogicPlayerProxyBase.m_PlayerHasAmmo = findOffsetByName(j, "CLogicPlayerProxyBase", "m_PlayerHasAmmo");
+CLogicPlayerProxyBase.m_PlayerHasNoAmmo = findOffsetByName(j, "CLogicPlayerProxyBase", "m_PlayerHasNoAmmo");
+CLogicPlayerProxyBase.m_PlayerDied = findOffsetByName(j, "CLogicPlayerProxyBase", "m_PlayerDied");
+CLogicPlayerProxyBase.m_RequestedPlayerHealth = findOffsetByName(j, "CLogicPlayerProxyBase", "m_RequestedPlayerHealth");
+CLogicPlayerProxyBase.m_hPlayer = findOffsetByName(j, "CLogicPlayerProxyBase", "m_hPlayer");
 
 // Atribuições para CAttributeContainer
 // CAttributeContainer Offsets
@@ -15825,14 +16679,21 @@ CBtNodeConditionInactive.m_SensorInactivityTimer = findOffsetByName(j, "CBtNodeC
 
 // Atribuições para CRagdollProp
 // CRagdollProp Offsets
+CRagdollProp.m_CPropDataComponent = findOffsetByName(j, "CRagdollProp", "m_CPropDataComponent");
 CRagdollProp.m_ragdoll = findOffsetByName(j, "CRagdollProp", "m_ragdoll");
 CRagdollProp.m_bStartDisabled = findOffsetByName(j, "CRagdollProp", "m_bStartDisabled");
+CRagdollProp.m_massScale = findOffsetByName(j, "CRagdollProp", "m_massScale");
+CRagdollProp.m_buoyancyScale = findOffsetByName(j, "CRagdollProp", "m_buoyancyScale");
 CRagdollProp.m_ragEnabled = findOffsetByName(j, "CRagdollProp", "m_ragEnabled");
 CRagdollProp.m_ragPos = findOffsetByName(j, "CRagdollProp", "m_ragPos");
 CRagdollProp.m_ragAngles = findOffsetByName(j, "CRagdollProp", "m_ragAngles");
 CRagdollProp.m_lastUpdateTickCount = findOffsetByName(j, "CRagdollProp", "m_lastUpdateTickCount");
 CRagdollProp.m_allAsleep = findOffsetByName(j, "CRagdollProp", "m_allAsleep");
 CRagdollProp.m_bFirstCollisionAfterLaunch = findOffsetByName(j, "CRagdollProp", "m_bFirstCollisionAfterLaunch");
+CRagdollProp.m_nNavObstacleType = findOffsetByName(j, "CRagdollProp", "m_nNavObstacleType");
+CRagdollProp.m_bUpdateNavWhenMoving = findOffsetByName(j, "CRagdollProp", "m_bUpdateNavWhenMoving");
+CRagdollProp.m_bForceNavObstacleCut = findOffsetByName(j, "CRagdollProp", "m_bForceNavObstacleCut");
+CRagdollProp.m_bAttachedToReferenceFrame = findOffsetByName(j, "CRagdollProp", "m_bAttachedToReferenceFrame");
 CRagdollProp.m_hDamageEntity = findOffsetByName(j, "CRagdollProp", "m_hDamageEntity");
 CRagdollProp.m_hKiller = findOffsetByName(j, "CRagdollProp", "m_hKiller");
 CRagdollProp.m_hPhysicsAttacker = findOffsetByName(j, "CRagdollProp", "m_hPhysicsAttacker");
@@ -15851,6 +16712,7 @@ CRagdollProp.m_flDefaultFadeScale = findOffsetByName(j, "CRagdollProp", "m_flDef
 CRagdollProp.m_ragdollMins = findOffsetByName(j, "CRagdollProp", "m_ragdollMins");
 CRagdollProp.m_ragdollMaxs = findOffsetByName(j, "CRagdollProp", "m_ragdollMaxs");
 CRagdollProp.m_bShouldDeleteActivationRecord = findOffsetByName(j, "CRagdollProp", "m_bShouldDeleteActivationRecord");
+CRagdollProp.m_vecNavObstacles = findOffsetByName(j, "CRagdollProp", "m_vecNavObstacles");
 
 // Atribuições para CFuncTrain
 // CFuncTrain Offsets
@@ -15860,6 +16722,7 @@ CFuncTrain.m_hEnemy = findOffsetByName(j, "CFuncTrain", "m_hEnemy");
 CFuncTrain.m_flBlockDamage = findOffsetByName(j, "CFuncTrain", "m_flBlockDamage");
 CFuncTrain.m_flNextBlockTime = findOffsetByName(j, "CFuncTrain", "m_flNextBlockTime");
 CFuncTrain.m_iszLastTarget = findOffsetByName(j, "CFuncTrain", "m_iszLastTarget");
+CFuncTrain.m_flSpeed = findOffsetByName(j, "CFuncTrain", "m_flSpeed");
 
 // Atribuições para CAI_ChangeHintGroup
 // CAI_ChangeHintGroup Offsets
@@ -15893,6 +16756,11 @@ CPhysHinge.m_OnStopMoving = findOffsetByName(j, "CPhysHinge", "m_OnStopMoving");
 // Atribuições para CBuyZone
 // CBuyZone Offsets
 CBuyZone.m_LegacyTeamNum = findOffsetByName(j, "CBuyZone", "m_LegacyTeamNum");
+
+// Atribuições para CInfoChoreoAnchor
+// CInfoChoreoAnchor Offsets
+CInfoChoreoAnchor.m_vecTargetEntries = findOffsetByName(j, "CInfoChoreoAnchor", "m_vecTargetEntries");
+CInfoChoreoAnchor.m_vecTargetWarps = findOffsetByName(j, "CInfoChoreoAnchor", "m_vecTargetWarps");
 
 // Atribuições para CPointGiveAmmo
 // CPointGiveAmmo Offsets
@@ -16004,6 +16872,7 @@ CCSGameRules.m_iMatchStats_RoundResults = findOffsetByName(j, "CCSGameRules", "m
 CCSGameRules.m_iMatchStats_PlayersAlive_CT = findOffsetByName(j, "CCSGameRules", "m_iMatchStats_PlayersAlive_CT");
 CCSGameRules.m_iMatchStats_PlayersAlive_T = findOffsetByName(j, "CCSGameRules", "m_iMatchStats_PlayersAlive_T");
 CCSGameRules.m_TeamRespawnWaveTimes = findOffsetByName(j, "CCSGameRules", "m_TeamRespawnWaveTimes");
+CCSGameRules.m_nActiveMutators = findOffsetByName(j, "CCSGameRules", "m_nActiveMutators");
 CCSGameRules.m_flNextRespawnWave = findOffsetByName(j, "CCSGameRules", "m_flNextRespawnWave");
 CCSGameRules.m_vMinimapMins = findOffsetByName(j, "CCSGameRules", "m_vMinimapMins");
 CCSGameRules.m_vMinimapMaxs = findOffsetByName(j, "CCSGameRules", "m_vMinimapMaxs");
@@ -16042,6 +16911,7 @@ CCSGameRules.m_numTotalTournamentDrops = findOffsetByName(j, "CCSGameRules", "m_
 CCSGameRules.m_numSpectatorsCountMax = findOffsetByName(j, "CCSGameRules", "m_numSpectatorsCountMax");
 CCSGameRules.m_numSpectatorsCountMaxTV = findOffsetByName(j, "CCSGameRules", "m_numSpectatorsCountMaxTV");
 CCSGameRules.m_numSpectatorsCountMaxLnk = findOffsetByName(j, "CCSGameRules", "m_numSpectatorsCountMaxLnk");
+CCSGameRules.m_bQueuedMatchmakingReportedRoundStatsPendingSend = findOffsetByName(j, "CCSGameRules", "m_bQueuedMatchmakingReportedRoundStatsPendingSend");
 CCSGameRules.m_nCTsAliveAtFreezetimeEnd = findOffsetByName(j, "CCSGameRules", "m_nCTsAliveAtFreezetimeEnd");
 CCSGameRules.m_nTerroristsAliveAtFreezetimeEnd = findOffsetByName(j, "CCSGameRules", "m_nTerroristsAliveAtFreezetimeEnd");
 CCSGameRules.m_bForceTeamChangeSilent = findOffsetByName(j, "CCSGameRules", "m_bForceTeamChangeSilent");
@@ -16132,6 +17002,11 @@ CCSGameRules.m_iRoundStartRoundNumber = findOffsetByName(j, "CCSGameRules", "m_i
 CCSGameRules.m_nRoundStartCount = findOffsetByName(j, "CCSGameRules", "m_nRoundStartCount");
 CCSGameRules.m_flLastPerfSampleTime = findOffsetByName(j, "CCSGameRules", "m_flLastPerfSampleTime");
 
+// Atribuições para CPulseCell_ApplyEntityFlags__CursorState_t
+// CPulseCell_ApplyEntityFlags__CursorState_t Offsets
+CPulseCell_ApplyEntityFlags__CursorState_t.m_hEntity = findOffsetByName(j, "CPulseCell_ApplyEntityFlags__CursorState_t", "m_hEntity");
+CPulseCell_ApplyEntityFlags__CursorState_t.m_uFlags = findOffsetByName(j, "CPulseCell_ApplyEntityFlags__CursorState_t", "m_uFlags");
+
 // Atribuições para CBaseCSGrenadeProjectile
 // CBaseCSGrenadeProjectile Offsets
 CBaseCSGrenadeProjectile.m_vInitialPosition = findOffsetByName(j, "CBaseCSGrenadeProjectile", "m_vInitialPosition");
@@ -16153,6 +17028,7 @@ CBaseCSGrenadeProjectile.m_bHasEverHitEnemy = findOffsetByName(j, "CBaseCSGrenad
 
 // Atribuições para CPhysConstraint
 // CPhysConstraint Offsets
+CPhysConstraint.m_hJoint = findOffsetByName(j, "CPhysConstraint", "m_hJoint");
 CPhysConstraint.m_nameAttach1 = findOffsetByName(j, "CPhysConstraint", "m_nameAttach1");
 CPhysConstraint.m_nameAttach2 = findOffsetByName(j, "CPhysConstraint", "m_nameAttach2");
 CPhysConstraint.m_hAttach1 = findOffsetByName(j, "CPhysConstraint", "m_hAttach1");
@@ -16199,10 +17075,17 @@ CCSWeaponBase.m_bBurstMode = findOffsetByName(j, "CCSWeaponBase", "m_bBurstMode"
 CCSWeaponBase.m_nPostponeFireReadyTicks = findOffsetByName(j, "CCSWeaponBase", "m_nPostponeFireReadyTicks");
 CCSWeaponBase.m_flPostponeFireReadyFrac = findOffsetByName(j, "CCSWeaponBase", "m_flPostponeFireReadyFrac");
 CCSWeaponBase.m_bInReload = findOffsetByName(j, "CCSWeaponBase", "m_bInReload");
+CCSWeaponBase.m_nDeployTick = findOffsetByName(j, "CCSWeaponBase", "m_nDeployTick");
+CCSWeaponBase.m_flAttackHoldStartTime = findOffsetByName(j, "CCSWeaponBase", "m_flAttackHoldStartTime");
 CCSWeaponBase.m_flDroppedAtTime = findOffsetByName(j, "CCSWeaponBase", "m_flDroppedAtTime");
 CCSWeaponBase.m_bIsHauledBack = findOffsetByName(j, "CCSWeaponBase", "m_bIsHauledBack");
 CCSWeaponBase.m_bSilencerOn = findOffsetByName(j, "CCSWeaponBase", "m_bSilencerOn");
 CCSWeaponBase.m_flTimeSilencerSwitchComplete = findOffsetByName(j, "CCSWeaponBase", "m_flTimeSilencerSwitchComplete");
+CCSWeaponBase.m_bIsInStealthReload = findOffsetByName(j, "CCSWeaponBase", "m_bIsInStealthReload");
+CCSWeaponBase.m_bInSilentReloadSection = findOffsetByName(j, "CCSWeaponBase", "m_bInSilentReloadSection");
+CCSWeaponBase.m_bSilentReloadStatPending = findOffsetByName(j, "CCSWeaponBase", "m_bSilentReloadStatPending");
+CCSWeaponBase.m_flStealthReloadHoldStartTime = findOffsetByName(j, "CCSWeaponBase", "m_flStealthReloadHoldStartTime");
+CCSWeaponBase.m_bReloadHeldSinceStart = findOffsetByName(j, "CCSWeaponBase", "m_bReloadHeldSinceStart");
 CCSWeaponBase.m_flWeaponActionPlaybackRate = findOffsetByName(j, "CCSWeaponBase", "m_flWeaponActionPlaybackRate");
 CCSWeaponBase.m_iOriginalTeamNumber = findOffsetByName(j, "CCSWeaponBase", "m_iOriginalTeamNumber");
 CCSWeaponBase.m_iMostRecentTeamNumber = findOffsetByName(j, "CCSWeaponBase", "m_iMostRecentTeamNumber");
@@ -16268,7 +17151,6 @@ CSoundAreaEntityOrientedBox.m_vMax = findOffsetByName(j, "CSoundAreaEntityOrient
 // CPulseCell_Outflow_ListenForAnimgraphTag Offsets
 CPulseCell_Outflow_ListenForAnimgraphTag.m_OnStart = findOffsetByName(j, "CPulseCell_Outflow_ListenForAnimgraphTag", "m_OnStart");
 CPulseCell_Outflow_ListenForAnimgraphTag.m_OnEnd = findOffsetByName(j, "CPulseCell_Outflow_ListenForAnimgraphTag", "m_OnEnd");
-CPulseCell_Outflow_ListenForAnimgraphTag.m_OnCanceled = findOffsetByName(j, "CPulseCell_Outflow_ListenForAnimgraphTag", "m_OnCanceled");
 CPulseCell_Outflow_ListenForAnimgraphTag.m_TagName = findOffsetByName(j, "CPulseCell_Outflow_ListenForAnimgraphTag", "m_TagName");
 
 // Atribuições para CEconItemView
@@ -16286,6 +17168,8 @@ CEconItemView.m_AttributeList = findOffsetByName(j, "CEconItemView", "m_Attribut
 CEconItemView.m_NetworkedDynamicAttributes = findOffsetByName(j, "CEconItemView", "m_NetworkedDynamicAttributes");
 CEconItemView.m_szCustomName = findOffsetByName(j, "CEconItemView", "m_szCustomName");
 CEconItemView.m_szCustomNameOverride = findOffsetByName(j, "CEconItemView", "m_szCustomNameOverride");
+CEconItemView.m_szCustomNameOverride2 = findOffsetByName(j, "CEconItemView", "m_szCustomNameOverride2");
+CEconItemView.m_szCustomNameOverride3 = findOffsetByName(j, "CEconItemView", "m_szCustomNameOverride3");
 
 // Atribuições para CBaseDMStart
 // CBaseDMStart Offsets
@@ -16295,6 +17179,7 @@ CBaseDMStart.m_Master = findOffsetByName(j, "CBaseDMStart", "m_Master");
 // CBaseModelEntity Offsets
 CBaseModelEntity.m_CRenderComponent = findOffsetByName(j, "CBaseModelEntity", "m_CRenderComponent");
 CBaseModelEntity.m_CHitboxComponent = findOffsetByName(j, "CBaseModelEntity", "m_CHitboxComponent");
+CBaseModelEntity.m_pChoreoComponent = findOffsetByName(j, "CBaseModelEntity", "m_pChoreoComponent");
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed0 = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed0");
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed1 = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed1");
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed2 = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed2");
@@ -16305,7 +17190,13 @@ CBaseModelEntity.m_nDestructiblePartInitialStateDestructed1_PartIndex = findOffs
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed2_PartIndex = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed2_PartIndex");
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed3_PartIndex = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed3_PartIndex");
 CBaseModelEntity.m_nDestructiblePartInitialStateDestructed4_PartIndex = findOffsetByName(j, "CBaseModelEntity", "m_nDestructiblePartInitialStateDestructed4_PartIndex");
+CBaseModelEntity.m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces = findOffsetByName(j, "CBaseModelEntity", "m_bDestructiblePartInitialStateDestructed0_GenerateBreakpieces");
+CBaseModelEntity.m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces = findOffsetByName(j, "CBaseModelEntity", "m_bDestructiblePartInitialStateDestructed1_GenerateBreakpieces");
+CBaseModelEntity.m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces = findOffsetByName(j, "CBaseModelEntity", "m_bDestructiblePartInitialStateDestructed2_GenerateBreakpieces");
+CBaseModelEntity.m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces = findOffsetByName(j, "CBaseModelEntity", "m_bDestructiblePartInitialStateDestructed3_GenerateBreakpieces");
+CBaseModelEntity.m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces = findOffsetByName(j, "CBaseModelEntity", "m_bDestructiblePartInitialStateDestructed4_GenerateBreakpieces");
 CBaseModelEntity.m_pDestructiblePartsSystemComponent = findOffsetByName(j, "CBaseModelEntity", "m_pDestructiblePartsSystemComponent");
+CBaseModelEntity.m_OnDestructibleHitGroupDamageLevelChanged = findOffsetByName(j, "CBaseModelEntity", "m_OnDestructibleHitGroupDamageLevelChanged");
 CBaseModelEntity.m_flDissolveStartTime = findOffsetByName(j, "CBaseModelEntity", "m_flDissolveStartTime");
 CBaseModelEntity.m_OnIgnite = findOffsetByName(j, "CBaseModelEntity", "m_OnIgnite");
 CBaseModelEntity.m_nRenderMode = findOffsetByName(j, "CBaseModelEntity", "m_nRenderMode");
@@ -16314,6 +17205,7 @@ CBaseModelEntity.m_bAllowFadeInView = findOffsetByName(j, "CBaseModelEntity", "m
 CBaseModelEntity.m_clrRender = findOffsetByName(j, "CBaseModelEntity", "m_clrRender");
 CBaseModelEntity.m_vecRenderAttributes = findOffsetByName(j, "CBaseModelEntity", "m_vecRenderAttributes");
 CBaseModelEntity.m_bRenderToCubemaps = findOffsetByName(j, "CBaseModelEntity", "m_bRenderToCubemaps");
+CBaseModelEntity.m_bExpandRenderBoundsToIncludeCloth = findOffsetByName(j, "CBaseModelEntity", "m_bExpandRenderBoundsToIncludeCloth");
 CBaseModelEntity.m_bNoInterpolate = findOffsetByName(j, "CBaseModelEntity", "m_bNoInterpolate");
 CBaseModelEntity.m_Collision = findOffsetByName(j, "CBaseModelEntity", "m_Collision");
 CBaseModelEntity.m_Glow = findOffsetByName(j, "CBaseModelEntity", "m_Glow");
@@ -16323,6 +17215,9 @@ CBaseModelEntity.m_fadeMaxDist = findOffsetByName(j, "CBaseModelEntity", "m_fade
 CBaseModelEntity.m_flFadeScale = findOffsetByName(j, "CBaseModelEntity", "m_flFadeScale");
 CBaseModelEntity.m_flShadowStrength = findOffsetByName(j, "CBaseModelEntity", "m_flShadowStrength");
 CBaseModelEntity.m_nObjectCulling = findOffsetByName(j, "CBaseModelEntity", "m_nObjectCulling");
+CBaseModelEntity.m_bodyGroupTotalRequestCount = findOffsetByName(j, "CBaseModelEntity", "m_bodyGroupTotalRequestCount");
+CBaseModelEntity.m_bodyGroupRequests = findOffsetByName(j, "CBaseModelEntity", "m_bodyGroupRequests");
+CBaseModelEntity.m_bodyGroupChoices = findOffsetByName(j, "CBaseModelEntity", "m_bodyGroupChoices");
 CBaseModelEntity.m_vecViewOffset = findOffsetByName(j, "CBaseModelEntity", "m_vecViewOffset");
 CBaseModelEntity.m_bvDisabledHitGroups = findOffsetByName(j, "CBaseModelEntity", "m_bvDisabledHitGroups");
 
@@ -16350,7 +17245,6 @@ CInstancedSceneEntity.m_bHadOwner = findOffsetByName(j, "CInstancedSceneEntity",
 CInstancedSceneEntity.m_flPostSpeakDelay = findOffsetByName(j, "CInstancedSceneEntity", "m_flPostSpeakDelay");
 CInstancedSceneEntity.m_flPreDelay = findOffsetByName(j, "CInstancedSceneEntity", "m_flPreDelay");
 CInstancedSceneEntity.m_bIsBackground = findOffsetByName(j, "CInstancedSceneEntity", "m_bIsBackground");
-CInstancedSceneEntity.m_bRemoveOnCompletion = findOffsetByName(j, "CInstancedSceneEntity", "m_bRemoveOnCompletion");
 CInstancedSceneEntity.m_hTarget = findOffsetByName(j, "CInstancedSceneEntity", "m_hTarget");
 
 // Atribuições para CSoundEventParameter
@@ -16455,8 +17349,13 @@ CBaseEntity.m_nLastThinkTick = findOffsetByName(j, "CBaseEntity", "m_nLastThinkT
 CBaseEntity.m_bDisabledContextThinks = findOffsetByName(j, "CBaseEntity", "m_bDisabledContextThinks");
 CBaseEntity.m_isSteadyState = findOffsetByName(j, "CBaseEntity", "m_isSteadyState");
 CBaseEntity.m_lastNetworkChange = findOffsetByName(j, "CBaseEntity", "m_lastNetworkChange");
+CBaseEntity.m_think = findOffsetByName(j, "CBaseEntity", "m_think");
 CBaseEntity.m_ResponseContexts = findOffsetByName(j, "CBaseEntity", "m_ResponseContexts");
 CBaseEntity.m_iszResponseContext = findOffsetByName(j, "CBaseEntity", "m_iszResponseContext");
+CBaseEntity.m_pfnTouch = findOffsetByName(j, "CBaseEntity", "m_pfnTouch");
+CBaseEntity.m_pfnUse = findOffsetByName(j, "CBaseEntity", "m_pfnUse");
+CBaseEntity.m_pfnBlocked = findOffsetByName(j, "CBaseEntity", "m_pfnBlocked");
+CBaseEntity.m_pfnMoveDone = findOffsetByName(j, "CBaseEntity", "m_pfnMoveDone");
 CBaseEntity.m_iHealth = findOffsetByName(j, "CBaseEntity", "m_iHealth");
 CBaseEntity.m_iMaxHealth = findOffsetByName(j, "CBaseEntity", "m_iMaxHealth");
 CBaseEntity.m_lifeState = findOffsetByName(j, "CBaseEntity", "m_lifeState");
@@ -16466,6 +17365,7 @@ CBaseEntity.m_nTakeDamageFlags = findOffsetByName(j, "CBaseEntity", "m_nTakeDama
 CBaseEntity.m_nPlatformType = findOffsetByName(j, "CBaseEntity", "m_nPlatformType");
 CBaseEntity.m_MoveCollide = findOffsetByName(j, "CBaseEntity", "m_MoveCollide");
 CBaseEntity.m_MoveType = findOffsetByName(j, "CBaseEntity", "m_MoveType");
+CBaseEntity.m_nPreviouslySetMoveType = findOffsetByName(j, "CBaseEntity", "m_nPreviouslySetMoveType");
 CBaseEntity.m_nActualMoveType = findOffsetByName(j, "CBaseEntity", "m_nActualMoveType");
 CBaseEntity.m_nWaterTouch = findOffsetByName(j, "CBaseEntity", "m_nWaterTouch");
 CBaseEntity.m_nSlimeTouch = findOffsetByName(j, "CBaseEntity", "m_nSlimeTouch");
@@ -16484,7 +17384,6 @@ CBaseEntity.m_vPrevVPhysicsUpdatePos = findOffsetByName(j, "CBaseEntity", "m_vPr
 CBaseEntity.m_iTeamNum = findOffsetByName(j, "CBaseEntity", "m_iTeamNum");
 CBaseEntity.m_iGlobalname = findOffsetByName(j, "CBaseEntity", "m_iGlobalname");
 CBaseEntity.m_iSentToClients = findOffsetByName(j, "CBaseEntity", "m_iSentToClients");
-CBaseEntity.m_flSpeed = findOffsetByName(j, "CBaseEntity", "m_flSpeed");
 CBaseEntity.m_sUniqueHammerID = findOffsetByName(j, "CBaseEntity", "m_sUniqueHammerID");
 CBaseEntity.m_spawnflags = findOffsetByName(j, "CBaseEntity", "m_spawnflags");
 CBaseEntity.m_nNextThinkTick = findOffsetByName(j, "CBaseEntity", "m_nNextThinkTick");
@@ -16527,6 +17426,10 @@ CBaseEntity.m_flLocalTime = findOffsetByName(j, "CBaseEntity", "m_flLocalTime");
 CBaseEntity.m_flVPhysicsUpdateLocalTime = findOffsetByName(j, "CBaseEntity", "m_flVPhysicsUpdateLocalTime");
 CBaseEntity.m_nBloodType = findOffsetByName(j, "CBaseEntity", "m_nBloodType");
 CBaseEntity.m_pPulseGraphInstance = findOffsetByName(j, "CBaseEntity", "m_pPulseGraphInstance");
+
+// Atribuições para CPulseCell_ApplyAnimGraphParam
+// CPulseCell_ApplyAnimGraphParam Offsets
+CPulseCell_ApplyAnimGraphParam.m_value = findOffsetByName(j, "CPulseCell_ApplyAnimGraphParam", "m_value");
 
 // Atribuições para CMarkupVolumeWithRef
 // CMarkupVolumeWithRef Offsets
@@ -16584,22 +17487,9 @@ CPointAngleSensor.m_OnNotFacingLookat = findOffsetByName(j, "CPointAngleSensor",
 CPointAngleSensor.m_TargetDir = findOffsetByName(j, "CPointAngleSensor", "m_TargetDir");
 CPointAngleSensor.m_FacingPercentage = findOffsetByName(j, "CPointAngleSensor", "m_FacingPercentage");
 
-// Atribuições para CEnvWindController
-// CEnvWindController Offsets
-CEnvWindController.m_EnvWindShared = findOffsetByName(j, "CEnvWindController", "m_EnvWindShared");
-CEnvWindController.m_fDirectionVariation = findOffsetByName(j, "CEnvWindController", "m_fDirectionVariation");
-CEnvWindController.m_fSpeedVariation = findOffsetByName(j, "CEnvWindController", "m_fSpeedVariation");
-CEnvWindController.m_fTurbulence = findOffsetByName(j, "CEnvWindController", "m_fTurbulence");
-CEnvWindController.m_fVolumeHalfExtentXY = findOffsetByName(j, "CEnvWindController", "m_fVolumeHalfExtentXY");
-CEnvWindController.m_fVolumeHalfExtentZ = findOffsetByName(j, "CEnvWindController", "m_fVolumeHalfExtentZ");
-CEnvWindController.m_nVolumeResolutionXY = findOffsetByName(j, "CEnvWindController", "m_nVolumeResolutionXY");
-CEnvWindController.m_nVolumeResolutionZ = findOffsetByName(j, "CEnvWindController", "m_nVolumeResolutionZ");
-CEnvWindController.m_nClipmapLevels = findOffsetByName(j, "CEnvWindController", "m_nClipmapLevels");
-CEnvWindController.m_bIsMaster = findOffsetByName(j, "CEnvWindController", "m_bIsMaster");
-CEnvWindController.m_bFirstTime = findOffsetByName(j, "CEnvWindController", "m_bFirstTime");
-
 // Atribuições para CGenericConstraint
 // CGenericConstraint Offsets
+CGenericConstraint.m_bPlaceAnchorsAtConstraintTransform = findOffsetByName(j, "CGenericConstraint", "m_bPlaceAnchorsAtConstraintTransform");
 CGenericConstraint.m_nLinearMotionX = findOffsetByName(j, "CGenericConstraint", "m_nLinearMotionX");
 CGenericConstraint.m_nLinearMotionY = findOffsetByName(j, "CGenericConstraint", "m_nLinearMotionY");
 CGenericConstraint.m_nLinearMotionZ = findOffsetByName(j, "CGenericConstraint", "m_nLinearMotionZ");
@@ -16687,6 +17577,8 @@ CPhysMotor.m_angularAcceleration = findOffsetByName(j, "CPhysMotor", "m_angularA
 CPhysMotor.m_flTorqueScale = findOffsetByName(j, "CPhysMotor", "m_flTorqueScale");
 CPhysMotor.m_flTargetSpeed = findOffsetByName(j, "CPhysMotor", "m_flTargetSpeed");
 CPhysMotor.m_flSpeedWhenSpinUpOrSpinDownStarted = findOffsetByName(j, "CPhysMotor", "m_flSpeedWhenSpinUpOrSpinDownStarted");
+CPhysMotor.m_pFixedWorldBody = findOffsetByName(j, "CPhysMotor", "m_pFixedWorldBody");
+CPhysMotor.m_pMotorJoint = findOffsetByName(j, "CPhysMotor", "m_pMotorJoint");
 CPhysMotor.m_motor = findOffsetByName(j, "CPhysMotor", "m_motor");
 
 // Atribuições para CLogicGameEvent
@@ -16700,16 +17592,19 @@ CPhysExplosion.m_flMagnitude = findOffsetByName(j, "CPhysExplosion", "m_flMagnit
 CPhysExplosion.m_flDamage = findOffsetByName(j, "CPhysExplosion", "m_flDamage");
 CPhysExplosion.m_radius = findOffsetByName(j, "CPhysExplosion", "m_radius");
 CPhysExplosion.m_targetEntityName = findOffsetByName(j, "CPhysExplosion", "m_targetEntityName");
+CPhysExplosion.m_ignoreEntityName = findOffsetByName(j, "CPhysExplosion", "m_ignoreEntityName");
 CPhysExplosion.m_flInnerRadius = findOffsetByName(j, "CPhysExplosion", "m_flInnerRadius");
 CPhysExplosion.m_flPushScale = findOffsetByName(j, "CPhysExplosion", "m_flPushScale");
 CPhysExplosion.m_bConvertToDebrisWhenPossible = findOffsetByName(j, "CPhysExplosion", "m_bConvertToDebrisWhenPossible");
 CPhysExplosion.m_bAffectInvulnerableEnts = findOffsetByName(j, "CPhysExplosion", "m_bAffectInvulnerableEnts");
+CPhysExplosion.m_bDisablePushClamp = findOffsetByName(j, "CPhysExplosion", "m_bDisablePushClamp");
 CPhysExplosion.m_OnPushedPlayer = findOffsetByName(j, "CPhysExplosion", "m_OnPushedPlayer");
 
 // Atribuições para CSplineConstraint
 // CSplineConstraint Offsets
 CSplineConstraint.m_vAnchorOffsetRestore = findOffsetByName(j, "CSplineConstraint", "m_vAnchorOffsetRestore");
 CSplineConstraint.m_hSplineEntity = findOffsetByName(j, "CSplineConstraint", "m_hSplineEntity");
+CSplineConstraint.m_pSplineBody = findOffsetByName(j, "CSplineConstraint", "m_pSplineBody");
 CSplineConstraint.m_bEnableLateralConstraint = findOffsetByName(j, "CSplineConstraint", "m_bEnableLateralConstraint");
 CSplineConstraint.m_bEnableVerticalConstraint = findOffsetByName(j, "CSplineConstraint", "m_bEnableVerticalConstraint");
 CSplineConstraint.m_bEnableAngularConstraint = findOffsetByName(j, "CSplineConstraint", "m_bEnableAngularConstraint");
@@ -16732,6 +17627,11 @@ CLogicCompare.m_OnEqualTo = findOffsetByName(j, "CLogicCompare", "m_OnEqualTo");
 CLogicCompare.m_OnNotEqualTo = findOffsetByName(j, "CLogicCompare", "m_OnNotEqualTo");
 CLogicCompare.m_OnGreaterThan = findOffsetByName(j, "CLogicCompare", "m_OnGreaterThan");
 
+// Atribuições para CSoundEventBoxEntity
+// CSoundEventBoxEntity Offsets
+CSoundEventBoxEntity.m_iszBoxEntities = findOffsetByName(j, "CSoundEventBoxEntity", "m_iszBoxEntities");
+CSoundEventBoxEntity.m_vecBoxHelpersNetworked = findOffsetByName(j, "CSoundEventBoxEntity", "m_vecBoxHelpersNetworked");
+
 // Atribuições para CFuncTankTrain
 // CFuncTankTrain Offsets
 CFuncTankTrain.m_OnDeath = findOffsetByName(j, "CFuncTankTrain", "m_OnDeath");
@@ -16744,6 +17644,7 @@ CPointClientUIWorldPanel.m_bFollowPlayerAcrossTeleport = findOffsetByName(j, "CP
 CPointClientUIWorldPanel.m_flWidth = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flWidth");
 CPointClientUIWorldPanel.m_flHeight = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flHeight");
 CPointClientUIWorldPanel.m_flDPI = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flDPI");
+CPointClientUIWorldPanel.m_flWindowUIScale = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flWindowUIScale");
 CPointClientUIWorldPanel.m_flInteractDistance = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flInteractDistance");
 CPointClientUIWorldPanel.m_flDepthOffset = findOffsetByName(j, "CPointClientUIWorldPanel", "m_flDepthOffset");
 CPointClientUIWorldPanel.m_unOwnerContext = findOffsetByName(j, "CPointClientUIWorldPanel", "m_unOwnerContext");
@@ -16762,6 +17663,12 @@ CPointClientUIWorldPanel.m_bGrabbable = findOffsetByName(j, "CPointClientUIWorld
 CPointClientUIWorldPanel.m_bOnlyRenderToTexture = findOffsetByName(j, "CPointClientUIWorldPanel", "m_bOnlyRenderToTexture");
 CPointClientUIWorldPanel.m_bDisableMipGen = findOffsetByName(j, "CPointClientUIWorldPanel", "m_bDisableMipGen");
 CPointClientUIWorldPanel.m_nExplicitImageLayout = findOffsetByName(j, "CPointClientUIWorldPanel", "m_nExplicitImageLayout");
+CPointClientUIWorldPanel.m_bIgnoreParentOrientation = findOffsetByName(j, "CPointClientUIWorldPanel", "m_bIgnoreParentOrientation");
+
+// Atribuições para CSoundEventBoxHelper
+// CSoundEventBoxHelper Offsets
+CSoundEventBoxHelper.m_vMins = findOffsetByName(j, "CSoundEventBoxHelper", "m_vMins");
+CSoundEventBoxHelper.m_vMaxs = findOffsetByName(j, "CSoundEventBoxHelper", "m_vMaxs");
 
 // Atribuições para CSoundEventSphereEntity
 // CSoundEventSphereEntity Offsets
@@ -16848,20 +17755,7 @@ CSprite.m_nDestBrightness = findOffsetByName(j, "CSprite", "m_nDestBrightness");
 CSprite.m_flBrightnessTimeStart = findOffsetByName(j, "CSprite", "m_flBrightnessTimeStart");
 CSprite.m_nSpriteWidth = findOffsetByName(j, "CSprite", "m_nSpriteWidth");
 CSprite.m_nSpriteHeight = findOffsetByName(j, "CSprite", "m_nSpriteHeight");
-
-// Atribuições para CBaseMoveBehavior
-// CBaseMoveBehavior Offsets
-CBaseMoveBehavior.m_iPositionInterpolator = findOffsetByName(j, "CBaseMoveBehavior", "m_iPositionInterpolator");
-CBaseMoveBehavior.m_iRotationInterpolator = findOffsetByName(j, "CBaseMoveBehavior", "m_iRotationInterpolator");
-CBaseMoveBehavior.m_flAnimStartTime = findOffsetByName(j, "CBaseMoveBehavior", "m_flAnimStartTime");
-CBaseMoveBehavior.m_flAnimEndTime = findOffsetByName(j, "CBaseMoveBehavior", "m_flAnimEndTime");
-CBaseMoveBehavior.m_flAverageSpeedAcrossFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_flAverageSpeedAcrossFrame");
-CBaseMoveBehavior.m_pCurrentKeyFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_pCurrentKeyFrame");
-CBaseMoveBehavior.m_pTargetKeyFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_pTargetKeyFrame");
-CBaseMoveBehavior.m_pPreKeyFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_pPreKeyFrame");
-CBaseMoveBehavior.m_pPostKeyFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_pPostKeyFrame");
-CBaseMoveBehavior.m_flTimeIntoFrame = findOffsetByName(j, "CBaseMoveBehavior", "m_flTimeIntoFrame");
-CBaseMoveBehavior.m_iDirection = findOffsetByName(j, "CBaseMoveBehavior", "m_iDirection");
+CSprite.m_flSpeed = findOffsetByName(j, "CSprite", "m_flSpeed");
 
 // Atribuições para CDynamicLight
 // CDynamicLight Offsets
@@ -16887,8 +17781,11 @@ CRotDoor.m_bSolidBsp = findOffsetByName(j, "CRotDoor", "m_bSolidBsp");
 // Atribuições para CPathMover
 // CPathMover Offsets
 CPathMover.m_vecMovers = findOffsetByName(j, "CPathMover", "m_vecMovers");
-CPathMover.m_hMoverSpawner = findOffsetByName(j, "CPathMover", "m_hMoverSpawner");
+CPathMover.m_vecSpawners = findOffsetByName(j, "CPathMover", "m_vecSpawners");
 CPathMover.m_iszMoverSpawnerName = findOffsetByName(j, "CPathMover", "m_iszMoverSpawnerName");
+CPathMover.m_hMoverRouter = findOffsetByName(j, "CPathMover", "m_hMoverRouter");
+CPathMover.m_iszMoverRouterName = findOffsetByName(j, "CPathMover", "m_iszMoverRouterName");
+CPathMover.m_flSampleSpacing = findOffsetByName(j, "CPathMover", "m_flSampleSpacing");
 
 // Atribuições para CFuncVPhysicsClip
 // CFuncVPhysicsClip Offsets
@@ -16909,18 +17806,6 @@ CPhysFixed.m_sBoneName2 = findOffsetByName(j, "CPhysFixed", "m_sBoneName2");
 // CLogicNavigation Offsets
 CLogicNavigation.m_isOn = findOffsetByName(j, "CLogicNavigation", "m_isOn");
 CLogicNavigation.m_navProperty = findOffsetByName(j, "CLogicNavigation", "m_navProperty");
-
-// Atribuições para CEnvWindVolume
-// CEnvWindVolume Offsets
-CEnvWindVolume.m_bActive = findOffsetByName(j, "CEnvWindVolume", "m_bActive");
-CEnvWindVolume.m_vBoxMins = findOffsetByName(j, "CEnvWindVolume", "m_vBoxMins");
-CEnvWindVolume.m_vBoxMaxs = findOffsetByName(j, "CEnvWindVolume", "m_vBoxMaxs");
-CEnvWindVolume.m_bStartDisabled = findOffsetByName(j, "CEnvWindVolume", "m_bStartDisabled");
-CEnvWindVolume.m_nShape = findOffsetByName(j, "CEnvWindVolume", "m_nShape");
-CEnvWindVolume.m_fWindSpeedMultiplier = findOffsetByName(j, "CEnvWindVolume", "m_fWindSpeedMultiplier");
-CEnvWindVolume.m_fWindTurbulenceMultiplier = findOffsetByName(j, "CEnvWindVolume", "m_fWindTurbulenceMultiplier");
-CEnvWindVolume.m_fWindSpeedVariationMultiplier = findOffsetByName(j, "CEnvWindVolume", "m_fWindSpeedVariationMultiplier");
-CEnvWindVolume.m_fWindDirectionVariationMultiplier = findOffsetByName(j, "CEnvWindVolume", "m_fWindDirectionVariationMultiplier");
 
 // Atribuições para CFuncElectrifiedVolume
 // CFuncElectrifiedVolume Offsets
@@ -17013,6 +17898,20 @@ CTriggerHurt.m_OnHurt = findOffsetByName(j, "CTriggerHurt", "m_OnHurt");
 CTriggerHurt.m_OnHurtPlayer = findOffsetByName(j, "CTriggerHurt", "m_OnHurtPlayer");
 CTriggerHurt.m_hurtEntities = findOffsetByName(j, "CTriggerHurt", "m_hurtEntities");
 
+// Atribuições para CSkyCameraVolume
+// CSkyCameraVolume Offsets
+CSkyCameraVolume.m_vBoxMins = findOffsetByName(j, "CSkyCameraVolume", "m_vBoxMins");
+CSkyCameraVolume.m_vBoxMaxs = findOffsetByName(j, "CSkyCameraVolume", "m_vBoxMaxs");
+CSkyCameraVolume.m_hTarget = findOffsetByName(j, "CSkyCameraVolume", "m_hTarget");
+CSkyCameraVolume.m_nPriority = findOffsetByName(j, "CSkyCameraVolume", "m_nPriority");
+CSkyCameraVolume.m_bIsEnabled = findOffsetByName(j, "CSkyCameraVolume", "m_bIsEnabled");
+CSkyCameraVolume.m_bSkyboxBlurEffect = findOffsetByName(j, "CSkyCameraVolume", "m_bSkyboxBlurEffect");
+CSkyCameraVolume.m_vBlurOrigin = findOffsetByName(j, "CSkyCameraVolume", "m_vBlurOrigin");
+CSkyCameraVolume.m_bSkyboxReceivesWorldCsm = findOffsetByName(j, "CSkyCameraVolume", "m_bSkyboxReceivesWorldCsm");
+CSkyCameraVolume.m_bWorldReceivesSkyboxCsm = findOffsetByName(j, "CSkyCameraVolume", "m_bWorldReceivesSkyboxCsm");
+CSkyCameraVolume.m_bStartDisabled = findOffsetByName(j, "CSkyCameraVolume", "m_bStartDisabled");
+CSkyCameraVolume.m_iszTargetName = findOffsetByName(j, "CSkyCameraVolume", "m_iszTargetName");
+
 // Atribuições para CRetakeGameRules
 // CRetakeGameRules Offsets
 CRetakeGameRules.m_nMatchSeed = findOffsetByName(j, "CRetakeGameRules", "m_nMatchSeed");
@@ -17040,6 +17939,7 @@ CSmokeGrenadeProjectile.m_vSmokeDetonationPos = findOffsetByName(j, "CSmokeGrena
 CSmokeGrenadeProjectile.m_VoxelFrameData = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_VoxelFrameData");
 CSmokeGrenadeProjectile.m_nVoxelFrameDataSize = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_nVoxelFrameDataSize");
 CSmokeGrenadeProjectile.m_nVoxelUpdate = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_nVoxelUpdate");
+CSmokeGrenadeProjectile.m_nSmokeLightProbeRegen = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_nSmokeLightProbeRegen");
 CSmokeGrenadeProjectile.m_flLastBounce = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_flLastBounce");
 CSmokeGrenadeProjectile.m_fllastSimulationTime = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_fllastSimulationTime");
 CSmokeGrenadeProjectile.m_bExplodeFromInferno = findOffsetByName(j, "CSmokeGrenadeProjectile", "m_bExplodeFromInferno");
@@ -17090,6 +17990,12 @@ CEnvCubemapFog.m_flFogMaxOpacity = findOffsetByName(j, "CEnvCubemapFog", "m_flFo
 CEnvCubemapFog.m_nCubemapSourceType = findOffsetByName(j, "CEnvCubemapFog", "m_nCubemapSourceType");
 CEnvCubemapFog.m_hSkyMaterial = findOffsetByName(j, "CEnvCubemapFog", "m_hSkyMaterial");
 CEnvCubemapFog.m_iszSkyEntity = findOffsetByName(j, "CEnvCubemapFog", "m_iszSkyEntity");
+CEnvCubemapFog.m_nHeightFogType = findOffsetByName(j, "CEnvCubemapFog", "m_nHeightFogType");
+CEnvCubemapFog.m_nFogHeightBlendMode = findOffsetByName(j, "CEnvCubemapFog", "m_nFogHeightBlendMode");
+CEnvCubemapFog.m_nFogHeightCoordinateSpace = findOffsetByName(j, "CEnvCubemapFog", "m_nFogHeightCoordinateSpace");
+CEnvCubemapFog.m_nDistanceFogType = findOffsetByName(j, "CEnvCubemapFog", "m_nDistanceFogType");
+CEnvCubemapFog.m_DistanceFogCurveString = findOffsetByName(j, "CEnvCubemapFog", "m_DistanceFogCurveString");
+CEnvCubemapFog.m_HeightFogCurveString = findOffsetByName(j, "CEnvCubemapFog", "m_HeightFogCurveString");
 CEnvCubemapFog.m_hFogCubemapTexture = findOffsetByName(j, "CEnvCubemapFog", "m_hFogCubemapTexture");
 CEnvCubemapFog.m_bHasHeightFogEnd = findOffsetByName(j, "CEnvCubemapFog", "m_bHasHeightFogEnd");
 CEnvCubemapFog.m_bFirstTime = findOffsetByName(j, "CEnvCubemapFog", "m_bFirstTime");
@@ -17122,6 +18028,7 @@ CBaseDoor.m_OnOpen = findOffsetByName(j, "CBaseDoor", "m_OnOpen");
 CBaseDoor.m_OnLockedUse = findOffsetByName(j, "CBaseDoor", "m_OnLockedUse");
 CBaseDoor.m_bLoopMoveSound = findOffsetByName(j, "CBaseDoor", "m_bLoopMoveSound");
 CBaseDoor.m_bCreateNavObstacle = findOffsetByName(j, "CBaseDoor", "m_bCreateNavObstacle");
+CBaseDoor.m_flSpeed = findOffsetByName(j, "CBaseDoor", "m_flSpeed");
 CBaseDoor.m_isChaining = findOffsetByName(j, "CBaseDoor", "m_isChaining");
 CBaseDoor.m_bIsUsable = findOffsetByName(j, "CBaseDoor", "m_bIsUsable");
 
@@ -17161,6 +18068,7 @@ CItemDogtags.m_KillingPlayer = findOffsetByName(j, "CItemDogtags", "m_KillingPla
 
 // Atribuições para CFuncPlat
 // CFuncPlat Offsets
+CFuncPlat.m_flSpeed = findOffsetByName(j, "CFuncPlat", "m_flSpeed");
 CFuncPlat.m_sNoise = findOffsetByName(j, "CFuncPlat", "m_sNoise");
 
 // Atribuições para CBarnLight
@@ -17195,6 +18103,7 @@ CBarnLight.m_flRange = findOffsetByName(j, "CBarnLight", "m_flRange");
 CBarnLight.m_vShear = findOffsetByName(j, "CBarnLight", "m_vShear");
 CBarnLight.m_nBakeSpecularToCubemaps = findOffsetByName(j, "CBarnLight", "m_nBakeSpecularToCubemaps");
 CBarnLight.m_vBakeSpecularToCubemapsSize = findOffsetByName(j, "CBarnLight", "m_vBakeSpecularToCubemapsSize");
+CBarnLight.m_flBakeSpecularToCubemapsScale = findOffsetByName(j, "CBarnLight", "m_flBakeSpecularToCubemapsScale");
 CBarnLight.m_nCastShadows = findOffsetByName(j, "CBarnLight", "m_nCastShadows");
 CBarnLight.m_nShadowMapSize = findOffsetByName(j, "CBarnLight", "m_nShadowMapSize");
 CBarnLight.m_nShadowPriority = findOffsetByName(j, "CBarnLight", "m_nShadowPriority");
@@ -17202,7 +18111,6 @@ CBarnLight.m_bContactShadow = findOffsetByName(j, "CBarnLight", "m_bContactShado
 CBarnLight.m_bForceShadowsEnabled = findOffsetByName(j, "CBarnLight", "m_bForceShadowsEnabled");
 CBarnLight.m_nBounceLight = findOffsetByName(j, "CBarnLight", "m_nBounceLight");
 CBarnLight.m_flBounceScale = findOffsetByName(j, "CBarnLight", "m_flBounceScale");
-CBarnLight.m_bDynamicBounce = findOffsetByName(j, "CBarnLight", "m_bDynamicBounce");
 CBarnLight.m_flMinRoughness = findOffsetByName(j, "CBarnLight", "m_flMinRoughness");
 CBarnLight.m_vAlternateColor = findOffsetByName(j, "CBarnLight", "m_vAlternateColor");
 CBarnLight.m_fAlternateColorBrightness = findOffsetByName(j, "CBarnLight", "m_fAlternateColorBrightness");
@@ -17210,7 +18118,6 @@ CBarnLight.m_nFog = findOffsetByName(j, "CBarnLight", "m_nFog");
 CBarnLight.m_flFogStrength = findOffsetByName(j, "CBarnLight", "m_flFogStrength");
 CBarnLight.m_nFogShadows = findOffsetByName(j, "CBarnLight", "m_nFogShadows");
 CBarnLight.m_flFogScale = findOffsetByName(j, "CBarnLight", "m_flFogScale");
-CBarnLight.m_bFogMixedShadows = findOffsetByName(j, "CBarnLight", "m_bFogMixedShadows");
 CBarnLight.m_flFadeSizeStart = findOffsetByName(j, "CBarnLight", "m_flFadeSizeStart");
 CBarnLight.m_flFadeSizeEnd = findOffsetByName(j, "CBarnLight", "m_flFadeSizeEnd");
 CBarnLight.m_flShadowFadeSizeStart = findOffsetByName(j, "CBarnLight", "m_flShadowFadeSizeStart");
@@ -17241,6 +18148,7 @@ CBarnLight.m_vPrecomputedOBBOrigin5 = findOffsetByName(j, "CBarnLight", "m_vPrec
 CBarnLight.m_vPrecomputedOBBAngles5 = findOffsetByName(j, "CBarnLight", "m_vPrecomputedOBBAngles5");
 CBarnLight.m_vPrecomputedOBBExtent5 = findOffsetByName(j, "CBarnLight", "m_vPrecomputedOBBExtent5");
 CBarnLight.m_bPvsModifyEntity = findOffsetByName(j, "CBarnLight", "m_bPvsModifyEntity");
+CBarnLight.m_bTransmitAlways = findOffsetByName(j, "CBarnLight", "m_bTransmitAlways");
 CBarnLight.m_VisClusters = findOffsetByName(j, "CBarnLight", "m_VisClusters");
 
 // Atribuições para CInstructorEventEntity
@@ -17251,8 +18159,15 @@ CInstructorEventEntity.m_hTargetPlayer = findOffsetByName(j, "CInstructorEventEn
 
 // Atribuições para CPathCorner
 // CPathCorner Offsets
+CPathCorner.m_bTriggerLocomotionStop = findOffsetByName(j, "CPathCorner", "m_bTriggerLocomotionStop");
+CPathCorner.m_bSmoothArrival = findOffsetByName(j, "CPathCorner", "m_bSmoothArrival");
+CPathCorner.m_bExactPositioning = findOffsetByName(j, "CPathCorner", "m_bExactPositioning");
 CPathCorner.m_flWait = findOffsetByName(j, "CPathCorner", "m_flWait");
 CPathCorner.m_flRadius = findOffsetByName(j, "CPathCorner", "m_flRadius");
+CPathCorner.m_flWaypointSuccessRadiusWhenBlocked = findOffsetByName(j, "CPathCorner", "m_flWaypointSuccessRadiusWhenBlocked");
+CPathCorner.m_flWaypointSuccessRadius = findOffsetByName(j, "CPathCorner", "m_flWaypointSuccessRadius");
+CPathCorner.m_flPathEndDistanceFromGoal = findOffsetByName(j, "CPathCorner", "m_flPathEndDistanceFromGoal");
+CPathCorner.m_flSpeed = findOffsetByName(j, "CPathCorner", "m_flSpeed");
 CPathCorner.m_OnPass = findOffsetByName(j, "CPathCorner", "m_OnPass");
 
 // Atribuições para CTriggerSndSosOpvar
@@ -17342,6 +18257,7 @@ CFuncMover.m_hPathMover = findOffsetByName(j, "CFuncMover", "m_hPathMover");
 CFuncMover.m_hPrevPathMover = findOffsetByName(j, "CFuncMover", "m_hPrevPathMover");
 CFuncMover.m_iszPathNodeStart = findOffsetByName(j, "CFuncMover", "m_iszPathNodeStart");
 CFuncMover.m_iszPathNodeEnd = findOffsetByName(j, "CFuncMover", "m_iszPathNodeEnd");
+CFuncMover.m_bIgnoreEndNode = findOffsetByName(j, "CFuncMover", "m_bIgnoreEndNode");
 CFuncMover.m_eMoveType = findOffsetByName(j, "CFuncMover", "m_eMoveType");
 CFuncMover.m_bIsReversing = findOffsetByName(j, "CFuncMover", "m_bIsReversing");
 CFuncMover.m_flStartSpeed = findOffsetByName(j, "CFuncMover", "m_flStartSpeed");
@@ -17376,26 +18292,35 @@ CFuncMover.m_OnMovementEnd = findOffsetByName(j, "CFuncMover", "m_OnMovementEnd"
 CFuncMover.m_bStartAtClosestPoint = findOffsetByName(j, "CFuncMover", "m_bStartAtClosestPoint");
 CFuncMover.m_bStartAtEnd = findOffsetByName(j, "CFuncMover", "m_bStartAtEnd");
 CFuncMover.m_bStartFollowingClosestMover = findOffsetByName(j, "CFuncMover", "m_bStartFollowingClosestMover");
+CFuncMover.m_flStartFollowingClosestMoverWhenWithinDistance = findOffsetByName(j, "CFuncMover", "m_flStartFollowingClosestMoverWhenWithinDistance");
+CFuncMover.m_flStartFollowingClosestMoverWhenOutsideDistance = findOffsetByName(j, "CFuncMover", "m_flStartFollowingClosestMoverWhenOutsideDistance");
 CFuncMover.m_eOrientationUpdate = findOffsetByName(j, "CFuncMover", "m_eOrientationUpdate");
 CFuncMover.m_flTimeStartOrientationChange = findOffsetByName(j, "CFuncMover", "m_flTimeStartOrientationChange");
 CFuncMover.m_flTimeToBlendToNewOrientation = findOffsetByName(j, "CFuncMover", "m_flTimeToBlendToNewOrientation");
 CFuncMover.m_flDurationBlendToNewOrientationRan = findOffsetByName(j, "CFuncMover", "m_flDurationBlendToNewOrientationRan");
-CFuncMover.m_nOriginalOrientationIndex = findOffsetByName(j, "CFuncMover", "m_nOriginalOrientationIndex");
 CFuncMover.m_bCreateMovableNavMesh = findOffsetByName(j, "CFuncMover", "m_bCreateMovableNavMesh");
+CFuncMover.m_bCreateMovableSurfaceGraph = findOffsetByName(j, "CFuncMover", "m_bCreateMovableSurfaceGraph");
 CFuncMover.m_bAllowMovableNavMeshDockingOnEntireEntity = findOffsetByName(j, "CFuncMover", "m_bAllowMovableNavMeshDockingOnEntireEntity");
 CFuncMover.m_OnNodePassed = findOffsetByName(j, "CFuncMover", "m_OnNodePassed");
 CFuncMover.m_iszOrientationMatchEntityName = findOffsetByName(j, "CFuncMover", "m_iszOrientationMatchEntityName");
 CFuncMover.m_hOrientationMatchEntity = findOffsetByName(j, "CFuncMover", "m_hOrientationMatchEntity");
-CFuncMover.m_flTimeToTraverseToNextNode = findOffsetByName(j, "CFuncMover", "m_flTimeToTraverseToNextNode");
-CFuncMover.m_vLerpToNewPosStartInPathEntitySpace = findOffsetByName(j, "CFuncMover", "m_vLerpToNewPosStartInPathEntitySpace");
-CFuncMover.m_vLerpToNewPosEndInPathEntitySpace = findOffsetByName(j, "CFuncMover", "m_vLerpToNewPosEndInPathEntitySpace");
+CFuncMover.m_vLerpToNewPosStartWS = findOffsetByName(j, "CFuncMover", "m_vLerpToNewPosStartWS");
+CFuncMover.m_flLerpToPositionTargetT = findOffsetByName(j, "CFuncMover", "m_flLerpToPositionTargetT");
 CFuncMover.m_flLerpToPositionT = findOffsetByName(j, "CFuncMover", "m_flLerpToPositionT");
 CFuncMover.m_flLerpToPositionDeltaT = findOffsetByName(j, "CFuncMover", "m_flLerpToPositionDeltaT");
+CFuncMover.m_hTransitionSourcePath = findOffsetByName(j, "CFuncMover", "m_hTransitionSourcePath");
+CFuncMover.m_flTransitionSourceT = findOffsetByName(j, "CFuncMover", "m_flTransitionSourceT");
+CFuncMover.m_flTransitionSourcePathLocation = findOffsetByName(j, "CFuncMover", "m_flTransitionSourcePathLocation");
+CFuncMover.m_iszTransitionSourcePathNodeStart = findOffsetByName(j, "CFuncMover", "m_iszTransitionSourcePathNodeStart");
+CFuncMover.m_bStoppedDuringTransition = findOffsetByName(j, "CFuncMover", "m_bStoppedDuringTransition");
 CFuncMover.m_OnLerpToPositionComplete = findOffsetByName(j, "CFuncMover", "m_OnLerpToPositionComplete");
 CFuncMover.m_bIsPaused = findOffsetByName(j, "CFuncMover", "m_bIsPaused");
 CFuncMover.m_eTransitionedToPathNodeAction = findOffsetByName(j, "CFuncMover", "m_eTransitionedToPathNodeAction");
+CFuncMover.m_qTransitionSourceOrientation = findOffsetByName(j, "CFuncMover", "m_qTransitionSourceOrientation");
 CFuncMover.m_nDelayedTeleportToNode = findOffsetByName(j, "CFuncMover", "m_nDelayedTeleportToNode");
-CFuncMover.m_bIsVerboseLogging = findOffsetByName(j, "CFuncMover", "m_bIsVerboseLogging");
+CFuncMover.m_bIsImGuiLogging = findOffsetByName(j, "CFuncMover", "m_bIsImGuiLogging");
+CFuncMover.m_bIsImGuiEntTextLogging = findOffsetByName(j, "CFuncMover", "m_bIsImGuiEntTextLogging");
+CFuncMover.m_flSpeed = findOffsetByName(j, "CFuncMover", "m_flSpeed");
 CFuncMover.m_hFollowEntity = findOffsetByName(j, "CFuncMover", "m_hFollowEntity");
 CFuncMover.m_flFollowDistance = findOffsetByName(j, "CFuncMover", "m_flFollowDistance");
 CFuncMover.m_flFollowMinimumSpeed = findOffsetByName(j, "CFuncMover", "m_flFollowMinimumSpeed");
@@ -17412,15 +18337,28 @@ CFuncMover.m_bNextNodeReturnsCurrent = findOffsetByName(j, "CFuncMover", "m_bNex
 CFuncMover.m_bStartedMoving = findOffsetByName(j, "CFuncMover", "m_bStartedMoving");
 CFuncMover.m_eFollowEntityDirection = findOffsetByName(j, "CFuncMover", "m_eFollowEntityDirection");
 CFuncMover.m_hFollowMover = findOffsetByName(j, "CFuncMover", "m_hFollowMover");
+CFuncMover.m_iszFollowEntityName = findOffsetByName(j, "CFuncMover", "m_iszFollowEntityName");
 CFuncMover.m_iszFollowMoverEntityName = findOffsetByName(j, "CFuncMover", "m_iszFollowMoverEntityName");
 CFuncMover.m_flFollowMoverDistance = findOffsetByName(j, "CFuncMover", "m_flFollowMoverDistance");
+CFuncMover.m_flFollowMoverRatio = findOffsetByName(j, "CFuncMover", "m_flFollowMoverRatio");
 CFuncMover.m_flFollowMoverCalculatedDistance = findOffsetByName(j, "CFuncMover", "m_flFollowMoverCalculatedDistance");
 CFuncMover.m_flFollowMoverSpringStrength = findOffsetByName(j, "CFuncMover", "m_flFollowMoverSpringStrength");
+CFuncMover.m_nFollowMoverConstraintPriority = findOffsetByName(j, "CFuncMover", "m_nFollowMoverConstraintPriority");
+CFuncMover.m_vecFollowMoverCouplerRange = findOffsetByName(j, "CFuncMover", "m_vecFollowMoverCouplerRange");
 CFuncMover.m_bFollowConstraintsInitialized = findOffsetByName(j, "CFuncMover", "m_bFollowConstraintsInitialized");
 CFuncMover.m_eFollowConstraint = findOffsetByName(j, "CFuncMover", "m_eFollowConstraint");
 CFuncMover.m_flFollowMoverSpeed = findOffsetByName(j, "CFuncMover", "m_flFollowMoverSpeed");
 CFuncMover.m_flFollowMoverVelocity = findOffsetByName(j, "CFuncMover", "m_flFollowMoverVelocity");
 CFuncMover.m_nTickMovementRan = findOffsetByName(j, "CFuncMover", "m_nTickMovementRan");
+CFuncMover.m_movementSummary = findOffsetByName(j, "CFuncMover", "m_movementSummary");
+CFuncMover.m_bStopFromBeginStopTarget = findOffsetByName(j, "CFuncMover", "m_bStopFromBeginStopTarget");
+CFuncMover.m_bQueueStop = findOffsetByName(j, "CFuncMover", "m_bQueueStop");
+CFuncMover.m_bQueueStopMoving = findOffsetByName(j, "CFuncMover", "m_bQueueStopMoving");
+CFuncMover.m_bQueueSetupPathMover = findOffsetByName(j, "CFuncMover", "m_bQueueSetupPathMover");
+CFuncMover.m_ePathRebuildStrategy = findOffsetByName(j, "CFuncMover", "m_ePathRebuildStrategy");
+CFuncMover.m_eFindFollowMoverStrategy = findOffsetByName(j, "CFuncMover", "m_eFindFollowMoverStrategy");
+CFuncMover.m_bDisableDecelerationToStop = findOffsetByName(j, "CFuncMover", "m_bDisableDecelerationToStop");
+CFuncMover.m_vOffsetFromPath = findOffsetByName(j, "CFuncMover", "m_vOffsetFromPath");
 
 // Atribuições para CPhysicsProp
 // CPhysicsProp Offsets
@@ -17439,7 +18377,6 @@ CPhysicsProp.m_buoyancyScale = findOffsetByName(j, "CPhysicsProp", "m_buoyancySc
 CPhysicsProp.m_damageType = findOffsetByName(j, "CPhysicsProp", "m_damageType");
 CPhysicsProp.m_damageToEnableMotion = findOffsetByName(j, "CPhysicsProp", "m_damageToEnableMotion");
 CPhysicsProp.m_flForceToEnableMotion = findOffsetByName(j, "CPhysicsProp", "m_flForceToEnableMotion");
-CPhysicsProp.m_bThrownByPlayer = findOffsetByName(j, "CPhysicsProp", "m_bThrownByPlayer");
 CPhysicsProp.m_bDroppedByPlayer = findOffsetByName(j, "CPhysicsProp", "m_bDroppedByPlayer");
 CPhysicsProp.m_bTouchedByPlayer = findOffsetByName(j, "CPhysicsProp", "m_bTouchedByPlayer");
 CPhysicsProp.m_bFirstCollisionAfterLaunch = findOffsetByName(j, "CPhysicsProp", "m_bFirstCollisionAfterLaunch");
@@ -17454,9 +18391,9 @@ CPhysicsProp.m_nGlowRangeMin = findOffsetByName(j, "CPhysicsProp", "m_nGlowRange
 CPhysicsProp.m_glowColor = findOffsetByName(j, "CPhysicsProp", "m_glowColor");
 CPhysicsProp.m_bShouldAutoConvertBackFromDebris = findOffsetByName(j, "CPhysicsProp", "m_bShouldAutoConvertBackFromDebris");
 CPhysicsProp.m_bMuteImpactEffects = findOffsetByName(j, "CPhysicsProp", "m_bMuteImpactEffects");
+CPhysicsProp.m_nNavObstacleType = findOffsetByName(j, "CPhysicsProp", "m_nNavObstacleType");
 CPhysicsProp.m_bUpdateNavWhenMoving = findOffsetByName(j, "CPhysicsProp", "m_bUpdateNavWhenMoving");
 CPhysicsProp.m_bForceNavObstacleCut = findOffsetByName(j, "CPhysicsProp", "m_bForceNavObstacleCut");
-CPhysicsProp.m_bAllowObstacleConvexHullMerging = findOffsetByName(j, "CPhysicsProp", "m_bAllowObstacleConvexHullMerging");
 CPhysicsProp.m_bAcceptDamageFromHeldObjects = findOffsetByName(j, "CPhysicsProp", "m_bAcceptDamageFromHeldObjects");
 CPhysicsProp.m_bEnableUseOutput = findOffsetByName(j, "CPhysicsProp", "m_bEnableUseOutput");
 CPhysicsProp.m_CrateType = findOffsetByName(j, "CPhysicsProp", "m_CrateType");
@@ -17559,6 +18496,7 @@ CBreakable.m_flLastPhysicsInfluenceTime = findOffsetByName(j, "CBreakable", "m_f
 // CPulseCell_Outflow_PlaySceneBase__CursorState_t Offsets
 CPulseCell_Outflow_PlaySceneBase__CursorState_t.m_sceneInstance = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase__CursorState_t", "m_sceneInstance");
 CPulseCell_Outflow_PlaySceneBase__CursorState_t.m_mainActor = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase__CursorState_t", "m_mainActor");
+CPulseCell_Outflow_PlaySceneBase__CursorState_t.m_cursorIDToEventID = findOffsetByName(j, "CPulseCell_Outflow_PlaySceneBase__CursorState_t", "m_cursorIDToEventID");
 
 // Atribuições para CGradientFog
 // CGradientFog Offsets
@@ -17579,18 +18517,6 @@ CGradientFog.m_bStartDisabled = findOffsetByName(j, "CGradientFog", "m_bStartDis
 CGradientFog.m_bIsEnabled = findOffsetByName(j, "CGradientFog", "m_bIsEnabled");
 CGradientFog.m_bGradientFogNeedsTextures = findOffsetByName(j, "CGradientFog", "m_bGradientFogNeedsTextures");
 
-// Atribuições para CSoundOpvarSetAABBEntity
-// CSoundOpvarSetAABBEntity Offsets
-CSoundOpvarSetAABBEntity.m_vDistanceInnerMins = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vDistanceInnerMins");
-CSoundOpvarSetAABBEntity.m_vDistanceInnerMaxs = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vDistanceInnerMaxs");
-CSoundOpvarSetAABBEntity.m_vDistanceOuterMins = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vDistanceOuterMins");
-CSoundOpvarSetAABBEntity.m_vDistanceOuterMaxs = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vDistanceOuterMaxs");
-CSoundOpvarSetAABBEntity.m_nAABBDirection = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_nAABBDirection");
-CSoundOpvarSetAABBEntity.m_vInnerMins = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vInnerMins");
-CSoundOpvarSetAABBEntity.m_vInnerMaxs = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vInnerMaxs");
-CSoundOpvarSetAABBEntity.m_vOuterMins = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vOuterMins");
-CSoundOpvarSetAABBEntity.m_vOuterMaxs = findOffsetByName(j, "CSoundOpvarSetAABBEntity", "m_vOuterMaxs");
-
 // Atribuições para CPulseCell_Outflow_PlaySequence
 // CPulseCell_Outflow_PlaySequence Offsets
 CPulseCell_Outflow_PlaySequence.m_ParamSequenceName = findOffsetByName(j, "CPulseCell_Outflow_PlaySequence", "m_ParamSequenceName");
@@ -17601,19 +18527,14 @@ CPointClientUIWorldTextPanel.m_messageText = findOffsetByName(j, "CPointClientUI
 
 // Atribuições para CFuncRotator
 // CFuncRotator Offsets
-CFuncRotator.m_hRotatorTarget = findOffsetByName(j, "CFuncRotator", "m_hRotatorTarget");
+CFuncRotator.m_eRotateType = findOffsetByName(j, "CFuncRotator", "m_eRotateType");
 CFuncRotator.m_bIsRotating = findOffsetByName(j, "CFuncRotator", "m_bIsRotating");
-CFuncRotator.m_bIsReversing = findOffsetByName(j, "CFuncRotator", "m_bIsReversing");
-CFuncRotator.m_flTimeToReachMaxSpeed = findOffsetByName(j, "CFuncRotator", "m_flTimeToReachMaxSpeed");
-CFuncRotator.m_flTimeToReachZeroSpeed = findOffsetByName(j, "CFuncRotator", "m_flTimeToReachZeroSpeed");
-CFuncRotator.m_flDistanceAlongArcTraveled = findOffsetByName(j, "CFuncRotator", "m_flDistanceAlongArcTraveled");
-CFuncRotator.m_flTimeToWaitOscillate = findOffsetByName(j, "CFuncRotator", "m_flTimeToWaitOscillate");
-CFuncRotator.m_flTimeRotationStart = findOffsetByName(j, "CFuncRotator", "m_flTimeRotationStart");
-CFuncRotator.m_qLSPrevChange = findOffsetByName(j, "CFuncRotator", "m_qLSPrevChange");
-CFuncRotator.m_qWSPrev = findOffsetByName(j, "CFuncRotator", "m_qWSPrev");
-CFuncRotator.m_qWSInit = findOffsetByName(j, "CFuncRotator", "m_qWSInit");
-CFuncRotator.m_qLSInit = findOffsetByName(j, "CFuncRotator", "m_qLSInit");
-CFuncRotator.m_qLSOrientation = findOffsetByName(j, "CFuncRotator", "m_qLSOrientation");
+CFuncRotator.m_eSolidType = findOffsetByName(j, "CFuncRotator", "m_eSolidType");
+CFuncRotator.m_flSpeed = findOffsetByName(j, "CFuncRotator", "m_flSpeed");
+CFuncRotator.m_flRotationDistanceDegrees = findOffsetByName(j, "CFuncRotator", "m_flRotationDistanceDegrees");
+CFuncRotator.m_flTimeToCompleteRotation = findOffsetByName(j, "CFuncRotator", "m_flTimeToCompleteRotation");
+CFuncRotator.m_hRotatorTarget = findOffsetByName(j, "CFuncRotator", "m_hRotatorTarget");
+CFuncRotator.m_strRotatorTarget = findOffsetByName(j, "CFuncRotator", "m_strRotatorTarget");
 CFuncRotator.m_OnRotationStarted = findOffsetByName(j, "CFuncRotator", "m_OnRotationStarted");
 CFuncRotator.m_OnRotationCompleted = findOffsetByName(j, "CFuncRotator", "m_OnRotationCompleted");
 CFuncRotator.m_OnOscillate = findOffsetByName(j, "CFuncRotator", "m_OnOscillate");
@@ -17621,27 +18542,27 @@ CFuncRotator.m_OnOscillateStartArrive = findOffsetByName(j, "CFuncRotator", "m_O
 CFuncRotator.m_OnOscillateStartDepart = findOffsetByName(j, "CFuncRotator", "m_OnOscillateStartDepart");
 CFuncRotator.m_OnOscillateEndArrive = findOffsetByName(j, "CFuncRotator", "m_OnOscillateEndArrive");
 CFuncRotator.m_OnOscillateEndDepart = findOffsetByName(j, "CFuncRotator", "m_OnOscillateEndDepart");
-CFuncRotator.m_bOscillateDepart = findOffsetByName(j, "CFuncRotator", "m_bOscillateDepart");
-CFuncRotator.m_nOscillateCount = findOffsetByName(j, "CFuncRotator", "m_nOscillateCount");
-CFuncRotator.m_eRotateType = findOffsetByName(j, "CFuncRotator", "m_eRotateType");
-CFuncRotator.m_ePrevRotateType = findOffsetByName(j, "CFuncRotator", "m_ePrevRotateType");
-CFuncRotator.m_bHasTargetOverride = findOffsetByName(j, "CFuncRotator", "m_bHasTargetOverride");
-CFuncRotator.m_qOrientationOverride = findOffsetByName(j, "CFuncRotator", "m_qOrientationOverride");
-CFuncRotator.m_eSpaceOverride = findOffsetByName(j, "CFuncRotator", "m_eSpaceOverride");
-CFuncRotator.m_qAngularVelocity = findOffsetByName(j, "CFuncRotator", "m_qAngularVelocity");
-CFuncRotator.m_vLookAtForcedUp = findOffsetByName(j, "CFuncRotator", "m_vLookAtForcedUp");
-CFuncRotator.m_strRotatorTarget = findOffsetByName(j, "CFuncRotator", "m_strRotatorTarget");
-CFuncRotator.m_bRecordHistory = findOffsetByName(j, "CFuncRotator", "m_bRecordHistory");
-CFuncRotator.m_vecRotatorHistory = findOffsetByName(j, "CFuncRotator", "m_vecRotatorHistory");
-CFuncRotator.m_bReturningToPreviousOrientation = findOffsetByName(j, "CFuncRotator", "m_bReturningToPreviousOrientation");
-CFuncRotator.m_vecRotatorQueue = findOffsetByName(j, "CFuncRotator", "m_vecRotatorQueue");
-CFuncRotator.m_vecRotatorQueueHistory = findOffsetByName(j, "CFuncRotator", "m_vecRotatorQueueHistory");
-CFuncRotator.m_eSolidType = findOffsetByName(j, "CFuncRotator", "m_eSolidType");
-CFuncRotator.m_hSpeedFromMover = findOffsetByName(j, "CFuncRotator", "m_hSpeedFromMover");
-CFuncRotator.m_iszSpeedFromMover = findOffsetByName(j, "CFuncRotator", "m_iszSpeedFromMover");
-CFuncRotator.m_flSpeedScale = findOffsetByName(j, "CFuncRotator", "m_flSpeedScale");
+CFuncRotator.m_nTickRotateRan = findOffsetByName(j, "CFuncRotator", "m_nTickRotateRan");
+CFuncRotator.m_bStartedRotating = findOffsetByName(j, "CFuncRotator", "m_bStartedRotating");
+CFuncRotator.m_rotationSummary = findOffsetByName(j, "CFuncRotator", "m_rotationSummary");
+CFuncRotator.m_flTimeToReachMaxSpeed = findOffsetByName(j, "CFuncRotator", "m_flTimeToReachMaxSpeed");
+CFuncRotator.m_flTimeToReachZeroSpeed = findOffsetByName(j, "CFuncRotator", "m_flTimeToReachZeroSpeed");
+CFuncRotator.m_flTimeRotationStart = findOffsetByName(j, "CFuncRotator", "m_flTimeRotationStart");
+CFuncRotator.m_flTimeRotationStop = findOffsetByName(j, "CFuncRotator", "m_flTimeRotationStop");
+CFuncRotator.m_flStartSpeed = findOffsetByName(j, "CFuncRotator", "m_flStartSpeed");
+CFuncRotator.m_qSpawnOrientation = findOffsetByName(j, "CFuncRotator", "m_qSpawnOrientation");
+CFuncRotator.m_bReturningToInitialRotation = findOffsetByName(j, "CFuncRotator", "m_bReturningToInitialRotation");
 CFuncRotator.m_flMinYawRotation = findOffsetByName(j, "CFuncRotator", "m_flMinYawRotation");
 CFuncRotator.m_flMaxYawRotation = findOffsetByName(j, "CFuncRotator", "m_flMaxYawRotation");
+CFuncRotator.m_bOscillationFromStart = findOffsetByName(j, "CFuncRotator", "m_bOscillationFromStart");
+CFuncRotator.m_iszStartSound = findOffsetByName(j, "CFuncRotator", "m_iszStartSound");
+CFuncRotator.m_iszLoopSound = findOffsetByName(j, "CFuncRotator", "m_iszLoopSound");
+CFuncRotator.m_iszStopSound = findOffsetByName(j, "CFuncRotator", "m_iszStopSound");
+CFuncRotator.m_flTargetAngle = findOffsetByName(j, "CFuncRotator", "m_flTargetAngle");
+CFuncRotator.m_flCurrentAngle = findOffsetByName(j, "CFuncRotator", "m_flCurrentAngle");
+CFuncRotator.m_eRotationAxis = findOffsetByName(j, "CFuncRotator", "m_eRotationAxis");
+CFuncRotator.m_flSpeedDriftFromOverRotate = findOffsetByName(j, "CFuncRotator", "m_flSpeedDriftFromOverRotate");
+CFuncRotator.m_bQueueStop = findOffsetByName(j, "CFuncRotator", "m_bQueueStop");
 
 // Atribuições para CSoundEventEntity
 // CSoundEventEntity Offsets
@@ -17674,6 +18595,11 @@ CTriggerImpact.m_flNoise = findOffsetByName(j, "CTriggerImpact", "m_flNoise");
 CTriggerImpact.m_flViewkick = findOffsetByName(j, "CTriggerImpact", "m_flViewkick");
 CTriggerImpact.m_pOutputForce = findOffsetByName(j, "CTriggerImpact", "m_pOutputForce");
 
+// Atribuições para CTestPulseIO__EntityHandleIntArgs_t
+// CTestPulseIO__EntityHandleIntArgs_t Offsets
+CTestPulseIO__EntityHandleIntArgs_t.handleA = findOffsetByName(j, "CTestPulseIO__EntityHandleIntArgs_t", "handleA");
+CTestPulseIO__EntityHandleIntArgs_t.valueB = findOffsetByName(j, "CTestPulseIO__EntityHandleIntArgs_t", "valueB");
+
 // Atribuições para CBasePropDoor
 // CBasePropDoor Offsets
 CBasePropDoor.m_flAutoReturnDelay = findOffsetByName(j, "CBasePropDoor", "m_flAutoReturnDelay");
@@ -17691,6 +18617,7 @@ CBasePropDoor.m_ls = findOffsetByName(j, "CBasePropDoor", "m_ls");
 CBasePropDoor.m_bForceClosed = findOffsetByName(j, "CBasePropDoor", "m_bForceClosed");
 CBasePropDoor.m_vecLatchWorldPosition = findOffsetByName(j, "CBasePropDoor", "m_vecLatchWorldPosition");
 CBasePropDoor.m_hActivator = findOffsetByName(j, "CBasePropDoor", "m_hActivator");
+CBasePropDoor.m_flSpeed = findOffsetByName(j, "CBasePropDoor", "m_flSpeed");
 CBasePropDoor.m_SoundMoving = findOffsetByName(j, "CBasePropDoor", "m_SoundMoving");
 CBasePropDoor.m_SoundOpen = findOffsetByName(j, "CBasePropDoor", "m_SoundOpen");
 CBasePropDoor.m_SoundClose = findOffsetByName(j, "CBasePropDoor", "m_SoundClose");
@@ -17730,6 +18657,7 @@ CBtActionParachutePositioning.m_ActionTimer = findOffsetByName(j, "CBtActionPara
 
 // Atribuições para CDynamicProp
 // CDynamicProp Offsets
+CDynamicProp.m_bGraphControllerEnabled = findOffsetByName(j, "CDynamicProp", "m_bGraphControllerEnabled");
 CDynamicProp.m_bCreateNavObstacle = findOffsetByName(j, "CDynamicProp", "m_bCreateNavObstacle");
 CDynamicProp.m_bNavObstacleUpdatesOverridden = findOffsetByName(j, "CDynamicProp", "m_bNavObstacleUpdatesOverridden");
 CDynamicProp.m_bUseHitboxesForRenderBox = findOffsetByName(j, "CDynamicProp", "m_bUseHitboxesForRenderBox");
@@ -17745,6 +18673,7 @@ CDynamicProp.m_bRandomizeCycle = findOffsetByName(j, "CDynamicProp", "m_bRandomi
 CDynamicProp.m_bStartDisabled = findOffsetByName(j, "CDynamicProp", "m_bStartDisabled");
 CDynamicProp.m_bFiredStartEndOutput = findOffsetByName(j, "CDynamicProp", "m_bFiredStartEndOutput");
 CDynamicProp.m_bForceNpcExclude = findOffsetByName(j, "CDynamicProp", "m_bForceNpcExclude");
+CDynamicProp.m_bCreateMovableSurfaceGraph = findOffsetByName(j, "CDynamicProp", "m_bCreateMovableSurfaceGraph");
 CDynamicProp.m_bCreateNonSolid = findOffsetByName(j, "CDynamicProp", "m_bCreateNonSolid");
 CDynamicProp.m_bIsOverrideProp = findOffsetByName(j, "CDynamicProp", "m_bIsOverrideProp");
 CDynamicProp.m_iInitialGlowState = findOffsetByName(j, "CDynamicProp", "m_iInitialGlowState");
@@ -17757,16 +18686,19 @@ CDynamicProp.m_nGlowTeam = findOffsetByName(j, "CDynamicProp", "m_nGlowTeam");
 // CFuncConveyor Offsets
 CFuncConveyor.m_szConveyorModels = findOffsetByName(j, "CFuncConveyor", "m_szConveyorModels");
 CFuncConveyor.m_flTransitionDurationSeconds = findOffsetByName(j, "CFuncConveyor", "m_flTransitionDurationSeconds");
+CFuncConveyor.m_flSpeed = findOffsetByName(j, "CFuncConveyor", "m_flSpeed");
 CFuncConveyor.m_angMoveEntitySpace = findOffsetByName(j, "CFuncConveyor", "m_angMoveEntitySpace");
 CFuncConveyor.m_vecMoveDirEntitySpace = findOffsetByName(j, "CFuncConveyor", "m_vecMoveDirEntitySpace");
 CFuncConveyor.m_flTargetSpeed = findOffsetByName(j, "CFuncConveyor", "m_flTargetSpeed");
 CFuncConveyor.m_nTransitionStartTick = findOffsetByName(j, "CFuncConveyor", "m_nTransitionStartTick");
 CFuncConveyor.m_nTransitionDurationTicks = findOffsetByName(j, "CFuncConveyor", "m_nTransitionDurationTicks");
 CFuncConveyor.m_flTransitionStartSpeed = findOffsetByName(j, "CFuncConveyor", "m_flTransitionStartSpeed");
+CFuncConveyor.m_flFrictionScale = findOffsetByName(j, "CFuncConveyor", "m_flFrictionScale");
 CFuncConveyor.m_hConveyorModels = findOffsetByName(j, "CFuncConveyor", "m_hConveyorModels");
 
 // Atribuições para CTriggerPhysics
 // CTriggerPhysics Offsets
+CTriggerPhysics.m_pController = findOffsetByName(j, "CTriggerPhysics", "m_pController");
 CTriggerPhysics.m_gravityScale = findOffsetByName(j, "CTriggerPhysics", "m_gravityScale");
 CTriggerPhysics.m_linearLimit = findOffsetByName(j, "CTriggerPhysics", "m_linearLimit");
 CTriggerPhysics.m_linearDamping = findOffsetByName(j, "CTriggerPhysics", "m_linearDamping");
@@ -17779,6 +18711,7 @@ CTriggerPhysics.m_vecLinearForcePointAt = findOffsetByName(j, "CTriggerPhysics",
 CTriggerPhysics.m_bCollapseToForcePoint = findOffsetByName(j, "CTriggerPhysics", "m_bCollapseToForcePoint");
 CTriggerPhysics.m_vecLinearForcePointAtWorld = findOffsetByName(j, "CTriggerPhysics", "m_vecLinearForcePointAtWorld");
 CTriggerPhysics.m_vecLinearForceDirection = findOffsetByName(j, "CTriggerPhysics", "m_vecLinearForceDirection");
+CTriggerPhysics.m_bForceDirectionIsInLocalSpace = findOffsetByName(j, "CTriggerPhysics", "m_bForceDirectionIsInLocalSpace");
 CTriggerPhysics.m_bConvertToDebrisWhenPossible = findOffsetByName(j, "CTriggerPhysics", "m_bConvertToDebrisWhenPossible");
 
 // Atribuições para CFuncTimescale
@@ -17871,6 +18804,7 @@ CTriggerLerpObject.m_OnDetached = findOffsetByName(j, "CTriggerLerpObject", "m_O
 CTriggerSave.m_bForceNewLevelUnit = findOffsetByName(j, "CTriggerSave", "m_bForceNewLevelUnit");
 CTriggerSave.m_fDangerousTimer = findOffsetByName(j, "CTriggerSave", "m_fDangerousTimer");
 CTriggerSave.m_minHitPoints = findOffsetByName(j, "CTriggerSave", "m_minHitPoints");
+CTriggerSave.m_flRetriggerDelay = findOffsetByName(j, "CTriggerSave", "m_flRetriggerDelay");
 
 // Atribuições para CPointHurt
 // CPointHurt Offsets
@@ -17895,6 +18829,11 @@ CDestructiblePart.m_bOnlyDestroyWhenGibbing = findOffsetByName(j, "CDestructible
 CDestructiblePart.m_sBodyGroupName = findOffsetByName(j, "CDestructiblePart", "m_sBodyGroupName");
 CDestructiblePart.m_DamageLevels = findOffsetByName(j, "CDestructiblePart", "m_DamageLevels");
 
+// Atribuições para PhysBlockHeader_t
+// PhysBlockHeader_t Offsets
+PhysBlockHeader_t.nSaved = findOffsetByName(j, "PhysBlockHeader_t", "nSaved");
+PhysBlockHeader_t.pWorldObject = findOffsetByName(j, "PhysBlockHeader_t", "pWorldObject");
+
 // Atribuições para RelationshipOverride_t
 // RelationshipOverride_t Offsets
 RelationshipOverride_t.entity = findOffsetByName(j, "RelationshipOverride_t", "entity");
@@ -17905,6 +18844,27 @@ RelationshipOverride_t.classType = findOffsetByName(j, "RelationshipOverride_t",
 AutoRoomDoorwayPairs_t.vP1 = findOffsetByName(j, "AutoRoomDoorwayPairs_t", "vP1");
 AutoRoomDoorwayPairs_t.vP2 = findOffsetByName(j, "AutoRoomDoorwayPairs_t", "vP2");
 
+// Atribuições para NavHull_t
+// NavHull_t Offsets
+NavHull_t.m_nHullIdx = findOffsetByName(j, "NavHull_t", "m_nHullIdx");
+
+// Atribuições para CDebugSnapshotData_t
+// CDebugSnapshotData_t Offsets
+CDebugSnapshotData_t.m_text = findOffsetByName(j, "CDebugSnapshotData_t", "m_text");
+CDebugSnapshotData_t.m_dataType = findOffsetByName(j, "CDebugSnapshotData_t", "m_dataType");
+CDebugSnapshotData_t.m_userFlags = findOffsetByName(j, "CDebugSnapshotData_t", "m_userFlags");
+CDebugSnapshotData_t.m_userData = findOffsetByName(j, "CDebugSnapshotData_t", "m_userData");
+CDebugSnapshotData_t.m_userVector = findOffsetByName(j, "CDebugSnapshotData_t", "m_userVector");
+CDebugSnapshotData_t.m_userTransform = findOffsetByName(j, "CDebugSnapshotData_t", "m_userTransform");
+CDebugSnapshotData_t.m_userShape = findOffsetByName(j, "CDebugSnapshotData_t", "m_userShape");
+CDebugSnapshotData_t.m_drawColor = findOffsetByName(j, "CDebugSnapshotData_t", "m_drawColor");
+CDebugSnapshotData_t.m_vecDebugOverlayData = findOffsetByName(j, "CDebugSnapshotData_t", "m_vecDebugOverlayData");
+CDebugSnapshotData_t.m_pStructuredData = findOffsetByName(j, "CDebugSnapshotData_t", "m_pStructuredData");
+CDebugSnapshotData_t.m_hEntity = findOffsetByName(j, "CDebugSnapshotData_t", "m_hEntity");
+CDebugSnapshotData_t.m_sEntityName = findOffsetByName(j, "CDebugSnapshotData_t", "m_sEntityName");
+CDebugSnapshotData_t.m_nEntityIndex = findOffsetByName(j, "CDebugSnapshotData_t", "m_nEntityIndex");
+CDebugSnapshotData_t.m_children = findOffsetByName(j, "CDebugSnapshotData_t", "m_children");
+
 // Atribuições para CRemapFloat
 // CRemapFloat Offsets
 CRemapFloat.m_pValue = findOffsetByName(j, "CRemapFloat", "m_pValue");
@@ -17914,6 +18874,28 @@ CRemapFloat.m_pValue = findOffsetByName(j, "CRemapFloat", "m_pValue");
 CHintMessage.m_hintString = findOffsetByName(j, "CHintMessage", "m_hintString");
 CHintMessage.m_args = findOffsetByName(j, "CHintMessage", "m_args");
 CHintMessage.m_duration = findOffsetByName(j, "CHintMessage", "m_duration");
+
+// Atribuições para AI_GroundRootMotionMotor_DebugSnapshotData_t
+// AI_GroundRootMotionMotor_DebugSnapshotData_t Offsets
+AI_GroundRootMotionMotor_DebugSnapshotData_t.desired_movement_gait_set = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "desired_movement_gait_set");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.desired_movement_gait = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "desired_movement_gait");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.current_movement_gait_set = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "current_movement_gait_set");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.current_movement_gait = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "current_movement_gait");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.movement_setting_id = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "movement_setting_id");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.gait_switch_blocked_reason = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "gait_switch_blocked_reason");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.b_goal_completion_allowed = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "b_goal_completion_allowed");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.state = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "state");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.n_state_active_tick_count = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "n_state_active_tick_count");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.b_has_path = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "b_has_path");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_remaining_ground_path_length = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_remaining_ground_path_length");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_current_speed = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_current_speed");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.move_type = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "move_type");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_forward_strafing_angle_actual = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_forward_strafing_angle_actual");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_forward_strafing_angle_desired = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_forward_strafing_angle_desired");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_forward_strafing_angle_committed = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_forward_strafing_angle_committed");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_current_lean = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_current_lean");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.f_target_lean = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "f_target_lean");
+AI_GroundRootMotionMotor_DebugSnapshotData_t.vec_events = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t", "vec_events");
 
 // Atribuições para ParticleNode_t
 // ParticleNode_t Offsets
@@ -17957,6 +18939,10 @@ lerpdata_t.m_vecStartOrigin = findOffsetByName(j, "lerpdata_t", "m_vecStartOrigi
 lerpdata_t.m_qStartRot = findOffsetByName(j, "lerpdata_t", "m_qStartRot");
 lerpdata_t.m_nFXIndex = findOffsetByName(j, "lerpdata_t", "m_nFXIndex");
 
+// Atribuições para WrappedPhysicsJoint_t
+// WrappedPhysicsJoint_t Offsets
+WrappedPhysicsJoint_t.m_pJoint = findOffsetByName(j, "WrappedPhysicsJoint_t", "m_pJoint");
+
 // Atribuições para SimpleConstraintSoundProfile
 // SimpleConstraintSoundProfile Offsets
 SimpleConstraintSoundProfile.m_flKeyPointMinSoundThreshold = findOffsetByName(j, "SimpleConstraintSoundProfile", "m_flKeyPointMinSoundThreshold");
@@ -17970,15 +18956,97 @@ SimpleConstraintSoundProfile.m_reversalSoundThresholdLarge = findOffsetByName(j,
 CSimpleSimTimer.m_flNext = findOffsetByName(j, "CSimpleSimTimer", "m_flNext");
 CSimpleSimTimer.m_nWorldGroupId = findOffsetByName(j, "CSimpleSimTimer", "m_nWorldGroupId");
 
+// Atribuições para AI_BaseNPCAnimGraph_DebugSnapshotData_t
+// AI_BaseNPCAnimGraph_DebugSnapshotData_t Offsets
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.ag2_update_id = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "ag2_update_id");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_action_desired = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_action_desired");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_action_handshake_restart = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_action_handshake_restart");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_action_handshake_body_authority_current = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_action_handshake_body_authority_current");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_action_handshake_body_authority_desired = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_action_handshake_body_authority_desired");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_movement_type_desired = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_movement_type_desired");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_movement_handshake_restart = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_movement_handshake_restart");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_movement_handshake_body_authority_current = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_movement_handshake_body_authority_current");
+AI_BaseNPCAnimGraph_DebugSnapshotData_t.e_movement_handshake_body_authority_desired = findOffsetByName(j, "AI_BaseNPCAnimGraph_DebugSnapshotData_t", "e_movement_handshake_body_authority_desired");
+
 // Atribuições para CPhysicsBodyGameMarkupData
 // CPhysicsBodyGameMarkupData Offsets
 CPhysicsBodyGameMarkupData.m_PhysicsBodyMarkupByBoneName = findOffsetByName(j, "CPhysicsBodyGameMarkupData", "m_PhysicsBodyMarkupByBoneName");
+
+// Atribuições para SoundCommand_t
+// SoundCommand_t Offsets
+SoundCommand_t.m_time = findOffsetByName(j, "SoundCommand_t", "m_time");
+SoundCommand_t.m_deltaTime = findOffsetByName(j, "SoundCommand_t", "m_deltaTime");
+SoundCommand_t.m_command = findOffsetByName(j, "SoundCommand_t", "m_command");
+SoundCommand_t.m_value = findOffsetByName(j, "SoundCommand_t", "m_value");
+
+// Atribuições para modifiedconvars_t
+// modifiedconvars_t Offsets
+modifiedconvars_t.pszConvar = findOffsetByName(j, "modifiedconvars_t", "pszConvar");
+modifiedconvars_t.pszCurrentValue = findOffsetByName(j, "modifiedconvars_t", "pszCurrentValue");
+modifiedconvars_t.pszOrgValue = findOffsetByName(j, "modifiedconvars_t", "pszOrgValue");
+
+// Atribuições para SAVE_HEADER
+// SAVE_HEADER Offsets
+SAVE_HEADER.m_saveId = findOffsetByName(j, "SAVE_HEADER", "m_saveId");
+SAVE_HEADER.m_version = findOffsetByName(j, "SAVE_HEADER", "m_version");
+SAVE_HEADER.m_nConnectionCount = findOffsetByName(j, "SAVE_HEADER", "m_nConnectionCount");
+SAVE_HEADER.m_nMapVersion = findOffsetByName(j, "SAVE_HEADER", "m_nMapVersion");
+SAVE_HEADER.m_sSpawnGroupName = findOffsetByName(j, "SAVE_HEADER", "m_sSpawnGroupName");
+SAVE_HEADER.m_vecWorldOffset = findOffsetByName(j, "SAVE_HEADER", "m_vecWorldOffset");
+SAVE_HEADER.m_flSaveTime = findOffsetByName(j, "SAVE_HEADER", "m_flSaveTime");
 
 // Atribuições para CSkillDamage
 // CSkillDamage Offsets
 CSkillDamage.m_flDamage = findOffsetByName(j, "CSkillDamage", "m_flDamage");
 CSkillDamage.m_flNPCDamageScalarVsNPC = findOffsetByName(j, "CSkillDamage", "m_flNPCDamageScalarVsNPC");
 CSkillDamage.m_flPhysicsForceDamage = findOffsetByName(j, "CSkillDamage", "m_flPhysicsForceDamage");
+
+// Atribuições para AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t
+// AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t Offsets
+AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t.m_nInitialMovementId = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t", "m_nInitialMovementId");
+AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t.m_nCurrentMovementId = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t", "m_nCurrentMovementId");
+AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t.m_nMode = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t", "m_nMode");
+AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t.m_nType = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t", "m_nType");
+AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t.m_nState = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t", "m_nState");
+
+// Atribuições para physics_save_sphere_t
+// physics_save_sphere_t Offsets
+physics_save_sphere_t.radius = findOffsetByName(j, "physics_save_sphere_t", "radius");
+
+// Atribuições para GAME_HEADER
+// GAME_HEADER Offsets
+GAME_HEADER.m_sComment = findOffsetByName(j, "GAME_HEADER", "m_sComment");
+GAME_HEADER.m_nSpawnGroupCount = findOffsetByName(j, "GAME_HEADER", "m_nSpawnGroupCount");
+GAME_HEADER.m_sLandmark = findOffsetByName(j, "GAME_HEADER", "m_sLandmark");
+GAME_HEADER.m_sRequiredAddons = findOffsetByName(j, "GAME_HEADER", "m_sRequiredAddons");
+
+// Atribuições para AI_BaseNPC_DebugSnapshotData_t
+// AI_BaseNPC_DebugSnapshotData_t Offsets
+AI_BaseNPC_DebugSnapshotData_t.npc_state = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "npc_state");
+AI_BaseNPC_DebugSnapshotData_t.current_enemy = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "current_enemy");
+AI_BaseNPC_DebugSnapshotData_t.s_current_schedule = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "s_current_schedule");
+AI_BaseNPC_DebugSnapshotData_t.s_current_task = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "s_current_task");
+AI_BaseNPC_DebugSnapshotData_t.s_prev_schedule = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "s_prev_schedule");
+AI_BaseNPC_DebugSnapshotData_t.s_npc_current_movement = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "s_npc_current_movement");
+AI_BaseNPC_DebugSnapshotData_t.s_last_task_end_location = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "s_last_task_end_location");
+AI_BaseNPC_DebugSnapshotData_t.conditions = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "conditions");
+AI_BaseNPC_DebugSnapshotData_t.anim_events = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "anim_events");
+AI_BaseNPC_DebugSnapshotData_t.animgraph = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "animgraph");
+AI_BaseNPC_DebugSnapshotData_t.navigator = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "navigator");
+AI_BaseNPC_DebugSnapshotData_t.motorServices = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "motorServices");
+AI_BaseNPC_DebugSnapshotData_t.facingServices = findOffsetByName(j, "AI_BaseNPC_DebugSnapshotData_t", "facingServices");
+
+// Atribuições para CDebugDrawHistoryData
+// CDebugDrawHistoryData Offsets
+CDebugDrawHistoryData.m_hEntity = findOffsetByName(j, "CDebugDrawHistoryData", "m_hEntity");
+CDebugDrawHistoryData.m_etype = findOffsetByName(j, "CDebugDrawHistoryData", "m_etype");
+CDebugDrawHistoryData.m_vectors = findOffsetByName(j, "CDebugDrawHistoryData", "m_vectors");
+CDebugDrawHistoryData.m_colors = findOffsetByName(j, "CDebugDrawHistoryData", "m_colors");
+CDebugDrawHistoryData.m_dimensions = findOffsetByName(j, "CDebugDrawHistoryData", "m_dimensions");
+CDebugDrawHistoryData.m_times = findOffsetByName(j, "CDebugDrawHistoryData", "m_times");
+CDebugDrawHistoryData.m_uint64s = findOffsetByName(j, "CDebugDrawHistoryData", "m_uint64s");
+CDebugDrawHistoryData.m_bools = findOffsetByName(j, "CDebugDrawHistoryData", "m_bools");
+CDebugDrawHistoryData.m_strings = findOffsetByName(j, "CDebugDrawHistoryData", "m_strings");
 
 // Atribuições para CNetworkViewOffsetVector
 // CNetworkViewOffsetVector Offsets
@@ -18000,6 +19068,11 @@ CDestructiblePartsSystemData.m_nMinMaxNumberHitGroupsToDestroyWhenGibbing = find
 CRopeOverlapHit.m_hEntity = findOffsetByName(j, "CRopeOverlapHit", "m_hEntity");
 CRopeOverlapHit.m_vecOverlappingLinks = findOffsetByName(j, "CRopeOverlapHit", "m_vecOverlappingLinks");
 
+// Atribuições para ActorClipEntry_t
+// ActorClipEntry_t Offsets
+ActorClipEntry_t.m_sClipName = findOffsetByName(j, "ActorClipEntry_t", "m_sClipName");
+ActorClipEntry_t.m_bLooping = findOffsetByName(j, "ActorClipEntry_t", "m_bLooping");
+
 // Atribuições para ResponseContext_t
 // ResponseContext_t Offsets
 ResponseContext_t.m_iszName = findOffsetByName(j, "ResponseContext_t", "m_iszName");
@@ -18013,6 +19086,27 @@ CNavVolumeSphericalShell.m_flRadiusInner = findOffsetByName(j, "CNavVolumeSpheri
 // Atribuições para CPlayerPawnComponent
 // CPlayerPawnComponent Offsets
 CPlayerPawnComponent.__m_pChainEntity = findOffsetByName(j, "CPlayerPawnComponent", "__m_pChainEntity");
+CPlayerPawnComponent.m_pComponentGraphController = findOffsetByName(j, "CPlayerPawnComponent", "m_pComponentGraphController");
+
+// Atribuições para AI_FacingServices_DebugSnapshotData_t
+// AI_FacingServices_DebugSnapshotData_t Offsets
+AI_FacingServices_DebugSnapshotData_t.npc_position = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "npc_position");
+AI_FacingServices_DebugSnapshotData_t.facing_target_source = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "facing_target_source");
+AI_FacingServices_DebugSnapshotData_t.facing_target = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "facing_target");
+AI_FacingServices_DebugSnapshotData_t.schedule_facing_priority = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "schedule_facing_priority");
+AI_FacingServices_DebugSnapshotData_t.strafing_source = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "strafing_source");
+AI_FacingServices_DebugSnapshotData_t.strafing_enabled = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "strafing_enabled");
+AI_FacingServices_DebugSnapshotData_t.movement_id = findOffsetByName(j, "AI_FacingServices_DebugSnapshotData_t", "movement_id");
+
+// Atribuições para AI_Navigator_DebugSnapshotData_t
+// AI_Navigator_DebugSnapshotData_t Offsets
+AI_Navigator_DebugSnapshotData_t.s_movement_id = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "s_movement_id");
+AI_Navigator_DebugSnapshotData_t.s_movement_serial_number = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "s_movement_serial_number");
+AI_Navigator_DebugSnapshotData_t.s_goal_source_location = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "s_goal_source_location");
+AI_Navigator_DebugSnapshotData_t.last_waypoint_pos = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "last_waypoint_pos");
+AI_Navigator_DebugSnapshotData_t.goal_location = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "goal_location");
+AI_Navigator_DebugSnapshotData_t.waypoints = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "waypoints");
+AI_Navigator_DebugSnapshotData_t.s_arrival_movement_gait_set = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t", "s_arrival_movement_gait_set");
 
 // Atribuições para CDecalInstance
 // CDecalInstance Offsets
@@ -18023,14 +19117,17 @@ CDecalInstance.m_hEntity = findOffsetByName(j, "CDecalInstance", "m_hEntity");
 CDecalInstance.m_nBoneIndex = findOffsetByName(j, "CDecalInstance", "m_nBoneIndex");
 CDecalInstance.m_nTriangleIndex = findOffsetByName(j, "CDecalInstance", "m_nTriangleIndex");
 CDecalInstance.m_vPositionLS = findOffsetByName(j, "CDecalInstance", "m_vPositionLS");
+CDecalInstance.m_vPositionOS = findOffsetByName(j, "CDecalInstance", "m_vPositionOS");
 CDecalInstance.m_vNormalLS = findOffsetByName(j, "CDecalInstance", "m_vNormalLS");
+CDecalInstance.m_vNormalOS = findOffsetByName(j, "CDecalInstance", "m_vNormalOS");
 CDecalInstance.m_vSAxisLS = findOffsetByName(j, "CDecalInstance", "m_vSAxisLS");
 CDecalInstance.m_nFlags = findOffsetByName(j, "CDecalInstance", "m_nFlags");
 CDecalInstance.m_Color = findOffsetByName(j, "CDecalInstance", "m_Color");
 CDecalInstance.m_flWidth = findOffsetByName(j, "CDecalInstance", "m_flWidth");
 CDecalInstance.m_flHeight = findOffsetByName(j, "CDecalInstance", "m_flHeight");
 CDecalInstance.m_flDepth = findOffsetByName(j, "CDecalInstance", "m_flDepth");
-CDecalInstance.m_transform = findOffsetByName(j, "CDecalInstance", "m_transform");
+CDecalInstance.m_mTransform = findOffsetByName(j, "CDecalInstance", "m_mTransform");
+CDecalInstance.m_mLocalToTriangle = findOffsetByName(j, "CDecalInstance", "m_mLocalToTriangle");
 CDecalInstance.m_flAnimationScale = findOffsetByName(j, "CDecalInstance", "m_flAnimationScale");
 CDecalInstance.m_flAnimationStartTime = findOffsetByName(j, "CDecalInstance", "m_flAnimationStartTime");
 CDecalInstance.m_flPlaceTime = findOffsetByName(j, "CDecalInstance", "m_flPlaceTime");
@@ -18041,8 +19138,6 @@ CDecalInstance.m_flBoundingRadiusSqr = findOffsetByName(j, "CDecalInstance", "m_
 CDecalInstance.m_nSequenceIndex = findOffsetByName(j, "CDecalInstance", "m_nSequenceIndex");
 CDecalInstance.m_bIsAdjacent = findOffsetByName(j, "CDecalInstance", "m_bIsAdjacent");
 CDecalInstance.m_bDoDecalLightmapping = findOffsetByName(j, "CDecalInstance", "m_bDoDecalLightmapping");
-CDecalInstance.m_nDecalRtEncoding = findOffsetByName(j, "CDecalInstance", "m_nDecalRtEncoding");
-CDecalInstance.m_bProjectToBackfaces = findOffsetByName(j, "CDecalInstance", "m_bProjectToBackfaces");
 
 // Atribuições para CGameScriptedMoveData
 // CGameScriptedMoveData Offsets
@@ -18069,18 +19164,19 @@ CGameScriptedMoveData.m_hDestEntity = findOffsetByName(j, "CGameScriptedMoveData
 // CSkeletonAnimationController Offsets
 CSkeletonAnimationController.m_pSkeletonInstance = findOffsetByName(j, "CSkeletonAnimationController", "m_pSkeletonInstance");
 
-// Atribuições para CPathMoverEntitySpawn
-// CPathMoverEntitySpawn Offsets
-CPathMoverEntitySpawn.hMover = findOffsetByName(j, "CPathMoverEntitySpawn", "hMover");
-CPathMoverEntitySpawn.vecOtherEntities = findOffsetByName(j, "CPathMoverEntitySpawn", "vecOtherEntities");
-
 // Atribuições para CResponseCriteriaSet
 // CResponseCriteriaSet Offsets
-CResponseCriteriaSet.m_nNumPrefixedContexts = findOffsetByName(j, "CResponseCriteriaSet", "m_nNumPrefixedContexts");
 CResponseCriteriaSet.m_bOverrideOnAppend = findOffsetByName(j, "CResponseCriteriaSet", "m_bOverrideOnAppend");
+
+// Atribuições para FuncRotatorRotationSummary_t
+// FuncRotatorRotationSummary_t Offsets
+FuncRotatorRotationSummary_t.nTick = findOffsetByName(j, "FuncRotatorRotationSummary_t", "nTick");
+FuncRotatorRotationSummary_t.nFlags = findOffsetByName(j, "FuncRotatorRotationSummary_t", "nFlags");
 
 // Atribuições para CAI_Expresser
 // CAI_Expresser Offsets
+CAI_Expresser.m_conceptCooldowns = findOffsetByName(j, "CAI_Expresser", "m_conceptCooldowns");
+CAI_Expresser.m_ruleCooldowns = findOffsetByName(j, "CAI_Expresser", "m_ruleCooldowns");
 CAI_Expresser.m_flStopTalkTime = findOffsetByName(j, "CAI_Expresser", "m_flStopTalkTime");
 CAI_Expresser.m_flStopTalkTimeWithoutDelay = findOffsetByName(j, "CAI_Expresser", "m_flStopTalkTimeWithoutDelay");
 CAI_Expresser.m_flQueuedSpeechTime = findOffsetByName(j, "CAI_Expresser", "m_flQueuedSpeechTime");
@@ -18102,6 +19198,25 @@ CStopwatch.m_flInterval = findOffsetByName(j, "CStopwatch", "m_flInterval");
 ResponseParams.odds = findOffsetByName(j, "ResponseParams", "odds");
 ResponseParams.flags = findOffsetByName(j, "ResponseParams", "flags");
 ResponseParams.m_pFollowup = findOffsetByName(j, "ResponseParams", "m_pFollowup");
+
+// Atribuições para SPAWNGROUP_HEADER
+// SPAWNGROUP_HEADER Offsets
+SPAWNGROUP_HEADER.m_sGroupName = findOffsetByName(j, "SPAWNGROUP_HEADER", "m_sGroupName");
+SPAWNGROUP_HEADER.m_sEntityLumpName = findOffsetByName(j, "SPAWNGROUP_HEADER", "m_sEntityLumpName");
+SPAWNGROUP_HEADER.m_vecWorldOffset = findOffsetByName(j, "SPAWNGROUP_HEADER", "m_vecWorldOffset");
+SPAWNGROUP_HEADER.m_bClientSpawnGroup = findOffsetByName(j, "SPAWNGROUP_HEADER", "m_bClientSpawnGroup");
+SPAWNGROUP_HEADER.m_bSuppressAllEntities = findOffsetByName(j, "SPAWNGROUP_HEADER", "m_bSuppressAllEntities");
+
+// Atribuições para globalentity_t
+// globalentity_t Offsets
+globalentity_t.name = findOffsetByName(j, "globalentity_t", "name");
+globalentity_t.levelName = findOffsetByName(j, "globalentity_t", "levelName");
+globalentity_t.state = findOffsetByName(j, "globalentity_t", "state");
+globalentity_t.counter = findOffsetByName(j, "globalentity_t", "counter");
+
+// Atribuições para CAnimGraphControllerPtr
+// CAnimGraphControllerPtr Offsets
+CAnimGraphControllerPtr.m_pController = findOffsetByName(j, "CAnimGraphControllerPtr", "m_pController");
 
 // Atribuições para ConstraintSoundInfo
 // ConstraintSoundInfo Offsets
@@ -18127,6 +19242,27 @@ PointCameraSettings_t.m_flNearBlurryDistance = findOffsetByName(j, "PointCameraS
 PointCameraSettings_t.m_flNearCrispDistance = findOffsetByName(j, "PointCameraSettings_t", "m_flNearCrispDistance");
 PointCameraSettings_t.m_flFarCrispDistance = findOffsetByName(j, "PointCameraSettings_t", "m_flFarCrispDistance");
 PointCameraSettings_t.m_flFarBlurryDistance = findOffsetByName(j, "PointCameraSettings_t", "m_flFarBlurryDistance");
+
+// Atribuições para HUDPanelHasClass_t
+// HUDPanelHasClass_t Offsets
+HUDPanelHasClass_t.m_nPanelIdIndex = findOffsetByName(j, "HUDPanelHasClass_t", "m_nPanelIdIndex");
+HUDPanelHasClass_t.m_nClassNameIndex = findOffsetByName(j, "HUDPanelHasClass_t", "m_nClassNameIndex");
+HUDPanelHasClass_t.m_eClassStatus = findOffsetByName(j, "HUDPanelHasClass_t", "m_eClassStatus");
+
+// Atribuições para DebugDrawBoneTransforms_t
+// DebugDrawBoneTransforms_t Offsets
+DebugDrawBoneTransforms_t.vecBones = findOffsetByName(j, "DebugDrawBoneTransforms_t", "vecBones");
+
+// Atribuições para INavPathCost
+// INavPathCost Offsets
+INavPathCost.m_navHull = findOffsetByName(j, "INavPathCost", "m_navHull");
+
+// Atribuições para HUDPanelDialogVariableString_t
+// HUDPanelDialogVariableString_t Offsets
+HUDPanelDialogVariableString_t.m_nPanelIdIndex = findOffsetByName(j, "HUDPanelDialogVariableString_t", "m_nPanelIdIndex");
+HUDPanelDialogVariableString_t.m_nDialogVariableIndex = findOffsetByName(j, "HUDPanelDialogVariableString_t", "m_nDialogVariableIndex");
+HUDPanelDialogVariableString_t.m_sValue = findOffsetByName(j, "HUDPanelDialogVariableString_t", "m_sValue");
+HUDPanelDialogVariableString_t.m_bIsSet = findOffsetByName(j, "HUDPanelDialogVariableString_t", "m_bIsSet");
 
 // Atribuições para CSoundEnvelope
 // CSoundEnvelope Offsets
@@ -18165,11 +19301,16 @@ dynpitchvol_base_t.lfomult = findOffsetByName(j, "dynpitchvol_base_t", "lfomult"
 
 // Atribuições para CStopwatchBase
 // CStopwatchBase Offsets
-CStopwatchBase.m_fIsRunning = findOffsetByName(j, "CStopwatchBase", "m_fIsRunning");
+CStopwatchBase.m_bIsRunning = findOffsetByName(j, "CStopwatchBase", "m_bIsRunning");
 
-// Atribuições para SceneRequestHandle_t
-// SceneRequestHandle_t Offsets
-SceneRequestHandle_t.m_Value = findOffsetByName(j, "SceneRequestHandle_t", "m_Value");
+// Atribuições para AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t
+// AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t Offsets
+AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t.description = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t", "description");
+AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t.location = findOffsetByName(j, "AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t", "location");
+
+// Atribuições para CMarkupSearch_PathCostAreaFilter
+// CMarkupSearch_PathCostAreaFilter Offsets
+CMarkupSearch_PathCostAreaFilter.m_searchHelper = findOffsetByName(j, "CMarkupSearch_PathCostAreaFilter", "m_searchHelper");
 
 // Atribuições para CNavVolumeVector
 // CNavVolumeVector Offsets
@@ -18195,10 +19336,11 @@ PulseScriptedSequenceData_t.m_bLoopActionSequence = findOffsetByName(j, "PulseSc
 PulseScriptedSequenceData_t.m_bLoopPostIdleSequence = findOffsetByName(j, "PulseScriptedSequenceData_t", "m_bLoopPostIdleSequence");
 PulseScriptedSequenceData_t.m_bIgnoreLookAt = findOffsetByName(j, "PulseScriptedSequenceData_t", "m_bIgnoreLookAt");
 
-// Atribuições para RotatorQueueEntry_t
-// RotatorQueueEntry_t Offsets
-RotatorQueueEntry_t.qTarget = findOffsetByName(j, "RotatorQueueEntry_t", "qTarget");
-RotatorQueueEntry_t.eSpace = findOffsetByName(j, "RotatorQueueEntry_t", "eSpace");
+// Atribuições para CChoreo_GraphController
+// CChoreo_GraphController Offsets
+CChoreo_GraphController.m_eChoreoState = findOffsetByName(j, "CChoreo_GraphController", "m_eChoreoState");
+CChoreo_GraphController.m_tChoreoTargetWarp = findOffsetByName(j, "CChoreo_GraphController", "m_tChoreoTargetWarp");
+CChoreo_GraphController.m_tChoreoExitWarp = findOffsetByName(j, "CChoreo_GraphController", "m_tChoreoExitWarp");
 
 // Atribuições para ExternalAnimGraphHandle_t
 // ExternalAnimGraphHandle_t Offsets
@@ -18207,6 +19349,17 @@ ExternalAnimGraphHandle_t.m_Value = findOffsetByName(j, "ExternalAnimGraphHandle
 // Atribuições para CPhysicsShake
 // CPhysicsShake Offsets
 CPhysicsShake.m_force = findOffsetByName(j, "CPhysicsShake", "m_force");
+
+// Atribuições para CInfoChoreoAnchorPosition
+// CInfoChoreoAnchorPosition Offsets
+CInfoChoreoAnchorPosition.m_vOriginLS = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_vOriginLS");
+CInfoChoreoAnchorPosition.m_qAnglesLS = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_qAnglesLS");
+CInfoChoreoAnchorPosition.m_vExtentsMin = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_vExtentsMin");
+CInfoChoreoAnchorPosition.m_vExtentsMax = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_vExtentsMax");
+CInfoChoreoAnchorPosition.m_flRadius = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_flRadius");
+CInfoChoreoAnchorPosition.m_bOnlyWarpPosition = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_bOnlyWarpPosition");
+CInfoChoreoAnchorPosition.m_hParent = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_hParent");
+CInfoChoreoAnchorPosition.m_nShapeType = findOffsetByName(j, "CInfoChoreoAnchorPosition", "m_nShapeType");
 
 // Atribuições para VelocitySampler
 // VelocitySampler Offsets
@@ -18217,37 +19370,43 @@ VelocitySampler.m_fIdealSampleRate = findOffsetByName(j, "VelocitySampler", "m_f
 // Atribuições para CTakeDamageResult
 // CTakeDamageResult Offsets
 CTakeDamageResult.m_pOriginatingInfo = findOffsetByName(j, "CTakeDamageResult", "m_pOriginatingInfo");
+CTakeDamageResult.m_DestructibleHitGroupRequests = findOffsetByName(j, "CTakeDamageResult", "m_DestructibleHitGroupRequests");
 CTakeDamageResult.m_nHealthLost = findOffsetByName(j, "CTakeDamageResult", "m_nHealthLost");
 CTakeDamageResult.m_nHealthBefore = findOffsetByName(j, "CTakeDamageResult", "m_nHealthBefore");
-CTakeDamageResult.m_nDamageDealt = findOffsetByName(j, "CTakeDamageResult", "m_nDamageDealt");
+CTakeDamageResult.m_flDamageDealt = findOffsetByName(j, "CTakeDamageResult", "m_flDamageDealt");
 CTakeDamageResult.m_flPreModifiedDamage = findOffsetByName(j, "CTakeDamageResult", "m_flPreModifiedDamage");
+CTakeDamageResult.m_vDamagePosition = findOffsetByName(j, "CTakeDamageResult", "m_vDamagePosition");
 CTakeDamageResult.m_nTotalledHealthLost = findOffsetByName(j, "CTakeDamageResult", "m_nTotalledHealthLost");
-CTakeDamageResult.m_nTotalledDamageDealt = findOffsetByName(j, "CTakeDamageResult", "m_nTotalledDamageDealt");
+CTakeDamageResult.m_flTotalledDamageDealt = findOffsetByName(j, "CTakeDamageResult", "m_flTotalledDamageDealt");
 CTakeDamageResult.m_flTotalledPreModifiedDamage = findOffsetByName(j, "CTakeDamageResult", "m_flTotalledPreModifiedDamage");
+CTakeDamageResult.m_flNewDamageAccumulatorValue = findOffsetByName(j, "CTakeDamageResult", "m_flNewDamageAccumulatorValue");
+CTakeDamageResult.m_nDamageFlags = findOffsetByName(j, "CTakeDamageResult", "m_nDamageFlags");
 CTakeDamageResult.m_bWasDamageSuppressed = findOffsetByName(j, "CTakeDamageResult", "m_bWasDamageSuppressed");
 CTakeDamageResult.m_bSuppressFlinch = findOffsetByName(j, "CTakeDamageResult", "m_bSuppressFlinch");
 CTakeDamageResult.m_nOverrideFlinchHitGroup = findOffsetByName(j, "CTakeDamageResult", "m_nOverrideFlinchHitGroup");
+
+// Atribuições para CMarkupSearchHelper
+// CMarkupSearchHelper Offsets
+CMarkupSearchHelper.m_navHull = findOffsetByName(j, "CMarkupSearchHelper", "m_navHull");
+CMarkupSearchHelper.m_tagString = findOffsetByName(j, "CMarkupSearchHelper", "m_tagString");
+CMarkupSearchHelper.m_nameString = findOffsetByName(j, "CMarkupSearchHelper", "m_nameString");
+CMarkupSearchHelper.m_vRefPos = findOffsetByName(j, "CMarkupSearchHelper", "m_vRefPos");
+CMarkupSearchHelper.m_bRefPosSet = findOffsetByName(j, "CMarkupSearchHelper", "m_bRefPosSet");
+CMarkupSearchHelper.m_bUseStepHeight = findOffsetByName(j, "CMarkupSearchHelper", "m_bUseStepHeight");
+CMarkupSearchHelper.m_bActive = findOffsetByName(j, "CMarkupSearchHelper", "m_bActive");
 
 // Atribuições para SceneEventId_t
 // SceneEventId_t Offsets
 SceneEventId_t.m_Value = findOffsetByName(j, "SceneEventId_t", "m_Value");
 
-// Atribuições para ExternalAnimGraph_t
-// ExternalAnimGraph_t Offsets
-ExternalAnimGraph_t.m_hExtGraphHandle = findOffsetByName(j, "ExternalAnimGraph_t", "m_hExtGraphHandle");
-ExternalAnimGraph_t.m_sExternalGraphSlotID = findOffsetByName(j, "ExternalAnimGraph_t", "m_sExternalGraphSlotID");
-ExternalAnimGraph_t.m_hGraphDefinition = findOffsetByName(j, "ExternalAnimGraph_t", "m_hGraphDefinition");
-ExternalAnimGraph_t.m_hExternalGraphOwner = findOffsetByName(j, "ExternalAnimGraph_t", "m_hExternalGraphOwner");
-ExternalAnimGraph_t.m_nInactiveBehavior = findOffsetByName(j, "ExternalAnimGraph_t", "m_nInactiveBehavior");
-
 // Atribuições para CCommentarySystem
 // CCommentarySystem Offsets
-CCommentarySystem.m_bCommentaryConvarsChanging = findOffsetByName(j, "CCommentarySystem", "m_bCommentaryConvarsChanging");
 CCommentarySystem.m_bCommentaryEnabledMidGame = findOffsetByName(j, "CCommentarySystem", "m_bCommentaryEnabledMidGame");
 CCommentarySystem.m_flNextTeleportTime = findOffsetByName(j, "CCommentarySystem", "m_flNextTeleportTime");
 CCommentarySystem.m_iTeleportStage = findOffsetByName(j, "CCommentarySystem", "m_iTeleportStage");
 CCommentarySystem.m_bCheatState = findOffsetByName(j, "CCommentarySystem", "m_bCheatState");
 CCommentarySystem.m_bIsFirstSpawnGroupToLoad = findOffsetByName(j, "CCommentarySystem", "m_bIsFirstSpawnGroupToLoad");
+CCommentarySystem.m_ModifiedConvars = findOffsetByName(j, "CCommentarySystem", "m_ModifiedConvars");
 CCommentarySystem.m_hCurrentNode = findOffsetByName(j, "CCommentarySystem", "m_hCurrentNode");
 CCommentarySystem.m_hActiveCommentaryNode = findOffsetByName(j, "CCommentarySystem", "m_hActiveCommentaryNode");
 CCommentarySystem.m_hLastCommentaryNode = findOffsetByName(j, "CCommentarySystem", "m_hLastCommentaryNode");
@@ -18259,10 +19418,6 @@ ResponseFollowup.followup_concept = findOffsetByName(j, "ResponseFollowup", "fol
 ResponseFollowup.followup_contexts = findOffsetByName(j, "ResponseFollowup", "followup_contexts");
 ResponseFollowup.followup_delay = findOffsetByName(j, "ResponseFollowup", "followup_delay");
 ResponseFollowup.followup_target = findOffsetByName(j, "ResponseFollowup", "followup_target");
-ResponseFollowup.followup_entityiotarget = findOffsetByName(j, "ResponseFollowup", "followup_entityiotarget");
-ResponseFollowup.followup_entityioinput = findOffsetByName(j, "ResponseFollowup", "followup_entityioinput");
-ResponseFollowup.followup_entityiodelay = findOffsetByName(j, "ResponseFollowup", "followup_entityiodelay");
-ResponseFollowup.bFired = findOffsetByName(j, "ResponseFollowup", "bFired");
 
 // Atribuições para AmmoTypeInfo_t
 // AmmoTypeInfo_t Offsets
@@ -18275,6 +19430,14 @@ AmmoTypeInfo_t.m_flSpeed = findOffsetByName(j, "AmmoTypeInfo_t", "m_flSpeed");
 // Atribuições para CNetworkTransmitComponent
 // CNetworkTransmitComponent Offsets
 CNetworkTransmitComponent.m_nTransmitStateOwnedCounter = findOffsetByName(j, "CNetworkTransmitComponent", "m_nTransmitStateOwnedCounter");
+
+// Atribuições para AI_MotorServices_DebugSnapshotData_t
+// AI_MotorServices_DebugSnapshotData_t Offsets
+AI_MotorServices_DebugSnapshotData_t.active_motor = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t", "active_motor");
+AI_MotorServices_DebugSnapshotData_t.desired_speed = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t", "desired_speed");
+AI_MotorServices_DebugSnapshotData_t.motor_velocity = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t", "motor_velocity");
+AI_MotorServices_DebugSnapshotData_t.motor_path = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t", "motor_path");
+AI_MotorServices_DebugSnapshotData_t.ground_entity_debug_name = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t", "ground_entity_debug_name");
 
 // Atribuições para CPathQueryUtil
 // CPathQueryUtil Offsets
@@ -18289,12 +19452,32 @@ CPathQueryUtil.m_bIsClosedLoop = findOffsetByName(j, "CPathQueryUtil", "m_bIsClo
 RagdollCreationParams_t.m_vForce = findOffsetByName(j, "RagdollCreationParams_t", "m_vForce");
 RagdollCreationParams_t.m_nForceBone = findOffsetByName(j, "RagdollCreationParams_t", "m_nForceBone");
 RagdollCreationParams_t.m_bForceCurrentWorldTransform = findOffsetByName(j, "RagdollCreationParams_t", "m_bForceCurrentWorldTransform");
-RagdollCreationParams_t.m_bUseLRURetirement = findOffsetByName(j, "RagdollCreationParams_t", "m_bUseLRURetirement");
 RagdollCreationParams_t.m_nHealthToGrant = findOffsetByName(j, "RagdollCreationParams_t", "m_nHealthToGrant");
+
+// Atribuições para CRelativeTransform
+// CRelativeTransform Offsets
+CRelativeTransform.m_bTransformIsWorldSpace = findOffsetByName(j, "CRelativeTransform", "m_bTransformIsWorldSpace");
+CRelativeTransform.m_transform = findOffsetByName(j, "CRelativeTransform", "m_transform");
+CRelativeTransform.m_transformWS = findOffsetByName(j, "CRelativeTransform", "m_transformWS");
+CRelativeTransform.m_hEntity = findOffsetByName(j, "CRelativeTransform", "m_hEntity");
 
 // Atribuições para CRangeInt
 // CRangeInt Offsets
 CRangeInt.m_pValue = findOffsetByName(j, "CRangeInt", "m_pValue");
+
+// Atribuições para PathCost
+// PathCost Offsets
+PathCost.m_dangerFactor = findOffsetByName(j, "PathCost", "m_dangerFactor");
+PathCost.m_damagingAreasPenaltyCost = findOffsetByName(j, "PathCost", "m_damagingAreasPenaltyCost");
+PathCost.m_flAgentMaxClimb = findOffsetByName(j, "PathCost", "m_flAgentMaxClimb");
+
+// Atribuições para globalentitydatabase_t
+// globalentitydatabase_t Offsets
+globalentitydatabase_t.m_list = findOffsetByName(j, "globalentitydatabase_t", "m_list");
+
+// Atribuições para CNMEventPulseState_t
+// CNMEventPulseState_t Offsets
+CNMEventPulseState_t.m_eventID = findOffsetByName(j, "CNMEventPulseState_t", "m_eventID");
 
 // Atribuições para CWorldCompositionChunkReferenceElement_t
 // CWorldCompositionChunkReferenceElement_t Offsets
@@ -18318,6 +19501,17 @@ CGameChoreoServices.m_hScriptedSequence = findOffsetByName(j, "CGameChoreoServic
 CGameChoreoServices.m_scriptState = findOffsetByName(j, "CGameChoreoServices", "m_scriptState");
 CGameChoreoServices.m_choreoState = findOffsetByName(j, "CGameChoreoServices", "m_choreoState");
 CGameChoreoServices.m_flTimeStartedState = findOffsetByName(j, "CGameChoreoServices", "m_flTimeStartedState");
+
+// Atribuições para PhysObjectHeader_t
+// PhysObjectHeader_t Offsets
+PhysObjectHeader_t.type = findOffsetByName(j, "PhysObjectHeader_t", "type");
+PhysObjectHeader_t.hEntity = findOffsetByName(j, "PhysObjectHeader_t", "hEntity");
+PhysObjectHeader_t.fieldName = findOffsetByName(j, "PhysObjectHeader_t", "fieldName");
+PhysObjectHeader_t.bSaveObject = findOffsetByName(j, "PhysObjectHeader_t", "bSaveObject");
+PhysObjectHeader_t.modelName = findOffsetByName(j, "PhysObjectHeader_t", "modelName");
+PhysObjectHeader_t.bbox = findOffsetByName(j, "PhysObjectHeader_t", "bbox");
+PhysObjectHeader_t.sphere = findOffsetByName(j, "PhysObjectHeader_t", "sphere");
+PhysObjectHeader_t.iCollide = findOffsetByName(j, "PhysObjectHeader_t", "iCollide");
 
 // Atribuições para CShatterGlassShard
 // CShatterGlassShard Offsets
@@ -18412,6 +19606,7 @@ CSkillInt.m_pValue = findOffsetByName(j, "CSkillInt", "m_pValue");
 
 // Atribuições para thinkfunc_t
 // thinkfunc_t Offsets
+thinkfunc_t.m_think = findOffsetByName(j, "thinkfunc_t", "m_think");
 thinkfunc_t.m_hFn = findOffsetByName(j, "thinkfunc_t", "m_hFn");
 thinkfunc_t.m_nContext = findOffsetByName(j, "thinkfunc_t", "m_nContext");
 thinkfunc_t.m_nNextThinkTick = findOffsetByName(j, "thinkfunc_t", "m_nNextThinkTick");
@@ -18441,6 +19636,10 @@ CSceneEventInfo.m_iLayer = findOffsetByName(j, "CSceneEventInfo", "m_iLayer");
 CSceneEventInfo.m_iPriority = findOffsetByName(j, "CSceneEventInfo", "m_iPriority");
 CSceneEventInfo.m_hSequence = findOffsetByName(j, "CSceneEventInfo", "m_hSequence");
 CSceneEventInfo.m_flWeight = findOffsetByName(j, "CSceneEventInfo", "m_flWeight");
+CSceneEventInfo.m_flLastAccumulatedTime = findOffsetByName(j, "CSceneEventInfo", "m_flLastAccumulatedTime");
+CSceneEventInfo.m_flLastJumpFromTime = findOffsetByName(j, "CSceneEventInfo", "m_flLastJumpFromTime");
+CSceneEventInfo.m_flLastJumpToTime = findOffsetByName(j, "CSceneEventInfo", "m_flLastJumpToTime");
+CSceneEventInfo.m_flLastCycle = findOffsetByName(j, "CSceneEventInfo", "m_flLastCycle");
 CSceneEventInfo.m_hAnimClip = findOffsetByName(j, "CSceneEventInfo", "m_hAnimClip");
 CSceneEventInfo.m_sAnimClipSlot = findOffsetByName(j, "CSceneEventInfo", "m_sAnimClipSlot");
 CSceneEventInfo.m_sAnimClipSlotWeight = findOffsetByName(j, "CSceneEventInfo", "m_sAnimClipSlotWeight");
@@ -18481,15 +19680,26 @@ CSoundPatch.m_iszClassName = findOffsetByName(j, "CSoundPatch", "m_iszClassName"
 // Atribuições para CCS2ChickenGraphController
 // CCS2ChickenGraphController Offsets
 CCS2ChickenGraphController.m_action = findOffsetByName(j, "CCS2ChickenGraphController", "m_action");
-CCS2ChickenGraphController.m_actionSubtype = findOffsetByName(j, "CCS2ChickenGraphController", "m_actionSubtype");
 CCS2ChickenGraphController.m_bActionReset = findOffsetByName(j, "CCS2ChickenGraphController", "m_bActionReset");
-CCS2ChickenGraphController.m_idleVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_idleVariation");
-CCS2ChickenGraphController.m_runVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_runVariation");
-CCS2ChickenGraphController.m_panicVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_panicVariation");
-CCS2ChickenGraphController.m_squatVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_squatVariation");
+CCS2ChickenGraphController.m_actionVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_actionVariation");
 CCS2ChickenGraphController.m_bInWater = findOffsetByName(j, "CCS2ChickenGraphController", "m_bInWater");
+CCS2ChickenGraphController.m_mode = findOffsetByName(j, "CCS2ChickenGraphController", "m_mode");
+CCS2ChickenGraphController.m_lifeStage = findOffsetByName(j, "CCS2ChickenGraphController", "m_lifeStage");
+CCS2ChickenGraphController.m_idlePhase = findOffsetByName(j, "CCS2ChickenGraphController", "m_idlePhase");
+CCS2ChickenGraphController.m_turnAngle = findOffsetByName(j, "CCS2ChickenGraphController", "m_turnAngle");
+CCS2ChickenGraphController.m_bHasLookatTarget = findOffsetByName(j, "CCS2ChickenGraphController", "m_bHasLookatTarget");
+CCS2ChickenGraphController.m_lookatTarget = findOffsetByName(j, "CCS2ChickenGraphController", "m_lookatTarget");
+CCS2ChickenGraphController.m_bFlinch = findOffsetByName(j, "CCS2ChickenGraphController", "m_bFlinch");
+CCS2ChickenGraphController.m_flinchVariation = findOffsetByName(j, "CCS2ChickenGraphController", "m_flinchVariation");
 CCS2ChickenGraphController.m_bHasActionCompletedEvent = findOffsetByName(j, "CCS2ChickenGraphController", "m_bHasActionCompletedEvent");
-CCS2ChickenGraphController.m_bWaitingForCompletedEvent = findOffsetByName(j, "CCS2ChickenGraphController", "m_bWaitingForCompletedEvent");
+
+// Atribuições para levellist_t
+// levellist_t Offsets
+levellist_t.m_sMapName = findOffsetByName(j, "levellist_t", "m_sMapName");
+levellist_t.m_sLandmarkName = findOffsetByName(j, "levellist_t", "m_sLandmarkName");
+levellist_t.m_hEntLandmark = findOffsetByName(j, "levellist_t", "m_hEntLandmark");
+levellist_t.m_vecLandmarkOrigin = findOffsetByName(j, "levellist_t", "m_vecLandmarkOrigin");
+levellist_t.m_vecLandmarkAngles = findOffsetByName(j, "levellist_t", "m_vecLandmarkAngles");
 
 // Atribuições para locksound_t
 // locksound_t Offsets
@@ -18521,6 +19731,17 @@ CCopyRecipientFilter.m_Flags = findOffsetByName(j, "CCopyRecipientFilter", "m_Fl
 CCopyRecipientFilter.m_Recipients = findOffsetByName(j, "CCopyRecipientFilter", "m_Recipients");
 CCopyRecipientFilter.m_slotPlayerExcludedDueToPrediction = findOffsetByName(j, "CCopyRecipientFilter", "m_slotPlayerExcludedDueToPrediction");
 
+// Atribuições para FuncMoverMovementSummary_t
+// FuncMoverMovementSummary_t Offsets
+FuncMoverMovementSummary_t.flStartT = findOffsetByName(j, "FuncMoverMovementSummary_t", "flStartT");
+FuncMoverMovementSummary_t.flEndT = findOffsetByName(j, "FuncMoverMovementSummary_t", "flEndT");
+FuncMoverMovementSummary_t.nStartNodeIndex = findOffsetByName(j, "FuncMoverMovementSummary_t", "nStartNodeIndex");
+FuncMoverMovementSummary_t.nStopNodeIndex = findOffsetByName(j, "FuncMoverMovementSummary_t", "nStopNodeIndex");
+FuncMoverMovementSummary_t.nMovementMode = findOffsetByName(j, "FuncMoverMovementSummary_t", "nMovementMode");
+FuncMoverMovementSummary_t.nFlags = findOffsetByName(j, "FuncMoverMovementSummary_t", "nFlags");
+FuncMoverMovementSummary_t.nTick = findOffsetByName(j, "FuncMoverMovementSummary_t", "nTick");
+FuncMoverMovementSummary_t.hPathMover = findOffsetByName(j, "FuncMoverMovementSummary_t", "hPathMover");
+
 // Atribuições para CSmoothFunc
 // CSmoothFunc Offsets
 CSmoothFunc.m_flSmoothAmplitude = findOffsetByName(j, "CSmoothFunc", "m_flSmoothAmplitude");
@@ -18550,10 +19771,15 @@ HullFlags_t.m_bHull_LargeCentered = findOffsetByName(j, "HullFlags_t", "m_bHull_
 HullFlags_t.m_bHull_MediumTall = findOffsetByName(j, "HullFlags_t", "m_bHull_MediumTall");
 HullFlags_t.m_bHull_Small = findOffsetByName(j, "HullFlags_t", "m_bHull_Small");
 
-// Atribuições para RotatorHistoryEntry_t
-// RotatorHistoryEntry_t Offsets
-RotatorHistoryEntry_t.qInvChange = findOffsetByName(j, "RotatorHistoryEntry_t", "qInvChange");
-RotatorHistoryEntry_t.flTimeRotationStart = findOffsetByName(j, "RotatorHistoryEntry_t", "flTimeRotationStart");
+// Atribuições para CNavFlags
+// CNavFlags Offsets
+CNavFlags.m_Flags = findOffsetByName(j, "CNavFlags", "m_Flags");
+
+// Atribuições para CNetworkOriginQuantizedVectorWS
+// CNetworkOriginQuantizedVectorWS Offsets
+CNetworkOriginQuantizedVectorWS.m_vecX = findOffsetByName(j, "CNetworkOriginQuantizedVectorWS", "m_vecX");
+CNetworkOriginQuantizedVectorWS.m_vecY = findOffsetByName(j, "CNetworkOriginQuantizedVectorWS", "m_vecY");
+CNetworkOriginQuantizedVectorWS.m_vecZ = findOffsetByName(j, "CNetworkOriginQuantizedVectorWS", "m_vecZ");
 
 // Atribuições para GameAmmoTypeInfo_t
 // GameAmmoTypeInfo_t Offsets
@@ -18580,6 +19806,10 @@ CBaseIssue.m_iNumNoVotes = findOffsetByName(j, "CBaseIssue", "m_iNumNoVotes");
 CBaseIssue.m_iNumPotentialVotes = findOffsetByName(j, "CBaseIssue", "m_iNumPotentialVotes");
 CBaseIssue.m_pVoteController = findOffsetByName(j, "CBaseIssue", "m_pVoteController");
 
+// Atribuições para CDynamicPropGraphController
+// CDynamicPropGraphController Offsets
+CDynamicPropGraphController.m_sActionState = findOffsetByName(j, "CDynamicPropGraphController", "m_sActionState");
+
 // Atribuições para SummaryTakeDamageInfo_t
 // SummaryTakeDamageInfo_t Offsets
 SummaryTakeDamageInfo_t.nSummarisedCount = findOffsetByName(j, "SummaryTakeDamageInfo_t", "nSummarisedCount");
@@ -18587,25 +19817,28 @@ SummaryTakeDamageInfo_t.info = findOffsetByName(j, "SummaryTakeDamageInfo_t", "i
 SummaryTakeDamageInfo_t.result = findOffsetByName(j, "SummaryTakeDamageInfo_t", "result");
 SummaryTakeDamageInfo_t.hTarget = findOffsetByName(j, "SummaryTakeDamageInfo_t", "hTarget");
 
-// Atribuições para CSceneRequest
-// CSceneRequest Offsets
-CSceneRequest.m_szPayloadTypeName = findOffsetByName(j, "CSceneRequest", "m_szPayloadTypeName");
-CSceneRequest.m_uHandle = findOffsetByName(j, "CSceneRequest", "m_uHandle");
-CSceneRequest.m_state = findOffsetByName(j, "CSceneRequest", "m_state");
+// Atribuições para INavObstacle
+// INavObstacle Offsets
+INavObstacle.m_nId = findOffsetByName(j, "INavObstacle", "m_nId");
 
-// Atribuições para DestructiblePartDestructionRequest_t
-// DestructiblePartDestructionRequest_t Offsets
-DestructiblePartDestructionRequest_t.m_nDestroyFlags = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_nDestroyFlags");
-DestructiblePartDestructionRequest_t.m_nDamageType = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_nDamageType");
-DestructiblePartDestructionRequest_t.m_flPartDamage = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_flPartDamage");
-DestructiblePartDestructionRequest_t.m_flPartDamageRadius = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_flPartDamageRadius");
-DestructiblePartDestructionRequest_t.m_vWsPartDamageOrigin = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_vWsPartDamageOrigin");
-DestructiblePartDestructionRequest_t.m_vWsPartDamageForce = findOffsetByName(j, "DestructiblePartDestructionRequest_t", "m_vWsPartDamageForce");
+// Atribuições para entitytable_t
+// entitytable_t Offsets
+entitytable_t.id = findOffsetByName(j, "entitytable_t", "id");
+entitytable_t.edictindex = findOffsetByName(j, "entitytable_t", "edictindex");
+entitytable_t.saveentityindex = findOffsetByName(j, "entitytable_t", "saveentityindex");
+entitytable_t.bWasSaved = findOffsetByName(j, "entitytable_t", "bWasSaved");
+entitytable_t.flags = findOffsetByName(j, "entitytable_t", "flags");
+entitytable_t.classname = findOffsetByName(j, "entitytable_t", "classname");
+entitytable_t.globalname = findOffsetByName(j, "entitytable_t", "globalname");
+entitytable_t.entityname = findOffsetByName(j, "entitytable_t", "entityname");
+entitytable_t.landmarkModelSpace = findOffsetByName(j, "entitytable_t", "landmarkModelSpace");
+entitytable_t.m_pPrecacheEntityKeys = findOffsetByName(j, "entitytable_t", "m_pPrecacheEntityKeys");
 
-// Atribuições para DestructibleHitGroupToDestroy_t
-// DestructibleHitGroupToDestroy_t Offsets
-DestructibleHitGroupToDestroy_t.m_nHitGroup = findOffsetByName(j, "DestructibleHitGroupToDestroy_t", "m_nHitGroup");
-DestructibleHitGroupToDestroy_t.m_nMaxDamageLevel = findOffsetByName(j, "DestructibleHitGroupToDestroy_t", "m_nMaxDamageLevel");
+// Atribuições para AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t
+// AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t Offsets
+AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t.position = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t", "position");
+AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t.nav_type = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t", "nav_type");
+AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t.flags = findOffsetByName(j, "AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t", "flags");
 
 // Atribuições para CRR_Response
 // CRR_Response Offsets
@@ -18626,11 +19859,14 @@ CNmAimCSNode__CDefinition.m_nVerticalAngleNodeIdx = findOffsetByName(j, "CNmAimC
 CNmAimCSNode__CDefinition.m_nHorizontalAngleNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nHorizontalAngleNodeIdx");
 CNmAimCSNode__CDefinition.m_nWeaponCategoryNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nWeaponCategoryNodeIdx");
 CNmAimCSNode__CDefinition.m_nWeaponTypeNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nWeaponTypeNodeIdx");
-CNmAimCSNode__CDefinition.m_nIsWeaponActionActiveNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nIsWeaponActionActiveNodeIdx");
+CNmAimCSNode__CDefinition.m_nWeaponActionNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nWeaponActionNodeIdx");
 CNmAimCSNode__CDefinition.m_nWeaponDropNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nWeaponDropNodeIdx");
-CNmAimCSNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nEnabledNodeIdx");
-CNmAimCSNode__CDefinition.m_flBlendTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flBlendTimeSeconds");
-CNmAimCSNode__CDefinition.m_flReduceRangeTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flReduceRangeTimeSeconds");
+CNmAimCSNode__CDefinition.m_nIsDefusingNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nIsDefusingNodeIdx");
+CNmAimCSNode__CDefinition.m_nCrouchWeightNodeIdx = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_nCrouchWeightNodeIdx");
+CNmAimCSNode__CDefinition.m_flHandIKBlendInTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flHandIKBlendInTimeSeconds");
+CNmAimCSNode__CDefinition.m_flActionBlendTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flActionBlendTimeSeconds");
+CNmAimCSNode__CDefinition.m_flPlantingBlendTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flPlantingBlendTimeSeconds");
+CNmAimCSNode__CDefinition.m_flTransitionBlendTimeSeconds = findOffsetByName(j, "CNmAimCSNode__CDefinition", "m_flTransitionBlendTimeSeconds");
 
 // Atribuições para CConstantForceController
 // CConstantForceController Offsets
@@ -18666,7 +19902,7 @@ CTakeDamageInfo.m_iHitGroupId = findOffsetByName(j, "CTakeDamageInfo", "m_iHitGr
 CTakeDamageInfo.m_nNumObjectsPenetrated = findOffsetByName(j, "CTakeDamageInfo", "m_nNumObjectsPenetrated");
 CTakeDamageInfo.m_flFriendlyFireDamageReductionRatio = findOffsetByName(j, "CTakeDamageInfo", "m_flFriendlyFireDamageReductionRatio");
 CTakeDamageInfo.m_bStoppedBullet = findOffsetByName(j, "CTakeDamageInfo", "m_bStoppedBullet");
-CTakeDamageInfo.m_nDestructibleHitGroupsToForceDestroy = findOffsetByName(j, "CTakeDamageInfo", "m_nDestructibleHitGroupsToForceDestroy");
+CTakeDamageInfo.m_DestructibleHitGroupRequests = findOffsetByName(j, "CTakeDamageInfo", "m_DestructibleHitGroupRequests");
 CTakeDamageInfo.m_bInTakeDamageFlow = findOffsetByName(j, "CTakeDamageInfo", "m_bInTakeDamageFlow");
 
 // Atribuições para CRandSimTimer
@@ -18694,6 +19930,16 @@ sndopvarlatchdata_t.m_iszOpvar = findOffsetByName(j, "sndopvarlatchdata_t", "m_i
 sndopvarlatchdata_t.m_flVal = findOffsetByName(j, "sndopvarlatchdata_t", "m_flVal");
 sndopvarlatchdata_t.m_vPos = findOffsetByName(j, "sndopvarlatchdata_t", "m_vPos");
 
+// Atribuições para PrecipitationFilter_t
+// PrecipitationFilter_t Offsets
+PrecipitationFilter_t.m_flMaxRadius = findOffsetByName(j, "PrecipitationFilter_t", "m_flMaxRadius");
+
+// Atribuições para PathMoverEntitySpawn
+// PathMoverEntitySpawn Offsets
+PathMoverEntitySpawn.hMover = findOffsetByName(j, "PathMoverEntitySpawn", "hMover");
+PathMoverEntitySpawn.vecOtherEntities = findOffsetByName(j, "PathMoverEntitySpawn", "vecOtherEntities");
+PathMoverEntitySpawn.nSpawnNumber = findOffsetByName(j, "PathMoverEntitySpawn", "nSpawnNumber");
+
 // Atribuições para CMultiplayer_Expresser
 // CMultiplayer_Expresser Offsets
 CMultiplayer_Expresser.m_bAllowMultipleScenes = findOffsetByName(j, "CMultiplayer_Expresser", "m_bAllowMultipleScenes");
@@ -18713,9 +19959,39 @@ CIronSightController.m_flIronSightAmount = findOffsetByName(j, "CIronSightContro
 CIronSightController.m_flIronSightAmountGained = findOffsetByName(j, "CIronSightController", "m_flIronSightAmountGained");
 CIronSightController.m_flIronSightAmountBiased = findOffsetByName(j, "CIronSightController", "m_flIronSightAmountBiased");
 
+// Atribuições para DestructiblePartDamageRequest_t
+// DestructiblePartDamageRequest_t Offsets
+DestructiblePartDamageRequest_t.m_nHitGroup = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_nHitGroup");
+DestructiblePartDamageRequest_t.m_nDamageLevel = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_nDamageLevel");
+DestructiblePartDamageRequest_t.m_nDesiredHealth = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_nDesiredHealth");
+DestructiblePartDamageRequest_t.m_nDestroyFlags = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_nDestroyFlags");
+DestructiblePartDamageRequest_t.m_nDamageType = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_nDamageType");
+DestructiblePartDamageRequest_t.m_flBreakDamage = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_flBreakDamage");
+DestructiblePartDamageRequest_t.m_flBreakDamageRadius = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_flBreakDamageRadius");
+DestructiblePartDamageRequest_t.m_hAttacker = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_hAttacker");
+DestructiblePartDamageRequest_t.m_vWsBreakDamageOrigin = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_vWsBreakDamageOrigin");
+DestructiblePartDamageRequest_t.m_vWsBreakDamageForce = findOffsetByName(j, "DestructiblePartDamageRequest_t", "m_vWsBreakDamageForce");
+
 // Atribuições para CInButtonState
 // CInButtonState Offsets
 CInButtonState.m_pButtonStates = findOffsetByName(j, "CInButtonState", "m_pButtonStates");
+
+// Atribuições para SoundeventBoxHelperNetworked_t
+// SoundeventBoxHelperNetworked_t Offsets
+SoundeventBoxHelperNetworked_t.vOrigin = findOffsetByName(j, "SoundeventBoxHelperNetworked_t", "vOrigin");
+SoundeventBoxHelperNetworked_t.qAngles = findOffsetByName(j, "SoundeventBoxHelperNetworked_t", "qAngles");
+SoundeventBoxHelperNetworked_t.vMins = findOffsetByName(j, "SoundeventBoxHelperNetworked_t", "vMins");
+SoundeventBoxHelperNetworked_t.vMaxs = findOffsetByName(j, "SoundeventBoxHelperNetworked_t", "vMaxs");
+
+// Atribuições para CNetworkOriginCellCoordQuantizedVectorWS
+// CNetworkOriginCellCoordQuantizedVectorWS Offsets
+CNetworkOriginCellCoordQuantizedVectorWS.m_cellX = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_cellX");
+CNetworkOriginCellCoordQuantizedVectorWS.m_cellY = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_cellY");
+CNetworkOriginCellCoordQuantizedVectorWS.m_cellZ = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_cellZ");
+CNetworkOriginCellCoordQuantizedVectorWS.m_nOutsideWorld = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_nOutsideWorld");
+CNetworkOriginCellCoordQuantizedVectorWS.m_vecX = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_vecX");
+CNetworkOriginCellCoordQuantizedVectorWS.m_vecY = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_vecY");
+CNetworkOriginCellCoordQuantizedVectorWS.m_vecZ = findOffsetByName(j, "CNetworkOriginCellCoordQuantizedVectorWS", "m_vecZ");
 
 // Atribuições para CNavHullVData
 // CNavHullVData Offsets
@@ -18735,17 +20011,47 @@ CNavHullVData.m_agentBorderErosion = findOffsetByName(j, "CNavHullVData", "m_age
 CNavHullVData.m_flowMapGenerationEnabled = findOffsetByName(j, "CNavHullVData", "m_flowMapGenerationEnabled");
 CNavHullVData.m_flowMapNodeMaxRadius = findOffsetByName(j, "CNavHullVData", "m_flowMapNodeMaxRadius");
 
+// Atribuições para AI_DefaultNPC_DebugSnapshotData_t
+// AI_DefaultNPC_DebugSnapshotData_t Offsets
+AI_DefaultNPC_DebugSnapshotData_t.s_npc_current_ability = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "s_npc_current_ability");
+AI_DefaultNPC_DebugSnapshotData_t.s_npc_current_held_ability = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "s_npc_current_held_ability");
+AI_DefaultNPC_DebugSnapshotData_t.s_npc_tactic_current = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "s_npc_tactic_current");
+AI_DefaultNPC_DebugSnapshotData_t.s_npc_tactic_phase = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "s_npc_tactic_phase");
+AI_DefaultNPC_DebugSnapshotData_t.tactic_interrupt_conditions = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "tactic_interrupt_conditions");
+AI_DefaultNPC_DebugSnapshotData_t.path_query = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "path_query");
+AI_DefaultNPC_DebugSnapshotData_t.path_queries_speculative = findOffsetByName(j, "AI_DefaultNPC_DebugSnapshotData_t", "path_queries_speculative");
+
+// Atribuições para CNavPathCost
+// CNavPathCost Offsets
+CNavPathCost.m_bAllowLadders = findOffsetByName(j, "CNavPathCost", "m_bAllowLadders");
+CNavPathCost.m_bCanFly = findOffsetByName(j, "CNavPathCost", "m_bCanFly");
+CNavPathCost.m_bCanSwim = findOffsetByName(j, "CNavPathCost", "m_bCanSwim");
+CNavPathCost.m_flWaterToGroundMaxHeight = findOffsetByName(j, "CNavPathCost", "m_flWaterToGroundMaxHeight");
+CNavPathCost.m_flGroundToWaterMaxHeight = findOffsetByName(j, "CNavPathCost", "m_flGroundToWaterMaxHeight");
+CNavPathCost.m_flGroundToWaterTransitionDistance = findOffsetByName(j, "CNavPathCost", "m_flGroundToWaterTransitionDistance");
+CNavPathCost.m_flWaterToGroundTransitionDistance = findOffsetByName(j, "CNavPathCost", "m_flWaterToGroundTransitionDistance");
+CNavPathCost.m_flFlyingTransitionTolerance = findOffsetByName(j, "CNavPathCost", "m_flFlyingTransitionTolerance");
+CNavPathCost.m_bOptimizeFlySpacePathfinds = findOffsetByName(j, "CNavPathCost", "m_bOptimizeFlySpacePathfinds");
+CNavPathCost.m_bStringPullFlySpacePathfinds = findOffsetByName(j, "CNavPathCost", "m_bStringPullFlySpacePathfinds");
+CNavPathCost.m_bSupportsTransitions = findOffsetByName(j, "CNavPathCost", "m_bSupportsTransitions");
+CNavPathCost.m_flTransitionPenalty = findOffsetByName(j, "CNavPathCost", "m_flTransitionPenalty");
+
 // Atribuições para CNmSnapWeaponNode__CDefinition
 // CNmSnapWeaponNode__CDefinition Offsets
-CNmSnapWeaponNode__CDefinition.m_nEnabledNodeIdx = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_nEnabledNodeIdx");
-CNmSnapWeaponNode__CDefinition.m_nLockLeftHandNodeIdx = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_nLockLeftHandNodeIdx");
-CNmSnapWeaponNode__CDefinition.m_flBlendTimeSeconds = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_flBlendTimeSeconds");
+CNmSnapWeaponNode__CDefinition.m_nFlashedAmountNodeIdx = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_nFlashedAmountNodeIdx");
+CNmSnapWeaponNode__CDefinition.m_nWeaponCategoryNodeIdx = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_nWeaponCategoryNodeIdx");
+CNmSnapWeaponNode__CDefinition.m_nWeaponTypeNodeIdx = findOffsetByName(j, "CNmSnapWeaponNode__CDefinition", "m_nWeaponTypeNodeIdx");
 
 // Atribuições para SoundOpvarTraceResult_t
 // SoundOpvarTraceResult_t Offsets
 SoundOpvarTraceResult_t.vPos = findOffsetByName(j, "SoundOpvarTraceResult_t", "vPos");
 SoundOpvarTraceResult_t.bDidHit = findOffsetByName(j, "SoundOpvarTraceResult_t", "bDidHit");
 SoundOpvarTraceResult_t.flDistSqrToCenter = findOffsetByName(j, "SoundOpvarTraceResult_t", "flDistSqrToCenter");
+
+// Atribuições para ActorMapping_t
+// ActorMapping_t Offsets
+ActorMapping_t.m_sActorName = findOffsetByName(j, "ActorMapping_t", "m_sActorName");
+ActorMapping_t.m_hEntity = findOffsetByName(j, "ActorMapping_t", "m_hEntity");
 
 // Atribuições para CFiringModeInt
 // CFiringModeInt Offsets
@@ -18795,6 +20101,37 @@ CSAdditionalMatchStats_t.m_iNumSuicides = findOffsetByName(j, "CSAdditionalMatch
 CSAdditionalMatchStats_t.m_iNumTeamKills = findOffsetByName(j, "CSAdditionalMatchStats_t", "m_iNumTeamKills");
 CSAdditionalMatchStats_t.m_flTeamDamage = findOffsetByName(j, "CSAdditionalMatchStats_t", "m_flTeamDamage");
 
+// Atribuições para AI_Navigator_DebugSnapshotData_t__Waypoint_t
+// AI_Navigator_DebugSnapshotData_t__Waypoint_t Offsets
+AI_Navigator_DebugSnapshotData_t__Waypoint_t.position = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t__Waypoint_t", "position");
+AI_Navigator_DebugSnapshotData_t__Waypoint_t.nav_type = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t__Waypoint_t", "nav_type");
+AI_Navigator_DebugSnapshotData_t__Waypoint_t.flags = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t__Waypoint_t", "flags");
+AI_Navigator_DebugSnapshotData_t__Waypoint_t.is_pathcorner = findOffsetByName(j, "AI_Navigator_DebugSnapshotData_t__Waypoint_t", "is_pathcorner");
+
+// Atribuições para CTestPulseIOComponent
+// CTestPulseIOComponent Offsets
+CTestPulseIOComponent.m_ComponentData = findOffsetByName(j, "CTestPulseIOComponent", "m_ComponentData");
+CTestPulseIOComponent.m_OnComponentTestFunc = findOffsetByName(j, "CTestPulseIOComponent", "m_OnComponentTestFunc");
+
+// Atribuições para CCSPlayerAnimationState
+// CCSPlayerAnimationState Offsets
+CCSPlayerAnimationState.m_currentMoveType = findOffsetByName(j, "CCSPlayerAnimationState", "m_currentMoveType");
+CCSPlayerAnimationState.m_groundMoveState = findOffsetByName(j, "CCSPlayerAnimationState", "m_groundMoveState");
+CCSPlayerAnimationState.m_groundActionDirection = findOffsetByName(j, "CCSPlayerAnimationState", "m_groundActionDirection");
+CCSPlayerAnimationState.m_airAction = findOffsetByName(j, "CCSPlayerAnimationState", "m_airAction");
+CCSPlayerAnimationState.m_bWasOnGroundLastUpdate = findOffsetByName(j, "CCSPlayerAnimationState", "m_bWasOnGroundLastUpdate");
+CCSPlayerAnimationState.m_bWasStationaryLastUpdate = findOffsetByName(j, "CCSPlayerAnimationState", "m_bWasStationaryLastUpdate");
+CCSPlayerAnimationState.m_actionStartTick = findOffsetByName(j, "CCSPlayerAnimationState", "m_actionStartTick");
+CCSPlayerAnimationState.m_staticAimTimerStartTick = findOffsetByName(j, "CCSPlayerAnimationState", "m_staticAimTimerStartTick");
+CCSPlayerAnimationState.m_plantAndTurnStartTick = findOffsetByName(j, "CCSPlayerAnimationState", "m_plantAndTurnStartTick");
+CCSPlayerAnimationState.m_flTurnOnSpotAngle = findOffsetByName(j, "CCSPlayerAnimationState", "m_flTurnOnSpotAngle");
+CCSPlayerAnimationState.m_flPreviousAimYaw = findOffsetByName(j, "CCSPlayerAnimationState", "m_flPreviousAimYaw");
+CCSPlayerAnimationState.m_flPreviousHorizontalSpeed = findOffsetByName(j, "CCSPlayerAnimationState", "m_flPreviousHorizontalSpeed");
+CCSPlayerAnimationState.m_flFootIKOffsetLeft = findOffsetByName(j, "CCSPlayerAnimationState", "m_flFootIKOffsetLeft");
+CCSPlayerAnimationState.m_flFootIKOffsetRight = findOffsetByName(j, "CCSPlayerAnimationState", "m_flFootIKOffsetRight");
+CCSPlayerAnimationState.m_flWeaponDropPercentageDueToMovement = findOffsetByName(j, "CCSPlayerAnimationState", "m_flWeaponDropPercentageDueToMovement");
+CCSPlayerAnimationState.m_flWeaponDropSmoothDampVelocity = findOffsetByName(j, "CCSPlayerAnimationState", "m_flWeaponDropSmoothDampVelocity");
+
 // Atribuições para hudtextparms_t
 // hudtextparms_t Offsets
 hudtextparms_t.color1 = findOffsetByName(j, "hudtextparms_t", "color1");
@@ -18803,6 +20140,10 @@ hudtextparms_t.effect = findOffsetByName(j, "hudtextparms_t", "effect");
 hudtextparms_t.channel = findOffsetByName(j, "hudtextparms_t", "channel");
 hudtextparms_t.x = findOffsetByName(j, "hudtextparms_t", "x");
 hudtextparms_t.y = findOffsetByName(j, "hudtextparms_t", "y");
+
+// Atribuições para QueuedAISearchId_t
+// QueuedAISearchId_t Offsets
+QueuedAISearchId_t.m_Value = findOffsetByName(j, "QueuedAISearchId_t", "m_Value");
 
 // Atribuições para CAnimGraphControllerBase
 // CAnimGraphControllerBase Offsets
@@ -18850,6 +20191,7 @@ CVoiceContainerBlender.m_flBlendFactor = findOffsetByName(j, "CVoiceContainerBle
 // Atribuições para CVMixPitchShiftProcessorDesc
 // CVMixPitchShiftProcessorDesc Offsets
 CVMixPitchShiftProcessorDesc.m_desc = findOffsetByName(j, "CVMixPitchShiftProcessorDesc", "m_desc");
+CVMixPitchShiftProcessorDesc.m_paramPitchScale = findOffsetByName(j, "CVMixPitchShiftProcessorDesc", "m_paramPitchScale");
 
 // Atribuições para VMixFreeverbDesc_t
 // VMixFreeverbDesc_t Offsets
@@ -18868,11 +20210,32 @@ CVoiceContainerStaticAdditiveSynth__CHarmonic.m_flPhase = findOffsetByName(j, "C
 CVoiceContainerStaticAdditiveSynth__CHarmonic.m_curve = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CHarmonic", "m_curve");
 CVoiceContainerStaticAdditiveSynth__CHarmonic.m_volumeScaling = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CHarmonic", "m_volumeScaling");
 
+// Atribuições para CVsndTriggerSlot
+// CVsndTriggerSlot Offsets
+CVsndTriggerSlot.m_bEnableVsnd = findOffsetByName(j, "CVsndTriggerSlot", "m_bEnableVsnd");
+CVsndTriggerSlot.m_vsnd = findOffsetByName(j, "CVsndTriggerSlot", "m_vsnd");
+CVsndTriggerSlot.m_bEnableEndcap = findOffsetByName(j, "CVsndTriggerSlot", "m_bEnableEndcap");
+CVsndTriggerSlot.m_endcapVsnd = findOffsetByName(j, "CVsndTriggerSlot", "m_endcapVsnd");
+CVsndTriggerSlot.m_bEnableLoopcap = findOffsetByName(j, "CVsndTriggerSlot", "m_bEnableLoopcap");
+CVsndTriggerSlot.m_loopcapVsnd = findOffsetByName(j, "CVsndTriggerSlot", "m_loopcapVsnd");
+CVsndTriggerSlot.m_volume = findOffsetByName(j, "CVsndTriggerSlot", "m_volume");
+CVsndTriggerSlot.m_fadeOut = findOffsetByName(j, "CVsndTriggerSlot", "m_fadeOut");
+CVsndTriggerSlot.m_mode = findOffsetByName(j, "CVsndTriggerSlot", "m_mode");
+
 // Atribuições para CVoiceContainerStaticAdditiveSynth__CTone
 // CVoiceContainerStaticAdditiveSynth__CTone Offsets
 CVoiceContainerStaticAdditiveSynth__CTone.m_harmonics = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CTone", "m_harmonics");
 CVoiceContainerStaticAdditiveSynth__CTone.m_curve = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CTone", "m_curve");
 CVoiceContainerStaticAdditiveSynth__CTone.m_bSyncInstances = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CTone", "m_bSyncInstances");
+
+// Atribuições para CSosGroupActionOcclusionSchema
+// CSosGroupActionOcclusionSchema Offsets
+CSosGroupActionOcclusionSchema.m_flCalculationInterval = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flCalculationInterval");
+CSosGroupActionOcclusionSchema.m_flRadius = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flRadius");
+CSosGroupActionOcclusionSchema.m_flOcclusionScale = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flOcclusionScale");
+CSosGroupActionOcclusionSchema.m_flOcclusionMin = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flOcclusionMin");
+CSosGroupActionOcclusionSchema.m_flOcclusionMax = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flOcclusionMax");
+CSosGroupActionOcclusionSchema.m_flTestDepth = findOffsetByName(j, "CSosGroupActionOcclusionSchema", "m_flTestDepth");
 
 // Atribuições para CVoiceContainerRandomSampler
 // CVoiceContainerRandomSampler Offsets
@@ -18883,19 +20246,57 @@ CVoiceContainerRandomSampler.m_flMaxLength = findOffsetByName(j, "CVoiceContaine
 CVoiceContainerRandomSampler.m_nNumDelayVariations = findOffsetByName(j, "CVoiceContainerRandomSampler", "m_nNumDelayVariations");
 CVoiceContainerRandomSampler.m_grainResources = findOffsetByName(j, "CVoiceContainerRandomSampler", "m_grainResources");
 
+// Atribuições para CVMixSteamAudioDirectProcessorDesc
+// CVMixSteamAudioDirectProcessorDesc Offsets
+CVMixSteamAudioDirectProcessorDesc.m_paramPositionX = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramPositionX");
+CVMixSteamAudioDirectProcessorDesc.m_paramPositionY = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramPositionY");
+CVMixSteamAudioDirectProcessorDesc.m_paramPositionZ = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramPositionZ");
+CVMixSteamAudioDirectProcessorDesc.m_paramRightX = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramRightX");
+CVMixSteamAudioDirectProcessorDesc.m_paramRightY = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramRightY");
+CVMixSteamAudioDirectProcessorDesc.m_paramRightZ = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramRightZ");
+CVMixSteamAudioDirectProcessorDesc.m_paramUpX = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramUpX");
+CVMixSteamAudioDirectProcessorDesc.m_paramUpY = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramUpY");
+CVMixSteamAudioDirectProcessorDesc.m_paramUpZ = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramUpZ");
+CVMixSteamAudioDirectProcessorDesc.m_paramAheadX = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramAheadX");
+CVMixSteamAudioDirectProcessorDesc.m_paramAheadY = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramAheadY");
+CVMixSteamAudioDirectProcessorDesc.m_paramAheadZ = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramAheadZ");
+CVMixSteamAudioDirectProcessorDesc.m_paramApplyDistanceAttenuation = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramApplyDistanceAttenuation");
+CVMixSteamAudioDirectProcessorDesc.m_paramApplyAirAbsorption = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramApplyAirAbsorption");
+CVMixSteamAudioDirectProcessorDesc.m_paramApplyDirectivity = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramApplyDirectivity");
+CVMixSteamAudioDirectProcessorDesc.m_paramApplyOcclusion = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramApplyOcclusion");
+CVMixSteamAudioDirectProcessorDesc.m_paramApplyTransmission = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramApplyTransmission");
+CVMixSteamAudioDirectProcessorDesc.m_paramDipoleWeight = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramDipoleWeight");
+CVMixSteamAudioDirectProcessorDesc.m_paramDipolePower = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramDipolePower");
+CVMixSteamAudioDirectProcessorDesc.m_paramOcclusion = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramOcclusion");
+CVMixSteamAudioDirectProcessorDesc.m_paramTransmissionLow = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramTransmissionLow");
+CVMixSteamAudioDirectProcessorDesc.m_paramTransmissionMid = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramTransmissionMid");
+CVMixSteamAudioDirectProcessorDesc.m_paramTransmissionHigh = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramTransmissionHigh");
+CVMixSteamAudioDirectProcessorDesc.m_paramBand = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramBand");
+CVMixSteamAudioDirectProcessorDesc.m_paramTransmission = findOffsetByName(j, "CVMixSteamAudioDirectProcessorDesc", "m_paramTransmission");
+
+// Atribuições para CVMixSteamAudioHRTFProcessorDesc
+// CVMixSteamAudioHRTFProcessorDesc Offsets
+CVMixSteamAudioHRTFProcessorDesc.m_paramPositionX = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramPositionX");
+CVMixSteamAudioHRTFProcessorDesc.m_paramPositionY = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramPositionY");
+CVMixSteamAudioHRTFProcessorDesc.m_paramPositionZ = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramPositionZ");
+CVMixSteamAudioHRTFProcessorDesc.m_paramInterpolation = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramInterpolation");
+CVMixSteamAudioHRTFProcessorDesc.m_paramDirectMixLevel = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramDirectMixLevel");
+CVMixSteamAudioHRTFProcessorDesc.m_paramPerspectiveCorrection = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramPerspectiveCorrection");
+CVMixSteamAudioHRTFProcessorDesc.m_paramRelativePosition = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramRelativePosition");
+CVMixSteamAudioHRTFProcessorDesc.m_paramDelayLeft = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramDelayLeft");
+CVMixSteamAudioHRTFProcessorDesc.m_paramDelayRight = findOffsetByName(j, "CVMixSteamAudioHRTFProcessorDesc", "m_paramDelayRight");
+
 // Atribuições para CVSound
 // CVSound Offsets
+CVSound.m_Sentences = findOffsetByName(j, "CVSound", "m_Sentences");
 CVSound.m_nRate = findOffsetByName(j, "CVSound", "m_nRate");
 CVSound.m_nFormat = findOffsetByName(j, "CVSound", "m_nFormat");
 CVSound.m_nChannels = findOffsetByName(j, "CVSound", "m_nChannels");
 CVSound.m_nLoopStart = findOffsetByName(j, "CVSound", "m_nLoopStart");
 CVSound.m_nSampleCount = findOffsetByName(j, "CVSound", "m_nSampleCount");
 CVSound.m_flDuration = findOffsetByName(j, "CVSound", "m_flDuration");
-CVSound.m_Sentences = findOffsetByName(j, "CVSound", "m_Sentences");
 CVSound.m_nStreamingSize = findOffsetByName(j, "CVSound", "m_nStreamingSize");
-CVSound.m_nSeekTable = findOffsetByName(j, "CVSound", "m_nSeekTable");
 CVSound.m_nLoopEnd = findOffsetByName(j, "CVSound", "m_nLoopEnd");
-CVSound.m_encodedHeader = findOffsetByName(j, "CVSound", "m_encodedHeader");
 
 // Atribuições para CDSPPresetMixgroupModifierTable
 // CDSPPresetMixgroupModifierTable Offsets
@@ -18921,6 +20322,7 @@ CSosGroupActionSetSoundeventParameterSchema.m_nSortType = findOffsetByName(j, "C
 
 // Atribuições para CSoundContainerReference
 // CSoundContainerReference Offsets
+CSoundContainerReference.m_namespace = findOffsetByName(j, "CSoundContainerReference", "m_namespace");
 CSoundContainerReference.m_bUseReference = findOffsetByName(j, "CSoundContainerReference", "m_bUseReference");
 CSoundContainerReference.m_sound = findOffsetByName(j, "CSoundContainerReference", "m_sound");
 CSoundContainerReference.m_pSound = findOffsetByName(j, "CSoundContainerReference", "m_pSound");
@@ -18936,7 +20338,6 @@ VMixSubgraphSwitchDesc_t.m_flInterpolationTime = findOffsetByName(j, "VMixSubgra
 
 // Atribuições para CVoiceContainerAnalysisBase
 // CVoiceContainerAnalysisBase Offsets
-CVoiceContainerAnalysisBase.m_bRegenerateCurveOnCompile = findOffsetByName(j, "CVoiceContainerAnalysisBase", "m_bRegenerateCurveOnCompile");
 CVoiceContainerAnalysisBase.m_curve = findOffsetByName(j, "CVoiceContainerAnalysisBase", "m_curve");
 
 // Atribuições para CSosGroupActionSoundeventMinMaxValuesSchema
@@ -18955,6 +20356,8 @@ CSosGroupActionSoundeventMinMaxValuesSchema.m_strMaxValueName = findOffsetByName
 // Atribuições para CVMixEnvelopeProcessorDesc
 // CVMixEnvelopeProcessorDesc Offsets
 CVMixEnvelopeProcessorDesc.m_desc = findOffsetByName(j, "CVMixEnvelopeProcessorDesc", "m_desc");
+CVMixEnvelopeProcessorDesc.m_outParamLevel = findOffsetByName(j, "CVMixEnvelopeProcessorDesc", "m_outParamLevel");
+CVMixEnvelopeProcessorDesc.m_outParamdBLevel = findOffsetByName(j, "CVMixEnvelopeProcessorDesc", "m_outParamdBLevel");
 
 // Atribuições para CVMixCommand
 // CVMixCommand Offsets
@@ -18967,6 +20370,10 @@ CVMixCommand.m_nProcessor = findOffsetByName(j, "CVMixCommand", "m_nProcessor");
 CVMixCommand.m_nInputValue0 = findOffsetByName(j, "CVMixCommand", "m_nInputValue0");
 CVMixCommand.m_nInputValue1 = findOffsetByName(j, "CVMixCommand", "m_nInputValue1");
 
+// Atribuições para SamplerVoice_t
+// SamplerVoice_t Offsets
+SamplerVoice_t.nNoteNum = findOffsetByName(j, "SamplerVoice_t", "nNoteNum");
+
 // Atribuições para CVMixControlInput
 // CVMixControlInput Offsets
 CVMixControlInput.m_flDefaultValue = findOffsetByName(j, "CVMixControlInput", "m_flDefaultValue");
@@ -18978,6 +20385,9 @@ CVMixBoxverbProcessorDesc.m_desc = findOffsetByName(j, "CVMixBoxverbProcessorDes
 // Atribuições para CVMixDynamicsCompressorProcessorDesc
 // CVMixDynamicsCompressorProcessorDesc Offsets
 CVMixDynamicsCompressorProcessorDesc.m_desc = findOffsetByName(j, "CVMixDynamicsCompressorProcessorDesc", "m_desc");
+CVMixDynamicsCompressorProcessorDesc.m_outParamLevel = findOffsetByName(j, "CVMixDynamicsCompressorProcessorDesc", "m_outParamLevel");
+CVMixDynamicsCompressorProcessorDesc.m_outParamdBLevel = findOffsetByName(j, "CVMixDynamicsCompressorProcessorDesc", "m_outParamdBLevel");
+CVMixDynamicsCompressorProcessorDesc.m_outParamReduction = findOffsetByName(j, "CVMixDynamicsCompressorProcessorDesc", "m_outParamReduction");
 
 // Atribuições para VMixPannerDesc_t
 // VMixPannerDesc_t Offsets
@@ -19060,6 +20470,33 @@ CSosSoundEventGroupSchema.m_Behavior_String = findOffsetByName(j, "CSosSoundEven
 CSosSoundEventGroupSchema.m_opvarString = findOffsetByName(j, "CSosSoundEventGroupSchema", "m_opvarString");
 CSosSoundEventGroupSchema.m_vActions = findOffsetByName(j, "CSosSoundEventGroupSchema", "m_vActions");
 
+// Atribuições para CSndSeqInstMidiSampler
+// CSndSeqInstMidiSampler Offsets
+CSndSeqInstMidiSampler.m_bIsSoundEvent = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_bIsSoundEvent");
+CSndSeqInstMidiSampler.m_bStopPrevious = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_bStopPrevious");
+CSndSeqInstMidiSampler.m_nMinNote = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_nMinNote");
+CSndSeqInstMidiSampler.m_nMaxNote = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_nMaxNote");
+CSndSeqInstMidiSampler.m_flMinVelocityAtten = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_flMinVelocityAtten");
+CSndSeqInstMidiSampler.m_flMaxVelocityAtten = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_flMaxVelocityAtten");
+CSndSeqInstMidiSampler.m_flAttack = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_flAttack");
+CSndSeqInstMidiSampler.m_flRelease = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_flRelease");
+CSndSeqInstMidiSampler.m_bBeatEnvelopes = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_bBeatEnvelopes");
+CSndSeqInstMidiSampler.m_nNextVoiceSlot = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_nNextVoiceSlot");
+CSndSeqInstMidiSampler.m_hSoundEventHash = findOffsetByName(j, "CSndSeqInstMidiSampler", "m_hSoundEventHash");
+
+// Atribuições para VMixPointerFixupEntry_t
+// VMixPointerFixupEntry_t Offsets
+VMixPointerFixupEntry_t.m_nIndex = findOffsetByName(j, "VMixPointerFixupEntry_t", "m_nIndex");
+VMixPointerFixupEntry_t.m_offset = findOffsetByName(j, "VMixPointerFixupEntry_t", "m_offset");
+
+// Atribuições para CSndSeqInstBaseSchema
+// CSndSeqInstBaseSchema Offsets
+CSndSeqInstBaseSchema.m_nType = findOffsetByName(j, "CSndSeqInstBaseSchema", "m_nType");
+CSndSeqInstBaseSchema.m_bStopCurrentEvents = findOffsetByName(j, "CSndSeqInstBaseSchema", "m_bStopCurrentEvents");
+CSndSeqInstBaseSchema.m_flBPM = findOffsetByName(j, "CSndSeqInstBaseSchema", "m_flBPM");
+CSndSeqInstBaseSchema.m_flBPMFactor = findOffsetByName(j, "CSndSeqInstBaseSchema", "m_flBPMFactor");
+CSndSeqInstBaseSchema.m_flBPMInvFactor = findOffsetByName(j, "CSndSeqInstBaseSchema", "m_flBPMInvFactor");
+
 // Atribuições para VMixDynamics3BandDesc_t
 // VMixDynamics3BandDesc_t Offsets
 VMixDynamics3BandDesc_t.m_fldbGainOutput = findOffsetByName(j, "VMixDynamics3BandDesc_t", "m_fldbGainOutput");
@@ -19076,6 +20513,7 @@ VMixDynamics3BandDesc_t.m_bandDesc = findOffsetByName(j, "VMixDynamics3BandDesc_
 // Atribuições para CVMixEQ8ProcessorDesc
 // CVMixEQ8ProcessorDesc Offsets
 CVMixEQ8ProcessorDesc.m_desc = findOffsetByName(j, "CVMixEQ8ProcessorDesc", "m_desc");
+CVMixEQ8ProcessorDesc.m_paramEQScale = findOffsetByName(j, "CVMixEQ8ProcessorDesc", "m_paramEQScale");
 
 // Atribuições para CDSPMixgroupModifier
 // CDSPMixgroupModifier Offsets
@@ -19095,6 +20533,10 @@ CAudioMorphData.m_samples = findOffsetByName(j, "CAudioMorphData", "m_samples");
 CAudioMorphData.m_flEaseIn = findOffsetByName(j, "CAudioMorphData", "m_flEaseIn");
 CAudioMorphData.m_flEaseOut = findOffsetByName(j, "CAudioMorphData", "m_flEaseOut");
 
+// Atribuições para SndBeatEventKeyedFloats_t
+// SndBeatEventKeyedFloats_t Offsets
+SndBeatEventKeyedFloats_t.m_flFloat = findOffsetByName(j, "SndBeatEventKeyedFloats_t", "m_flFloat");
+
 // Atribuições para VMixDualCompressorDesc_t
 // VMixDualCompressorDesc_t Offsets
 VMixDualCompressorDesc_t.m_flRMSTimeMS = findOffsetByName(j, "VMixDualCompressorDesc_t", "m_flRMSTimeMS");
@@ -19102,6 +20544,14 @@ VMixDualCompressorDesc_t.m_fldbKneeWidth = findOffsetByName(j, "VMixDualCompress
 VMixDualCompressorDesc_t.m_flWetMix = findOffsetByName(j, "VMixDualCompressorDesc_t", "m_flWetMix");
 VMixDualCompressorDesc_t.m_bPeakMode = findOffsetByName(j, "VMixDualCompressorDesc_t", "m_bPeakMode");
 VMixDualCompressorDesc_t.m_bandDesc = findOffsetByName(j, "VMixDualCompressorDesc_t", "m_bandDesc");
+
+// Atribuições para CVMixRuntimeGraph
+// CVMixRuntimeGraph Offsets
+CVMixRuntimeGraph.m_submixes = findOffsetByName(j, "CVMixRuntimeGraph", "m_submixes");
+CVMixRuntimeGraph.m_impulseResponseValues = findOffsetByName(j, "CVMixRuntimeGraph", "m_impulseResponseValues");
+CVMixRuntimeGraph.m_inputDefaultValues = findOffsetByName(j, "CVMixRuntimeGraph", "m_inputDefaultValues");
+CVMixRuntimeGraph.m_sources = findOffsetByName(j, "CVMixRuntimeGraph", "m_sources");
+CVMixRuntimeGraph.m_fixups = findOffsetByName(j, "CVMixRuntimeGraph", "m_fixups");
 
 // Atribuições para CVoiceContainerStaticAdditiveSynth
 // CVoiceContainerStaticAdditiveSynth Offsets
@@ -19126,6 +20576,8 @@ CDspPresetModifierList.m_modifiers = findOffsetByName(j, "CDspPresetModifierList
 
 // Atribuições para CVoiceContainerBase
 // CVoiceContainerBase Offsets
+CVoiceContainerBase.m_bRegisteredVMix = findOffsetByName(j, "CVoiceContainerBase", "m_bRegisteredVMix");
+CVoiceContainerBase.m_nResourceName = findOffsetByName(j, "CVoiceContainerBase", "m_nResourceName");
 CVoiceContainerBase.m_vSound = findOffsetByName(j, "CVoiceContainerBase", "m_vSound");
 CVoiceContainerBase.m_pEnvelopeAnalyzer = findOffsetByName(j, "CVoiceContainerBase", "m_pEnvelopeAnalyzer");
 
@@ -19137,6 +20589,14 @@ CVMixDiffusorProcessorDesc.m_desc = findOffsetByName(j, "CVMixDiffusorProcessorD
 // CVMixUtilityProcessorDesc Offsets
 CVMixUtilityProcessorDesc.m_desc = findOffsetByName(j, "CVMixUtilityProcessorDesc", "m_desc");
 
+// Atribuições para CRandomPannerControls
+// CRandomPannerControls Offsets
+CRandomPannerControls.m_panningControlInputName = findOffsetByName(j, "CRandomPannerControls", "m_panningControlInputName");
+CRandomPannerControls.m_volumeControlInputName = findOffsetByName(j, "CRandomPannerControls", "m_volumeControlInputName");
+CRandomPannerControls.m_flMinVolume = findOffsetByName(j, "CRandomPannerControls", "m_flMinVolume");
+CRandomPannerControls.m_flMaxVolume = findOffsetByName(j, "CRandomPannerControls", "m_flMaxVolume");
+CRandomPannerControls.m_strVectorStackParam = findOffsetByName(j, "CRandomPannerControls", "m_strVectorStackParam");
+
 // Atribuições para CVoiceContainerGranulator
 // CVoiceContainerGranulator Offsets
 CVoiceContainerGranulator.m_flGrainLength = findOffsetByName(j, "CVoiceContainerGranulator", "m_flGrainLength");
@@ -19145,10 +20605,13 @@ CVoiceContainerGranulator.m_flStartJitter = findOffsetByName(j, "CVoiceContainer
 CVoiceContainerGranulator.m_flPlaybackJitter = findOffsetByName(j, "CVoiceContainerGranulator", "m_flPlaybackJitter");
 CVoiceContainerGranulator.m_bShouldWraparound = findOffsetByName(j, "CVoiceContainerGranulator", "m_bShouldWraparound");
 CVoiceContainerGranulator.m_sourceAudio = findOffsetByName(j, "CVoiceContainerGranulator", "m_sourceAudio");
+CVoiceContainerGranulator.m_bDoubleBufferSourceAudio = findOffsetByName(j, "CVoiceContainerGranulator", "m_bDoubleBufferSourceAudio");
+CVoiceContainerGranulator.m_flMaxSourceLength = findOffsetByName(j, "CVoiceContainerGranulator", "m_flMaxSourceLength");
 
 // Atribuições para CVMixPresetDSPProcessorDesc
 // CVMixPresetDSPProcessorDesc Offsets
 CVMixPresetDSPProcessorDesc.m_desc = findOffsetByName(j, "CVMixPresetDSPProcessorDesc", "m_desc");
+CVMixPresetDSPProcessorDesc.m_paramEffectName = findOffsetByName(j, "CVMixPresetDSPProcessorDesc", "m_paramEffectName");
 
 // Atribuições para VMixDelayDesc_t
 // VMixDelayDesc_t Offsets
@@ -19167,12 +20630,12 @@ VMixEQ8Desc_t.m_stages = findOffsetByName(j, "VMixEQ8Desc_t", "m_stages");
 // Atribuições para CVMixDynamicsProcessorDesc
 // CVMixDynamicsProcessorDesc Offsets
 CVMixDynamicsProcessorDesc.m_desc = findOffsetByName(j, "CVMixDynamicsProcessorDesc", "m_desc");
+CVMixDynamicsProcessorDesc.m_outParamLevel = findOffsetByName(j, "CVMixDynamicsProcessorDesc", "m_outParamLevel");
+CVMixDynamicsProcessorDesc.m_outParamdBLevel = findOffsetByName(j, "CVMixDynamicsProcessorDesc", "m_outParamdBLevel");
 
-// Atribuições para CVMixGraphDescData
-// CVMixGraphDescData Offsets
-CVMixGraphDescData.m_name = findOffsetByName(j, "CVMixGraphDescData", "m_name");
-CVMixGraphDescData.m_nGraphOutputChannels = findOffsetByName(j, "CVMixGraphDescData", "m_nGraphOutputChannels");
-CVMixGraphDescData.m_bIsMainGraph = findOffsetByName(j, "CVMixGraphDescData", "m_bIsMainGraph");
+// Atribuições para VMixEQFilterDesc_t
+// VMixEQFilterDesc_t Offsets
+VMixEQFilterDesc_t.m_nChannelSet = findOffsetByName(j, "VMixEQFilterDesc_t", "m_nChannelSet");
 
 // Atribuições para CVoiceContainerLoopXFade
 // CVoiceContainerLoopXFade Offsets
@@ -19195,13 +20658,18 @@ CAudioPhonemeTag.m_flStartTime = findOffsetByName(j, "CAudioPhonemeTag", "m_flSt
 CAudioPhonemeTag.m_flEndTime = findOffsetByName(j, "CAudioPhonemeTag", "m_flEndTime");
 CAudioPhonemeTag.m_nPhonemeCode = findOffsetByName(j, "CAudioPhonemeTag", "m_nPhonemeCode");
 
-// Atribuições para CVMixControlInputArray
-// CVMixControlInputArray Offsets
-CVMixControlInputArray.m_nArrayIndex = findOffsetByName(j, "CVMixControlInputArray", "m_nArrayIndex");
-
-// Atribuições para CVMixNameInput
-// CVMixNameInput Offsets
-CVMixNameInput.m_defaultValue = findOffsetByName(j, "CVMixNameInput", "m_defaultValue");
+// Atribuições para CVsndRadioButtonSlot
+// CVsndRadioButtonSlot Offsets
+CVsndRadioButtonSlot.m_bEnableVsnd = findOffsetByName(j, "CVsndRadioButtonSlot", "m_bEnableVsnd");
+CVsndRadioButtonSlot.m_vsnd = findOffsetByName(j, "CVsndRadioButtonSlot", "m_vsnd");
+CVsndRadioButtonSlot.m_bEnableEndcap = findOffsetByName(j, "CVsndRadioButtonSlot", "m_bEnableEndcap");
+CVsndRadioButtonSlot.m_endcapVsnd = findOffsetByName(j, "CVsndRadioButtonSlot", "m_endcapVsnd");
+CVsndRadioButtonSlot.m_bEnableLoopcap = findOffsetByName(j, "CVsndRadioButtonSlot", "m_bEnableLoopcap");
+CVsndRadioButtonSlot.m_loopcapVsnd = findOffsetByName(j, "CVsndRadioButtonSlot", "m_loopcapVsnd");
+CVsndRadioButtonSlot.m_group = findOffsetByName(j, "CVsndRadioButtonSlot", "m_group");
+CVsndRadioButtonSlot.m_volume = findOffsetByName(j, "CVsndRadioButtonSlot", "m_volume");
+CVsndRadioButtonSlot.m_fadeOut = findOffsetByName(j, "CVsndRadioButtonSlot", "m_fadeOut");
+CVsndRadioButtonSlot.m_mode = findOffsetByName(j, "CVsndRadioButtonSlot", "m_mode");
 
 // Atribuições para CSosGroupActionSoundeventCountSchema
 // CSosGroupActionSoundeventCountSchema Offsets
@@ -19217,12 +20685,20 @@ CVoiceContainerEnvelopeAnalyzer.m_flThreshold = findOffsetByName(j, "CVoiceConta
 // Atribuições para CVMixBaseProcessorDesc
 // CVMixBaseProcessorDesc Offsets
 CVMixBaseProcessorDesc.m_name = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_name");
-CVMixBaseProcessorDesc.m_nChannels = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_nChannels");
+CVMixBaseProcessorDesc.m_nDebugId = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_nDebugId");
 CVMixBaseProcessorDesc.m_flxfade = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_flxfade");
+CVMixBaseProcessorDesc.m_nChannels = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_nChannels");
+CVMixBaseProcessorDesc.m_bDebugBypass = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_bDebugBypass");
+CVMixBaseProcessorDesc.m_paramEnable = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_paramEnable");
+CVMixBaseProcessorDesc.m_paramMix = findOffsetByName(j, "CVMixBaseProcessorDesc", "m_paramMix");
 
-// Atribuições para CSoundEventMetaData
-// CSoundEventMetaData Offsets
-CSoundEventMetaData.m_soundEventVMix = findOffsetByName(j, "CSoundEventMetaData", "m_soundEventVMix");
+// Atribuições para CVMixSteamAudioHybridReverbProcessorDesc
+// CVMixSteamAudioHybridReverbProcessorDesc Offsets
+CVMixSteamAudioHybridReverbProcessorDesc.m_paramReverbTimeLow = findOffsetByName(j, "CVMixSteamAudioHybridReverbProcessorDesc", "m_paramReverbTimeLow");
+CVMixSteamAudioHybridReverbProcessorDesc.m_paramReverbTimeMid = findOffsetByName(j, "CVMixSteamAudioHybridReverbProcessorDesc", "m_paramReverbTimeMid");
+CVMixSteamAudioHybridReverbProcessorDesc.m_paramReverbTimeHigh = findOffsetByName(j, "CVMixSteamAudioHybridReverbProcessorDesc", "m_paramReverbTimeHigh");
+CVMixSteamAudioHybridReverbProcessorDesc.m_paramBand = findOffsetByName(j, "CVMixSteamAudioHybridReverbProcessorDesc", "m_paramBand");
+CVMixSteamAudioHybridReverbProcessorDesc.m_paramReverbTime = findOffsetByName(j, "CVMixSteamAudioHybridReverbProcessorDesc", "m_paramReverbTime");
 
 // Atribuições para VMixPitchShiftDesc_t
 // VMixPitchShiftDesc_t Offsets
@@ -19238,17 +20714,71 @@ CVMixControlOutput.m_flDefaultValue = findOffsetByName(j, "CVMixControlOutput", 
 // Atribuições para CVMixModDelayProcessorDesc
 // CVMixModDelayProcessorDesc Offsets
 CVMixModDelayProcessorDesc.m_desc = findOffsetByName(j, "CVMixModDelayProcessorDesc", "m_desc");
+CVMixModDelayProcessorDesc.m_paramCutoffFrequency = findOffsetByName(j, "CVMixModDelayProcessorDesc", "m_paramCutoffFrequency");
+CVMixModDelayProcessorDesc.m_paramDelay = findOffsetByName(j, "CVMixModDelayProcessorDesc", "m_paramDelay");
+CVMixModDelayProcessorDesc.m_paramModRate = findOffsetByName(j, "CVMixModDelayProcessorDesc", "m_paramModRate");
+CVMixModDelayProcessorDesc.m_paramModDepth = findOffsetByName(j, "CVMixModDelayProcessorDesc", "m_paramModDepth");
 
 // Atribuições para CVMixShaperProcessorDesc
 // CVMixShaperProcessorDesc Offsets
 CVMixShaperProcessorDesc.m_desc = findOffsetByName(j, "CVMixShaperProcessorDesc", "m_desc");
+CVMixShaperProcessorDesc.m_paramDrive = findOffsetByName(j, "CVMixShaperProcessorDesc", "m_paramDrive");
+
+// Atribuições para CVMixParameterFloat
+// CVMixParameterFloat Offsets
+CVMixParameterFloat.m_offset = findOffsetByName(j, "CVMixParameterFloat", "m_offset");
+
+// Atribuições para CVMixBaseGraphDescription
+// CVMixBaseGraphDescription Offsets
+CVMixBaseGraphDescription.m_name = findOffsetByName(j, "CVMixBaseGraphDescription", "m_name");
+CVMixBaseGraphDescription.m_nGraphOutputChannels = findOffsetByName(j, "CVMixBaseGraphDescription", "m_nGraphOutputChannels");
+CVMixBaseGraphDescription.m_bIsMainGraph = findOffsetByName(j, "CVMixBaseGraphDescription", "m_bIsMainGraph");
+CVMixBaseGraphDescription.m_processorNodes = findOffsetByName(j, "CVMixBaseGraphDescription", "m_processorNodes");
+CVMixBaseGraphDescription.m_graphInputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_graphInputs");
+CVMixBaseGraphDescription.m_controlTransientInputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_controlTransientInputs");
+CVMixBaseGraphDescription.m_controlOutputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_controlOutputs");
+CVMixBaseGraphDescription.m_impulseResponseInputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_impulseResponseInputs");
+CVMixBaseGraphDescription.m_mixCommands = findOffsetByName(j, "CVMixBaseGraphDescription", "m_mixCommands");
+CVMixBaseGraphDescription.m_heap = findOffsetByName(j, "CVMixBaseGraphDescription", "m_heap");
+CVMixBaseGraphDescription.m_audioMeters = findOffsetByName(j, "CVMixBaseGraphDescription", "m_audioMeters");
+CVMixBaseGraphDescription.m_controlMeters = findOffsetByName(j, "CVMixBaseGraphDescription", "m_controlMeters");
+CVMixBaseGraphDescription.m_nameInputMeters = findOffsetByName(j, "CVMixBaseGraphDescription", "m_nameInputMeters");
+CVMixBaseGraphDescription.m_additionalOutputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_additionalOutputs");
+CVMixBaseGraphDescription.m_automaticControlInputs = findOffsetByName(j, "CVMixBaseGraphDescription", "m_automaticControlInputs");
 
 // Atribuições para CVMixAutomaticControlInput
 // CVMixAutomaticControlInput Offsets
 CVMixAutomaticControlInput.m_name = findOffsetByName(j, "CVMixAutomaticControlInput", "m_name");
-CVMixAutomaticControlInput.m_nControlInputIndex = findOffsetByName(j, "CVMixAutomaticControlInput", "m_nControlInputIndex");
-CVMixAutomaticControlInput.m_bIsTrackSend = findOffsetByName(j, "CVMixAutomaticControlInput", "m_bIsTrackSend");
-CVMixAutomaticControlInput.m_bIsStackVar = findOffsetByName(j, "CVMixAutomaticControlInput", "m_bIsStackVar");
+CVMixAutomaticControlInput.m_nGraphInputIndex = findOffsetByName(j, "CVMixAutomaticControlInput", "m_nGraphInputIndex");
+CVMixAutomaticControlInput.m_nControlType = findOffsetByName(j, "CVMixAutomaticControlInput", "m_nControlType");
+
+// Atribuições para CSndBeatTrack
+// CSndBeatTrack Offsets
+CSndBeatTrack.m_name = findOffsetByName(j, "CSndBeatTrack", "m_name");
+CSndBeatTrack.m_playbackType = findOffsetByName(j, "CSndBeatTrack", "m_playbackType");
+CSndBeatTrack.m_nTranspose = findOffsetByName(j, "CSndBeatTrack", "m_nTranspose");
+CSndBeatTrack.m_bSyncToVoice = findOffsetByName(j, "CSndBeatTrack", "m_bSyncToVoice");
+CSndBeatTrack.m_flBPM = findOffsetByName(j, "CSndBeatTrack", "m_flBPM");
+
+// Atribuições para CVoiceContainerVsndRadioButton
+// CVoiceContainerVsndRadioButton Offsets
+CVoiceContainerVsndRadioButton.m_namespace = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_namespace");
+CVoiceContainerVsndRadioButton.m_slot1 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot1");
+CVoiceContainerVsndRadioButton.m_slot2 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot2");
+CVoiceContainerVsndRadioButton.m_slot3 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot3");
+CVoiceContainerVsndRadioButton.m_slot4 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot4");
+CVoiceContainerVsndRadioButton.m_slot5 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot5");
+CVoiceContainerVsndRadioButton.m_slot6 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot6");
+CVoiceContainerVsndRadioButton.m_slot7 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot7");
+CVoiceContainerVsndRadioButton.m_slot8 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot8");
+CVoiceContainerVsndRadioButton.m_slot9 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot9");
+CVoiceContainerVsndRadioButton.m_slot10 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot10");
+CVoiceContainerVsndRadioButton.m_slot11 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot11");
+CVoiceContainerVsndRadioButton.m_slot12 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot12");
+CVoiceContainerVsndRadioButton.m_slot13 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot13");
+CVoiceContainerVsndRadioButton.m_slot14 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot14");
+CVoiceContainerVsndRadioButton.m_slot15 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot15");
+CVoiceContainerVsndRadioButton.m_slot16 = findOffsetByName(j, "CVoiceContainerVsndRadioButton", "m_slot16");
 
 // Atribuições para CAudioEmphasisSample
 // CAudioEmphasisSample Offsets
@@ -19258,11 +20788,12 @@ CAudioEmphasisSample.m_flValue = findOffsetByName(j, "CAudioEmphasisSample", "m_
 // Atribuições para CVMixOscProcessorDesc
 // CVMixOscProcessorDesc Offsets
 CVMixOscProcessorDesc.m_desc = findOffsetByName(j, "CVMixOscProcessorDesc", "m_desc");
+CVMixOscProcessorDesc.m_paramFrequency = findOffsetByName(j, "CVMixOscProcessorDesc", "m_paramFrequency");
+CVMixOscProcessorDesc.m_paramPhase = findOffsetByName(j, "CVMixOscProcessorDesc", "m_paramPhase");
 
-// Atribuições para CVMixCurveHeader
-// CVMixCurveHeader Offsets
-CVMixCurveHeader.m_nControlPointCount = findOffsetByName(j, "CVMixCurveHeader", "m_nControlPointCount");
-CVMixCurveHeader.m_nControlPointStart = findOffsetByName(j, "CVMixCurveHeader", "m_nControlPointStart");
+// Atribuições para CVoiceContainerLoopTriggerWithRandomPanner
+// CVoiceContainerLoopTriggerWithRandomPanner Offsets
+CVoiceContainerLoopTriggerWithRandomPanner.m_randomPannerControls = findOffsetByName(j, "CVoiceContainerLoopTriggerWithRandomPanner", "m_randomPannerControls");
 
 // Atribuições para CVoiceContainerSet
 // CVoiceContainerSet Offsets
@@ -19279,10 +20810,42 @@ VMixConvolutionDesc_t.m_fldbHigh = findOffsetByName(j, "VMixConvolutionDesc_t", 
 VMixConvolutionDesc_t.m_flLowCutoffFreq = findOffsetByName(j, "VMixConvolutionDesc_t", "m_flLowCutoffFreq");
 VMixConvolutionDesc_t.m_flHighCutoffFreq = findOffsetByName(j, "VMixConvolutionDesc_t", "m_flHighCutoffFreq");
 
+// Atribuições para CVoiceContainerVsndTrigger
+// CVoiceContainerVsndTrigger Offsets
+CVoiceContainerVsndTrigger.m_namespace = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_namespace");
+CVoiceContainerVsndTrigger.m_slot1 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot1");
+CVoiceContainerVsndTrigger.m_slot2 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot2");
+CVoiceContainerVsndTrigger.m_slot3 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot3");
+CVoiceContainerVsndTrigger.m_slot4 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot4");
+CVoiceContainerVsndTrigger.m_slot5 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot5");
+CVoiceContainerVsndTrigger.m_slot6 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot6");
+CVoiceContainerVsndTrigger.m_slot7 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot7");
+CVoiceContainerVsndTrigger.m_slot8 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot8");
+CVoiceContainerVsndTrigger.m_slot9 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot9");
+CVoiceContainerVsndTrigger.m_slot10 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot10");
+CVoiceContainerVsndTrigger.m_slot11 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot11");
+CVoiceContainerVsndTrigger.m_slot12 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot12");
+CVoiceContainerVsndTrigger.m_slot13 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot13");
+CVoiceContainerVsndTrigger.m_slot14 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot14");
+CVoiceContainerVsndTrigger.m_slot15 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot15");
+CVoiceContainerVsndTrigger.m_slot16 = findOffsetByName(j, "CVoiceContainerVsndTrigger", "m_slot16");
+
 // Atribuições para CVoiceContainerSetElement
 // CVoiceContainerSetElement Offsets
 CVoiceContainerSetElement.m_sound = findOffsetByName(j, "CVoiceContainerSetElement", "m_sound");
 CVoiceContainerSetElement.m_flVolumeDB = findOffsetByName(j, "CVoiceContainerSetElement", "m_flVolumeDB");
+
+// Atribuições para CSndBeatPatternManager
+// CSndBeatPatternManager Offsets
+CSndBeatPatternManager.m_vecPatterns = findOffsetByName(j, "CSndBeatPatternManager", "m_vecPatterns");
+CSndBeatPatternManager.m_vecActiveTracks = findOffsetByName(j, "CSndBeatPatternManager", "m_vecActiveTracks");
+
+// Atribuições para CVMixDescription
+// CVMixDescription Offsets
+CVMixDescription.m_submixList = findOffsetByName(j, "CVMixDescription", "m_submixList");
+CVMixDescription.m_sources = findOffsetByName(j, "CVMixDescription", "m_sources");
+CVMixDescription.m_impulseResponseValues = findOffsetByName(j, "CVMixDescription", "m_impulseResponseValues");
+CVMixDescription.m_nNameHashCode = findOffsetByName(j, "CVMixDescription", "m_nNameHashCode");
 
 // Atribuições para SosEditItemInfo_t
 // SosEditItemInfo_t Offsets
@@ -19292,13 +20855,35 @@ SosEditItemInfo_t.itemTypeName = findOffsetByName(j, "SosEditItemInfo_t", "itemT
 SosEditItemInfo_t.itemKVString = findOffsetByName(j, "SosEditItemInfo_t", "itemKVString");
 SosEditItemInfo_t.itemPos = findOffsetByName(j, "SosEditItemInfo_t", "itemPos");
 
+// Atribuições para CVMixSubmix
+// CVMixSubmix Offsets
+CVMixSubmix.m_name = findOffsetByName(j, "CVMixSubmix", "m_name");
+CVMixSubmix.m_SendNames = findOffsetByName(j, "CVMixSubmix", "m_SendNames");
+CVMixSubmix.m_nSoloNameHash = findOffsetByName(j, "CVMixSubmix", "m_nSoloNameHash");
+CVMixSubmix.m_nChannels = findOffsetByName(j, "CVMixSubmix", "m_nChannels");
+CVMixSubmix.m_nSendOperator = findOffsetByName(j, "CVMixSubmix", "m_nSendOperator");
+CVMixSubmix.m_nMixDownRule = findOffsetByName(j, "CVMixSubmix", "m_nMixDownRule");
+CVMixSubmix.m_nUpMixRule = findOffsetByName(j, "CVMixSubmix", "m_nUpMixRule");
+
 // Atribuições para CVMixFlangerProcessorDesc
 // CVMixFlangerProcessorDesc Offsets
 CVMixFlangerProcessorDesc.m_desc = findOffsetByName(j, "CVMixFlangerProcessorDesc", "m_desc");
+CVMixFlangerProcessorDesc.m_paramDelay = findOffsetByName(j, "CVMixFlangerProcessorDesc", "m_paramDelay");
+CVMixFlangerProcessorDesc.m_paramModRate = findOffsetByName(j, "CVMixFlangerProcessorDesc", "m_paramModRate");
+CVMixFlangerProcessorDesc.m_paramModDepth = findOffsetByName(j, "CVMixFlangerProcessorDesc", "m_paramModDepth");
 
 // Atribuições para CVMixEffectChainProcessorDesc
 // CVMixEffectChainProcessorDesc Offsets
 CVMixEffectChainProcessorDesc.m_desc = findOffsetByName(j, "CVMixEffectChainProcessorDesc", "m_desc");
+CVMixEffectChainProcessorDesc.m_paramEffectName = findOffsetByName(j, "CVMixEffectChainProcessorDesc", "m_paramEffectName");
+
+// Atribuições para KeyGroup_t
+// KeyGroup_t Offsets
+KeyGroup_t.nCenterNote = findOffsetByName(j, "KeyGroup_t", "nCenterNote");
+KeyGroup_t.nMinNote = findOffsetByName(j, "KeyGroup_t", "nMinNote");
+KeyGroup_t.nMaxNote = findOffsetByName(j, "KeyGroup_t", "nMaxNote");
+KeyGroup_t.nNumVelocityZones = findOffsetByName(j, "KeyGroup_t", "nNumVelocityZones");
+KeyGroup_t.pVelocityZones = findOffsetByName(j, "KeyGroup_t", "pVelocityZones");
 
 // Atribuições para CVMixFreeverbProcessorDesc
 // CVMixFreeverbProcessorDesc Offsets
@@ -19317,6 +20902,11 @@ VMixPlateverbDesc_t.m_flFeedbackDiffusion2 = findOffsetByName(j, "VMixPlateverbD
 // Atribuições para CVMixConvolutionProcessorDesc
 // CVMixConvolutionProcessorDesc Offsets
 CVMixConvolutionProcessorDesc.m_desc = findOffsetByName(j, "CVMixConvolutionProcessorDesc", "m_desc");
+CVMixConvolutionProcessorDesc.m_paramImpulseResponse = findOffsetByName(j, "CVMixConvolutionProcessorDesc", "m_paramImpulseResponse");
+
+// Atribuições para CVMixParameterBool
+// CVMixParameterBool Offsets
+CVMixParameterBool.m_offset = findOffsetByName(j, "CVMixParameterBool", "m_offset");
 
 // Atribuições para CSoundContainerReferenceArray
 // CSoundContainerReferenceArray Offsets
@@ -19327,6 +20917,8 @@ CSoundContainerReferenceArray.m_pSounds = findOffsetByName(j, "CSoundContainerRe
 // Atribuições para CVMixFilterProcessorDesc
 // CVMixFilterProcessorDesc Offsets
 CVMixFilterProcessorDesc.m_desc = findOffsetByName(j, "CVMixFilterProcessorDesc", "m_desc");
+CVMixFilterProcessorDesc.m_paramCutoffFreq = findOffsetByName(j, "CVMixFilterProcessorDesc", "m_paramCutoffFreq");
+CVMixFilterProcessorDesc.m_paramQ = findOffsetByName(j, "CVMixFilterProcessorDesc", "m_paramQ");
 
 // Atribuições para CVMixAdditionalOutput
 // CVMixAdditionalOutput Offsets
@@ -19342,6 +20934,8 @@ CVoiceContainerTapePlayer.m_flTapeSpeedReleaseTime = findOffsetByName(j, "CVoice
 // Atribuições para CVMixSubgraphSwitchProcessorDesc
 // CVMixSubgraphSwitchProcessorDesc Offsets
 CVMixSubgraphSwitchProcessorDesc.m_desc = findOffsetByName(j, "CVMixSubgraphSwitchProcessorDesc", "m_desc");
+CVMixSubgraphSwitchProcessorDesc.m_paramEffectName = findOffsetByName(j, "CVMixSubgraphSwitchProcessorDesc", "m_paramEffectName");
+CVMixSubgraphSwitchProcessorDesc.m_paramSelectionIndex = findOffsetByName(j, "CVMixSubgraphSwitchProcessorDesc", "m_paramSelectionIndex");
 
 // Atribuições para VMixDiffusorDesc_t
 // VMixDiffusorDesc_t Offsets
@@ -19350,9 +20944,20 @@ VMixDiffusorDesc_t.m_flComplexity = findOffsetByName(j, "VMixDiffusorDesc_t", "m
 VMixDiffusorDesc_t.m_flFeedback = findOffsetByName(j, "VMixDiffusorDesc_t", "m_flFeedback");
 VMixDiffusorDesc_t.m_flOutputGain = findOffsetByName(j, "VMixDiffusorDesc_t", "m_flOutputGain");
 
+// Atribuições para CVMixSteamAudioPathingProcessorDesc
+// CVMixSteamAudioPathingProcessorDesc Offsets
+CVMixSteamAudioPathingProcessorDesc.m_paramPositionX = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramPositionX");
+CVMixSteamAudioPathingProcessorDesc.m_paramPositionY = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramPositionY");
+CVMixSteamAudioPathingProcessorDesc.m_paramPositionZ = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramPositionZ");
+CVMixSteamAudioPathingProcessorDesc.m_paramPathingMixLevel = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramPathingMixLevel");
+CVMixSteamAudioPathingProcessorDesc.m_paramBand = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramBand");
+CVMixSteamAudioPathingProcessorDesc.m_paramArrayPathingEQ = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramArrayPathingEQ");
+CVMixSteamAudioPathingProcessorDesc.m_paramArrayPathingCoefficients = findOffsetByName(j, "CVMixSteamAudioPathingProcessorDesc", "m_paramArrayPathingCoefficients");
+
 // Atribuições para CVMixPannerProcessorDesc
 // CVMixPannerProcessorDesc Offsets
 CVMixPannerProcessorDesc.m_desc = findOffsetByName(j, "CVMixPannerProcessorDesc", "m_desc");
+CVMixPannerProcessorDesc.m_paramPan = findOffsetByName(j, "CVMixPannerProcessorDesc", "m_paramPan");
 
 // Atribuições para VMixDynamicsCompressorDesc_t
 // VMixDynamicsCompressorDesc_t Offsets
@@ -19364,7 +20969,22 @@ VMixDynamicsCompressorDesc_t.m_flAttackTimeMS = findOffsetByName(j, "VMixDynamic
 VMixDynamicsCompressorDesc_t.m_flReleaseTimeMS = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_flReleaseTimeMS");
 VMixDynamicsCompressorDesc_t.m_flRMSTimeMS = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_flRMSTimeMS");
 VMixDynamicsCompressorDesc_t.m_flWetMix = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_flWetMix");
+VMixDynamicsCompressorDesc_t.m_flSCHighPassFreq = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_flSCHighPassFreq");
 VMixDynamicsCompressorDesc_t.m_bPeakMode = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_bPeakMode");
+VMixDynamicsCompressorDesc_t.m_bAutoMakeupGain = findOffsetByName(j, "VMixDynamicsCompressorDesc_t", "m_bAutoMakeupGain");
+
+// Atribuições para CVMixHeap
+// CVMixHeap Offsets
+CVMixHeap.m_storage = findOffsetByName(j, "CVMixHeap", "m_storage");
+
+// Atribuições para CVoiceContainerVMixSnd
+// CVoiceContainerVMixSnd Offsets
+CVoiceContainerVMixSnd.m_resourceName = findOffsetByName(j, "CVoiceContainerVMixSnd", "m_resourceName");
+
+// Atribuições para CVMixStereoDelayProcessorDesc
+// CVMixStereoDelayProcessorDesc Offsets
+CVMixStereoDelayProcessorDesc.m_paramDelayLeft = findOffsetByName(j, "CVMixStereoDelayProcessorDesc", "m_paramDelayLeft");
+CVMixStereoDelayProcessorDesc.m_paramDelayRight = findOffsetByName(j, "CVMixStereoDelayProcessorDesc", "m_paramDelayRight");
 
 // Atribuições para VMixShaperDesc_t
 // VMixShaperDesc_t Offsets
@@ -19373,6 +20993,10 @@ VMixShaperDesc_t.m_fldbDrive = findOffsetByName(j, "VMixShaperDesc_t", "m_fldbDr
 VMixShaperDesc_t.m_fldbOutputGain = findOffsetByName(j, "VMixShaperDesc_t", "m_fldbOutputGain");
 VMixShaperDesc_t.m_flWetMix = findOffsetByName(j, "VMixShaperDesc_t", "m_flWetMix");
 VMixShaperDesc_t.m_nOversampleFactor = findOffsetByName(j, "VMixShaperDesc_t", "m_nOversampleFactor");
+
+// Atribuições para CVMixDataOffset
+// CVMixDataOffset Offsets
+CVMixDataOffset.m_nOffset = findOffsetByName(j, "CVMixDataOffset", "m_nOffset");
 
 // Atribuições para VMixEnvelopeDesc_t
 // VMixEnvelopeDesc_t Offsets
@@ -19402,10 +21026,12 @@ CVoiceContainerParameterBlender.m_curve4 = findOffsetByName(j, "CVoiceContainerP
 // CVMixAudioMeter Offsets
 CVMixAudioMeter.m_name = findOffsetByName(j, "CVMixAudioMeter", "m_name");
 CVMixAudioMeter.m_displayName = findOffsetByName(j, "CVMixAudioMeter", "m_displayName");
+CVMixAudioMeter.m_nDebugId = findOffsetByName(j, "CVMixAudioMeter", "m_nDebugId");
 
 // Atribuições para CVMixVocoderProcessorDesc
 // CVMixVocoderProcessorDesc Offsets
 CVMixVocoderProcessorDesc.m_desc = findOffsetByName(j, "CVMixVocoderProcessorDesc", "m_desc");
+CVMixVocoderProcessorDesc.m_paramBandwidth = findOffsetByName(j, "CVMixVocoderProcessorDesc", "m_paramBandwidth");
 
 // Atribuições para CSosGroupActionLimitSchema
 // CSosGroupActionLimitSchema Offsets
@@ -19418,11 +21044,6 @@ CSosGroupActionLimitSchema.m_bCountStopped = findOffsetByName(j, "CSosGroupActio
 // Atribuições para CVoiceContainerAmpedDecayingSineWave
 // CVoiceContainerAmpedDecayingSineWave Offsets
 CVoiceContainerAmpedDecayingSineWave.m_flGainAmount = findOffsetByName(j, "CVoiceContainerAmpedDecayingSineWave", "m_flGainAmount");
-
-// Atribuições para CVoiceContainerEnvelope
-// CVoiceContainerEnvelope Offsets
-CVoiceContainerEnvelope.m_sound = findOffsetByName(j, "CVoiceContainerEnvelope", "m_sound");
-CVoiceContainerEnvelope.m_analysisContainer = findOffsetByName(j, "CVoiceContainerEnvelope", "m_analysisContainer");
 
 // Atribuições para VMixAutoFilterDesc_t
 // VMixAutoFilterDesc_t Offsets
@@ -19465,7 +21086,6 @@ CVoiceContainerMultiBlender.m_flCrossover = findOffsetByName(j, "CVoiceContainer
 // Atribuições para CVMixVsndInput
 // CVMixVsndInput Offsets
 CVMixVsndInput.m_defaultValue = findOffsetByName(j, "CVMixVsndInput", "m_defaultValue");
-CVMixVsndInput.m_nProcessor = findOffsetByName(j, "CVMixVsndInput", "m_nProcessor");
 
 // Atribuições para CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance
 // CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance Offsets
@@ -19474,16 +21094,46 @@ CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance.m_nInstancesAtMinVolum
 CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance.m_flMaxVolume = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance", "m_flMaxVolume");
 CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance.m_nInstancesAtMaxVolume = findOffsetByName(j, "CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance", "m_nInstancesAtMaxVolume");
 
+// Atribuições para CVMixParameterEffectName
+// CVMixParameterEffectName Offsets
+CVMixParameterEffectName.m_offset = findOffsetByName(j, "CVMixParameterEffectName", "m_offset");
+
+// Atribuições para SndBeatTimeSignature_t
+// SndBeatTimeSignature_t Offsets
+SndBeatTimeSignature_t.nNumerator = findOffsetByName(j, "SndBeatTimeSignature_t", "nNumerator");
+SndBeatTimeSignature_t.nDenominator = findOffsetByName(j, "SndBeatTimeSignature_t", "nDenominator");
+
+// Atribuições para VelocityZone_t
+// VelocityZone_t Offsets
+VelocityZone_t.nMaxVel = findOffsetByName(j, "VelocityZone_t", "nMaxVel");
+VelocityZone_t.nNextSelection = findOffsetByName(j, "VelocityZone_t", "nNextSelection");
+VelocityZone_t.nNumSamples = findOffsetByName(j, "VelocityZone_t", "nNumSamples");
+VelocityZone_t.pSamples = findOffsetByName(j, "VelocityZone_t", "pSamples");
+
 // Atribuições para CVoiceContainerSelector
 // CVoiceContainerSelector Offsets
 CVoiceContainerSelector.m_mode = findOffsetByName(j, "CVoiceContainerSelector", "m_mode");
 CVoiceContainerSelector.m_soundsToPlay = findOffsetByName(j, "CVoiceContainerSelector", "m_soundsToPlay");
 CVoiceContainerSelector.m_fProbabilityWeights = findOffsetByName(j, "CVoiceContainerSelector", "m_fProbabilityWeights");
 
+// Atribuições para SndBeatEventKeyedSndEvts_t
+// SndBeatEventKeyedSndEvts_t Offsets
+SndBeatEventKeyedSndEvts_t.m_strSoundEventName = findOffsetByName(j, "SndBeatEventKeyedSndEvts_t", "m_strSoundEventName");
+
+// Atribuições para CVMixGraphInput
+// CVMixGraphInput Offsets
+CVMixGraphInput.m_nOffset = findOffsetByName(j, "CVMixGraphInput", "m_nOffset");
+
 // Atribuições para CSosGroupActionTimeBlockLimitSchema
 // CSosGroupActionTimeBlockLimitSchema Offsets
 CSosGroupActionTimeBlockLimitSchema.m_nMaxCount = findOffsetByName(j, "CSosGroupActionTimeBlockLimitSchema", "m_nMaxCount");
 CSosGroupActionTimeBlockLimitSchema.m_flMaxDuration = findOffsetByName(j, "CSosGroupActionTimeBlockLimitSchema", "m_flMaxDuration");
+
+// Atribuições para SndBeatEventKeyedMidiNotes_t
+// SndBeatEventKeyedMidiNotes_t Offsets
+SndBeatEventKeyedMidiNotes_t.m_nStatus = findOffsetByName(j, "SndBeatEventKeyedMidiNotes_t", "m_nStatus");
+SndBeatEventKeyedMidiNotes_t.m_nNote = findOffsetByName(j, "SndBeatEventKeyedMidiNotes_t", "m_nNote");
+SndBeatEventKeyedMidiNotes_t.m_nVelocity = findOffsetByName(j, "SndBeatEventKeyedMidiNotes_t", "m_nVelocity");
 
 // Atribuições para CSosGroupActionMemberCountEnvelopeSchema
 // CSosGroupActionMemberCountEnvelopeSchema Offsets
@@ -19499,6 +21149,9 @@ CSosGroupActionMemberCountEnvelopeSchema.m_bSaveToGroup = findOffsetByName(j, "C
 // Atribuições para CVMixDualCompressorProcessorDesc
 // CVMixDualCompressorProcessorDesc Offsets
 CVMixDualCompressorProcessorDesc.m_desc = findOffsetByName(j, "CVMixDualCompressorProcessorDesc", "m_desc");
+CVMixDualCompressorProcessorDesc.m_outParamLevel = findOffsetByName(j, "CVMixDualCompressorProcessorDesc", "m_outParamLevel");
+CVMixDualCompressorProcessorDesc.m_outParamdBLevel = findOffsetByName(j, "CVMixDualCompressorProcessorDesc", "m_outParamdBLevel");
+CVMixDualCompressorProcessorDesc.m_outParamReduction = findOffsetByName(j, "CVMixDualCompressorProcessorDesc", "m_outParamReduction");
 
 // Atribuições para CVoiceContainerSwitch
 // CVoiceContainerSwitch Offsets
@@ -19542,11 +21195,15 @@ VMixUtilityDesc_t.m_flBassFreq = findOffsetByName(j, "VMixUtilityDesc_t", "m_flB
 
 // Atribuições para CVoiceContainerLoopTrigger
 // CVoiceContainerLoopTrigger Offsets
-CVoiceContainerLoopTrigger.m_sound = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_sound");
 CVoiceContainerLoopTrigger.m_flRetriggerTimeMin = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_flRetriggerTimeMin");
 CVoiceContainerLoopTrigger.m_flRetriggerTimeMax = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_flRetriggerTimeMax");
 CVoiceContainerLoopTrigger.m_flFadeTime = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_flFadeTime");
 CVoiceContainerLoopTrigger.m_bCrossFade = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_bCrossFade");
+CVoiceContainerLoopTrigger.m_sound = findOffsetByName(j, "CVoiceContainerLoopTrigger", "m_sound");
+
+// Atribuições para SndBeatEventKeys_t
+// SndBeatEventKeys_t Offsets
+SndBeatEventKeys_t.m_flKey = findOffsetByName(j, "SndBeatEventKeys_t", "m_flKey");
 
 // Atribuições para CVoiceContainerDecayingSineWave
 // CVoiceContainerDecayingSineWave Offsets
@@ -19556,6 +21213,8 @@ CVoiceContainerDecayingSineWave.m_flDecayTime = findOffsetByName(j, "CVoiceConta
 // Atribuições para CVMixDelayProcessorDesc
 // CVMixDelayProcessorDesc Offsets
 CVMixDelayProcessorDesc.m_desc = findOffsetByName(j, "CVMixDelayProcessorDesc", "m_desc");
+CVMixDelayProcessorDesc.m_paramCutoffFrequency = findOffsetByName(j, "CVMixDelayProcessorDesc", "m_paramCutoffFrequency");
+CVMixDelayProcessorDesc.m_paramDelay = findOffsetByName(j, "CVMixDelayProcessorDesc", "m_paramDelay");
 
 // Atribuições para CVMixBoxverb2ProcessorDesc
 // CVMixBoxverb2ProcessorDesc Offsets
@@ -19563,12 +21222,32 @@ CVMixBoxverb2ProcessorDesc.m_desc = findOffsetByName(j, "CVMixBoxverb2ProcessorD
 
 // Atribuições para VMixFilterDesc_t
 // VMixFilterDesc_t Offsets
-VMixFilterDesc_t.m_nFilterType = findOffsetByName(j, "VMixFilterDesc_t", "m_nFilterType");
-VMixFilterDesc_t.m_nFilterSlope = findOffsetByName(j, "VMixFilterDesc_t", "m_nFilterSlope");
-VMixFilterDesc_t.m_bEnabled = findOffsetByName(j, "VMixFilterDesc_t", "m_bEnabled");
 VMixFilterDesc_t.m_fldbGain = findOffsetByName(j, "VMixFilterDesc_t", "m_fldbGain");
 VMixFilterDesc_t.m_flCutoffFreq = findOffsetByName(j, "VMixFilterDesc_t", "m_flCutoffFreq");
 VMixFilterDesc_t.m_flQ = findOffsetByName(j, "VMixFilterDesc_t", "m_flQ");
+VMixFilterDesc_t.m_nFilterType = findOffsetByName(j, "VMixFilterDesc_t", "m_nFilterType");
+VMixFilterDesc_t.m_nFilterSlope = findOffsetByName(j, "VMixFilterDesc_t", "m_nFilterSlope");
+VMixFilterDesc_t.m_bEnabled = findOffsetByName(j, "VMixFilterDesc_t", "m_bEnabled");
+
+// Atribuições para CSndBeatPattern
+// CSndBeatPattern Offsets
+CSndBeatPattern.m_name = findOffsetByName(j, "CSndBeatPattern", "m_name");
+CSndBeatPattern.m_flSyncPriority = findOffsetByName(j, "CSndBeatPattern", "m_flSyncPriority");
+CSndBeatPattern.m_syncStartType = findOffsetByName(j, "CSndBeatPattern", "m_syncStartType");
+CSndBeatPattern.m_syncType = findOffsetByName(j, "CSndBeatPattern", "m_syncType");
+CSndBeatPattern.m_timeSignature = findOffsetByName(j, "CSndBeatPattern", "m_timeSignature");
+CSndBeatPattern.m_flLength = findOffsetByName(j, "CSndBeatPattern", "m_flLength");
+CSndBeatPattern.m_bLooping = findOffsetByName(j, "CSndBeatPattern", "m_bLooping");
+CSndBeatPattern.m_playEventType = findOffsetByName(j, "CSndBeatPattern", "m_playEventType");
+CSndBeatPattern.m_flPlayBeatMult = findOffsetByName(j, "CSndBeatPattern", "m_flPlayBeatMult");
+CSndBeatPattern.m_playKeyType = findOffsetByName(j, "CSndBeatPattern", "m_playKeyType");
+CSndBeatPattern.m_vecPatternKeys = findOffsetByName(j, "CSndBeatPattern", "m_vecPatternKeys");
+CSndBeatPattern.m_vecPatternFloats = findOffsetByName(j, "CSndBeatPattern", "m_vecPatternFloats");
+CSndBeatPattern.m_vecPatternSndEvts = findOffsetByName(j, "CSndBeatPattern", "m_vecPatternSndEvts");
+CSndBeatPattern.m_vecPatternMidi = findOffsetByName(j, "CSndBeatPattern", "m_vecPatternMidi");
+CSndBeatPattern.m_syncEventType = findOffsetByName(j, "CSndBeatPattern", "m_syncEventType");
+CSndBeatPattern.m_flSyncBeatMult = findOffsetByName(j, "CSndBeatPattern", "m_flSyncBeatMult");
+CSndBeatPattern.m_vecSyncPatternKeys = findOffsetByName(j, "CSndBeatPattern", "m_vecSyncPatternKeys");
 
 // Atribuições para VMixOscDesc_t
 // VMixOscDesc_t Offsets
@@ -19644,6 +21323,7 @@ SteamAudioReverbSettings_t.m_nNumRays = findOffsetByName(j, "SteamAudioReverbSet
 SteamAudioReverbSettings_t.m_nNumBounces = findOffsetByName(j, "SteamAudioReverbSettings_t", "m_nNumBounces");
 SteamAudioReverbSettings_t.m_flIRDuration = findOffsetByName(j, "SteamAudioReverbSettings_t", "m_flIRDuration");
 SteamAudioReverbSettings_t.m_nAmbisonicsOrder = findOffsetByName(j, "SteamAudioReverbSettings_t", "m_nAmbisonicsOrder");
+SteamAudioReverbSettings_t.m_bExportScene = findOffsetByName(j, "SteamAudioReverbSettings_t", "m_bExportScene");
 
 // Atribuições para CSteamAudioProbeData
 // CSteamAudioProbeData Offsets
@@ -19666,11 +21346,12 @@ CSteamAudioBakedOcclusionData.m_settings = findOffsetByName(j, "CSteamAudioBaked
 CSteamAudioBakedOcclusionData.m_probes = findOffsetByName(j, "CSteamAudioBakedOcclusionData", "m_probes");
 CSteamAudioBakedOcclusionData.m_vecPathingRatio = findOffsetByName(j, "CSteamAudioBakedOcclusionData", "m_vecPathingRatio");
 CSteamAudioBakedOcclusionData.m_vecPathingDeviation = findOffsetByName(j, "CSteamAudioBakedOcclusionData", "m_vecPathingDeviation");
-CSteamAudioBakedOcclusionData.m_vecReflectionRatio = findOffsetByName(j, "CSteamAudioBakedOcclusionData", "m_vecReflectionRatio");
+CSteamAudioBakedOcclusionData.m_vecReflectionEnergy = findOffsetByName(j, "CSteamAudioBakedOcclusionData", "m_vecReflectionEnergy");
 
 // Atribuições para CSteamAudioBakedReverbData
 // CSteamAudioBakedReverbData Offsets
 CSteamAudioBakedReverbData.m_nBands = findOffsetByName(j, "CSteamAudioBakedReverbData", "m_nBands");
+CSteamAudioBakedReverbData.m_scene = findOffsetByName(j, "CSteamAudioBakedReverbData", "m_scene");
 CSteamAudioBakedReverbData.m_probes = findOffsetByName(j, "CSteamAudioBakedReverbData", "m_probes");
 CSteamAudioBakedReverbData.m_grid = findOffsetByName(j, "CSteamAudioBakedReverbData", "m_grid");
 CSteamAudioBakedReverbData.m_reverbSettings = findOffsetByName(j, "CSteamAudioBakedReverbData", "m_reverbSettings");
@@ -19706,6 +21387,11 @@ CSteamAudioBakedDimensionsData.m_vecOutsideField = findOffsetByName(j, "CSteamAu
 CSteamAudioBakedDimensionsData.m_vecInsideSmallSizeField = findOffsetByName(j, "CSteamAudioBakedDimensionsData", "m_vecInsideSmallSizeField");
 CSteamAudioBakedDimensionsData.m_movables = findOffsetByName(j, "CSteamAudioBakedDimensionsData", "m_movables");
 
+// Atribuições para CSteamAudioSceneData
+// CSteamAudioSceneData Offsets
+CSteamAudioSceneData.m_pScene = findOffsetByName(j, "CSteamAudioSceneData", "m_pScene");
+CSteamAudioSceneData.m_pStaticMesh = findOffsetByName(j, "CSteamAudioSceneData", "m_pStaticMesh");
+
 // Atribuições para CSteamAudioProbeGrid
 // CSteamAudioProbeGrid Offsets
 CSteamAudioProbeGrid.m_aabb = findOffsetByName(j, "CSteamAudioProbeGrid", "m_aabb");
@@ -19730,6 +21416,10 @@ CSteamAudioCompressedReverb.m_pCompressedData = findOffsetByName(j, "CSteamAudio
 // Atribuições para RnSphereDesc_t
 // RnSphereDesc_t Offsets
 RnSphereDesc_t.m_Sphere = findOffsetByName(j, "RnSphereDesc_t", "m_Sphere");
+
+// Atribuições para RnCompoundDesc_t
+// RnCompoundDesc_t Offsets
+RnCompoundDesc_t.m_Compound = findOffsetByName(j, "RnCompoundDesc_t", "m_Compound");
 
 // Atribuições para RnSoftbodyParticle_t
 // RnSoftbodyParticle_t Offsets
@@ -19770,6 +21460,8 @@ PhysFeModelDesc_t.m_SimdNodeBases = findOffsetByName(j, "PhysFeModelDesc_t", "m_
 PhysFeModelDesc_t.m_Quads = findOffsetByName(j, "PhysFeModelDesc_t", "m_Quads");
 PhysFeModelDesc_t.m_SimdQuads = findOffsetByName(j, "PhysFeModelDesc_t", "m_SimdQuads");
 PhysFeModelDesc_t.m_SimdTris = findOffsetByName(j, "PhysFeModelDesc_t", "m_SimdTris");
+PhysFeModelDesc_t.m_Prisms = findOffsetByName(j, "PhysFeModelDesc_t", "m_Prisms");
+PhysFeModelDesc_t.m_SimdPrisms = findOffsetByName(j, "PhysFeModelDesc_t", "m_SimdPrisms");
 PhysFeModelDesc_t.m_SimdRods = findOffsetByName(j, "PhysFeModelDesc_t", "m_SimdRods");
 PhysFeModelDesc_t.m_SimdRodsAnim = findOffsetByName(j, "PhysFeModelDesc_t", "m_SimdRodsAnim");
 PhysFeModelDesc_t.m_InitPose = findOffsetByName(j, "PhysFeModelDesc_t", "m_InitPose");
@@ -19778,6 +21470,7 @@ PhysFeModelDesc_t.m_Twists = findOffsetByName(j, "PhysFeModelDesc_t", "m_Twists"
 PhysFeModelDesc_t.m_HingeLimits = findOffsetByName(j, "PhysFeModelDesc_t", "m_HingeLimits");
 PhysFeModelDesc_t.m_AntiTunnelBytecode = findOffsetByName(j, "PhysFeModelDesc_t", "m_AntiTunnelBytecode");
 PhysFeModelDesc_t.m_DynKinLinks = findOffsetByName(j, "PhysFeModelDesc_t", "m_DynKinLinks");
+PhysFeModelDesc_t.m_BoneMergeLinks = findOffsetByName(j, "PhysFeModelDesc_t", "m_BoneMergeLinks");
 PhysFeModelDesc_t.m_AntiTunnelProbes = findOffsetByName(j, "PhysFeModelDesc_t", "m_AntiTunnelProbes");
 PhysFeModelDesc_t.m_AntiTunnelTargetNodes = findOffsetByName(j, "PhysFeModelDesc_t", "m_AntiTunnelTargetNodes");
 PhysFeModelDesc_t.m_NodeStrayBoxes = findOffsetByName(j, "PhysFeModelDesc_t", "m_NodeStrayBoxes");
@@ -19887,11 +21580,26 @@ CFeIndexedJiggleBone.m_nNode = findOffsetByName(j, "CFeIndexedJiggleBone", "m_nN
 CFeIndexedJiggleBone.m_nJiggleParent = findOffsetByName(j, "CFeIndexedJiggleBone", "m_nJiggleParent");
 CFeIndexedJiggleBone.m_jiggleBone = findOffsetByName(j, "CFeIndexedJiggleBone", "m_jiggleBone");
 
+// Atribuições para FeBoneMergeLink_t
+// FeBoneMergeLink_t Offsets
+FeBoneMergeLink_t.m_nParentHash = findOffsetByName(j, "FeBoneMergeLink_t", "m_nParentHash");
+FeBoneMergeLink_t.m_nChildNode = findOffsetByName(j, "FeBoneMergeLink_t", "m_nChildNode");
+
+// Atribuições para IPhysAggregateInstance
+// IPhysAggregateInstance Offsets
+IPhysAggregateInstance.m_pSkeleton = findOffsetByName(j, "IPhysAggregateInstance", "m_pSkeleton");
+IPhysAggregateInstance.m_bIsAxisAligned = findOffsetByName(j, "IPhysAggregateInstance", "m_bIsAxisAligned");
+
 // Atribuições para FeBandBendLimit_t
 // FeBandBendLimit_t Offsets
 FeBandBendLimit_t.flDistMin = findOffsetByName(j, "FeBandBendLimit_t", "flDistMin");
 FeBandBendLimit_t.flDistMax = findOffsetByName(j, "FeBandBendLimit_t", "flDistMax");
 FeBandBendLimit_t.nNode = findOffsetByName(j, "FeBandBendLimit_t", "nNode");
+
+// Atribuições para RnCompoundTree_t
+// RnCompoundTree_t Offsets
+RnCompoundTree_t.m_Nodes = findOffsetByName(j, "RnCompoundTree_t", "m_Nodes");
+RnCompoundTree_t.m_nStartIterationIndex = findOffsetByName(j, "RnCompoundTree_t", "m_nStartIterationIndex");
 
 // Atribuições para FeTaperedCapsuleStretch_t
 // FeTaperedCapsuleStretch_t Offsets
@@ -19967,6 +21675,11 @@ CFeNamedJiggleBone.m_strParentBone = findOffsetByName(j, "CFeNamedJiggleBone", "
 CFeNamedJiggleBone.m_transform = findOffsetByName(j, "CFeNamedJiggleBone", "m_transform");
 CFeNamedJiggleBone.m_nJiggleParent = findOffsetByName(j, "CFeNamedJiggleBone", "m_nJiggleParent");
 CFeNamedJiggleBone.m_jiggleBone = findOffsetByName(j, "CFeNamedJiggleBone", "m_jiggleBone");
+
+// Atribuições para FePrism_t
+// FePrism_t Offsets
+FePrism_t.nNode = findOffsetByName(j, "FePrism_t", "nNode");
+FePrism_t.flVolume = findOffsetByName(j, "FePrism_t", "flVolume");
 
 // Atribuições para FeAntiTunnelProbeBuild_t
 // FeAntiTunnelProbeBuild_t Offsets
@@ -20051,11 +21764,19 @@ RnMesh_t.m_Materials = findOffsetByName(j, "RnMesh_t", "m_Materials");
 RnMesh_t.m_vOrthographicAreas = findOffsetByName(j, "RnMesh_t", "m_vOrthographicAreas");
 RnMesh_t.m_nFlags = findOffsetByName(j, "RnMesh_t", "m_nFlags");
 RnMesh_t.m_nDebugFlags = findOffsetByName(j, "RnMesh_t", "m_nDebugFlags");
+RnMesh_t.m_flSurfaceArea = findOffsetByName(j, "RnMesh_t", "m_flSurfaceArea");
 
 // Atribuições para VertexPositionNormal_t
 // VertexPositionNormal_t Offsets
 VertexPositionNormal_t.m_vPosition = findOffsetByName(j, "VertexPositionNormal_t", "m_vPosition");
 VertexPositionNormal_t.m_vNormal = findOffsetByName(j, "VertexPositionNormal_t", "m_vNormal");
+
+// Atribuições para RnCompoundTreeNode_t
+// RnCompoundTreeNode_t Offsets
+RnCompoundTreeNode_t.m_vMin = findOffsetByName(j, "RnCompoundTreeNode_t", "m_vMin");
+RnCompoundTreeNode_t.m_vMax = findOffsetByName(j, "RnCompoundTreeNode_t", "m_vMax");
+RnCompoundTreeNode_t.m_nType = findOffsetByName(j, "RnCompoundTreeNode_t", "m_nType");
+RnCompoundTreeNode_t.m_nSubtreeEndOrCompoundId = findOffsetByName(j, "RnCompoundTreeNode_t", "m_nSubtreeEndOrCompoundId");
 
 // Atribuições para FeBuildSDFRigid_t
 // FeBuildSDFRigid_t Offsets
@@ -20090,6 +21811,26 @@ FeCtrlSoftOffset_t.nCtrlParent = findOffsetByName(j, "FeCtrlSoftOffset_t", "nCtr
 FeCtrlSoftOffset_t.nCtrlChild = findOffsetByName(j, "FeCtrlSoftOffset_t", "nCtrlChild");
 FeCtrlSoftOffset_t.vOffset = findOffsetByName(j, "FeCtrlSoftOffset_t", "vOffset");
 FeCtrlSoftOffset_t.flAlpha = findOffsetByName(j, "FeCtrlSoftOffset_t", "flAlpha");
+
+// Atribuições para VPhysEntityId_t
+// VPhysEntityId_t Offsets
+VPhysEntityId_t.m_Id = findOffsetByName(j, "VPhysEntityId_t", "m_Id");
+
+// Atribuições para RnCompound_t
+// RnCompound_t Offsets
+RnCompound_t.m_Tree = findOffsetByName(j, "RnCompound_t", "m_Tree");
+RnCompound_t.m_nHullBaseIndex = findOffsetByName(j, "RnCompound_t", "m_nHullBaseIndex");
+RnCompound_t.m_nMeshBaseIndex = findOffsetByName(j, "RnCompound_t", "m_nMeshBaseIndex");
+RnCompound_t.m_nShapeCount = findOffsetByName(j, "RnCompound_t", "m_nShapeCount");
+RnCompound_t.m_Meshes = findOffsetByName(j, "RnCompound_t", "m_Meshes");
+RnCompound_t.m_Hulls = findOffsetByName(j, "RnCompound_t", "m_Hulls");
+RnCompound_t.m_Capsules = findOffsetByName(j, "RnCompound_t", "m_Capsules");
+RnCompound_t.m_Spheres = findOffsetByName(j, "RnCompound_t", "m_Spheres");
+RnCompound_t.m_CompoundMaterialIndices = findOffsetByName(j, "RnCompound_t", "m_CompoundMaterialIndices");
+RnCompound_t.m_Bounds = findOffsetByName(j, "RnCompound_t", "m_Bounds");
+RnCompound_t.m_vOrthographicAreas = findOffsetByName(j, "RnCompound_t", "m_vOrthographicAreas");
+RnCompound_t.m_flSurfaceArea = findOffsetByName(j, "RnCompound_t", "m_flSurfaceArea");
+RnCompound_t.m_flVolume = findOffsetByName(j, "RnCompound_t", "m_flVolume");
 
 // Atribuições para FeVertexMapDesc_t
 // FeVertexMapDesc_t Offsets
@@ -20208,6 +21949,10 @@ FeWorldCollisionParams_t.flGroundFriction = findOffsetByName(j, "FeWorldCollisio
 FeWorldCollisionParams_t.nListBegin = findOffsetByName(j, "FeWorldCollisionParams_t", "nListBegin");
 FeWorldCollisionParams_t.nListEnd = findOffsetByName(j, "FeWorldCollisionParams_t", "nListEnd");
 
+// Atribuições para CGenericShapeProxy
+// CGenericShapeProxy Offsets
+CGenericShapeProxy.m_verts = findOffsetByName(j, "CGenericShapeProxy", "m_verts");
+
 // Atribuições para RnNode_t
 // RnNode_t Offsets
 RnNode_t.m_vMin = findOffsetByName(j, "RnNode_t", "m_vMin");
@@ -20308,14 +22053,18 @@ FeKelagerBend2_t.flHeight0 = findOffsetByName(j, "FeKelagerBend2_t", "flHeight0"
 FeKelagerBend2_t.nNode = findOffsetByName(j, "FeKelagerBend2_t", "nNode");
 FeKelagerBend2_t.nReserved = findOffsetByName(j, "FeKelagerBend2_t", "nReserved");
 
-// Atribuições para CastSphereSATParams_t
-// CastSphereSATParams_t Offsets
-CastSphereSATParams_t.m_vRayStart = findOffsetByName(j, "CastSphereSATParams_t", "m_vRayStart");
-CastSphereSATParams_t.m_vRayDelta = findOffsetByName(j, "CastSphereSATParams_t", "m_vRayDelta");
-CastSphereSATParams_t.m_flRadius = findOffsetByName(j, "CastSphereSATParams_t", "m_flRadius");
-CastSphereSATParams_t.m_flMaxFraction = findOffsetByName(j, "CastSphereSATParams_t", "m_flMaxFraction");
-CastSphereSATParams_t.m_flScale = findOffsetByName(j, "CastSphereSATParams_t", "m_flScale");
-CastSphereSATParams_t.m_pHull = findOffsetByName(j, "CastSphereSATParams_t", "m_pHull");
+// Atribuições para vphysics_save_ragdoll_control_t
+// vphysics_save_ragdoll_control_t Offsets
+vphysics_save_ragdoll_control_t.m_flMinSpringFrequency = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_flMinSpringFrequency");
+vphysics_save_ragdoll_control_t.m_flMaxSpringFrequency = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_flMaxSpringFrequency");
+vphysics_save_ragdoll_control_t.m_flMaxStretch = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_flMaxStretch");
+vphysics_save_ragdoll_control_t.m_bSolidCollisionAtZeroWeight = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_bSolidCollisionAtZeroWeight");
+vphysics_save_ragdoll_control_t.m_bRequiresDynamicBodies = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_bRequiresDynamicBodies");
+vphysics_save_ragdoll_control_t.m_bIgnoreTeleport = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_bIgnoreTeleport");
+vphysics_save_ragdoll_control_t.m_vLinearVelocityAccumulator = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_vLinearVelocityAccumulator");
+vphysics_save_ragdoll_control_t.m_vAngularVelocityAccumulator = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_vAngularVelocityAccumulator");
+vphysics_save_ragdoll_control_t.m_vForceAccumulator = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_vForceAccumulator");
+vphysics_save_ragdoll_control_t.m_nBodyCount = findOffsetByName(j, "vphysics_save_ragdoll_control_t", "m_nBodyCount");
 
 // Atribuições para FeRigidColliderIndices_t
 // FeRigidColliderIndices_t Offsets
@@ -20400,18 +22149,19 @@ FeTri_t.v2 = findOffsetByName(j, "FeTri_t", "v2");
 // RnHull_t Offsets
 RnHull_t.m_vCentroid = findOffsetByName(j, "RnHull_t", "m_vCentroid");
 RnHull_t.m_flMaxAngularRadius = findOffsetByName(j, "RnHull_t", "m_flMaxAngularRadius");
+RnHull_t.m_flMinCentroidRadius = findOffsetByName(j, "RnHull_t", "m_flMinCentroidRadius");
 RnHull_t.m_Bounds = findOffsetByName(j, "RnHull_t", "m_Bounds");
 RnHull_t.m_vOrthographicAreas = findOffsetByName(j, "RnHull_t", "m_vOrthographicAreas");
 RnHull_t.m_MassProperties = findOffsetByName(j, "RnHull_t", "m_MassProperties");
 RnHull_t.m_flVolume = findOffsetByName(j, "RnHull_t", "m_flVolume");
 RnHull_t.m_flSurfaceArea = findOffsetByName(j, "RnHull_t", "m_flSurfaceArea");
-RnHull_t.m_Vertices = findOffsetByName(j, "RnHull_t", "m_Vertices");
 RnHull_t.m_VertexPositions = findOffsetByName(j, "RnHull_t", "m_VertexPositions");
-RnHull_t.m_Edges = findOffsetByName(j, "RnHull_t", "m_Edges");
-RnHull_t.m_Faces = findOffsetByName(j, "RnHull_t", "m_Faces");
 RnHull_t.m_FacePlanes = findOffsetByName(j, "RnHull_t", "m_FacePlanes");
 RnHull_t.m_nFlags = findOffsetByName(j, "RnHull_t", "m_nFlags");
 RnHull_t.m_pRegionSVM = findOffsetByName(j, "RnHull_t", "m_pRegionSVM");
+RnHull_t.m_Vertices = findOffsetByName(j, "RnHull_t", "m_Vertices");
+RnHull_t.m_Edges = findOffsetByName(j, "RnHull_t", "m_Edges");
+RnHull_t.m_Faces = findOffsetByName(j, "RnHull_t", "m_Faces");
 
 // Atribuições para FeModelSelfCollisionLayer_t
 // FeModelSelfCollisionLayer_t Offsets
@@ -20453,6 +22203,11 @@ FeDynKinLink_t.m_nChild = findOffsetByName(j, "FeDynKinLink_t", "m_nChild");
 // Atribuições para RnFace_t
 // RnFace_t Offsets
 RnFace_t.m_nEdge = findOffsetByName(j, "RnFace_t", "m_nEdge");
+
+// Atribuições para FeSimdPrism_t
+// FeSimdPrism_t Offsets
+FeSimdPrism_t.nNode = findOffsetByName(j, "FeSimdPrism_t", "nNode");
+FeSimdPrism_t.flVolume = findOffsetByName(j, "FeSimdPrism_t", "flVolume");
 
 // Atribuições para FeCtrlOsOffset_t
 // FeCtrlOsOffset_t Offsets
@@ -20598,10 +22353,14 @@ FeHingeLimitBuild_t.flLimitCCW = findOffsetByName(j, "FeHingeLimitBuild_t", "flL
 // RTProxyInstanceInfo_t Offsets
 RTProxyInstanceInfo_t.m_nFlags = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_nFlags");
 RTProxyInstanceInfo_t.m_albedoFormat = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_albedoFormat");
+RTProxyInstanceInfo_t.m_emissiveFormat = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_emissiveFormat");
 RTProxyInstanceInfo_t.m_nBLASCount = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_nBLASCount");
 RTProxyInstanceInfo_t.m_nBLASIndex = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_nBLASIndex");
 RTProxyInstanceInfo_t.m_nVertexAlbedoByteOffset = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_nVertexAlbedoByteOffset");
+RTProxyInstanceInfo_t.m_nVertexEmissiveByteOffset = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_nVertexEmissiveByteOffset");
+RTProxyInstanceInfo_t.m_fEmissiveFactor = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_fEmissiveFactor");
 RTProxyInstanceInfo_t.m_mWorldFromLocal = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_mWorldFromLocal");
+RTProxyInstanceInfo_t.m_vTintColorSRGB = findOffsetByName(j, "RTProxyInstanceInfo_t", "m_vTintColorSRGB");
 
 // Atribuições para AggregateVertexAlbedoStreamOnDiskData_t
 // AggregateVertexAlbedoStreamOnDiskData_t Offsets
@@ -20621,6 +22380,7 @@ SceneObject_t.m_nOverlayRenderOrder = findOffsetByName(j, "SceneObject_t", "m_nO
 SceneObject_t.m_nLODOverride = findOffsetByName(j, "SceneObject_t", "m_nLODOverride");
 SceneObject_t.m_nCubeMapPrecomputedHandshake = findOffsetByName(j, "SceneObject_t", "m_nCubeMapPrecomputedHandshake");
 SceneObject_t.m_nLightProbeVolumePrecomputedHandshake = findOffsetByName(j, "SceneObject_t", "m_nLightProbeVolumePrecomputedHandshake");
+SceneObject_t.m_flEmissiveLightingBoost = findOffsetByName(j, "SceneObject_t", "m_flEmissiveLightingBoost");
 SceneObject_t.m_renderableModel = findOffsetByName(j, "SceneObject_t", "m_renderableModel");
 SceneObject_t.m_renderable = findOffsetByName(j, "SceneObject_t", "m_renderable");
 
@@ -20650,6 +22410,7 @@ AggregateSceneObject_t.m_anyFlags = findOffsetByName(j, "AggregateSceneObject_t"
 AggregateSceneObject_t.m_nLayer = findOffsetByName(j, "AggregateSceneObject_t", "m_nLayer");
 AggregateSceneObject_t.m_instanceStream = findOffsetByName(j, "AggregateSceneObject_t", "m_instanceStream");
 AggregateSceneObject_t.m_vertexAlbedoStream = findOffsetByName(j, "AggregateSceneObject_t", "m_vertexAlbedoStream");
+AggregateSceneObject_t.m_vertexEmissiveStream = findOffsetByName(j, "AggregateSceneObject_t", "m_vertexEmissiveStream");
 AggregateSceneObject_t.m_aggregateMeshes = findOffsetByName(j, "AggregateSceneObject_t", "m_aggregateMeshes");
 AggregateSceneObject_t.m_lodSetups = findOffsetByName(j, "AggregateSceneObject_t", "m_lodSetups");
 AggregateSceneObject_t.m_visClusterMembership = findOffsetByName(j, "AggregateSceneObject_t", "m_visClusterMembership");
@@ -20658,12 +22419,9 @@ AggregateSceneObject_t.m_renderableModel = findOffsetByName(j, "AggregateSceneOb
 
 // Atribuições para NodeData_t
 // NodeData_t Offsets
-NodeData_t.m_nParent = findOffsetByName(j, "NodeData_t", "m_nParent");
 NodeData_t.m_vOrigin = findOffsetByName(j, "NodeData_t", "m_vOrigin");
 NodeData_t.m_vMinBounds = findOffsetByName(j, "NodeData_t", "m_vMinBounds");
 NodeData_t.m_vMaxBounds = findOffsetByName(j, "NodeData_t", "m_vMaxBounds");
-NodeData_t.m_flMinimumDistance = findOffsetByName(j, "NodeData_t", "m_flMinimumDistance");
-NodeData_t.m_ChildNodeIndices = findOffsetByName(j, "NodeData_t", "m_ChildNodeIndices");
 NodeData_t.m_worldNodePrefix = findOffsetByName(j, "NodeData_t", "m_worldNodePrefix");
 
 // Atribuições para AggregateInstanceStreamOnDiskData_t
@@ -20682,6 +22440,10 @@ RTProxyBLAS_t.m_albedoFormat = findOffsetByName(j, "RTProxyBLAS_t", "m_albedoFor
 RTProxyBLAS_t.m_boundLs = findOffsetByName(j, "RTProxyBLAS_t", "m_boundLs");
 RTProxyBLAS_t.m_vVertexOriginLs = findOffsetByName(j, "RTProxyBLAS_t", "m_vVertexOriginLs");
 RTProxyBLAS_t.m_vVertexExtentLs = findOffsetByName(j, "RTProxyBLAS_t", "m_vVertexExtentLs");
+
+// Atribuições para AggregateVertexEmissiveStreamOnDiskData_t
+// AggregateVertexEmissiveStreamOnDiskData_t Offsets
+AggregateVertexEmissiveStreamOnDiskData_t.m_BufferData = findOffsetByName(j, "AggregateVertexEmissiveStreamOnDiskData_t", "m_BufferData");
 
 // Atribuições para ClutterSceneObject_t
 // ClutterSceneObject_t Offsets
@@ -20724,6 +22486,7 @@ WorldNode_t.m_materialOverrides = findOffsetByName(j, "WorldNode_t", "m_material
 WorldNode_t.m_extraVertexStreams = findOffsetByName(j, "WorldNode_t", "m_extraVertexStreams");
 WorldNode_t.m_aggregateInstanceStreams = findOffsetByName(j, "WorldNode_t", "m_aggregateInstanceStreams");
 WorldNode_t.m_vertexAlbedoStreams = findOffsetByName(j, "WorldNode_t", "m_vertexAlbedoStreams");
+WorldNode_t.m_vertexEmissiveStreams = findOffsetByName(j, "WorldNode_t", "m_vertexEmissiveStreams");
 WorldNode_t.m_layerNames = findOffsetByName(j, "WorldNode_t", "m_layerNames");
 WorldNode_t.m_sceneObjectLayerIndices = findOffsetByName(j, "WorldNode_t", "m_sceneObjectLayerIndices");
 WorldNode_t.m_grassFileName = findOffsetByName(j, "WorldNode_t", "m_grassFileName");
@@ -20753,7 +22516,8 @@ BakedLightingInfo_t.m_vLightmapUvScale = findOffsetByName(j, "BakedLightingInfo_
 BakedLightingInfo_t.m_bHasLightmaps = findOffsetByName(j, "BakedLightingInfo_t", "m_bHasLightmaps");
 BakedLightingInfo_t.m_bBakedShadowsGamma20 = findOffsetByName(j, "BakedLightingInfo_t", "m_bBakedShadowsGamma20");
 BakedLightingInfo_t.m_bCompressionEnabled = findOffsetByName(j, "BakedLightingInfo_t", "m_bCompressionEnabled");
-BakedLightingInfo_t.m_bSHLightmaps = findOffsetByName(j, "BakedLightingInfo_t", "m_bSHLightmaps");
+BakedLightingInfo_t.m_nLPVEncoding = findOffsetByName(j, "BakedLightingInfo_t", "m_nLPVEncoding");
+BakedLightingInfo_t.m_nLightmapEncoding = findOffsetByName(j, "BakedLightingInfo_t", "m_nLightmapEncoding");
 BakedLightingInfo_t.m_nChartPackIterations = findOffsetByName(j, "BakedLightingInfo_t", "m_nChartPackIterations");
 BakedLightingInfo_t.m_nVradQuality = findOffsetByName(j, "BakedLightingInfo_t", "m_nVradQuality");
 BakedLightingInfo_t.m_lightMaps = findOffsetByName(j, "BakedLightingInfo_t", "m_lightMaps");
@@ -20784,7 +22548,9 @@ AggregateMeshInfo_t.m_objectFlags = findOffsetByName(j, "AggregateMeshInfo_t", "
 AggregateMeshInfo_t.m_nLightProbeVolumePrecomputedHandshake = findOffsetByName(j, "AggregateMeshInfo_t", "m_nLightProbeVolumePrecomputedHandshake");
 AggregateMeshInfo_t.m_nInstanceStreamOffset = findOffsetByName(j, "AggregateMeshInfo_t", "m_nInstanceStreamOffset");
 AggregateMeshInfo_t.m_nVertexAlbedoStreamOffset = findOffsetByName(j, "AggregateMeshInfo_t", "m_nVertexAlbedoStreamOffset");
+AggregateMeshInfo_t.m_nVertexEmissiveStreamOffset = findOffsetByName(j, "AggregateMeshInfo_t", "m_nVertexEmissiveStreamOffset");
 AggregateMeshInfo_t.m_instanceStreams = findOffsetByName(j, "AggregateMeshInfo_t", "m_instanceStreams");
+AggregateMeshInfo_t.m_fEmissiveFactor = findOffsetByName(j, "AggregateMeshInfo_t", "m_fEmissiveFactor");
 
 // Atribuições para World_t
 // World_t Offsets
@@ -20814,6 +22580,7 @@ AggregateRTProxySceneObject_t.m_Instances = findOffsetByName(j, "AggregateRTProx
 AggregateRTProxySceneObject_t.m_VBData = findOffsetByName(j, "AggregateRTProxySceneObject_t", "m_VBData");
 AggregateRTProxySceneObject_t.m_IBData = findOffsetByName(j, "AggregateRTProxySceneObject_t", "m_IBData");
 AggregateRTProxySceneObject_t.m_InstanceAlbedoData = findOffsetByName(j, "AggregateRTProxySceneObject_t", "m_InstanceAlbedoData");
+AggregateRTProxySceneObject_t.m_InstanceEmissiveData = findOffsetByName(j, "AggregateRTProxySceneObject_t", "m_InstanceEmissiveData");
 
 // Atribuições para EntityKeyValueData_t
 // EntityKeyValueData_t Offsets

@@ -106,27 +106,17 @@
         ],
         "parent": null
       },
+      "CGenericShapeProxy": {
+        "fields": {
+          "m_verts": 48
+        },
+        "metadata": [],
+        "parent": null
+      },
       "CRegionSVM": {
         "fields": {
           "m_Nodes": 24,
           "m_Planes": 0
-        },
-        "metadata": [
-          {
-            "name": "MGetKV3ClassDefaults",
-            "type": "Unknown"
-          }
-        ],
-        "parent": null
-      },
-      "CastSphereSATParams_t": {
-        "fields": {
-          "m_flMaxFraction": 28,
-          "m_flRadius": 24,
-          "m_flScale": 32,
-          "m_pHull": 40,
-          "m_vRayDelta": 12,
-          "m_vRayStart": 0
         },
         "metadata": [
           {
@@ -282,6 +272,19 @@
           "flDistMax": 4,
           "flDistMin": 0,
           "nNode": 8
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "FeBoneMergeLink_t": {
+        "fields": {
+          "m_nChildNode": 4,
+          "m_nParentHash": 0
         },
         "metadata": [
           {
@@ -680,6 +683,19 @@
         ],
         "parent": null
       },
+      "FePrism_t": {
+        "fields": {
+          "flVolume": 12,
+          "nNode": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "FeProxyVertexMap_t": {
         "fields": {
           "m_Name": 0,
@@ -784,6 +800,19 @@
           "nNodeY0": 24,
           "nNodeY1": 32,
           "qAdjust": 48
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "FeSimdPrism_t": {
+        "fields": {
+          "flVolume": 48,
+          "nNode": 0
         },
         "metadata": [
           {
@@ -1112,7 +1141,45 @@
         ],
         "parent": null
       },
+      "IPhysAggregateInstance": {
+        "fields": {
+          "m_bIsAxisAligned": 16,
+          "m_pSkeleton": 8
+        },
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsBody": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsBodyList": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsJoint": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsMotionController": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsParticleRope": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
       "IPhysicsPlayerController": {
+        "fields": {},
+        "metadata": [],
+        "parent": null
+      },
+      "IPhysicsRagdollControl": {
         "fields": {},
         "metadata": [],
         "parent": null
@@ -1142,105 +1209,108 @@
       },
       "PhysFeModelDesc_t": {
         "fields": {
-          "m_AnimStrayRadii": 1128,
-          "m_AntiTunnelBytecode": 384,
-          "m_AntiTunnelProbes": 432,
-          "m_AntiTunnelTargetNodes": 456,
-          "m_AxialEdges": 504,
-          "m_BoxRigids": 1352,
-          "m_CollisionPlanes": 624,
+          "m_AnimStrayRadii": 1200,
+          "m_AntiTunnelBytecode": 432,
+          "m_AntiTunnelProbes": 504,
+          "m_AntiTunnelTargetNodes": 528,
+          "m_AxialEdges": 576,
+          "m_BoneMergeLinks": 480,
+          "m_BoxRigids": 1424,
+          "m_CollisionPlanes": 696,
           "m_CtrlHash": 0,
           "m_CtrlName": 24,
-          "m_CtrlOffsets": 552,
-          "m_CtrlOsOffsets": 576,
-          "m_CtrlSoftOffsets": 1200,
-          "m_DynKinLinks": 408,
-          "m_DynNodeFriction": 792,
-          "m_DynNodeVertexSet": 1376,
-          "m_DynNodeWindBases": 1640,
-          "m_Effects": 1544,
-          "m_FitMatrices": 1056,
-          "m_FitWeights": 1080,
-          "m_FollowNodes": 600,
-          "m_FreeNodes": 1032,
-          "m_GoalDampedSpringIntegrators": 1272,
-          "m_HingeLimits": 360,
-          "m_InitPose": 288,
-          "m_JiggleBones": 1224,
-          "m_KelagerBends": 1176,
-          "m_LegacyStretchForce": 744,
-          "m_LocalForce": 840,
-          "m_LocalRotation": 816,
-          "m_LockToGoal": 1592,
-          "m_LockToParent": 1568,
-          "m_MorphLayers": 1448,
-          "m_MorphSetData": 1472,
+          "m_CtrlOffsets": 624,
+          "m_CtrlOsOffsets": 648,
+          "m_CtrlSoftOffsets": 1272,
+          "m_DynKinLinks": 456,
+          "m_DynNodeFriction": 864,
+          "m_DynNodeVertexSet": 1448,
+          "m_DynNodeWindBases": 1712,
+          "m_Effects": 1616,
+          "m_FitMatrices": 1128,
+          "m_FitWeights": 1152,
+          "m_FollowNodes": 672,
+          "m_FreeNodes": 1104,
+          "m_GoalDampedSpringIntegrators": 1344,
+          "m_HingeLimits": 408,
+          "m_InitPose": 336,
+          "m_JiggleBones": 1296,
+          "m_KelagerBends": 1248,
+          "m_LegacyStretchForce": 816,
+          "m_LocalForce": 912,
+          "m_LocalRotation": 888,
+          "m_LockToGoal": 1664,
+          "m_LockToParent": 1640,
+          "m_MorphLayers": 1520,
+          "m_MorphSetData": 1544,
           "m_NodeBases": 120,
-          "m_NodeCollisionRadii": 768,
-          "m_NodeIntegrator": 648,
-          "m_NodeInvMasses": 528,
-          "m_NodeStrayBoxes": 480,
+          "m_NodeCollisionRadii": 840,
+          "m_NodeIntegrator": 720,
+          "m_NodeInvMasses": 600,
+          "m_NodeStrayBoxes": 552,
+          "m_Prisms": 240,
           "m_Quads": 168,
-          "m_ReverseOffsets": 1104,
-          "m_RigidColliderPriorities": 1424,
-          "m_Rods": 312,
+          "m_ReverseOffsets": 1176,
+          "m_RigidColliderPriorities": 1496,
+          "m_Rods": 360,
           "m_Ropes": 96,
-          "m_SDFRigids": 1328,
-          "m_SelfCollisionLayers": 1664,
-          "m_SimdAnimStrayRadii": 1152,
+          "m_SDFRigids": 1400,
+          "m_SelfCollisionLayers": 1736,
+          "m_SimdAnimStrayRadii": 1224,
           "m_SimdNodeBases": 144,
+          "m_SimdPrisms": 264,
           "m_SimdQuads": 192,
-          "m_SimdRods": 240,
-          "m_SimdRodsAnim": 264,
-          "m_SimdSpringIntegrator": 696,
+          "m_SimdRods": 288,
+          "m_SimdRodsAnim": 312,
+          "m_SimdSpringIntegrator": 768,
           "m_SimdTris": 216,
-          "m_SkelParents": 1616,
-          "m_SourceElems": 1248,
-          "m_SphereRigids": 912,
-          "m_SpringIntegrator": 672,
-          "m_TaperedCapsuleRigids": 888,
-          "m_TaperedCapsuleStretches": 864,
-          "m_TreeChildren": 1008,
-          "m_TreeCollisionMasks": 984,
-          "m_TreeParents": 960,
-          "m_Tris": 1296,
-          "m_Twists": 336,
-          "m_VertexMapValues": 1520,
-          "m_VertexMaps": 1496,
-          "m_VertexSetNames": 1400,
-          "m_WorldCollisionNodes": 936,
-          "m_WorldCollisionParams": 720,
-          "m_flAddWorldCollisionRadius": 1740,
-          "m_flDefaultExpAirDrag": 1720,
-          "m_flDefaultExpQuadAirDrag": 1728,
-          "m_flDefaultGravityScale": 1712,
-          "m_flDefaultSurfaceStretch": 1704,
-          "m_flDefaultThreadStretch": 1708,
-          "m_flDefaultTimeDilation": 1692,
-          "m_flDefaultVelAirDrag": 1716,
-          "m_flDefaultVelQuadAirDrag": 1724,
-          "m_flDefaultVolumetricSolveAmount": 1744,
-          "m_flInternalPressure": 1688,
-          "m_flLocalDrag1": 1752,
+          "m_SkelParents": 1688,
+          "m_SourceElems": 1320,
+          "m_SphereRigids": 984,
+          "m_SpringIntegrator": 744,
+          "m_TaperedCapsuleRigids": 960,
+          "m_TaperedCapsuleStretches": 936,
+          "m_TreeChildren": 1080,
+          "m_TreeCollisionMasks": 1056,
+          "m_TreeParents": 1032,
+          "m_Tris": 1368,
+          "m_Twists": 384,
+          "m_VertexMapValues": 1592,
+          "m_VertexMaps": 1568,
+          "m_VertexSetNames": 1472,
+          "m_WorldCollisionNodes": 1008,
+          "m_WorldCollisionParams": 792,
+          "m_flAddWorldCollisionRadius": 1812,
+          "m_flDefaultExpAirDrag": 1792,
+          "m_flDefaultExpQuadAirDrag": 1800,
+          "m_flDefaultGravityScale": 1784,
+          "m_flDefaultSurfaceStretch": 1776,
+          "m_flDefaultThreadStretch": 1780,
+          "m_flDefaultTimeDilation": 1764,
+          "m_flDefaultVelAirDrag": 1788,
+          "m_flDefaultVelQuadAirDrag": 1796,
+          "m_flDefaultVolumetricSolveAmount": 1816,
+          "m_flInternalPressure": 1760,
+          "m_flLocalDrag1": 1824,
           "m_flLocalForce": 56,
           "m_flLocalRotation": 60,
-          "m_flMotionSmoothCDT": 1748,
-          "m_flQuadVelocitySmoothRate": 1736,
-          "m_flRodVelocitySmoothRate": 1732,
-          "m_flWindDrag": 1700,
-          "m_flWindage": 1696,
+          "m_flMotionSmoothCDT": 1820,
+          "m_flQuadVelocitySmoothRate": 1808,
+          "m_flRodVelocitySmoothRate": 1804,
+          "m_flWindDrag": 1772,
+          "m_flWindage": 1768,
           "m_nDynamicNodeFlags": 52,
-          "m_nExtraGoalIterations": 1326,
-          "m_nExtraIterations": 1327,
-          "m_nExtraPressureIterations": 1325,
+          "m_nExtraGoalIterations": 1398,
+          "m_nExtraIterations": 1399,
+          "m_nExtraPressureIterations": 1397,
           "m_nFirstPositionDrivenNode": 70,
           "m_nNodeBaseJiggleboneDependsCount": 86,
           "m_nNodeCount": 64,
           "m_nQuadCount1": 80,
           "m_nQuadCount2": 82,
-          "m_nQuadVelocitySmoothIterations": 1758,
-          "m_nReservedUint8": 1324,
-          "m_nRodVelocitySmoothIterations": 1756,
+          "m_nQuadVelocitySmoothIterations": 1830,
+          "m_nReservedUint8": 1396,
+          "m_nRodVelocitySmoothIterations": 1828,
           "m_nRopeCount": 88,
           "m_nRotLockStaticNodes": 68,
           "m_nSimdQuadCount1": 76,
@@ -1250,8 +1320,8 @@
           "m_nStaticNodeFlags": 48,
           "m_nStaticNodes": 66,
           "m_nTreeDepth": 84,
-          "m_nTriCount1": 1320,
-          "m_nTriCount2": 1322
+          "m_nTriCount1": 1392,
+          "m_nTriCount2": 1394
         },
         "metadata": [
           {
@@ -1359,6 +1429,70 @@
         ],
         "parent": null
       },
+      "RnCompoundDesc_t": {
+        "fields": {
+          "m_Compound": 24
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "RnCompoundTreeNode_t": {
+        "fields": {
+          "m_nSubtreeEndOrCompoundId": 0,
+          "m_nType": 0,
+          "m_vMax": 12,
+          "m_vMin": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "RnCompoundTree_t": {
+        "fields": {
+          "m_Nodes": 0,
+          "m_nStartIterationIndex": 16
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "RnCompound_t": {
+        "fields": {
+          "m_Bounds": 304,
+          "m_Capsules": 256,
+          "m_CompoundMaterialIndices": 288,
+          "m_Hulls": 240,
+          "m_Meshes": 40,
+          "m_Spheres": 272,
+          "m_Tree": 0,
+          "m_flSurfaceArea": 340,
+          "m_flVolume": 344,
+          "m_nHullBaseIndex": 24,
+          "m_nMeshBaseIndex": 28,
+          "m_nShapeCount": 32,
+          "m_vOrthographicAreas": 328
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "RnFace_t": {
         "fields": {
           "m_nEdge": 0
@@ -1400,20 +1534,21 @@
       },
       "RnHull_t": {
         "fields": {
-          "m_Bounds": 16,
-          "m_Edges": 160,
-          "m_FacePlanes": 208,
-          "m_Faces": 184,
-          "m_MassProperties": 52,
-          "m_VertexPositions": 136,
-          "m_Vertices": 112,
+          "m_Bounds": 20,
+          "m_Edges": 200,
+          "m_FacePlanes": 136,
+          "m_Faces": 224,
+          "m_MassProperties": 56,
+          "m_VertexPositions": 112,
+          "m_Vertices": 176,
           "m_flMaxAngularRadius": 12,
-          "m_flSurfaceArea": 104,
-          "m_flVolume": 100,
-          "m_nFlags": 232,
-          "m_pRegionSVM": 240,
+          "m_flMinCentroidRadius": 16,
+          "m_flSurfaceArea": 108,
+          "m_flVolume": 104,
+          "m_nFlags": 160,
+          "m_pRegionSVM": 168,
           "m_vCentroid": 0,
-          "m_vOrthographicAreas": 40
+          "m_vOrthographicAreas": 44
         },
         "metadata": [
           {
@@ -1443,6 +1578,7 @@
           "m_Triangles": 72,
           "m_Vertices": 48,
           "m_Wings": 96,
+          "m_flSurfaceArea": 188,
           "m_nDebugFlags": 184,
           "m_nFlags": 180,
           "m_vMax": 12,
@@ -1589,6 +1725,18 @@
         ],
         "parent": null
       },
+      "VPhysEntityId_t": {
+        "fields": {
+          "m_Id": 0
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
       "VertexPositionColor_t": {
         "fields": {
           "m_vPosition": 0
@@ -1632,12 +1780,38 @@
           "worldAxisDirection": 12,
           "worldPosition": 0
         },
-        "metadata": [],
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
         "parent": null
       },
       "vphysics_save_cphysicsbody_t": {
         "fields": {
           "m_nOldPointer": 224
+        },
+        "metadata": [
+          {
+            "name": "MGetKV3ClassDefaults",
+            "type": "Unknown"
+          }
+        ],
+        "parent": null
+      },
+      "vphysics_save_ragdoll_control_t": {
+        "fields": {
+          "m_bIgnoreTeleport": 14,
+          "m_bRequiresDynamicBodies": 13,
+          "m_bSolidCollisionAtZeroWeight": 12,
+          "m_flMaxSpringFrequency": 4,
+          "m_flMaxStretch": 8,
+          "m_flMinSpringFrequency": 0,
+          "m_nBodyCount": 52,
+          "m_vAngularVelocityAccumulator": 28,
+          "m_vForceAccumulator": 40,
+          "m_vLinearVelocityAccumulator": 16
         },
         "metadata": [
           {
@@ -1674,6 +1848,31 @@
           "JOINT_MOTION_COUNT": 2,
           "JOINT_MOTION_FREE": 0,
           "JOINT_MOTION_LOCKED": 1
+        },
+        "type": "uint32"
+      },
+      "PhysGenericShapeType_t": {
+        "alignment": 1,
+        "members": {
+          "GENERIC_SHAPE_AABB": 2,
+          "GENERIC_SHAPE_CAPSULE": 3,
+          "GENERIC_SHAPE_HULL": 4,
+          "GENERIC_SHAPE_POINT": 0,
+          "GENERIC_SHAPE_SPHERE": 1
+        },
+        "type": "uint8"
+      },
+      "PhysInterfaceId_t": {
+        "alignment": 4,
+        "members": {
+          "PIID_IPHYSAGGREGATE": 2,
+          "PIID_IPHYSICSBODY": 1,
+          "PIID_IPHYSICSJOINT": 3,
+          "PIID_IPHYSICSMOTIONCONTROLLER": 4,
+          "PIID_IPHYSICSPARTICLEROPE": 5,
+          "PIID_IPHYSICSRAGDOLLCONTROL": 6,
+          "PIID_NUM_TYPES": 7,
+          "PIID_UNKNOWN": 0
         },
         "type": "uint32"
       }

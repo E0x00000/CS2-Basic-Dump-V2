@@ -1,202 +1,175 @@
 {
   "animationsystem.dll": {
-    "AnimationSystemUtils_001": 8332728,
-    "AnimationSystem_001": 8299728
+    "AnimationSystemUtils_001": 8648408,
+    "AnimationSystem_001": 8615416
   },
   "client.dll": {
-    "ClientToolsInfo_001": 33972112,
-    "EmptyWorldService001_Client": 33685072,
-    "GameClientExports001": 33959024,
-    "LegacyGameUI001": 34079952,
-    "Source2Client002": 36752848,
-    "Source2ClientConfig001": 36245248,
-    "Source2ClientPrediction001": 34003184,
-    "Source2ClientUI001": 34073952
+    "ClientBugBugServic001_Client": 35840400,
+    "ClientToolsInfo_001": 35840352,
+    "EmptyWorldService001_Client": 35724960,
+    "GameClientExports001": 35827208,
+    "LegacyGameUI001": 35897760,
+    "Source2Client002": 39159296,
+    "Source2ClientConfig001": 38490240,
+    "Source2ClientPrediction001": 39184832,
+    "Source2ClientUI001": 35885728
   },
   "engine2.dll": {
-    "BenchmarkService001": 6375728,
-    "BugService001": 9215504,
-    "ClientServerEngineLoopService_001": 9483440,
-    "EngineGameUI001": 6365920,
-    "EngineServiceMgr001": 9481568,
-    "GameEventSystemClientV001": 9482304,
-    "GameEventSystemServerV001": 9482608,
-    "GameResourceServiceClientV001": 6375984,
-    "GameResourceServiceServerV001": 6376080,
-    "GameUIService_001": 9216576,
-    "HostStateMgr001": 6378160,
-    "INETSUPPORT_001": 6346976,
-    "InputService_001": 9217328,
-    "KeyValueCache001": 6378336,
-    "MapListService_001": 9474976,
-    "NetworkClientService_001": 9475376,
-    "NetworkP2PService_001": 9476208,
-    "NetworkServerService_001": 9476640,
-    "NetworkService_001": 6376448,
-    "RenderService_001": 9477264,
-    "ScreenshotService001": 9477968,
-    "SimpleEngineLoopService_001": 6378432,
-    "SoundService_001": 6376512,
-    "Source2EngineToClient001": 6364128,
-    "Source2EngineToClientStringTable001": 6364224,
-    "Source2EngineToServer001": 6364344,
-    "Source2EngineToServerStringTable001": 6364384,
-    "SplitScreenService_001": 6377248,
-    "StatsService_001": 9478928,
-    "ToolService_001": 6377696,
-    "VENGINE_GAMEUIFUNCS_VERSION005": 6366064,
-    "VProfService_001": 6377760
+    "BenchmarkService001": 7047632,
+    "BugBugService001": 7047888,
+    "BugService001": 9896864,
+    "ClientServerEngineLoopService_001": 10165696,
+    "ClientServerSharedHandleSystem001": 10163120,
+    "EngineGameUI001": 7038000,
+    "EngineServiceMgr001": 10163808,
+    "GameEventSystemClientV001": 10164560,
+    "GameEventSystemServerV001": 10164864,
+    "GameResourceServiceClientV001": 7047952,
+    "GameResourceServiceServerV001": 7048048,
+    "GameUIService_001": 9897968,
+    "HostStateMgr001": 7049136,
+    "INETSUPPORT_001": 7018880,
+    "InputService_001": 9898704,
+    "KeyValueCache001": 7049312,
+    "MapListService_001": 10156352,
+    "NetworkClientService_001": 10156752,
+    "NetworkP2PService_001": 10157584,
+    "NetworkServerService_001": 10158016,
+    "NetworkService_001": 7048416,
+    "RenderService_001": 10158640,
+    "ScreenshotService001": 10159360,
+    "SimpleEngineLoopService_001": 7049408,
+    "SoundService_001": 10159792,
+    "Source2EngineToClient001": 7036224,
+    "Source2EngineToClientStringTable001": 7036320,
+    "Source2EngineToServer001": 7036440,
+    "Source2EngineToServerStringTable001": 7036480,
+    "SplitScreenService_001": 7048480,
+    "StatsService_001": 10161136,
+    "ToolService_001": 7048736,
+    "VENGINE_GAMEUIFUNCS_VERSION005": 7038144,
+    "VProfService_001": 7048800
   },
   "filesystem_stdio.dll": {
-    "VAsyncFileSystem2_001": 2181488,
-    "VFileSystem017": 2180912
+    "VAsyncFileSystem2_001": 2180624,
+    "VFileSystem017": 2180048
   },
   "host.dll": {
-    "DebugDrawQueueManager001": 1282080,
-    "GameModelInfo001": 1282144,
-    "GameSystem2HostHook": 1282208,
-    "HostUtils001": 1337312,
-    "PredictionDiffManager001": 1282480,
-    "SaveRestoreDataVersion001": 1282784,
-    "SinglePlayerSharedMemory001": 1282832,
-    "Source2Host001": 1282944
+    "DebugDrawQueueManager001": 1310576,
+    "GameModelInfo001": 1310640,
+    "GameSystem2HostHook": 1310704,
+    "HostUtils001": 1374464,
+    "PredictionDiffManager001": 1310976,
+    "SaveRestoreDataVersion001": 1311280,
+    "SinglePlayerSharedMemory001": 1311328,
+    "Source2Host001": 1311440
   },
   "imemanager.dll": {
-    "IMEManager001": 223904
+    "IMEManager001": 228000
   },
   "inputsystem.dll": {
-    "InputStackSystemVersion001": 277968,
-    "InputSystemVersion001": 285392
+    "InputStackSystemVersion001": 282256,
+    "InputSystemVersion001": 289728
   },
   "localize.dll": {
-    "Localize_001": 359968
+    "Localize_001": 364832
   },
   "matchmaking.dll": {
-    "GameTypes001": 1802240,
-    "MATCHFRAMEWORK_001": 1835696
+    "GameTypes001": 1765312,
+    "MATCHFRAMEWORK_001": 1798272
   },
   "materialsystem2.dll": {
-    "FontManager_001": 1459568,
-    "MaterialUtils_001": 1361344,
-    "PostProcessingSystem_001": 1361104,
-    "TextLayout_001": 1361232,
-    "VMaterialSystem2_001": 1457792
+    "FontManager_001": 1456352,
+    "MaterialUtils_001": 1359152,
+    "PostProcessingSystem_001": 1358944,
+    "TextLayout_001": 1359040,
+    "VMaterialSystem2_001": 1455408
   },
   "meshsystem.dll": {
-    "MeshSystem001": 1377952
+    "MeshSystem001": 1575600
   },
   "navsystem.dll": {
-    "NavSystem001": 1206752
+    "NavSystem001": 1228800
   },
   "networksystem.dll": {
-    "FlattenedSerializersVersion001": 2602944,
-    "NetworkMessagesVersion001": 2767184,
-    "NetworkSystemVersion001": 2707328,
-    "SerializedEntitiesVersion001": 2707568
+    "FlattenedSerializersVersion001": 2566704,
+    "NetworkMessagesVersion001": 2747904,
+    "NetworkSystemVersion001": 2671696,
+    "SerializedEntitiesVersion001": 2671920
   },
   "panorama.dll": {
-    "PanoramaUIEngine001": 5274800
+    "PanoramaUIEngine001": 5805552
   },
   "panorama_text_pango.dll": {
-    "PanoramaTextServices001": 2853312
+    "PanoramaTextServices001": 2861520
   },
   "panoramauiclient.dll": {
-    "PanoramaUIClient001": 2708352
+    "PanoramaUIClient001": 2557712
   },
   "particles.dll": {
-    "ParticleSystemMgr003": 5377648
+    "ParticleSystemMgr003": 6663904
   },
   "pulse_system.dll": {
-    "IPulseSystem_001": 2041456
+    "IPulseSystem_001": 2326816
   },
   "rendersystemdx11.dll": {
-    "RenderDeviceMgr001": 4402480,
-    "RenderUtils_001": 4404776,
-    "VRenderDeviceMgrBackdoor001": 4402640
+    "RenderDeviceMgr001": 4408048,
+    "RenderUtils_001": 4410320,
+    "VRenderDeviceMgrBackdoor001": 4408208
   },
   "resourcesystem.dll": {
-    "ResourceSystem013": 532448
+    "ResourceSystem013": 561712
   },
   "scenefilecache.dll": {
-    "ResponseRulesCache001": 897424,
-    "SceneFileCache002": 897728
+    "ResponseRulesCache001": 1168208,
+    "SceneFileCache002": 1168504
   },
   "scenesystem.dll": {
-    "RenderingPipelines_001": 6666960,
-    "SceneSystem_002": 9240288,
-    "SceneUtils_001": 6670816
+    "RenderingPipelines_001": 6773248,
+    "SceneSystem_002": 9567008,
+    "SceneUtils_001": 6776672
   },
   "schemasystem.dll": {
-    "SchemaSystem_001": 485168
+    "SchemaSystem_001": 485136
   },
   "server.dll": {
-    "EmptyWorldService001_Server": 28805776,
-    "EntitySubclassUtilsV001": 28459360,
-    "NavGameTest001": 29501144,
-    "ServerToolsInfo_001": 29178232,
-    "Source2GameClients001": 29166064,
-    "Source2GameDirector001": 30812368,
-    "Source2GameEntities001": 29175936,
-    "Source2Server001": 29175520,
-    "Source2ServerConfig001": 31816472,
-    "customnavsystem001": 28323672
+    "EmptyWorldService001_Server": 31436448,
+    "EntitySubclassUtilsV001": 31107920,
+    "NavGameTest001": 31729816,
+    "ServerToolsInfo_001": 31594424,
+    "Source2GameClients001": 31591648,
+    "Source2GameDirector001": 33061504,
+    "Source2GameEntities001": 31592288,
+    "Source2Server001": 31591840,
+    "Source2ServerConfig001": 34616296,
+    "customnavsystem001": 31032488
   },
   "soundsystem.dll": {
-    "SoundOpSystem001": 5192352,
-    "SoundOpSystemEdit001": 5192064,
-    "SoundSystem001": 5190768,
-    "VMixEditTool001": 93614847
+    "SoundBugBugService001_Client": 5450896,
+    "SoundOpSystem001": 5450608,
+    "SoundOpSystemEdit001": 5450368,
+    "SoundSystem001": 5448816,
+    "VMixEditTool001": 93592511
   },
   "steamaudio.dll": {
-    "SteamAudio001": 2475072
-  },
-  "steamclient64.dll": {
-    "IVALIDATE001": 23697592,
-    "SteamClient006": 23686480,
-    "SteamClient007": 23686488,
-    "SteamClient008": 23686496,
-    "SteamClient009": 23686504,
-    "SteamClient010": 23686512,
-    "SteamClient011": 23686520,
-    "SteamClient012": 23686528,
-    "SteamClient013": 23686536,
-    "SteamClient014": 23686544,
-    "SteamClient015": 23686552,
-    "SteamClient016": 23686560,
-    "SteamClient017": 23686568,
-    "SteamClient018": 23686576,
-    "SteamClient019": 23686584,
-    "SteamClient020": 23686592,
-    "SteamClient021": 23686600,
-    "SteamClient022": 23686608,
-    "SteamClient023": 23686616,
-    "p2pvoice002": 21913071,
-    "p2pvoicesingleton002": 23535856
+    "SteamAudio001": 3522976
   },
   "tier0.dll": {
-    "TestScriptMgr001": 3769888,
-    "VEngineCvar007": 3814320,
-    "VProcessUtils002": 3769792,
-    "VStringTokenSystem001": 3973264
+    "TestScriptMgr001": 3807584,
+    "VEngineCvar007": 3851888,
+    "VProcessUtils002": 3807264,
+    "VStringTokenSystem001": 4010752
   },
   "v8system.dll": {
-    "Source2V8System001": 202416
-  },
-  "vconcomm.dll": {
-    "VConComm001": 234816
+    "Source2V8System001": 214928
   },
   "vphysics2.dll": {
-    "VPhysics2_Handle_Interface_001": 4194528,
-    "VPhysics2_Interface_001": 4194592
+    "VPhysics2_Interface_001": 4591200
   },
   "vscript.dll": {
-    "VScriptManager010": 1291152
-  },
-  "vstdlib_s64.dll": {
-    "IVALIDATE001": 457104,
-    "VEngineCvar002": 450672
+    "VScriptManager010": 1303600
   },
   "worldrenderer.dll": {
-    "WorldRendererMgr001": 2181632
+    "WorldRendererMgr001": 2321728
   }
 }

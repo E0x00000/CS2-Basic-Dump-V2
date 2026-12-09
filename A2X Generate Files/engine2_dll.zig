@@ -1,10 +1,10 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 pub const cs2_dumper = struct {
     pub const schemas = struct {
         // Module: engine2.dll
-        // Class count: 55
+        // Class count: 57
         // Enum count: 2
         pub const engine2_dll = struct {
             // Alignment: 4
@@ -24,21 +24,20 @@ pub const cs2_dumper = struct {
             };
             // Parent: None
             // Field count: 3
-            //
-            // Metadata:
-            // NetworkVarNames: m_pEntity (CEntityIdentity*)
-            // NetworkVarNames: m_CScriptComponent (CScriptComponent::Storage_t)
             pub const CEntityInstance = struct {
                 pub const m_iszPrivateVScripts: usize = 0x8; // CUtlSymbolLarge
                 pub const m_pEntity: usize = 0x10; // CEntityIdentity*
-                pub const m_CScriptComponent: usize = 0x30; // CScriptComponent*
+                pub const m_CScriptComponent: usize = 0x28; // CScriptComponent*
             };
             // Parent: None
             // Field count: 0
             pub const CEntityComponent = struct {
             };
-            // Parent: CEntityComponent
+            // Parent: None
             // Field count: 1
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
             pub const CScriptComponent = struct {
                 pub const m_scriptClassName: usize = 0x30; // CUtlSymbolLarge
             };
@@ -46,9 +45,9 @@ pub const cs2_dumper = struct {
             // Field count: 12
             //
             // Metadata:
-            // NetworkVarNames: m_nameStringableIndex (int32)
+            // MGetKV3ClassDefaults
             pub const CEntityIdentity = struct {
-                pub const m_nameStringableIndex: usize = 0x14; // int32
+                pub const m_nameStringTableIndex: usize = 0x14; // int32
                 pub const m_name: usize = 0x18; // CUtlSymbolLarge
                 pub const m_designerName: usize = 0x20; // CUtlSymbolLarge
                 pub const m_flags: usize = 0x30; // uint32
@@ -121,16 +120,29 @@ pub const cs2_dumper = struct {
             pub const EventServerBeginSimulate_t = struct {
             };
             // Parent: None
+            // Field count: 10
+            //
+            // Metadata:
+            // MGetKV3ClassDefaults
+            pub const EntityIOQueuePrioritizedEvent_t = struct {
+                pub const m_flFireTime: usize = 0x4; // GameTime_t
+                pub const m_targetType: usize = 0x8; // EntityIOTargetType_t
+                pub const m_pTarget: usize = 0x10; // CUtlSymbolLarge
+                pub const m_pTargetInput: usize = 0x18; // CUtlSymbolLarge
+                pub const m_hActivator: usize = 0x20; // CEntityHandle
+                pub const m_hCaller: usize = 0x24; // CEntityHandle
+                pub const m_hEntTarget: usize = 0x28; // CEntityHandle
+                pub const m_variantValue: usize = 0x30; // CVariantBase<CVariantDefaultAllocator>
+                pub const m_PulseArguments: usize = 0x40; // CPulseArgumentPack
+                pub const m_paramMap: usize = 0xD0; // CPulseInputParamMap
+            };
+            // Parent: None
             // Field count: 0
             pub const EventServerEndAsyncPostTickWork_t = struct {
             };
             // Parent: None
             // Field count: 0
             pub const EventClientAdvanceTick_t = struct {
-            };
-            // Parent: None
-            // Field count: 0
-            pub const EntInput_t = struct {
             };
             // Parent: None
             // Field count: 1
@@ -214,8 +226,8 @@ pub const cs2_dumper = struct {
             // Parent: None
             // Field count: 2
             pub const CEntityAttributeTable = struct {
-                pub const m_Attributes: usize = 0x0; // CUtlOrderedMap<CUtlStringToken,Attribute_t>
-                pub const m_Names: usize = 0x28; // CUtlOrderedMap<CUtlStringToken,CUtlString>
+                pub const m_Attributes: usize = 0x0; // CUtlOrderedMap<CUtlStringTokenNoRegistration,Attribute_t>
+                pub const m_Names: usize = 0x28; // CUtlOrderedMap<CUtlStringTokenNoRegistration,CUtlString>
             };
             // Parent: None
             // Field count: 0
@@ -239,7 +251,16 @@ pub const cs2_dumper = struct {
             };
             // Parent: None
             // Field count: 0
+            pub const EventBugBug_t = struct {
+            };
+            // Parent: None
+            // Field count: 0
             pub const CVariantDefaultAllocator = struct {
+            };
+            // Parent: None
+            // Field count: 1
+            pub const EventBugBugComplete_t = struct {
+                pub const m_pPayload: usize = 0x0; // EventBugBug_t*
             };
             // Parent: None
             // Field count: 0
@@ -280,15 +301,15 @@ pub const cs2_dumper = struct {
                 pub const m_flTickRemainder: usize = 0x58; // float64
             };
             // Parent: None
-            // Field count: 0
-            pub const EntOutput_t = struct {
-            };
-            // Parent: None
             // Field count: 3
             pub const EventSimulate_t = struct {
                 pub const m_LoopState: usize = 0x0; // EngineLoopState_t
                 pub const m_bFirstTick: usize = 0x28; // bool
                 pub const m_bLastTick: usize = 0x29; // bool
+            };
+            // Parent: None
+            // Field count: 0
+            pub const CEntityKeyValues = struct {
             };
             // Parent: None
             // Field count: 0
@@ -311,7 +332,7 @@ pub const cs2_dumper = struct {
                 pub const m_pNetworkDataReferencedPtrPropDescription: usize = 0x18; // char*
                 pub const m_nRuntimeIndex: usize = 0x20; // int32
                 pub const m_nFlags: usize = 0x24; // uint32
-                pub const m_pBaseClassComponentHelper: usize = 0x60; // CEntityComponentHelper*
+                pub const m_pBaseClassComponentHelper: usize = 0x58; // CEntityComponentHelper*
             };
             // Parent: None
             // Field count: 4
@@ -322,9 +343,10 @@ pub const cs2_dumper = struct {
                 pub const m_nRenderHeight: usize = 0x24; // int32
             };
             // Parent: None
-            // Field count: 1
+            // Field count: 2
             pub const EventClientPollNetworking_t = struct {
                 pub const m_nTickCount: usize = 0x0; // int32
+                pub const m_nTotalTicks: usize = 0x4; // int32
             };
             // Parent: None
             // Field count: 1

@@ -1,9 +1,9 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-04-15 01:06:49.726318 UTC
+// 2026-12-09 00:26:30.166384 UTC
 
 namespace CS2Dumper.Schemas {
     // Module: engine2.dll
-    // Class count: 55
+    // Class count: 57
     // Enum count: 2
     public static class Engine2Dll {
         // Alignment: 4
@@ -23,21 +23,20 @@ namespace CS2Dumper.Schemas {
         }
         // Parent: None
         // Field count: 3
-        //
-        // Metadata:
-        // NetworkVarNames: m_pEntity (CEntityIdentity*)
-        // NetworkVarNames: m_CScriptComponent (CScriptComponent::Storage_t)
         public static class CEntityInstance {
             public const nint m_iszPrivateVScripts = 0x8; // CUtlSymbolLarge
             public const nint m_pEntity = 0x10; // CEntityIdentity*
-            public const nint m_CScriptComponent = 0x30; // CScriptComponent*
+            public const nint m_CScriptComponent = 0x28; // CScriptComponent*
         }
         // Parent: None
         // Field count: 0
         public static class CEntityComponent {
         }
-        // Parent: CEntityComponent
+        // Parent: None
         // Field count: 1
+        //
+        // Metadata:
+        // MGetKV3ClassDefaults
         public static class CScriptComponent {
             public const nint m_scriptClassName = 0x30; // CUtlSymbolLarge
         }
@@ -45,9 +44,9 @@ namespace CS2Dumper.Schemas {
         // Field count: 12
         //
         // Metadata:
-        // NetworkVarNames: m_nameStringableIndex (int32)
+        // MGetKV3ClassDefaults
         public static class CEntityIdentity {
-            public const nint m_nameStringableIndex = 0x14; // int32
+            public const nint m_nameStringTableIndex = 0x14; // int32
             public const nint m_name = 0x18; // CUtlSymbolLarge
             public const nint m_designerName = 0x20; // CUtlSymbolLarge
             public const nint m_flags = 0x30; // uint32
@@ -120,16 +119,29 @@ namespace CS2Dumper.Schemas {
         public static class EventServerBeginSimulate_t {
         }
         // Parent: None
+        // Field count: 10
+        //
+        // Metadata:
+        // MGetKV3ClassDefaults
+        public static class EntityIOQueuePrioritizedEvent_t {
+            public const nint m_flFireTime = 0x4; // GameTime_t
+            public const nint m_targetType = 0x8; // EntityIOTargetType_t
+            public const nint m_pTarget = 0x10; // CUtlSymbolLarge
+            public const nint m_pTargetInput = 0x18; // CUtlSymbolLarge
+            public const nint m_hActivator = 0x20; // CEntityHandle
+            public const nint m_hCaller = 0x24; // CEntityHandle
+            public const nint m_hEntTarget = 0x28; // CEntityHandle
+            public const nint m_variantValue = 0x30; // CVariantBase<CVariantDefaultAllocator>
+            public const nint m_PulseArguments = 0x40; // CPulseArgumentPack
+            public const nint m_paramMap = 0xD0; // CPulseInputParamMap
+        }
+        // Parent: None
         // Field count: 0
         public static class EventServerEndAsyncPostTickWork_t {
         }
         // Parent: None
         // Field count: 0
         public static class EventClientAdvanceTick_t {
-        }
-        // Parent: None
-        // Field count: 0
-        public static class EntInput_t {
         }
         // Parent: None
         // Field count: 1
@@ -213,8 +225,8 @@ namespace CS2Dumper.Schemas {
         // Parent: None
         // Field count: 2
         public static class CEntityAttributeTable {
-            public const nint m_Attributes = 0x0; // CUtlOrderedMap<CUtlStringToken,Attribute_t>
-            public const nint m_Names = 0x28; // CUtlOrderedMap<CUtlStringToken,CUtlString>
+            public const nint m_Attributes = 0x0; // CUtlOrderedMap<CUtlStringTokenNoRegistration,Attribute_t>
+            public const nint m_Names = 0x28; // CUtlOrderedMap<CUtlStringTokenNoRegistration,CUtlString>
         }
         // Parent: None
         // Field count: 0
@@ -238,7 +250,16 @@ namespace CS2Dumper.Schemas {
         }
         // Parent: None
         // Field count: 0
+        public static class EventBugBug_t {
+        }
+        // Parent: None
+        // Field count: 0
         public static class CVariantDefaultAllocator {
+        }
+        // Parent: None
+        // Field count: 1
+        public static class EventBugBugComplete_t {
+            public const nint m_pPayload = 0x0; // EventBugBug_t*
         }
         // Parent: None
         // Field count: 0
@@ -279,15 +300,15 @@ namespace CS2Dumper.Schemas {
             public const nint m_flTickRemainder = 0x58; // float64
         }
         // Parent: None
-        // Field count: 0
-        public static class EntOutput_t {
-        }
-        // Parent: None
         // Field count: 3
         public static class EventSimulate_t {
             public const nint m_LoopState = 0x0; // EngineLoopState_t
             public const nint m_bFirstTick = 0x28; // bool
             public const nint m_bLastTick = 0x29; // bool
+        }
+        // Parent: None
+        // Field count: 0
+        public static class CEntityKeyValues {
         }
         // Parent: None
         // Field count: 0
@@ -310,7 +331,7 @@ namespace CS2Dumper.Schemas {
             public const nint m_pNetworkDataReferencedPtrPropDescription = 0x18; // char*
             public const nint m_nRuntimeIndex = 0x20; // int32
             public const nint m_nFlags = 0x24; // uint32
-            public const nint m_pBaseClassComponentHelper = 0x60; // CEntityComponentHelper*
+            public const nint m_pBaseClassComponentHelper = 0x58; // CEntityComponentHelper*
         }
         // Parent: None
         // Field count: 4
@@ -321,9 +342,10 @@ namespace CS2Dumper.Schemas {
             public const nint m_nRenderHeight = 0x24; // int32
         }
         // Parent: None
-        // Field count: 1
+        // Field count: 2
         public static class EventClientPollNetworking_t {
             public const nint m_nTickCount = 0x0; // int32
+            public const nint m_nTotalTicks = 0x4; // int32
         }
         // Parent: None
         // Field count: 1
